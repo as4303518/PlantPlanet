@@ -3,3 +3,6 @@ Logs/shadercompiler-AssetImportWorker0.log
 Logs/
 Temp/
 UserSettings/
+Assembly-CSharp-firstpass.csproj
+Assembly-CSharp.csproj
+obj/
