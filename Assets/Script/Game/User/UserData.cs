@@ -1,0 +1,33 @@
+﻿using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using PlantPlanet.Game;
+
+namespace PlantPlanet.User
+{
+    /// <summary>
+    /// 角色庫存資料
+    /// </summary>
+    public class UserData 
+    {
+        /// <summary>
+        /// 物件倉庫(大倉庫)
+        /// </summary>
+        public List<IngredientData> depositary = new List<IngredientData>();
+
+
+        //農場星球DataList(自己各個星球的Data)
+
+        //任務星球Data(目前小戰略經營的星球(只能一個,可和大世界互相交換,如想要破其他的星球,必須放棄原本的)
+
+
+
+
+
+
+
+
+
+
+    }
+}

@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -11,14 +11,14 @@ public class Test : MonoBehaviour
 
      void OnGUI()
     {
-        GUI.Box(new Rect(10, 10, 100, 90), "¬İ?¨½¡I");
+        GUI.Box(new Rect(10, 10, 100, 90), "çœ‹?é‡Œï¼");
         var e = Event.current;
 
         switch (e.type)
         {
 
             case EventType.MouseDown:
-                Debug.Log("ÂIÀ»·Æ¹«¤F");
+                Debug.Log("é»æ“Šæ»‘é¼ äº†");
                 break;
 
 
