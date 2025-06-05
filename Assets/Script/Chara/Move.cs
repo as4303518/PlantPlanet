@@ -1,7 +1,8 @@
-using System.Collections;
+Ôªøusing System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEditor;
+using UnityEditor.UIElements;
 
 public class Move : MonoBehaviour
 {
@@ -18,14 +19,14 @@ public class Move : MonoBehaviour
 
     public IEnumerator MoveToTargetAngle(float _targetAngle)
     {
-        Debug.Log("¬I¿ª≤æ∞ ");
+        Debug.Log("ÈªûÊìäÁßªÂãï");
         if (moveType==MoveType.Idle) {
 
             moveType = MoveType.Move;
             while (Mathf.Abs( Mathf.Abs(transform.eulerAngles.z) - Mathf.Abs(_targetAngle%360)) > 0.1f)
             {
-                Debug.Log("¶€§v™∫angle=>" + transform.eulerAngles.z + "µ¥πÔ≠»=>" + Mathf.Abs(transform.eulerAngles.z));
-                Debug.Log("•ÿº–™∫angle=>" + _targetAngle + "µ¥πÔ≠»=>" + Mathf.Abs(_targetAngle % 360));
+                Debug.Log("Ëá™Â∑±ÁöÑangle=>" + transform.eulerAngles.z + "ÁµïÂ∞çÂÄº=>" + Mathf.Abs(transform.eulerAngles.z));
+                Debug.Log("ÁõÆÊ®ôÁöÑangle=>" + _targetAngle + "ÁµïÂ∞çÂÄº=>" + Mathf.Abs(_targetAngle % 360));
 
                 var angleZ= Mathf.MoveTowardsAngle(transform.eulerAngles.z, _targetAngle, Time.deltaTime * speed*10);
                 transform.eulerAngles = new Vector3(0, 0, angleZ);
@@ -35,7 +36,7 @@ public class Move : MonoBehaviour
         }
         else
         {
-            Debug.Log("≤æ∞ §§ µL™k≈‹ßÛ¶Ï∏m");
+            Debug.Log("ÁßªÂãï‰∏≠ ÁÑ°Ê≥ïËÆäÊõ¥‰ΩçÁΩÆ");
         }
     }
 
@@ -69,12 +70,14 @@ public class MoveEditor : Editor
     public override void OnInspectorGUI()
     {
         //base.OnInspectorGUI();
-
+        EditorGUI.BeginDisabledGroup(true);
+        EditorGUILayout.ObjectField("Script", MonoScript.FromMonoBehaviour(tar), typeof(Move), false);
+        EditorGUI.EndDisabledGroup();
         EditorGUILayout.PropertyField(targetAngleProp);
         EditorGUILayout.PropertyField(speedProp);
         EditorGUILayout.PropertyField(moveTypeProp);
 
-        if (GUILayout.Button("®´©π•ÿº–"))
+        if (GUILayout.Button("Ëµ∞ÂæÄÁõÆÊ®ô"))
         {
             tar.StartCoroutine( tar.MoveToTargetAngle(tar.TargetAngle));
         }

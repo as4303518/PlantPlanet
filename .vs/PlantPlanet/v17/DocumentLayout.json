@@ -1,0 +1,90 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\UnityProject\\PlantPlanet\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{51E014F0-756C-A533-EB30-005366D3F117}|Assembly-CSharp.csproj|D:\\UnityProject\\PlantPlanet\\assets\\script\\test\\test.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{51E014F0-756C-A533-EB30-005366D3F117}|Assembly-CSharp.csproj|solutionrelative:assets\\script\\test\\test.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{51E014F0-756C-A533-EB30-005366D3F117}|Assembly-CSharp.csproj|d:\\unityproject\\plantplanet\\assets\\script\\chara\\move.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{51E014F0-756C-A533-EB30-005366D3F117}|Assembly-CSharp.csproj|solutionrelative:assets\\script\\chara\\move.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{51E014F0-756C-A533-EB30-005366D3F117}|Assembly-CSharp.csproj|D:\\UnityProject\\PlantPlanet\\assets\\script\\data\\ingredient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{51E014F0-756C-A533-EB30-005366D3F117}|Assembly-CSharp.csproj|solutionrelative:assets\\script\\data\\ingredient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{51E014F0-756C-A533-EB30-005366D3F117}|Assembly-CSharp.csproj|D:\\UnityProject\\PlantPlanet\\assets\\script\\user\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{51E014F0-756C-A533-EB30-005366D3F117}|Assembly-CSharp.csproj|solutionrelative:assets\\script\\user\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Ingredient.cs",
+              "DocumentMoniker": "D:\\UnityProject\\PlantPlanet\\Assets\\Script\\Data\\Ingredient.cs",
+              "RelativeDocumentMoniker": "Assets\\Script\\Data\\Ingredient.cs",
+              "ToolTip": "D:\\UnityProject\\PlantPlanet\\Assets\\Script\\Data\\Ingredient.cs",
+              "RelativeToolTip": "Assets\\Script\\Data\\Ingredient.cs",
+              "ViewState": "AQIAAEYAAAAAAAAAAAAuwGAAAAAFAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-04T13:48:26.78Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "User.cs",
+              "DocumentMoniker": "D:\\UnityProject\\PlantPlanet\\Assets\\Script\\User\\User.cs",
+              "RelativeDocumentMoniker": "Assets\\Script\\User\\User.cs",
+              "ToolTip": "D:\\UnityProject\\PlantPlanet\\Assets\\Script\\User\\User.cs",
+              "RelativeToolTip": "Assets\\Script\\User\\User.cs",
+              "ViewState": "AQIAAAsAAAAAAAAAAAAxwBkAAAAAAAAA",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFQSURBVFhH7dMxS1tRGAbgJxaLhAv\u002BgkwdrFsRmixituDaRe/ioGQIAX\u002BCYycJheLsYkUy\u002BA8cOriYLJKhWeKgGQKlDnWO3g7hBm16Na1DQr3Pdj44h\u002B97zzmkUqmXLvN74fzyPILa1xpodBugf9cH\u002BVweHG0ePdh7/fM6gsLnAujsdDKP1WMz9xeTMOymddWKYP3LOijkBh1v5bfA/Nw8aH9vg/B9\u002BGDCpU9Lg4OeMPtqlntJTE8C5cNyBL2bHqhv1EEQBCPv5E\u002BS7jqpHpt4AsMGmt2mZreptFBSWigJgiAz7vTPMfEEhhMuflyMYHt5G1SL1bGm/39\u002Bwdr\u002BWgS3d7fguHw8VgKxpNeeVI9NTwJnF2cRhAchWH27CsJ3g3V8d61eC1RWKn\u002BVUJLpSSB28u0kgr3TPdD50QHZ11lQfFMEux92R/b\u002Bi4knkEqlUr8A2bZ7vC/u8lQAAAAASUVORK5CYII=",
+              "WhenOpened": "2025-06-04T13:48:26.825Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Move.cs",
+              "DocumentMoniker": "D:\\UnityProject\\PlantPlanet\\Assets\\Script\\Chara\\Move.cs",
+              "RelativeDocumentMoniker": "Assets\\Script\\Chara\\Move.cs",
+              "ToolTip": "D:\\UnityProject\\PlantPlanet\\Assets\\Script\\Chara\\Move.cs",
+              "RelativeToolTip": "Assets\\Script\\Chara\\Move.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABMAAAA8AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-04T13:48:26.825Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Test.cs",
+              "DocumentMoniker": "D:\\UnityProject\\PlantPlanet\\Assets\\Script\\Test\\Test.cs",
+              "RelativeDocumentMoniker": "Assets\\Script\\Test\\Test.cs",
+              "ToolTip": "D:\\UnityProject\\PlantPlanet\\Assets\\Script\\Test\\Test.cs",
+              "RelativeToolTip": "Assets\\Script\\Test\\Test.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAkAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-04T13:48:26.826Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
