@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 using UnityEngine.Rendering;
+using Cysharp.Threading.Tasks;
 
 
 namespace PlantPlanet.Game
@@ -26,21 +27,21 @@ namespace PlantPlanet.Game
 
         //生成星球後 必須讓data知道現在的星球是指這個(可能會生成一個地球篩選器腳本,可以拿到當下星球的所有資料
 
-        public IEnumerator Init()
+        public async UniTask Init()
         {
 
             //生成土地
 
-            yield return CreatePiece();
+            await CreatePiece();
         }
-        public IEnumerator CreatePiece()
+        public async UniTask CreatePiece()
         {
             int sizeRange=UnityEngine.Random.Range(2, 3);
             size = sizeRange * 4;
             var angleVal = 360 / size;
 
             var resQuestMask= Resources.LoadAsync<Sprite>("Image/Piece/Mask/Radian"+angleVal.ToString());
-            yield return new WaitUntil(()=> resQuestMask.isDone);
+            await UniTask.WaitUntil(()=> resQuestMask.isDone);
 
             for (int i=0;i<size;i++) 
             { 
@@ -51,14 +52,14 @@ namespace PlantPlanet.Game
                 sp.transform.eulerAngles =new Vector3(0,0,mAngle);
                 PieceLand pl = sp.GetComponent<PieceLand>();
 
-                var colorRange = UnityEngine.Random.Range(0, 3);
+                var colorRange = UnityEngine.Random.Range(0, 5);
+                var modification = colorRange % 3;
+
                 LandKind lk=LandKind.Rock;
-
-
-                lk = (LandKind)Enum.Parse(typeof( LandKind),Enum.GetNames(typeof(LandKind))[colorRange]);
+                lk = (LandKind)Enum.Parse(typeof( LandKind),Enum.GetNames(typeof(LandKind))[modification]);
                 Color pieceCol = Color.white;
 
-                switch (colorRange)
+                switch (modification)
                 {
                     case (int)LandKind.Wild:
                         pieceCol = Color.yellow;
@@ -72,11 +73,11 @@ namespace PlantPlanet.Game
                         break;
                 }
 
-                yield return pl.Init(lk, new IngredientData(IngredientKind.Wood, 1), mAngle);
+                await pl.Init(lk, new IngredientData(IngredientKind.Wood, 1), mAngle);
                 pieceLIst.Add(pl);
 
                 var resQuestPiece = Resources.LoadAsync<Sprite>("Image/Piece/Mask/Circle");//到時是拿對應的土地美術
-                yield return new WaitUntil(()=> resQuestPiece.isDone);
+                await UniTask.WaitUntil(()=> resQuestPiece.isDone);
 
                 SpriteRenderer sr= sp.GetComponent<SpriteRenderer>();
                 sr.sprite= (Sprite)resQuestPiece.asset;

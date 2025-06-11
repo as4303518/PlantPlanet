@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEditor;
 using System;
+using Cysharp.Threading.Tasks;
 
 
 namespace PlantPlanet.Game { 
@@ -40,26 +41,26 @@ namespace PlantPlanet.Game {
         /// </summary>
         /// <param name="angle"></param>
         /// <returns></returns>
-        public IEnumerator MoveChara(float angle,Action<CharaDirection> cb)
+        public async UniTask MoveChara(float angle,Action<CharaDirection> cb)
         {
             //根據角度位置計算向左向右
             //之後根據自己位置計算加減一格的星球土地是否能通過
             var direction = JudgeMoveDirection(angle);
-
             if (!PlanetDataCalc.MoveHinder(direction,transform.eulerAngles.z, angle)) 
             {
-               // Debug.Log("無障礙可直接通行");
-                yield return NormalMoveToTargetAngle(angle);
+                await NormalMoveToTargetAngle(angle);
             }
             else//計算反向是否有路
             {
                 //如果前面是false 代表該路段已不可走
+
+               
                 switch (direction) {
 
                     case CharaDirection.Right:
                         if (!PlanetDataCalc.MoveHinder(CharaDirection.Left,transform.eulerAngles.z,angle)) 
                         {
-                            yield return ReverseMoveToTargetAngle(angle);
+                            await ReverseMoveToTargetAngle(angle);
                         }
                         else
                         {
@@ -70,7 +71,7 @@ namespace PlantPlanet.Game {
                     case CharaDirection.Left:
                         if (!PlanetDataCalc.MoveHinder(CharaDirection.Right, transform.eulerAngles.z, angle))
                         {
-                            yield return ReverseMoveToTargetAngle(angle);
+                            await ReverseMoveToTargetAngle(angle);
                         }
                         else
                         {
@@ -104,13 +105,13 @@ namespace PlantPlanet.Game {
         /// </summary>
         /// <param name="_targetAngle"></param>
         /// <returns></returns>
-        public IEnumerator NormalMoveToTargetAngle(float _targetAngle)
+        public async UniTask NormalMoveToTargetAngle(float _targetAngle)
         {
             if (moveType == MoveType.Idle)
             {
 
                 moveType = MoveType.Move;
-                yield return MoveToAngle(_targetAngle);
+                await MoveToAngle(_targetAngle);
                 moveType = MoveType.Idle;
             }
             else
@@ -125,7 +126,7 @@ namespace PlantPlanet.Game {
         /// </summary>
         /// <param name="_targetAngle"></param>
         /// <returns></returns>
-        public IEnumerator ReverseMoveToTargetAngle(float _targetAngle)
+        public async UniTask ReverseMoveToTargetAngle(float _targetAngle)
         {
             if (moveType == MoveType.Idle)
             {
@@ -149,8 +150,8 @@ namespace PlantPlanet.Game {
                 
                 }
 
-                yield return MoveToAngle(resverseAngle);
-                yield return MoveToAngle(_targetAngle);
+                await MoveToAngle(resverseAngle);
+                await MoveToAngle(_targetAngle);
                 moveType = MoveType.Idle;
             }
             else
@@ -164,7 +165,7 @@ namespace PlantPlanet.Game {
         /// </summary>
         /// <param name="_targetAngle"></param>
         /// <returns></returns>
-        private IEnumerator MoveToAngle(float _targetAngle)
+        private async UniTask MoveToAngle(float _targetAngle)
         {
             
 
@@ -178,7 +179,7 @@ namespace PlantPlanet.Game {
                
                 var angleZ = Mathf.MoveTowardsAngle(transform.eulerAngles.z, _targetAngle, Time.deltaTime * speed * 10);
                 transform.eulerAngles = new Vector3(0, 0, angleZ);
-                yield return null;
+                await UniTask.Yield();
             }
             //Debug.Log("已到達位置");
             transform.eulerAngles = new Vector3(0, 0, _targetAngle);
@@ -212,48 +213,6 @@ namespace PlantPlanet.Game {
         }
 
         #endregion
-    }
-
-
-
-    [CustomEditor(typeof(Move))]
-    public class MoveEditor : Editor
-    {
-        private Move tar;
-
-        private SerializedProperty targetAngleProp;
-        private SerializedProperty speedProp;
-        private SerializedProperty underPieceProp;
-        private SerializedProperty moveTypeProp;
-
-        private void OnEnable()
-        {
-            tar = (Move)target;
-            targetAngleProp = serializedObject.FindProperty("targetAngle");
-            speedProp = serializedObject.FindProperty("speed");
-            underPieceProp = serializedObject.FindProperty("underPiece");
-            moveTypeProp = serializedObject.FindProperty("moveType");
-        }
-
-        public override void OnInspectorGUI()
-        {
-            //base.OnInspectorGUI();
-            
-            EditorGUILayout.PropertyField(targetAngleProp);
-            EditorGUILayout.PropertyField(speedProp);
-            EditorGUILayout.PropertyField(moveTypeProp);
-            EditorGUILayout.PropertyField(underPieceProp);
-            if (GUILayout.Button("走往目標"))
-            {
-                //tar.StartCoroutine(tar.NormalMoveToTargetAngle(tar.TargetAngle));
-                //tar.StartCoroutine(tar.ReverseMoveToTargetAngle(tar.TargetAngle));
-                tar.StartCoroutine(tar.MoveChara(tar.TargetAngle, direction => {
-                    Debug.Log("走路的方向=>" + direction);
-                }));
-            }
-            serializedObject.ApplyModifiedProperties();
-        }
-
     }
 
 

@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -33,11 +34,11 @@ namespace PlantPlanet.Game
         /// </summary>
         private void CreatePlant()
         {
-
+            
             curPlanet=new GameObject("",typeof(Planet)).GetComponent<Planet>();
             curPlanet.name = "Plant";
             curPlanet.transform.SetParent(gameParent);
-            StartCoroutine(curPlanet.Init());
+            curPlanet.Init().Forget();
         }
         /// <summary>
         /// §PÂ_¹ê¨Òª¬ºA

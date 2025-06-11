@@ -52,18 +52,18 @@ namespace PlantPlanet.Game
             {
                 return true;
             }
-            int frequency = Mathf.Abs(Mathf.FloorToInt(MathAngle.CalcAngleFor0To360(tarAngle - selfAngle)) / interval);
-            frequency = frequency < 0 ? 1 : frequency;
+
+            PieceLand piece = null;
+            int i = 0;
             //每個經過的地面都檢查
-            for (int i = 0; i < frequency; i++)
+            while (piece!=tarPieceOfFoot)
             {
-                //  Debug.Log("會經過的第" + i + "個=>"+ selfAngle + (i + 1) * interval);
-                var piece = GetPieceLandInfoFormAngle(direction, selfAngle + (i + 1) * interval);
+                piece = GetPieceLandInfoFormAngle(direction, selfAngle + i * interval);
                 if (piece.obstacle)
                 {
                     return true;
                 }
-
+                i++;
             }
 
             return false;

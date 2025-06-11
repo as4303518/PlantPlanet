@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using PlantPlanet.Data;
 using System;
+using Cysharp.Threading.Tasks;
 
 namespace PlantPlanet.Game
 {
@@ -35,21 +36,21 @@ namespace PlantPlanet.Game
         /// </summary>
         public bool obstacle = false;
 
-        public IEnumerator Init(LandKind _landType, IngredientData _naturalSource, float _angle)
+        public async UniTask Init(LandKind _landType, IngredientData _naturalSource, float _angle)
         {
             landType = _landType;
             naturalSource = _naturalSource;
             anglePosition = _angle;
-            yield return null;
+            await UniTask.Yield(); 
         }
         /// <summary>
         /// 生成建築到土地上
         /// </summary>
         /// <returns></returns>
-        public IEnumerator CreateArchitectureToPiece(ArchitectureKind architecture)
+        public async UniTask CreateArchitectureToPiece(ArchitectureKind architecture)
         {
-            yield return null;
-        
+            await UniTask.Yield();
+
         }
 
         //必須做ingredient的硬資料 分類哪些是障礙物,哪些是甚麼種類之類
