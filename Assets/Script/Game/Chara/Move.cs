@@ -52,9 +52,6 @@ namespace PlantPlanet.Game {
             }
             else//計算反向是否有路
             {
-                //如果前面是false 代表該路段已不可走
-
-               
                 switch (direction) {
 
                     case CharaDirection.Right:
@@ -99,7 +96,6 @@ namespace PlantPlanet.Game {
                 return CharaDirection.Right;
             }
         }
-
         /// <summary>
         /// 設置角色移動到星球的角度
         /// </summary>
@@ -119,8 +115,6 @@ namespace PlantPlanet.Game {
                 Debug.Log("移動中 無法變更位置");
             }
         }
-
-
         /// <summary>
         /// 設置角色移動到星球的角度(繞遠路版 
         /// </summary>
@@ -159,7 +153,6 @@ namespace PlantPlanet.Game {
                 Debug.Log("移動中 無法變更位置");
             }
         }
-
         /// <summary>
         /// 設置角色移動到星球的角度
         /// </summary>

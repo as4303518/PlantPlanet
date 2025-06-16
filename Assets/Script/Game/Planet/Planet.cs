@@ -8,6 +8,10 @@ using Cysharp.Threading.Tasks;
 
 namespace PlantPlanet.Game
 {
+
+
+
+
     /// <summary>
     /// 星球的數據,生成土地,npc,自然建築或原本建築
     /// 可與每個土地角度
@@ -29,11 +33,12 @@ namespace PlantPlanet.Game
 
         public async UniTask Init()
         {
-
-            //生成土地
-
             await CreatePiece();
         }
+        /// <summary>
+        /// 生成土地
+        /// </summary>
+        /// <returns></returns>
         public async UniTask CreatePiece()
         {
             int sizeRange=UnityEngine.Random.Range(2, 3);

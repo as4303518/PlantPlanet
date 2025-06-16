@@ -26,9 +26,17 @@ namespace PlantPlanet.Game {
         /// </summary>
         public List<PieceLand> landList=new List<PieceLand>();
 
+        public void DeSerialize () 
+        {
+        
 
+        }
 
+         public void Serialize() 
+        { 
+        
 
+        }
 
 
 

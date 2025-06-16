@@ -25,7 +25,7 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 自然資源(會被挖光 會以建築的形式做分類
         /// </summary>
-        public IngredientData naturalSource;//到時候應該會是包含這個資料的建築
+        private IngredientData naturalSource;//到時候應該會是包含這個資料的建築
         /// <summary>
         /// 土地位於的角度
         /// </summary>
@@ -62,6 +62,10 @@ namespace PlantPlanet.Game
         public IngredientKind GetSourceType()
         {
             return naturalSource.igKind;
+        }
+        public int GetSourceCount()
+        {
+            return naturalSource.count;
         }
 
     }

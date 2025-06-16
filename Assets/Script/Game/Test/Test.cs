@@ -3,7 +3,10 @@ using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading;
+using Unity.VisualScripting.Antlr3.Runtime;
+using UnityEditor;
 using UnityEngine;
+using UnityEngine.UI;
 
 
 //[ExecuteInEditMode]
@@ -15,37 +18,53 @@ public class Test : MonoBehaviour
 
     public float self, tar;
     public float result;
+    [SerializeField]
+    private int num = 0;
+    private CancellationTokenSource cts=null;
 
+    [SerializeField]
+    private ScrollRect scrollRect;
 
-
-    public async void Start()
+    public  void Start()
     {
-        var cts = new CancellationTokenSource();
-        WaitComplete(cts.Token).Forget();
+        StartAsync();
+    }
+
+    public  void StartAsync()
+    {
+        /*num = 0;
+        cts = new CancellationTokenSource();
+        WaitComplete(cts.Token).Forget();*/
+        ScrollRectValue().Forget();
+    } 
+
+    private async UniTask ScrollRectValue()
+    {
+        
+        while (true)
+        {
+            Debug.Log("當前值=>"+ scrollRect.normalizedPosition);
+            await UniTask.Delay(100);
+        }
+
     }
 
     private async UniTask  WaitComplete(CancellationToken token)
     {
-        bool aa=false;
-        int num = 0;
-        while (num<10)
+        while (true)
         {
-            // await UniTask.Yield();
-            await UniTask.WaitUntil(()=>aa);
-            await UniTask.Delay(1000, cancellationToken: token);
             num++;
+            await UniTask.Delay(100);
+            await UniTask.Yield(token);
         }
-
-
     }
 
-
-    public void Update()
+    public void InitCts()
     {
-        result=Mathf.DeltaAngle(self, tar);
+        cts.Cancel();
+        cts.Dispose();
+        cts = null;
     }
-
-
 
     void OnGUI()
     {
@@ -58,8 +77,44 @@ public class Test : MonoBehaviour
             case EventType.MouseDown:
                 Debug.Log("點擊滑鼠了");
                 break;
-
-
         }
     }
+}
+
+
+
+[CustomEditor(typeof(Test))]
+public class TestEditor : Editor 
+{
+
+    private Test tar;
+
+    
+
+    private void OnEnable()
+    {
+        tar = (Test)target;
+    }
+
+    public override void OnInspectorGUI()
+    {
+        base.OnInspectorGUI();
+        if (GUILayout.Button("開始"))
+        {
+            tar.StartAsync();
+        }
+        if (GUILayout.Button("停止"))
+        {
+            tar.InitCts();
+        }
+
+    }
+
+
+
+
+
+
+
+
 }

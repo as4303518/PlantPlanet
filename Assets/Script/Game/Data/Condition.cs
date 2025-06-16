@@ -21,12 +21,10 @@ namespace PlantPlanet.Game
         public ConditionType conditionType;
 
         /// <summary>
-        /// 需要的事物(ex:木板,液體等
+        /// 需要的成分類型(ex:木板,液體等
         /// </summary>
         ///     [JudgeEnum]
         ///     
-
-      //  [JudgeEnum]
         public Enum needThing;
         /// <summary>
         /// 數量

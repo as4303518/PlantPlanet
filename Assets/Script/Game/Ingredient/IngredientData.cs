@@ -11,22 +11,35 @@ namespace PlantPlanet.Game
     /// </summary>
     /// 
 
-    public class IngredientData : Data.CanSerializableData
+    public struct IngredientData : Data.CanSerializableData
     {
 
         /// <summary>
-        /// 材料姓名
+        /// 材料名稱
         /// </summary>
         public IngredientKind igKind;
         /// <summary>
         /// 材料數量
         /// </summary>
-        public int count = 0;
+        public int count;
 
-        public IngredientData(IngredientKind _kind,int _count)
+        public IngredientData(IngredientKind _igkind,int _count) 
         {
-            igKind = _kind;
+            igKind = _igkind;
             count = _count;
+        }
+
+        public void Serialize() 
+        {
+        
+        }
+
+        public void DeSerialize() 
+        { 
+        
+        
+        
+        
         }
 
     }
