@@ -1,6 +1,7 @@
 using Cysharp.Threading.Tasks;
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading;
 using UnityEngine;
 
 
@@ -40,6 +41,7 @@ namespace PlantPlanet.Game
             curPlanet.transform.SetParent(gameParent);
             curPlanet.Init().Forget();
         }
+
         /// <summary>
         /// §PÂ_¹ê¨Òª¬ºA
         /// </summary>

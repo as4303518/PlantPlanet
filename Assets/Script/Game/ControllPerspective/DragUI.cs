@@ -6,7 +6,7 @@ using UnityEngine.Events;
 using System;
 using UnityEngine.UI;
 
-public class DragUI : MonoBehaviour
+public class DragUI:IDisposable
 {
     // Start is called before the first frame update
 
@@ -34,10 +34,16 @@ public class DragUI : MonoBehaviour
         if (_obj.transform.Find("TriggerEventArea") == null)
         {
 
-            TriObJ = new GameObject("TriggerEventArea", typeof(RectTransform));
+            TriObJ = new GameObject("TriggerEventArea", typeof(RectTransform),typeof(Image));
             TriObJ.AddComponent<EventTrigger>();
             TriObJ.transform.SetParent(_obj.transform);
-
+            TriObJ.transform.localScale = Vector3.one;
+            var trans=TriObJ.GetComponent<RectTransform>();
+            trans.anchoredPosition3D = Vector3.zero;
+            trans.anchorMax = Vector2.one;
+            trans.anchorMin = Vector2.zero;
+            trans.offsetMax = Vector2.zero;
+            trans.offsetMin = Vector2.zero;
         }
         else
         {
@@ -92,21 +98,13 @@ public class DragUI : MonoBehaviour
     // }
     public void OnBeginDrag(BaseEventData eve, GameObject Obj)//開始拖曳(如果按住不動則不會出發)
     {
-
         DragGameObject = Obj.transform.parent.gameObject;
         if (OnBeginDragCallBack != null) OnBeginDragCallBack(Obj);
-
-        // Debug.Log("事件OnBeginDrag===>" + Obj.transform.parent.name);
-
-
-
-        //物件變透明,代表正被拖曳,記錄其陣列位置
 
     }
     //結束拖曳(如果按住不動則不會出發)(一定要有拖曳開始，才會有結束)
     public void OnEndDrag(BaseEventData eve, GameObject Obj)//
     {
-        Debug.Log("拖曳結束===>"+Obj.name);
         PointerEventData pointer = new PointerEventData(EventSystem.current);
         pointer.position = Input.mousePosition;
         List<RaycastResult> raycastResults = new List<RaycastResult>();
@@ -127,19 +125,19 @@ public class DragUI : MonoBehaviour
     public void OnDrag(BaseEventData eve, GameObject Obj)//拖曳中
     {
         if (OnDragCallBack != null) OnDragCallBack(Obj);
-
-
     }
 
-    public void ClearEvent()
+    public void Dispose()
     {
-        // OnEnterCallBack = null;
-        // OnExitCallBack = null;
         OnClickCallBack = null;
         OnBeginDragCallBack = null;
         OnEndDragCallBack = null;
         OnDragCallBack = null;
+
+
     }
+
+
 
 
 }

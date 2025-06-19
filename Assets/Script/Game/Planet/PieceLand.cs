@@ -68,6 +68,11 @@ namespace PlantPlanet.Game
             return naturalSource.count;
         }
 
+        private void OnMouseDown()
+        {
+            Debug.Log("點擊土地=>"+gameObject.name);
+        }
+
     }
     /// <summary>
     /// 土地種類
@@ -78,5 +83,8 @@ namespace PlantPlanet.Game
         Grass,
         Rock
     }
+
+   
+
 
 }//-- PlantPlanet.Game

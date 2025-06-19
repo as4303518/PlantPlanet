@@ -8,6 +8,7 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 using System;
 using System.Linq;
 using UnityEngine.SceneManagement;
+using Cysharp.Threading.Tasks;
 
 namespace PlantPlanet.Support
 {
@@ -29,19 +30,19 @@ namespace PlantPlanet.Support
         /// 初始化
         /// </summary>
         /// <returns></returns>
-        public static IEnumerator Init()
+        public async static UniTask Init()
         {
-            yield return UpdateReomteData();
+            await UpdateReomteData();
 
             // yield return LoadingGameData();
-            yield return ForegroundLoading();
+            await ForegroundLoading();
 
         }
         /// <summary>
         /// 檢查版本包更新
         /// </summary>
         /// <returns></returns>
-        private static IEnumerator UpdateReomteData()
+        private async static UniTask UpdateReomteData()
         {
             // Addressables.ClearResourceLocators();
 
@@ -49,11 +50,11 @@ namespace PlantPlanet.Support
             var init = Addressables.InitializeAsync();
 
 
-            yield return new WaitUntil(() => init.IsDone);//初始化
+            await UniTask.WaitUntil(() => init.IsDone);//初始化
 
             var handle = Addressables.CheckForCatalogUpdates(false);
 
-            yield return new WaitUntil(() => handle.IsDone);//檢查檔案版本，並把資料回傳result
+            await UniTask.WaitUntil(() => handle.IsDone);//檢查檔案版本，並把資料回傳result
 
             if (handle.Status == AsyncOperationStatus.Succeeded)
             {
@@ -65,7 +66,7 @@ namespace PlantPlanet.Support
 
                     var updateHandle = Addressables.UpdateCatalogs(catalogs, false);
 
-                    yield return new WaitUntil(() => updateHandle.IsDone);
+                    await UniTask.WaitUntil(() => updateHandle.IsDone);
 
                     foreach (var item in updateHandle.Result)
                     {
@@ -75,7 +76,7 @@ namespace PlantPlanet.Support
                         {
 
                             var size = Addressables.GetDownloadSizeAsync(key);
-                            yield return new WaitUntil(() => size.IsDone);
+                            await UniTask.WaitUntil(() => size.IsDone);
                             var temp = Addressables.DownloadDependenciesAsync(key);
 
                             Debug.Log("catalog item==>" + item + "總數量是==>" + item.Keys.Count() + "完成數量是==>" + finishCount + "<<=catalog key2==>" + key);
@@ -84,9 +85,9 @@ namespace PlantPlanet.Support
 
                             while (!temp.IsDone)//LoadBar percentage
                             {
-                            //    MainManager.Instance.ShowLoading();
+                                //    MainManager.Instance.ShowLoading();
                                 //  PopupManager.Instance.mLoadingPopup.GetComponent<LoadingPopup>().SetBar((finishCount / (float)item.Keys.Count()) + temp.GetDownloadStatus().Percent);
-                                yield return null;
+                                await UniTask.Yield();
                             }
                             finishCount += 1;
                         }
@@ -110,9 +111,9 @@ namespace PlantPlanet.Support
         /// 前景運行(跑條加載
         /// </summary>
         /// <returns></returns>
-        public static IEnumerator ForegroundLoading()
+        public async static UniTask ForegroundLoading()
         {
-            yield return LoadAssetOfTitle<AudioClip>(AddressLabel.Audio.ToString(), (v, allCount) =>
+            await LoadAssetOfTitle<AudioClip>(AddressLabel.Audio.ToString(), (v, allCount) =>
             {
                 // PopupManager.Instance.mLoadingPopup.GetComponent<LoadingPopup>().SetBar(rate);
             }, true);
@@ -122,18 +123,18 @@ namespace PlantPlanet.Support
         /// 後臺運行
         /// </summary>
         /// <returns></returns>
-        public static IEnumerator BackgroundLoading()
+        public async static UniTask BackgroundLoading()
         {
 
-            yield return LoadAssetOfTitle<Sprite>(AddressLabel.Sprite.ToString(), (v,allCount) =>
+            await LoadAssetOfTitle<Sprite>(AddressLabel.Sprite.ToString(), (v,allCount) =>
             {
 
             }, false);
-            yield return LoadAssetOfTitle<GameObject>(AddressLabel.Prefab.ToString(), (v, allCount) =>
+            await LoadAssetOfTitle<GameObject>(AddressLabel.Prefab.ToString(), (v, allCount) =>
             {
 
             }, false);
-            yield return LoadAssetOfTitle<Material>(AddressLabel.Material.ToString(), (v, allCount) =>
+            await LoadAssetOfTitle<Material>(AddressLabel.Material.ToString(), (v, allCount) =>
             {
 
             }, false);
@@ -151,19 +152,19 @@ namespace PlantPlanet.Support
         /// <param name="cb"></param>
         /// <param name="MainLoad"></param>
         /// <returns></returns>
-        public static IEnumerator LoadAssetOfTitle<T>(string labelName, Action<T,int> cb = null, bool MainLoad = true) where T : UnityEngine.Object
+        public async static UniTask LoadAssetOfTitle<T>(string labelName, Action<T,int> cb = null, bool MainLoad = true) where T : UnityEngine.Object
         {
             List<string> pathList = new List<string>();
 
-            yield return GetResourceLocations(labelName, (_list) => { pathList = _list; });
+            await GetResourceLocations(labelName, (_list) => { pathList = _list; });
 
             for (int i = 0; i < pathList.Count; i++)
             {
                 if (MainLoad)
                 {
-                    yield return new WaitUntil(() => !MainLoadAssets);
+                    await UniTask.WaitUntil(() => !MainLoadAssets);
                 }
-                yield return LoadAsset<T>(pathList[i], (v) =>
+                await LoadAsset<T>(pathList[i], (v) =>
                 {
                     if (cb!=null) {
                         cb(v,pathList.Count);
@@ -180,7 +181,7 @@ namespace PlantPlanet.Support
         /// <param name="cb"></param>
         /// <param name="MainLoad"></param>
         /// <returns></returns>
-        public static IEnumerator LoadAsset<T>(string GameObjectName, Action<T> cb, bool MainLoad = true) where T : UnityEngine.Object
+        public async static UniTask LoadAsset<T>(string GameObjectName, Action<T> cb, bool MainLoad = true) where T : UnityEngine.Object
         {
             if (MainLoad)
             {
@@ -209,7 +210,7 @@ namespace PlantPlanet.Support
                 {
                     while (!loadObject.IsDone)
                     {
-                        yield return null;
+                        await UniTask.Yield();
                     }
 
                     if (!AssetsList.ContainsKey(GameObjectName))
@@ -256,11 +257,11 @@ namespace PlantPlanet.Support
         /// 加載所有標籤為Scene的場景
         /// </summary>
         /// <returns></returns>
-        public static IEnumerator DownloadAllLoadScene()
+        public async static UniTask DownloadAllLoadScene()
         {
             // Addressables.UnloadSceneAsync("Scene");
             AsyncOperationHandle Scenes = Addressables.DownloadDependenciesAsync("Scene");
-            yield return new WaitUntil(() => Scenes.IsDone);
+            await UniTask.WaitUntil(() => Scenes.IsDone);
         }
         /// <summary>
         /// 直接加載場景
@@ -268,10 +269,10 @@ namespace PlantPlanet.Support
         /// <param name="sceneName"></param>
         /// <param name="param"></param>
         /// <returns></returns>
-        public static IEnumerator LoadSceneOfName(string sceneName, object param=null)//通常全部重製時會調用,直接加載
+        public async static UniTask LoadSceneOfName(string sceneName, object param=null)//通常全部重製時會調用,直接加載
         {
             var mEnum = Enum.Parse<SceneName>(sceneName);
-            yield return LoadSceneOfName(mEnum, param);
+            await LoadSceneOfName(mEnum, param);
         }
 
         /// <summary>
@@ -280,14 +281,14 @@ namespace PlantPlanet.Support
         /// <param name="sceneName"></param>
         /// <param name="param"></param>
         /// <returns></returns>
-        public static IEnumerator LoadSceneOfName(SceneName sceneName, object param = null)//通常全部重製時會調用,直接加載
+        public async static UniTask LoadSceneOfName(SceneName sceneName, object param = null)//通常全部重製時會調用,直接加載
         {
 
-            ClearAllScene();
+            await ClearAllScene();
             SceneInfo info=SceneInfoDictionary.GetSceneInfo(sceneName);
             //var loadScene = Addressables.LoadSceneAsync("Assets/Scenes/" + sceneName + ".unity", LoadSceneMode.Single);
             var loadScene = Addressables.LoadSceneAsync(info.name, LoadSceneMode.Single);
-            yield return new WaitUntil(() => loadScene.IsDone);
+            await UniTask.WaitUntil(() => loadScene.IsDone);
             SceneList.Add(new SceneInfoFormAddressable(info.name, loadScene.Result, param,info.isMain));
         }
         /// <summary>
@@ -295,10 +296,10 @@ namespace PlantPlanet.Support
         /// </summary>
         /// <param name="sceneName"></param>
         /// <returns></returns>
-        public static IEnumerator LoadAddSceneOfNameToAdd(string sceneName,object param=null, bool releaseNotMainScene = false)
+        public async static UniTask LoadAddSceneOfNameToAdd(string sceneName,object param=null, bool releaseNotMainScene = false)
         {
             var mEnum=Enum.Parse<SceneName>(sceneName);
-            yield return LoadAddSceneOfNameToAdd(mEnum, param, releaseNotMainScene);
+            await LoadAddSceneOfNameToAdd(mEnum, param, releaseNotMainScene);
         }
 
         /// <summary>
@@ -306,16 +307,16 @@ namespace PlantPlanet.Support
         /// </summary>
         /// <param name="sceneName"></param>
         /// <returns></returns>
-        public static IEnumerator LoadAddSceneOfNameToAdd(SceneName sceneName, object param = null,bool releaseNotMainScene = false)
+        public async static UniTask LoadAddSceneOfNameToAdd(SceneName sceneName, object param = null,bool releaseNotMainScene = false)
         {
             if (IsHaveContainOfScene(sceneName))
             {
-                yield return UnLoadAddSceneOfName(sceneName, releaseNotMainScene);
+                await UnLoadAddSceneOfName(sceneName, releaseNotMainScene);
             }
             SceneInfo info = SceneInfoDictionary.GetSceneInfo(sceneName);
             //var loadScene = Addressables.LoadSceneAsync("Assets/Scenes/" + sceneName + ".unity", LoadSceneMode.Additive);
             var loadScene = Addressables.LoadSceneAsync(info.name, LoadSceneMode.Additive);
-            yield return new WaitUntil(() => loadScene.IsDone);
+            await UniTask.WaitUntil(() => loadScene.IsDone);
             SceneList.Add(new SceneInfoFormAddressable(info.name, loadScene.Result, param,info.isMain));
         }
 
@@ -324,10 +325,10 @@ namespace PlantPlanet.Support
         /// </summary>
         /// <param name="sceneName"></param>
         /// <returns></returns>
-        public static IEnumerator UnLoadAddSceneOfName(string sceneName, bool releaseNotMainScene =false)
+        public async static UniTask UnLoadAddSceneOfName(string sceneName, bool releaseNotMainScene =false)
         {
             var mEnum = Enum.Parse<SceneName>(sceneName);
-            yield return UnLoadAddSceneOfName(mEnum, releaseNotMainScene);
+            await UnLoadAddSceneOfName(mEnum, releaseNotMainScene);
          }
 
         /// <summary>
@@ -335,14 +336,14 @@ namespace PlantPlanet.Support
         /// </summary>
         /// <param name="sceneName"></param>
         /// <returns></returns>
-        public static IEnumerator UnLoadAddSceneOfName(SceneName sceneName,bool releaseNotMainScene=false)
+        public async static UniTask UnLoadAddSceneOfName(SceneName sceneName,bool releaseNotMainScene=false)
         {
             var sceneInstanceInfo = GetSceneInfoFormName(sceneName);
 
             if (!sceneInstanceInfo.isMainScene && releaseNotMainScene == true)
             {
                 var unLoadScene = Addressables.UnloadSceneAsync(sceneInstanceInfo.sceneInstance);
-                yield return new WaitUntil(() => unLoadScene.IsDone);
+                await UniTask.WaitUntil(() => unLoadScene.IsDone);
                 GC.Collect();
                 GC.WaitForPendingFinalizers();
                 GC.Collect();
@@ -353,7 +354,7 @@ namespace PlantPlanet.Support
         /// 移除當前場景之外的其他場景
         /// </summary>
         /// <returns></returns>
-        private static IEnumerator ClearAllScene(Action cb=null)
+        private async static UniTask ClearAllScene(Action cb=null)
         {
             string activeSceneName = SceneManager.GetActiveScene().name;
             var releaseScene = SceneList.Where(info=>!info.isMainScene&&info.sceneName!= activeSceneName);
@@ -361,7 +362,7 @@ namespace PlantPlanet.Support
             foreach (var v in releaseScene)
             {
                 var load = Addressables.UnloadSceneAsync(v.sceneInstance);
-                yield return new WaitUntil(() => load.IsDone);
+                await UniTask.WaitUntil(() => load.IsDone);
             }
             GC.Collect();
             GC.WaitForPendingFinalizers();
@@ -443,7 +444,7 @@ namespace PlantPlanet.Support
         /// <param name="labels"></param>
         /// <param name="cb"></param>
         /// <returns></returns>
-        public static IEnumerator GetResourceLocations(AddressLabel[] labels, Action<List<string>> cb)
+        public async static UniTask GetResourceLocations(AddressLabel[] labels, Action<List<string>> cb)
         {
             List<string> strList = new List<string>();
 
@@ -451,12 +452,12 @@ namespace PlantPlanet.Support
             {
                 strList.Add(tab.ToString());
             }
-            yield return GetResourceLocations(strList.ToArray(), cb);
+            await GetResourceLocations(strList.ToArray(), cb);
         }
 
-        public static IEnumerator GetResourceLocations(AddressLabel label, Action<List<string>> cb)
+        public async static UniTask GetResourceLocations(AddressLabel label, Action<List<string>> cb)
         {
-            yield return GetResourceLocations(label.ToString(), cb);
+            await GetResourceLocations(label.ToString(), cb);
 
         }
 
@@ -466,12 +467,12 @@ namespace PlantPlanet.Support
         /// <param name="labels"></param>
         /// <param name="cb"></param>
         /// <returns></returns>
-        public static IEnumerator GetResourceLocations(string[] labels, Action<List<string>> cb)
+        public async static UniTask GetResourceLocations(string[] labels, Action<List<string>> cb)
         {
             List<string> AsyncDownloadPaths = new List<string>();
             for (int i = 0; i < labels.Length; i++)
             {
-                yield return GetResourceLocations(labels[i], (list) =>
+                await GetResourceLocations(labels[i], (list) =>
                 {
                     AsyncDownloadPaths.AddRange(list);
                     // foreach (string str in list)
@@ -489,13 +490,13 @@ namespace PlantPlanet.Support
         /// <param name="label"></param>
         /// <param name="cb"></param>
         /// <returns></returns>
-        public static IEnumerator GetResourceLocations(string label, Action<List<string>> cb)
+        public async static UniTask GetResourceLocations(string label, Action<List<string>> cb)
         {
             var NameLists = Addressables.LoadResourceLocationsAsync(label);
 
             List<string> AsyncDownloadPaths = new List<string>();
 
-            yield return NameLists;
+            await NameLists;
 
             // Debug.Log("偵測到的數量===>" + NameLists.Result.Count);
 
@@ -526,12 +527,12 @@ namespace PlantPlanet.Support
         /// </summary>
         /// <param name="label"></param>
         /// <returns></returns>
-        public static IEnumerator ReleaseAssetOfTitle(AddressLabel label)
+        public async static UniTask ReleaseAssetOfTitle(AddressLabel label)
         {
             if (TitleRecond.Contains(label))
             {
                 List<string> titlePathList = new List<string>();
-                yield return GetResourceLocations(label, (list) =>
+                await GetResourceLocations(label, (list) =>
                 {
                     titlePathList = list;
                 });

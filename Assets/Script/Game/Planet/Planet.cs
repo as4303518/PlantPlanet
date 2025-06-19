@@ -4,6 +4,8 @@ using UnityEngine;
 using System;
 using UnityEngine.Rendering;
 using Cysharp.Threading.Tasks;
+using PlantPlanet.Support;
+using UnityEngine.UI;
 
 
 namespace PlantPlanet.Game
@@ -44,15 +46,19 @@ namespace PlantPlanet.Game
             int sizeRange=UnityEngine.Random.Range(2, 3);
             size = sizeRange * 4;
             var angleVal = 360 / size;
+            Sprite resQuestMask = null;
 
-            var resQuestMask= Resources.LoadAsync<Sprite>("Image/Piece/Mask/Radian"+angleVal.ToString());
-            await UniTask.WaitUntil(()=> resQuestMask.isDone);
+            //Assets/Application/Game/Planet/Image/Piece/Mask/Radian45.png
+            await LoadAssetManager.LoadAsset<Sprite>(ResourcesPath.GamePath+"Planet/Image/Piece/Mask/Radian" + angleVal.ToString()+".png", res => resQuestMask = res);
+
+            //await LoadAssetManager.LoadAsset<Sprite>("Assets/Application/Game/Planet/Image/Piece/Mask/Radian45.png", res => resQuestMask = res);
+            //Assets/Application/Game/Planet/Image/Piece/Mask/Circle.png
 
             for (int i=0;i<size;i++) 
             { 
                int mAngle=angleVal * i;
                 
-                GameObject sp = new GameObject("Piece_" + i, typeof(PieceLand), typeof(SpriteRenderer),typeof(SpriteMask),typeof(SortingGroup));
+                GameObject sp = new GameObject("Piece_" + i, typeof(PieceLand), typeof(SpriteRenderer),typeof(SpriteMask),typeof(SortingGroup),typeof(CircleCollider2D));
                 sp.transform.SetParent(transform);
                 sp.transform.eulerAngles =new Vector3(0,0,mAngle);
                 PieceLand pl = sp.GetComponent<PieceLand>();
@@ -81,16 +87,18 @@ namespace PlantPlanet.Game
                 await pl.Init(lk, new IngredientData(IngredientKind.Wood, 1), mAngle);
                 pieceLIst.Add(pl);
 
-                var resQuestPiece = Resources.LoadAsync<Sprite>("Image/Piece/Mask/Circle");//到時是拿對應的土地美術
-                await UniTask.WaitUntil(()=> resQuestPiece.isDone);
-
+                // var resQuestPiece = Resources.LoadAsync<Sprite>("Image/Piece/Mask/Circle");
+                //到時是拿對應的土地美術
+                Sprite whiteCircle = null;
+                await LoadAssetManager.LoadAsset<Sprite>(ResourcesPath.GamePath + "Planet/Image/Piece/Mask/Circle.png" , res => whiteCircle = res);
+               // await LoadAssetManager.LoadAsset<Sprite>("Assets/Application/Game/Planet/Image/Piece/Mask/Circle.png", res => whiteCircle = res);
                 SpriteRenderer sr= sp.GetComponent<SpriteRenderer>();
-                sr.sprite= (Sprite)resQuestPiece.asset;
+                sr.sprite= whiteCircle;
                 sr.color = pieceCol;
                 sr.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
-
-                SpriteMask sm=sp.GetComponent<SpriteMask>();
-                sm.sprite = (Sprite)resQuestMask.asset;
+                sp.GetComponent<CircleCollider2D>().radius = sr.sprite.bounds.extents.x ;
+                SpriteMask sm = sp.GetComponent<SpriteMask>();
+                sm.sprite = resQuestMask;
                 sm.alphaCutoff = 0.273f;
             }
         }
