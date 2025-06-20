@@ -40,12 +40,12 @@ namespace PlantPlanet.Game
 
             var pieceUnderOfFoot = GetPieceLandInfoFormAngle(direction, MathAngle.CalcAngleFor0To360(selfAngle));
 
-            if (pieceUnderOfFoot.obstacle) 
+            if (pieceUnderOfFoot.getObstacle) 
             {
                 return true;
             }
             var tarPieceOfFoot = GetPieceLandInfoFormAngle(direction, MathAngle.CalcAngleFor0To360(tarAngle));
-            if (tarPieceOfFoot.obstacle)
+            if (tarPieceOfFoot.getObstacle)
             {
                 return true;
             }
@@ -56,7 +56,7 @@ namespace PlantPlanet.Game
             while (piece!=tarPieceOfFoot)
             {
                 piece = GetPieceLandInfoFormAngle(direction, selfAngle + i * interval);
-                if (piece.obstacle)
+                if (piece.getObstacle)
                 {
                     return true;
                 }

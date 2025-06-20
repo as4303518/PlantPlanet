@@ -46,10 +46,11 @@ namespace PlantPlanet.Game
             int sizeRange=UnityEngine.Random.Range(2, 3);
             size = sizeRange * 4;
             var angleVal = 360 / size;
-            Sprite resQuestMask = null;
+            //Sprite resQuestMask = null;
 
             //Assets/Application/Game/Planet/Image/Piece/Mask/Radian45.png
-            await LoadAssetManager.LoadAsset<Sprite>(ResourcesPath.GamePath+"Planet/Image/Piece/Mask/Radian" + angleVal.ToString()+".png", res => resQuestMask = res);
+            GameObject piece =null;
+            await LoadAssetManager.LoadAsset<GameObject>(ResourcesPath.GamePrefabPath+ "Piece_.prefab", res => piece = res);
 
             //await LoadAssetManager.LoadAsset<Sprite>("Assets/Application/Game/Planet/Image/Piece/Mask/Radian45.png", res => resQuestMask = res);
             //Assets/Application/Game/Planet/Image/Piece/Mask/Circle.png
@@ -57,52 +58,31 @@ namespace PlantPlanet.Game
             for (int i=0;i<size;i++) 
             { 
                int mAngle=angleVal * i;
-                
-                GameObject sp = new GameObject("Piece_" + i, typeof(PieceLand), typeof(SpriteRenderer),typeof(SpriteMask),typeof(SortingGroup),typeof(CircleCollider2D));
+
+                //GameObject sp = new GameObject("Piece_" + i, typeof(PieceLand), typeof(SpriteRenderer),typeof(SpriteMask),typeof(SortingGroup));
+                GameObject sp = Instantiate(piece);
                 sp.transform.SetParent(transform);
                 sp.transform.eulerAngles =new Vector3(0,0,mAngle);
                 PieceLand pl = sp.GetComponent<PieceLand>();
-
                 var colorRange = UnityEngine.Random.Range(0, 5);
-                var modification = colorRange % 3;
 
-                LandKind lk=LandKind.Rock;
-                lk = (LandKind)Enum.Parse(typeof( LandKind),Enum.GetNames(typeof(LandKind))[modification]);
-                Color pieceCol = Color.white;
+                await pl.Init
+                    (
+                    new PieceLand.PieceLandData(colorRange, new IngredientData(IngredientKind.Wood, 1), mAngle,angleVal)
+                    );
 
-                switch (modification)
-                {
-                    case (int)LandKind.Wild:
-                        pieceCol = Color.yellow;
-                        break;
-                    case (int)LandKind.Grass:
-                        pieceCol = Color.green;
-                        break;
-                    case (int)LandKind.Rock:
-                        pl.obstacle = true;
-                        pieceCol = Color.gray;
-                        break;
-                }
-
-                await pl.Init(lk, new IngredientData(IngredientKind.Wood, 1), mAngle);
                 pieceLIst.Add(pl);
 
-                // var resQuestPiece = Resources.LoadAsync<Sprite>("Image/Piece/Mask/Circle");
-                //到時是拿對應的土地美術
-                Sprite whiteCircle = null;
-                await LoadAssetManager.LoadAsset<Sprite>(ResourcesPath.GamePath + "Planet/Image/Piece/Mask/Circle.png" , res => whiteCircle = res);
-               // await LoadAssetManager.LoadAsset<Sprite>("Assets/Application/Game/Planet/Image/Piece/Mask/Circle.png", res => whiteCircle = res);
-                SpriteRenderer sr= sp.GetComponent<SpriteRenderer>();
-                sr.sprite= whiteCircle;
-                sr.color = pieceCol;
-                sr.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
-                sp.GetComponent<CircleCollider2D>().radius = sr.sprite.bounds.extents.x ;
-                SpriteMask sm = sp.GetComponent<SpriteMask>();
-                sm.sprite = resQuestMask;
-                sm.alphaCutoff = 0.273f;
             }
+
+
+
         }
-    }
+
+
+
+
+    }//--class
 
 
 

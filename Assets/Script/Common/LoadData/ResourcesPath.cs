@@ -4,10 +4,14 @@ using UnityEngine;
 
 public static class ResourcesPath 
 {
-
+    /// <summary>
+    /// 遊戲內的物件路徑
+    /// </summary>
     public static readonly string GamePath = "Assets/Application/Game/";
-
-
+    /// <summary>
+    /// 遊戲內的欲製物路徑
+    /// </summary>
+    public static readonly string GamePrefabPath = "Assets/Application/Game/Planet/Prefab/";
 
 
 

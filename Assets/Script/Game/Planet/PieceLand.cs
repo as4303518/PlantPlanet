@@ -4,6 +4,8 @@ using UnityEngine;
 using PlantPlanet.Data;
 using System;
 using Cysharp.Threading.Tasks;
+using UnityEngine.Playables;
+using PlantPlanet.Support;
 
 namespace PlantPlanet.Game
 {
@@ -30,19 +32,73 @@ namespace PlantPlanet.Game
         /// 土地位於的角度
         /// </summary>
         public float anglePosition;
-
         /// <summary>
         /// 是否會阻礙通行
         /// </summary>
-        public bool obstacle = false;
+        private bool obstacle = false;
 
-        public async UniTask Init(LandKind _landType, IngredientData _naturalSource, float _angle)
+        public bool getObstacle { get { return obstacle; } }
+
+        private PieceLandData aData;
+
+        public async UniTask Init(PieceLandData _data)
         {
-            landType = _landType;
-            naturalSource = _naturalSource;
-            anglePosition = _angle;
-            await UniTask.Yield(); 
+            aData = _data;
+            UpdateData();
+            await UpdateUI();
         }
+
+        private void UpdateData()
+        {
+            var modification = aData.landType % 3;
+            landType = (LandKind)Enum.Parse(typeof(LandKind), Enum.GetNames(typeof(LandKind))[modification]);
+        }
+
+        private async UniTask UpdateUI()
+        {
+            Sprite whiteCircle = null;
+            Sprite resQuestMask = null;
+            Color pieceCol = Color.white;
+
+            await LoadAssetManager.LoadAsset<Sprite>
+                (
+                ResourcesPath.GamePath+string.Format("Planet/Image/Piece/Mask/Radian{0}.png",aData.radian), 
+                res => resQuestMask = res
+                );
+            await LoadAssetManager.LoadAsset<Sprite>
+                (
+                ResourcesPath.GamePath + "Planet/Image/Piece/Mask/Circle.png", 
+                res => whiteCircle = res
+                );
+
+            var modification = aData.landType % 3;
+
+            switch (modification)
+            {
+                case (int)LandKind.Wild:
+                    pieceCol = Color.yellow;
+                    break;
+                case (int)LandKind.Grass:
+                    pieceCol = Color.green;
+                    break;
+                case (int)LandKind.Rock:
+                    obstacle = true;
+                    pieceCol = Color.gray;
+                    break;
+            }
+
+            SpriteRenderer sr = GetComponent<SpriteRenderer>();
+            sr.sprite = whiteCircle;
+            sr.color = pieceCol;
+            sr.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
+
+            SpriteMask sm = GetComponent<SpriteMask>();
+            sm.sprite = resQuestMask;
+            sm.alphaCutoff = 0.273f;
+
+
+        }
+
         /// <summary>
         /// 生成建築到土地上
         /// </summary>
@@ -67,11 +123,38 @@ namespace PlantPlanet.Game
         {
             return naturalSource.count;
         }
-
-        private void OnMouseDown()
+        /// <summary>
+        /// 土地加載后所需的資料
+        /// </summary>
+        public struct PieceLandData
         {
-            Debug.Log("點擊土地=>"+gameObject.name);
+            /// <summary>
+            /// 土地種類(含顏色跟enum
+            /// </summary>
+            public int landType;
+            /// <summary>
+            /// 材料種類
+            /// </summary>
+            public IngredientData naturalSource;
+            /// <summary>
+            /// z軸角度
+            /// </summary>
+            public float angleToZ;
+            /// <summary>
+            /// 弧度 45 36
+            /// </summary>
+            public float radian;
+
+            public PieceLandData(int _landType, IngredientData _naturalSource, float _angle,float _radian)
+            {
+                landType = _landType;
+                naturalSource = _naturalSource;
+                angleToZ = _angle;
+                radian = _radian;
+             }
+
         }
+
 
     }
     /// <summary>
