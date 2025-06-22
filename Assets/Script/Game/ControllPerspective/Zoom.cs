@@ -28,7 +28,7 @@ public class Zoom : MonoBehaviour
 
     private CancellationTokenSource zoomToken= new CancellationTokenSource();
 
-    private void Start()
+    public void Init()
     {
         DetectScaleState(zoomToken.Token).Forget();
     }

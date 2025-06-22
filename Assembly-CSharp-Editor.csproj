@@ -60,6 +60,7 @@
   <ItemGroup>
     <Compile Include="Assets\Script\Editor\Game\RotateObjFromUIEditor.cs" />
     <Compile Include="Assets\Script\Editor\Game\MoveEditor.cs" />
+    <Compile Include="Assets\Script\Editor\Common\CustomKey.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">

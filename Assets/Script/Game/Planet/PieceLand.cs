@@ -31,13 +31,18 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 土地位於的角度
         /// </summary>
-        public float anglePosition;
+        public float anglePosition { get { return aData.angleToZ; } }
         /// <summary>
         /// 是否會阻礙通行
         /// </summary>
         private bool obstacle = false;
 
         public bool getObstacle { get { return obstacle; } }
+        /// <summary>
+        /// UI控制
+        /// </summary>
+        [SerializeField]
+        private PieceUIDisplay pieceUI=null;
 
         private PieceLandData aData;
 
@@ -46,6 +51,7 @@ namespace PlantPlanet.Game
             aData = _data;
             UpdateData();
             await UpdateUI();
+            await pieceUI.Init(new PieceUIDisplayFunc(aData.radian,aData.angleToZ,CreateArchitectureToPiece)) ;
         }
 
         private void UpdateData()
@@ -105,6 +111,7 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         public async UniTask CreateArchitectureToPiece(ArchitectureKind architecture)
         {
+            
             await UniTask.Yield();
 
         }
@@ -144,6 +151,7 @@ namespace PlantPlanet.Game
             /// 弧度 45 36
             /// </summary>
             public float radian;
+
 
             public PieceLandData(int _landType, IngredientData _naturalSource, float _angle,float _radian)
             {

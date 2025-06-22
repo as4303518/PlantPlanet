@@ -30,11 +30,16 @@ namespace PlantPlanet.Game
         /// 星球的土地面積
         /// </summary>
         public int size = 0;
+        /// <summary>
+        /// 方法腳本
+        /// </summary>
+        private PlanetFunc mFunc;
+
 
         //生成星球後 必須讓data知道現在的星球是指這個(可能會生成一個地球篩選器腳本,可以拿到當下星球的所有資料
-
-        public async UniTask Init()
+        public async UniTask Init(PlanetFunc _mfunc)
         {
+            mFunc = _mfunc;
             await CreatePiece();
         }
         /// <summary>
@@ -45,7 +50,7 @@ namespace PlantPlanet.Game
         {
             int sizeRange=UnityEngine.Random.Range(2, 3);
             size = sizeRange * 4;
-            var angleVal = 360 / size;
+            var radian = 360 / size;
             //Sprite resQuestMask = null;
 
             //Assets/Application/Game/Planet/Image/Piece/Mask/Radian45.png
@@ -57,7 +62,7 @@ namespace PlantPlanet.Game
 
             for (int i=0;i<size;i++) 
             { 
-               int mAngle=angleVal * i;
+               int mAngle=radian * i;
 
                 //GameObject sp = new GameObject("Piece_" + i, typeof(PieceLand), typeof(SpriteRenderer),typeof(SpriteMask),typeof(SortingGroup));
                 GameObject sp = Instantiate(piece);
@@ -68,7 +73,7 @@ namespace PlantPlanet.Game
 
                 await pl.Init
                     (
-                    new PieceLand.PieceLandData(colorRange, new IngredientData(IngredientKind.Wood, 1), mAngle,angleVal)
+                    new PieceLand.PieceLandData(colorRange, new IngredientData(IngredientKind.Wood, 1), mAngle,radian)
                     );
 
                 pieceLIst.Add(pl);
@@ -78,7 +83,10 @@ namespace PlantPlanet.Game
 
 
         }
+        public struct PlanetFunc 
+        {
 
+        }
 
 
 

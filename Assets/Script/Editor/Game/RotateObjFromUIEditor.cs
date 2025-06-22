@@ -24,10 +24,10 @@ public class RotateObjFromUIEditor : Editor
         base.OnInspectorGUI();
 
        // EditorGUILayout.FloatField(specifyAngle);
-        if (GUILayout.Button("開始"))
+       /* if (GUILayout.Button("開始"))
         {
             tar.FocusAngle(specifyAngleProp.floatValue).Forget();
-        }
+        }*/
 
 
     }

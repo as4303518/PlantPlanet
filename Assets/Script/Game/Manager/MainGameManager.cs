@@ -22,11 +22,18 @@ namespace PlantPlanet.Game
         /// 當前遊戲的展示星球
         /// </summary>
         public Planet curPlanet = null;
+        /// <summary>
+        /// 管理整個遊戲UI運作
+        /// </summary>
+        [SerializeField]
+        private MainGameUIManager UIManager = null;
+
 
 
         void Start()
         {
             DontDestoryInstance();
+            UIManager.Init();
             CreatePlant();
 
         }
@@ -39,7 +46,7 @@ namespace PlantPlanet.Game
             curPlanet=new GameObject("",typeof(Planet)).GetComponent<Planet>();
             curPlanet.name = "Plant";
             curPlanet.transform.SetParent(gameParent);
-            curPlanet.Init().Forget();
+            curPlanet.Init(new Planet.PlanetFunc()).Forget();
         }
 
         /// <summary>
