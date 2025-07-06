@@ -1,5 +1,6 @@
 ﻿using Cysharp.Threading.Tasks;
 using DG.Tweening;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading;
@@ -7,64 +8,41 @@ using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
+using Newtonsoft.Json.Converters;
+using Newtonsoft.Json;
+using PlantPlanet.Game;
 
 
 //[ExecuteInEditMode]
 public class Test : MonoBehaviour
 {
-    // Start is called before the first frame update
-
-    [SerializeField]private Transform[] trans;
-
-    public float self, tar;
-    public float result;
-    [SerializeField]
-    private int num = 0;
-    private CancellationTokenSource cts=null;
-
-    [SerializeField]
-    private ScrollRect scrollRect;
-
-    public  void Start()
+   // [Serializable]
+    public static class aData
     {
-        StartAsync();
-    }
+        public static string name = "不知道2";
+        public static ArchitectureKind architecture= ArchitectureKind.TreePlantFarm;
 
-    public  void StartAsync()
-    {
-        /*num = 0;
-        cts = new CancellationTokenSource();
-        WaitComplete(cts.Token).Forget();*/
-        ScrollRectValue().Forget();
-    } 
-
-    private async UniTask ScrollRectValue()
-    {
-        
-        while (true)
-        {
-            Debug.Log("當前值=>"+ scrollRect.normalizedPosition);
-            await UniTask.Delay(100);
-        }
 
     }
 
-    private async UniTask  WaitComplete(CancellationToken token)
+    public Dictionary<uint ,string >dict= new Dictionary<uint, string>() 
     {
-        while (true)
-        {
-            num++;
-            await UniTask.Delay(100);
-            await UniTask.Yield(token);
-        }
-    }
+                 { 1,"g"},
+         { 2,"t"},
+         { 3,"w"},
+         { 5,"a"},
+    };   
 
-    public void InitCts()
+
+    public void TestA()
     {
-        cts.Cancel();
-        cts.Dispose();
-        cts = null;
+        string text = "{\"1\":\"s\",\"2\":\"d\",\"4\":\"f\",\"5\":\"kljkl\"}";
+        dict=JsonConvert.DeserializeObject<Dictionary<uint ,string>>(text);
+        //Debug.Log("可轉化嗎?=>" + mData.dict.Count);
+        Debug.Log("可轉化嗎?=>"+JsonConvert.SerializeObject(dict)) ;
+
     }
+  
 
     void OnGUI()
     {
@@ -101,11 +79,7 @@ public class TestEditor : Editor
         base.OnInspectorGUI();
         if (GUILayout.Button("開始"))
         {
-            tar.StartAsync();
-        }
-        if (GUILayout.Button("停止"))
-        {
-            tar.InitCts();
+            tar.TestA();
         }
 
     }

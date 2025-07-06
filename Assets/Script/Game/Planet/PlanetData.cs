@@ -1,7 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using PlantPlanet.Data;
 
 namespace PlantPlanet.Game {
 
@@ -11,7 +10,7 @@ namespace PlantPlanet.Game {
     /// 包含星球在大世界的位置,介紹,編號等等
     /// </summary>
     /// 
-    public class PlanetData:CanSerializableData
+    public class PlanetData
     {
 
         /// <summary>
@@ -19,24 +18,11 @@ namespace PlantPlanet.Game {
         /// </summary>
         public int planetNum = 0;
 
-        public Vector2 planetPosition= Vector2.zero;
 
         /// <summary>
         /// 土地資訊陣列
         /// </summary>
         public List<PieceLand> landList=new List<PieceLand>();
-
-        public void DeSerialize () 
-        {
-        
-
-        }
-
-         public void Serialize() 
-        { 
-        
-
-        }
 
 
 

@@ -65,4 +65,26 @@ namespace PlantPlanet.Game
         }
 
     }
+    /// <summary>
+    /// 遊戲模式
+    /// </summary>
+    public enum GameMode
+    {
+        /// <summary>
+        /// npc聊天，解鎖東西，遊戲互動
+        /// </summary>
+        None,
+        /// <summary>
+        /// 家園模式
+        /// </summary>
+        HomeLand,
+        /// <summary>
+        /// 任務模式
+        /// </summary>
+        Task,
+
+
+
+    }
+
 }

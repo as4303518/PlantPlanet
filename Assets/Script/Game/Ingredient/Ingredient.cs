@@ -81,11 +81,133 @@ namespace PlantPlanet.Game
     public enum IngredientKind
     {
         None,
+        #region 原料與維加工
+        /// <summary>
+        /// 原木
+        /// </summary>
         Wood,
+        /// <summary>
+        /// 木板
+        /// </summary>
+        Board,
+        /// <summary>
+        /// 強化木板
+        /// </summary>
+        LaminateBoard, 
+        /// <summary>
+        /// 土壤
+        /// </summary>
+        Soil,
+        /// <summary>
+        /// 水
+        /// </summary>
         Water,
+        /// <summary>
+        /// 棉布
+        /// </summary>
         Cotton,
+        /// <summary>
+        /// 棉花樹
+        /// </summary>
+        CottonTree,
+        /// <summary>
+        /// 原石
+        /// </summary>
         Stone,
-        Copper
+        /// <summary>
+        /// 石板
+        /// </summary>
+        Slate,
+        /// <summary>
+        /// 銅
+        /// </summary>
+        Copper,
+        /// <summary>
+        /// 銅條
+        /// </summary>
+        CopperStrip,
+        /// <summary>
+        /// 鐵
+        /// </summary>
+        Iron,
+        /// <summary>
+        /// 鐵條
+        /// </summary>
+        IronStrip,
+        /// <summary>
+        /// 鑽石
+        /// </summary>
+        Diamond,
+        #endregion
+        #region 加工產品
+        /// <summary>
+        /// 鐵板
+        /// </summary>
+        IronPlate,
+        /// <summary>
+        /// 光學鏡片
+        /// </summary>
+        Opticallenses,
+        /// <summary>
+        /// 銅線
+        /// </summary>
+        Copperwire,
+        #endregion
+        #region 食物
+        /// <summary>
+        /// 小麥
+        /// </summary>
+        Wheat,
+        /// <summary>
+        /// 番茄
+        /// </summary>
+        Tomato,
+        /// <summary>
+        /// 米
+        /// </summary>
+        Rice,
+        /// <summary>
+        /// 蘋果
+        /// </summary>
+        Apple,
+        /// <summary>
+        /// 芒果
+        /// </summary>
+        Mango,
+        /// <summary>
+        /// 水梨
+        /// </summary>
+        Pear,
+        /// <summary>
+        /// 蛋
+        /// </summary>
+        Egg,
+        /// <summary>
+        /// 牛奶
+        /// </summary>
+        Milk,
+        /// <summary>
+        /// 豬(基本食材，產的快)
+        /// </summary>
+        Pork,
+        /// <summary>
+        /// 牛(完成後可另外算時間產牛奶，食物主要加士氣中量)
+        /// </summary>
+        Cow,
+        /// <summary>
+        /// 雞(完成後可另外算時間產雞蛋)
+        /// </summary>
+        Chicken,
+        /// <summary>
+        /// 鴨(主要高級食材，提升速度跟士氣大量)
+        /// </summary>
+        Duck,
+        /// <summary>
+        /// 魚(食物主要加士氣大量，部分建築，如水族館，需要魚)
+        /// </summary>
+        Sheep,
+
+        #endregion
     }
 
     /// <summary>

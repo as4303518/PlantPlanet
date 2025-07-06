@@ -1,23 +1,31 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public static class ResourcesPath 
 {
     /// <summary>
-    /// ¹CÀ¸¤ºªºª«¥ó¸ô®|
+    /// éŠæˆ²å…§çš„ç‰©ä»¶è·¯å¾‘
     /// </summary>
     public static readonly string GamePath = "Assets/Application/Game/";
     /// <summary>
-    /// ¹CÀ¸¤ºªº±ı»sª«¸ô®|
+    /// éŠæˆ²å…§çš„æ¬²è£½ç‰©è·¯å¾‘
     /// </summary>
     public static readonly string GamePrefabPath = "Assets/Application/Game/Planet/Prefab/";
 
 
 
+    #region SaveFixedDataPath
 
-
-
+    /// <summary>
+    /// éŠæˆ²å…§çš„æ¬²è£½ç‰©è·¯å¾‘
+    /// </summary>
+    public static readonly string JsonFixedDataPath = "Assets/Application/Json/";
+    /// <summary>
+    /// ç¿»è­¯æ–‡æœ¬è·¯å¾‘
+    /// </summary>
+    public static readonly string AssetTextPath = "Assets/Application/Game/Planet/Prefab/";
+    #endregion
 
 
 

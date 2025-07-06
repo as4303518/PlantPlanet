@@ -1,7 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using PlantPlanet.Data;
 using System;
 using Cysharp.Threading.Tasks;
 using UnityEngine.Playables;
@@ -87,7 +86,7 @@ namespace PlantPlanet.Game
                 case (int)LandKind.Grass:
                     pieceCol = Color.green;
                     break;
-                case (int)LandKind.Rock:
+                case (int)LandKind.Mine:
                     obstacle = true;
                     pieceCol = Color.gray;
                     break;
@@ -122,14 +121,6 @@ namespace PlantPlanet.Game
         //建築或資源樣貌(可能是自然資源的石頭之類或樹
 
 
-        public IngredientKind GetSourceType()
-        {
-            return naturalSource.igKind;
-        }
-        public int GetSourceCount()
-        {
-            return naturalSource.count;
-        }
         /// <summary>
         /// 土地加載后所需的資料
         /// </summary>
@@ -170,9 +161,31 @@ namespace PlantPlanet.Game
     /// </summary>
     public enum LandKind
     {
+        None,
+        /// <summary>
+        /// 全部都適合
+        /// </summary>
+        All,
+        /// <summary>
+        /// 荒野(適合開採石頭，做製造類建築)
+        /// </summary>
         Wild,
+        /// <summary>
+        /// 草原(農場，畜牧業)
+        /// </summary>
         Grass,
-        Rock
+        /// <summary>
+        /// 森林(砍樹，做製造類建築)
+        /// </summary>
+        Forest,
+        /// <summary>
+        /// 礦洞(開採進階礦場)
+        /// </summary>
+        Mine,
+        /// <summary>
+        /// 雪地(適合做倉庫，可以存放特別多東西，特殊建築也有加乘)
+        /// </summary>
+        Snow,
     }
 
    
