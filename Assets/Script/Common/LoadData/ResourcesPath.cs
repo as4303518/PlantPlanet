@@ -24,7 +24,7 @@ public static class ResourcesPath
     /// <summary>
     /// 翻譯文本路徑
     /// </summary>
-    public static readonly string AssetTextPath = "Assets/Application/Game/Planet/Prefab/";
+    public static readonly string AssetTextPath = "Assets/Application/Csv/";
     #endregion
 
 

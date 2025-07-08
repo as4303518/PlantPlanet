@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 using System.Linq;
+using Cysharp.Threading.Tasks;
 
 namespace Fungus
 {
@@ -32,17 +33,7 @@ namespace Fungus
         /// </summary>
         public static Dictionary<string, string> saveTransLateTextFile = new Dictionary<string, string>();
 
-        public static IEnumerator eGetSpecifyValueOfCsvFile(string key,AssetTextType fileName, SettingLanguage language, Action<string> cb)
-        {
-
-            yield return eGetSpecifyValueOfCsvFile(key, fileName.ToString(), language, cb);
-        
-        }
-        public static IEnumerator eGetSpecifyValueOfCsvFile(string key,  SettingLanguage language, Action<string> cb)
-        {
-            string fileName = key.Split("_")[0];//ex: main_ch00_00_text00 main is fileName
-            yield return eGetSpecifyValueOfCsvFile(key, fileName, language, cb);
-        }
+        #region public function
 
         /// <summary>
         /// 透過指定檔案名稱 加載多語言
@@ -67,49 +58,6 @@ namespace Fungus
             string fileName = key.Split("_")[0];//ex: main_ch00_00_text00 main is fileName
             GetSpecifyValueOfCsvFile(key, fileName, language, cb);
         }
-
-
-        /// <summary>
-        /// 透過語言編號與檔案名稱,獲得相對的多語言字串
-        /// </summary>
-        /// <param name="value"></param>
-        /// <param name="fileName"></param>
-        /// <param name="language"></param>
-        /// <param name="cb"></param>
-        /// <returns></returns>
-        public static IEnumerator eGetSpecifyValueOfCsvFile(string value,string fileName,SettingLanguage language, Action<string> cb)
-          {
-                string CsvText = null;
-                
-
-                if (saveTransLateTextFile.ContainsKey(fileName))
-                {
-                    CsvText = saveTransLateTextFile[fileName];
-                }
-                else
-                {
-                yield return GetAssetText(fileName, data =>
-                    {
-                        if (data != null)
-                        {
-                            CsvText = data;
-                        }
-                    });
-                }
-
-            if (CsvText == null)
-            {
-                Debug.LogWarning("Not Have AssetText");
-                cb(value);
-                yield break;
-            }
-
-            cb(GetSentenceString(CsvText, value, language));
-
-
-        }
-
-
         /// <summary>
         /// 透過語言編號與檔案名稱,獲得相對的多語言字串
         /// </summary>
@@ -145,6 +93,76 @@ namespace Fungus
 
         }
 
+        /// <summary>
+        ///    /// 透過語言編號與檔案名稱,獲得相對的多語言字串
+        /// </summary>
+        /// <param name="key"></param>
+        /// <param name="fileName"></param>
+        /// <param name="language"></param>
+        /// <param name="cb"></param>
+        /// <returns></returns>
+        public async static UniTask eGetSpecifyValueOfCsvFile(string key, AssetTextType fileName, SettingLanguage language, Action<string> cb)
+        {
+
+            await eGetSpecifyValueOfCsvFile(key, fileName.ToString(), language, cb);
+
+        }
+        /// <summary>
+        ///    /// 透過語言編號與檔案名稱,獲得相對的多語言字串
+        /// </summary>
+        /// <param name="key"></param>
+        /// <param name="language"></param>
+        /// <param name="cb"></param>
+        /// <returns></returns>
+        public async static UniTask eGetSpecifyValueOfCsvFile(string key, SettingLanguage language, Action<string> cb)
+        {
+            string fileName = key.Split("_")[0];//ex: main_ch00_00_text00 main is fileName
+            await eGetSpecifyValueOfCsvFile(key, fileName, language, cb);
+        }
+        /// <summary>
+        /// 透過語言編號與檔案名稱,獲得相對的多語言字串
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="fileName"></param>
+        /// <param name="language"></param>
+        /// <param name="cb"></param>
+        /// <returns></returns>
+        public async static UniTask eGetSpecifyValueOfCsvFile(string value, string fileName, SettingLanguage language, Action<string> cb)
+        {
+            string CsvText = null;
+
+
+            if (saveTransLateTextFile.ContainsKey(fileName))
+            {
+                CsvText = saveTransLateTextFile[fileName];
+            }
+            else
+            {
+                await GetAssetText(fileName, data =>
+                {
+                    if (data != null)
+                    {
+                        CsvText = data;
+                    }
+                });
+            }
+
+            if (CsvText == null)
+            {
+                Debug.LogWarning("Not Have AssetText");
+                cb(value);
+
+                return;
+            }
+
+            cb(GetSentenceString(CsvText, value, language));
+
+
+        }
+
+        #endregion
+
+        #region private function
 
         /// <summary>
         /// 通過固定格式,從Csv.text獲取Sentence要求的值
@@ -221,14 +239,14 @@ namespace Fungus
         /// <param name="path"></param>
         /// <param name="cb"></param>
         /// <returns></returns>
-        public static IEnumerator GetAssetText(string fileName, Action<string> cb=null)
+        private async static UniTask GetAssetText(string fileName, Action<string> cb=null)
         {
             if (saveTransLateTextFile.ContainsKey(fileName)) 
             {
                 cb?.Invoke(saveTransLateTextFile[fileName]);
-                yield break;
+                return;
             }
-
+            
             ResourceRequest CsvText = null;
             try
             {
@@ -243,7 +261,7 @@ namespace Fungus
 
             if (CsvText != null)
             {
-                yield return new WaitUntil(() => CsvText.isDone);
+                await UniTask.WaitUntil(() => CsvText.isDone);
 
                 if ((CsvText.asset as TextAsset) != null)//空的一樣會加載
                 {
@@ -274,6 +292,6 @@ namespace Fungus
                 }
             }
         }
-
+        #endregion
     }
 }

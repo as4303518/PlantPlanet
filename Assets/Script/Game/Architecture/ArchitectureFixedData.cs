@@ -882,7 +882,7 @@ namespace PlantPlanet.Game
 
     #region enum類型
     /// <summary>
-    /// 每個建築sawmill (伐木場)
+    /// 每個建築  ex:sawmill (伐木場)
     /// </summary>
     public enum ArchitectureKind
     {
@@ -917,7 +917,7 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 廚房
         /// </summary>
-        Kitchen,
+        Restaurant,
         /// <summary>
         /// 採礦場
         /// </summary>

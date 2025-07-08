@@ -203,7 +203,7 @@ namespace PlantPlanet.Game
         /// </summary>
         Duck,
         /// <summary>
-        /// 魚(食物主要加士氣大量，部分建築，如水族館，需要魚)
+        /// 羊(食物主要加士氣大量，部分建築，如水族館，需要魚)
         /// </summary>
         Sheep,
 
