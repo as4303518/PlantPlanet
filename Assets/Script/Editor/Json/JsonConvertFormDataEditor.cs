@@ -9,7 +9,7 @@ using Cysharp.Threading.Tasks;
 namespace PlantPlanet._Editor
 {
     /// <summary>
-    /// ¿é¥X¿é¤JÀÉ®×
+    /// JsonåŒ¯å‡º
     /// </summary>
     [CustomEditor(typeof(JsonConvertFormData))]
     
@@ -28,12 +28,12 @@ namespace PlantPlanet._Editor
         public override void OnInspectorGUI()
         {
             base.OnInspectorGUI();
-            if (GUILayout.Button("¿é¥X"))
+            if (GUILayout.Button("åŒ¯å‡º"))
             {
                 tar.Export().Forget();
                 // tar.TestA();
             }
-            if (GUILayout.Button("¿é¤J"))
+            if (GUILayout.Button("åŒ¯å…¥"))
             {
               //  tar.ImportJsonToClass<AndroidArchitecture>(fileName, res => { }).Forget();
                 // tar.TestA();

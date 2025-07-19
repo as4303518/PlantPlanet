@@ -10,6 +10,7 @@ namespace PlantPlanet.Support
             {SceneName.Boot,new SceneInfo("") },
             {SceneName.Main,new SceneInfo("",true) },
             {SceneName.Title,new SceneInfo("") },
+            {SceneName.MyPage,new SceneInfo("") },
             {SceneName.Game,new SceneInfo("") }
         };
 
@@ -39,5 +40,15 @@ namespace PlantPlanet.Support
         }
 
 
+    }
+
+
+    public enum SceneName
+    {
+        Boot,//執行的基底腳本
+        Main,//主要場景(包含攝影機,個個manager設置 popup,sound,loading,
+        Title,
+        MyPage,
+        Game,
     }
 }

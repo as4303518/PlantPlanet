@@ -1,0 +1,174 @@
+using Cysharp.Threading.Tasks;
+using PlantPlanet.Support;
+using Support.Expansion;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace PlantPlanet.Game
+{
+    public class ArchitectureVisualCell : MonoBehaviour
+    {
+
+
+        /// <summary>
+        /// 材料母物件
+        /// </summary>
+        [SerializeField]
+        private Transform ingredientParent;
+
+        /// <summary>
+        /// 建築圖片
+        /// </summary>
+        [SerializeField]
+        private Image architectureImg;
+        /// <summary>
+        /// 建築按鈕
+        /// </summary>
+        [SerializeField]
+        private Button architectureBtn;
+        /// <summary>
+        /// 材料卡
+        /// </summary>
+        [SerializeField]
+        private GameObject ingredientCellPrefab = null;
+
+      /*  [SerializeField]
+        private Sprite functionSpr = null;*/
+        /// <summary>
+        /// 資料與方法
+        /// </summary>
+        private ArchitectureVisualCellFunc mFunc;
+
+        public async UniTask Init(ArchitectureVisualCellFunc  _func) 
+        { 
+            mFunc= _func;
+            await UpdateUI();
+            SetUISetting();
+        
+        }
+
+        private async UniTask UpdateUI()
+        {
+            Sprite architectureSpr = null;
+            var archType = ArchitectureFixedData.staticArchitectureDictionary[mFunc.kind].type;
+            await mFunc.kind.GetArchitectureSpr(res => { architectureSpr = res; });
+            architectureImg.sprite = architectureSpr;
+
+            if (mFunc.grayMat!=null) 
+            {
+                architectureBtn.interactable = true;
+            }
+            else
+            {
+                architectureImg.material=mFunc.grayMat;
+                architectureBtn.interactable=false;
+            }
+
+            foreach (var ingred in mFunc.ingredientArr) 
+            {
+                Debug.Log("尋找路徑=>"+ string.Format(ResourcesPath.IngredientPath, ingred));
+
+                var sp = Instantiate(ingredientCellPrefab, ingredientParent);
+                await sp.GetComponent<IngredientCell>().Init(
+                    new IngredientCell.IngredientCellFunc() 
+                    { 
+                      IngredKind= ingred,
+                      archType= archType,
+                      introduceInfoCb=null// 應該是從popup管理員去抓tipPopup
+                    });
+                //加載材料圖像
+            }
+
+        }
+
+        private void SetUISetting()
+        {
+            architectureBtn.onClick.AddListener(OnClickArchitectureBtn);
+
+        }
+
+        private void OnClickArchitectureBtn()
+        {
+            mFunc.clickArchitectureInfo();
+        }
+      /*  /// <summary>
+        /// 透過 kind 獲得對應的 functionIcon
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <param name="cb"></param>
+        /// <returns></returns>
+        public  async UniTask GetFunctionIcon(ArchitectureKind kind, Action<Sprite> cb)
+        {
+            Sprite functionSpr = null;
+            uint num = 0;
+            try
+            {
+                var Info = ArchitectureFixedData.staticArchitectureDictionary[kind];
+
+                switch (Info.type)
+                {
+                    case ArchitectureType.Production:
+                    case ArchitectureType.Fabrication:
+                        num = 0;
+                        break;
+                    case ArchitectureType.Consume:
+                        num = 1;
+                        break;
+                    case ArchitectureType.Store:
+                        num = 3;
+                        break;
+                    case ArchitectureType.ImproveProduct:
+                        num = 2;
+                        break;
+                    case ArchitectureType.ImproveSpeed:
+                        num = 4;
+                        break;
+                    case ArchitectureType.ImproveMorale:
+                        num = 5;
+                        break;
+                    case ArchitectureType.Decorate:
+                        num = 6;
+                        break;
+                }
+
+                await LoadAssetManager.LoadAsset<Sprite>(string.Format(ResourcesPath.ArchitectureTypeIcon, num), res => { functionSpr = res; });
+                cb(functionSpr);
+            }
+            catch (Exception e)
+            {
+                Debug.LogError("dont happen event" + e);
+            }
+
+
+        }*/
+
+        public struct ArchitectureVisualCellFunc 
+        {
+            /// <summary>
+            /// 建築種類
+            /// </summary>
+            public ArchitectureKind kind;
+            /// <summary>
+            /// 生產的
+            /// </summary>
+            public IngredientKind[] ingredientArr;
+
+
+            /// <summary>
+            /// 鎖定反灰
+            /// </summary>
+            public Material grayMat;
+            /// <summary>
+            /// 在建築陣列清單顯示點選的建築資訊
+            /// </summary>
+            public Action clickArchitectureInfo;
+        
+        
+        }
+
+    }
+}

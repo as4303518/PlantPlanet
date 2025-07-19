@@ -4,6 +4,7 @@ using UnityEngine;
 using System;
 using System.Linq;
 using Cysharp.Threading.Tasks;
+using PlantPlanet.Support;
 
 namespace Fungus
 {
@@ -247,11 +248,11 @@ namespace Fungus
                 return;
             }
             
-            ResourceRequest CsvText = null;
+            TextAsset CsvText = null;
             try
             {
                 //###使用addressable
-                CsvText = Resources.LoadAsync<TextAsset>(ResourcesPath.AssetTextPath+ fileName);
+                await LoadAssetManager.LoadAsset<TextAsset>(ResourcesPath.AssetTextPath+ fileName, res => { CsvText = res; });
 
             }
             catch
@@ -259,20 +260,17 @@ namespace Fungus
                 Debug.LogError("No Find Text");
             }
 
-            if (CsvText != null)
-            {
-                await UniTask.WaitUntil(() => CsvText.isDone);
 
-                if ((CsvText.asset as TextAsset) != null)//空的一樣會加載
+                if (CsvText != null)//空的一樣會加載
                 {
                     if (!saveTransLateTextFile.ContainsKey(fileName))
                     {
 
-                        saveTransLateTextFile.Add(fileName, (CsvText.asset as TextAsset).text);
+                        saveTransLateTextFile.Add(fileName, CsvText.text);
                     }
                     if (cb != null)
                     {
-                        cb((CsvText.asset as TextAsset).text);
+                        cb(CsvText.text);
                     }
                 }
                 else
@@ -284,13 +282,7 @@ namespace Fungus
                     }
                 }
 
-            }
-            else
-            {
-                if (cb != null){
-                    cb(null);
-                }
-            }
+   
         }
         #endregion
     }

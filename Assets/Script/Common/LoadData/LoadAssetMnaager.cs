@@ -676,15 +676,28 @@ namespace PlantPlanet.Support
         Scene,
         Sprite2
     }
-
-    public enum SceneName
+    /// <summary>
+    /// 代定(類似scene的彈窗)
+    /// </summary>
+     public enum PopupScene
     {
-        Boot,//執行的基底腳本
-        Main,//主要場景(包含攝影機,個個manager設置 popup,sound,loading,
-        Title,
-        MyPage,
-        Game,
-    }
+        /// <summary>
+        /// 研究室 解鎖藍圖
+        /// </summary>
+        ResearchRoom,
+        /// <summary>
+        /// 家園星球列表
+        /// </summary>
+        HomeLandPlanetList,
+        /// <summary>
+        /// 星球列表(含每日任務，固定任務，家園拜訪)
+        /// </summary>
+        PlanetList,
+        /// <summary>
+        /// 百科全書(介紹材料，建築，人物，星球)
+        /// </summary>
+        Dictionary
 
+    }
 
 }

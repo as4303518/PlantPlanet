@@ -12,7 +12,7 @@ namespace PlantPlanet.User
 
         /*
         /// <summary>
-        /// 獲得物件數量
+        /// 嚙踝蕭o嚙踝蕭嚙踝蕭げq
         /// </summary>
         /// <param name="obj"></param>
         /// <param name="value"></param>

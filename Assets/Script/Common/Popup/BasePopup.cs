@@ -11,19 +11,19 @@ namespace PlantPlanet.Common
     public class BasePopup<T> : MonoBehaviour, IBasePopup<T>
     {
 
-        public async UniTask Init(T t)
+        public virtual async UniTask Init(T t)
         {
             Debug.Log("Not yet TweenIn");
             await UniTask.Yield();
         }
 
 
-        public  async UniTask TweenIn(Action cb)
+        public virtual async UniTask TweenIn(Action cb)
         {
             Debug.Log("Not yet TweenIn");
             await UniTask.Yield();
         }
-        public async UniTask TweenOut(Action cb)
+        public virtual async UniTask TweenOut(Action cb)
         {
             Debug.Log("Not yet TweenOut");
             await UniTask.Yield();

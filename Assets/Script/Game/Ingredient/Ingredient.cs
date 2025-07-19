@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace PlantPlanet.Game
@@ -9,13 +10,38 @@ namespace PlantPlanet.Game
     /// </summary>
     public  static class Ingredient
     {
-        public static Dictionary<IngredientKind, IngredientFixedData> IngredientDictionary = new Dictionary<IngredientKind, IngredientFixedData>() 
+        public static IngredientFixedData[] IngredientDictionary = new IngredientFixedData[]
         {
-                   {IngredientKind.Wood,new IngredientFixedData( IngredientType.Soild,"Ingredient_001" )},
-                   {IngredientKind.Cotton,new IngredientFixedData( IngredientType.Soild,"Ingredient_002" )},
-                   {IngredientKind.Copper,new IngredientFixedData( IngredientType.Soild,"Ingredient_003" )},
-                   {IngredientKind.Stone,new IngredientFixedData( IngredientType.Soild,"Ingredient_004" )},
-                   {IngredientKind.Water,new IngredientFixedData( IngredientType.Soild,"Ingredient_005" )}
+
+        new IngredientFixedData( IngredientKind.Wood,""),
+        new IngredientFixedData( IngredientKind.Board,""),
+        new IngredientFixedData( IngredientKind.LaminateBoard,""),
+        new IngredientFixedData( IngredientKind.Soil,""),
+        new IngredientFixedData( IngredientKind.Wheat,""),
+        new IngredientFixedData( IngredientKind.Tomato,""),
+        new IngredientFixedData( IngredientKind.Rice,""),
+        new IngredientFixedData( IngredientKind.Milk,""),
+        new IngredientFixedData( IngredientKind.CottonTree,""),
+        new IngredientFixedData( IngredientKind.Stone,""),
+        new IngredientFixedData( IngredientKind.Slate,""),
+        new IngredientFixedData( IngredientKind.Copper,""),
+        new IngredientFixedData( IngredientKind.Mango,""),
+        new IngredientFixedData( IngredientKind.Pear,""),
+        new IngredientFixedData( IngredientKind.Egg,""),
+        new IngredientFixedData( IngredientKind.Iron,""),
+        new IngredientFixedData( IngredientKind.IronStrip,""),
+        new IngredientFixedData( IngredientKind.Diamond,""),
+        new IngredientFixedData( IngredientKind.IronPlate,""),
+        new IngredientFixedData( IngredientKind.Pig,""),
+        new IngredientFixedData( IngredientKind.Cow,""),
+        new IngredientFixedData( IngredientKind.Apple,""),
+        new IngredientFixedData( IngredientKind.StoneStrip,""),
+        new IngredientFixedData( IngredientKind.CopperStrip,""),
+        new IngredientFixedData( IngredientKind.Opticallenses,""),
+        new IngredientFixedData( IngredientKind.Copperwire,""),
+        new IngredientFixedData( IngredientKind.Sheep,""),
+        new IngredientFixedData( IngredientKind.Chicken,""),
+        new IngredientFixedData( IngredientKind.Duck,""),
         };
         #region Public Func
         /// <summary>
@@ -27,29 +53,12 @@ namespace PlantPlanet.Game
         {
             try
             {
-                return IngredientDictionary[name];
+                return IngredientDictionary.FirstOrDefault(res=>name==res.kind);
             } 
             catch
             {
                 Debug.Log("Not Register Ingredient=>" + name.ToString());
-                return null;
-            }
-        }
-        /// <summary>
-        /// 查詢材料是類型狀態
-        /// </summary>
-        /// <param name="name"></param>
-        /// <returns></returns>
-        public static IngredientType GetIngredientType(IngredientKind name)
-        {
-            try
-            {
-                return IngredientDictionary[name].type;
-            }
-            catch
-            {
-                Debug.Log("Not Register Ingredient=>" + name.ToString());
-                return IngredientType.None;
+                return default;
             }
         }
 
@@ -60,14 +69,14 @@ namespace PlantPlanet.Game
     /// <summary>
     /// 材料的固定資料樣式
     /// </summary>
-    public sealed class IngredientFixedData
+    public struct  IngredientFixedData
     {
-        public IngredientType type;
+        public IngredientKind kind;
         public string description;
 
-        public IngredientFixedData(IngredientType _type, string _description)
+        public IngredientFixedData(IngredientKind _kind, string _description)
         {
-            type = _type;
+            kind = _kind;
             description = _description;
         }
 
@@ -118,6 +127,10 @@ namespace PlantPlanet.Game
         /// 石板
         /// </summary>
         Slate,
+        /// <summary>
+        /// 石條
+        /// </summary>
+        StoneStrip,
         /// <summary>
         /// 銅
         /// </summary>
@@ -187,9 +200,29 @@ namespace PlantPlanet.Game
         /// </summary>
         Milk,
         /// <summary>
-        /// 豬(基本食材，產的快)
+        /// 豬肉(基本食材，產的快)
         /// </summary>
         Pork,
+        /// <summary>
+        /// 牛肉(基本食材，產的快)
+        /// </summary>
+        Beef,
+        /// <summary>
+        /// 雞肉(完成後可另外算時間產雞蛋)
+        /// </summary>
+        ChickenMeat,
+        /// <summary>
+        /// 鴨肉(完成後可另外算時間產雞蛋)
+        /// </summary>
+        DuckMeat,
+        /// <summary>
+        /// 羊肉(完成後可另外算時間產雞蛋)
+        /// </summary>
+        Mutton,
+        /// <summary>
+        /// 豬(基本食材，產的快)
+        /// </summary>
+        Pig,
         /// <summary>
         /// 牛(完成後可另外算時間產牛奶，食物主要加士氣中量)
         /// </summary>
@@ -210,7 +243,7 @@ namespace PlantPlanet.Game
         #endregion
     }
 
-    /// <summary>
+    /*/// <summary>
     /// 材料種類 ex固體,液體
     /// </summary>
     public enum IngredientType
@@ -218,6 +251,6 @@ namespace PlantPlanet.Game
         None,
         Soild,
         Liquid
-    }
+    }*/
     #endregion
 }//-- PlantPlanet.Game

@@ -167,13 +167,13 @@ namespace PlantPlanet.Game
         /// </summary>
         All,
         /// <summary>
-        /// 荒野(適合開採石頭，做製造類建築)
-        /// </summary>
-        Wild,
-        /// <summary>
         /// 草原(農場，畜牧業)
         /// </summary>
         Grass,
+        /// <summary>
+        /// 荒野(適合開採石頭，做製造類建築)
+        /// </summary>
+        Wild,
         /// <summary>
         /// 森林(砍樹，做製造類建築)
         /// </summary>

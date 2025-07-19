@@ -3,23 +3,28 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 using System.Linq;
+using PlantPlanet.User;
+using Cysharp.Threading.Tasks;
+using PlantPlanet.Support;
+using System.IO;
+using Unity.VisualScripting;
 
 
 namespace PlantPlanet.Game
 {
-    public static class ArchitectureFixedData
+    public  class ArchitectureFixedData
     {
         // Start is called before the first frame update
         /// <summary>
-        /// 建築的詳細資訊
+        /// (暫定靜態資料)建築的詳細資訊
         /// </summary>
-        public static Dictionary<ArchitectureKind, ArchitectureInfo> ArchitectureDictionary = new Dictionary<ArchitectureKind, ArchitectureInfo>()
+        public static  Dictionary<ArchitectureKind, ArchitectureInfo> staticArchitectureDictionary = new Dictionary<ArchitectureKind, ArchitectureInfo>()
         {
 
             { ArchitectureKind.Housing,
                 new ArchitectureInfo( )
             {
-            type= ArchitectureType.StoreHouse,
+            type= ArchitectureType.Store,
             canBuildTerrain= new List<LandKind>(){ LandKind.All },
             buildAndExchangeCondition=new Dictionary<GameMode,Dictionary<uint, ConsumeCondition> >()
             {
@@ -27,6 +32,7 @@ namespace PlantPlanet.Game
                         {1,new ConsumeCondition()
                             {
                             additionEffect= ArchitectureAdditionEffect.PopulationGrowth,
+                            effecience=1,
                             levelUpConsume= new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Stone, 20), new VolumeAndCount(IngredientKind.Wood, 20)},
                             }
                         },//-----1
@@ -34,6 +40,7 @@ namespace PlantPlanet.Game
                         {2,new ConsumeCondition()
                             {
                             additionEffect= ArchitectureAdditionEffect.PopulationGrowth,
+                            effecience=1,
                             levelUpConsume= new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Slate, 20), new VolumeAndCount(IngredientKind.Board, 20)},
                             }
                         },//-----2
@@ -41,6 +48,7 @@ namespace PlantPlanet.Game
                         {3, new ConsumeCondition()
                             {
                             additionEffect= ArchitectureAdditionEffect.PopulationGrowth,
+                            effecience=1,
                             levelUpConsume= new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.LaminateBoard, 40)},
 
                         }
@@ -586,7 +594,7 @@ namespace PlantPlanet.Game
                             {
 
                             new ProductionAndConsumption(){
-                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Pork,1) },
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Pig,1) },
                                 consumeTime=30f
                             }
                             }
@@ -711,25 +719,23 @@ namespace PlantPlanet.Game
         };
 
         /// <summary>
-        /// 根據kind尋找對應的資訊
+        /// (未來json匯入時的資料庫)建築的詳細資訊
         /// </summary>
-        /// <param name="kind"></param>
-        /// <returns></returns>
-        public static ArchitectureInfo GetArchitectureInfo(ArchitectureKind kind)
-        {
-            if (!ArchitectureDictionary.ContainsKey(kind)) return default;
-            return ArchitectureDictionary[kind];
-        }
+        public Dictionary<ArchitectureKind, ArchitectureInfo> ArchitectureDictionary = new Dictionary<ArchitectureKind, ArchitectureInfo>();
+
+
         /// <summary>
         /// 根據建築的類型尋找對應的資訊
         /// </summary>
         /// <param name="kind"></param>
         /// <returns></returns>
-        public static List<ArchitectureInfo> GetArchitectureInfo(ArchitectureType type)
+        public   List<ArchitectureInfo> GetArchitectureInfo(ArchitectureType type)
         {
-            return ArchitectureDictionary.Values.Where(dic => dic.type == type).ToList();
+
+            return staticArchitectureDictionary.Values.Where(dic => dic.type == type).ToList();
         }
 
+        
 
     }
 
@@ -738,7 +744,7 @@ namespace PlantPlanet.Game
     /// 存取所有建築可變資訊(等級
     /// ArchitectureFixedData裡的是初始資料,SaveData裡的是玩家的資料
     /// </summary>
-    public struct ArchitectureInfo
+    public  struct ArchitectureInfo
     {
         /// <summary>
         /// 建築類型
@@ -749,7 +755,8 @@ namespace PlantPlanet.Game
         /// </summary>
         public List<LandKind> canBuildTerrain;
         /// <summary>
-        /// 建造條件(不同模式的建造條件不同) 消耗與生產條件
+        /// 建造條件(不同模式的建造條件不同) 消耗與生產條件 
+        /// 遊戲模式    等級   對應升級花費  與  生產消耗
         /// </summary>
         public Dictionary<GameMode, Dictionary<uint, ConsumeCondition>> buildAndExchangeCondition;
         /// <summary>
@@ -856,7 +863,6 @@ namespace PlantPlanet.Game
         /// </summary>
         public float consumeTime;
 
-
     }
     /// <summary>
     /// 記錄量價(為了方便json顯示)
@@ -961,15 +967,15 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 儲存
         /// </summary>
-        StoreHouse,
+        Store,
+        /// <summary>
+        /// 提升士氣(產能+速度)
+        /// </summary>
+        ImproveMorale,
         /// <summary>
         /// 提升產能
         /// </summary>
         ImproveProduct,
-        /// <summary>
-        /// 提升士氣
-        /// </summary>
-        ImproveMorale,
         /// <summary>
         /// 提升速度
         /// </summary>
@@ -1019,5 +1025,8 @@ namespace PlantPlanet.Game
         AddField,
     }
     #endregion
+
+
+
 
 }

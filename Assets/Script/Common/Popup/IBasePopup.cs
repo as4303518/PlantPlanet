@@ -9,12 +9,13 @@ namespace PlantPlanet.Common
     public interface IBasePopup<T>
     {
 
-        public UniTask Init(T t);
-
-        public UniTask TweenIn(Action cb);
+        public abstract UniTask Init(T t);
 
 
-        public UniTask TweenOut(Action cb);
+        public abstract UniTask TweenIn(Action cb);
+
+
+        public abstract UniTask TweenOut(Action cb);
 
 
     }

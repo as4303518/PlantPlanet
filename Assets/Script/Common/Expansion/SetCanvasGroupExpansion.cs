@@ -4,8 +4,11 @@ using UnityEngine;
 using DG.Tweening;
 using System;
 using Cysharp.Threading.Tasks;
+using PlantPlanet.Game;
+using PlantPlanet.Support;
+using Unity.VisualScripting;
 
-namespace YKO.Support.Expansion
+namespace Support.Expansion
 {
     /// <summary>
     /// 方便gameObject設置CanvasGroup
@@ -135,7 +138,162 @@ namespace YKO.Support.Expansion
             }
         #endregion
     }
+    /// <summary>
+    /// 植米星球Enum擴充
+    /// </summary>
+    public static class PlantPlanetExpansionOfEnum
+    {
+        /// <summary>
+        /// 獲得一個建築所會生產的所有材料(建築陣列彈窗或辭典會用到)
+        /// </summary>
+        /// <param name="_list"></param>
+        /// <returns></returns>
+        public static IngredientKind[] TidyListOutPutIngredientArr(this List<VolumeAndCount> _list)
+        {
+            List<IngredientKind> ingreds = new List<IngredientKind>();
+            foreach (var list in _list)
+            {
+                if (!ingreds.Contains(list.ingredientKind)) ingreds.Add(list.ingredientKind); 
+            }
+            return ingreds.ToArray();
+        }
+
+        /// <summary>
+        /// 透過 kind 獲得對應的 functionIcon
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <param name="cb"></param>
+        /// <returns></returns>
+        public async static UniTask GetFunctionIcon(this ArchitectureKind kind, Action<Sprite> cb)
+        {
+            Sprite functionSpr = null;
+            uint num = 0;
+            try
+            {
+                var Info = ArchitectureFixedData.staticArchitectureDictionary[kind];
+
+                switch (Info.type)
+                {
+                    case ArchitectureType.Production:
+                    case ArchitectureType.Fabrication:
+                        num = 0;
+                        break;
+                    case ArchitectureType.Consume:
+                        num = 1;
+                        break;
+                    case ArchitectureType.Store:
+                        num = 3;
+                        break;
+                    case ArchitectureType.ImproveProduct:
+                        num = 2;
+                        break;
+                    case ArchitectureType.ImproveSpeed:
+                        num = 4;
+                        break;
+                    case ArchitectureType.ImproveMorale:
+                        num = 5;
+                        break;
+                    case ArchitectureType.Decorate:
+                        num = 6;
+                        break;
+                }
+
+                await LoadAssetManager.LoadAsset<Sprite>(string.Format(ResourcesPath.ArchitectureTypeIcon, num), res => { functionSpr = res; });
+                cb(functionSpr);
+            }
+            catch (Exception e)
+            {
+                Debug.LogError("dont happen event" + e);
+            }
 
 
+        }
+        /// <summary>
+        /// 透過 kind 獲得對應的 functionIcon
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <param name="cb"></param>
+        /// <returns></returns>
+        public async static UniTask GetFunctionIcon(this ArchitectureType type, Action<Sprite> cb)
+        {
+            Sprite functionSpr = null;
+            uint num = 0;
+            try
+            {
+                switch (type)
+                {
+                    case ArchitectureType.Production:
+                    case ArchitectureType.Fabrication:
+                        num = 0;
+                        break;
+                    case ArchitectureType.Consume:
+                        num = 1;
+                        break;
+                    case ArchitectureType.Store:
+                        num = 3;
+                        break;
+                    case ArchitectureType.ImproveProduct:
+                        num = 2;
+                        break;
+                    case ArchitectureType.ImproveSpeed:
+                        num = 4;
+                        break;
+                    case ArchitectureType.ImproveMorale:
+                        num = 5;
+                        break;
+                    case ArchitectureType.Decorate:
+                        num = 6;
+                        break;
+                }
+                await LoadAssetManager.LoadAsset<Sprite>(string.Format(ResourcesPath.ArchitectureTypeIcon, num), res => { functionSpr = res; });
+                cb(functionSpr);
+            }
+            catch (Exception e)
+            {
+                Debug.LogError("dont happen event" + e);
+            }
+        }
+
+        /// <summary>
+        /// 透過 kind 獲得對應的 functionIcon
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <param name="cb"></param>
+        /// <returns></returns>
+        public async static UniTask GetArchitectureSpr(this ArchitectureKind kind, Action<Sprite> cb)
+        {
+            Sprite architectureSpr = null;
+            try
+            {
+                await LoadAssetManager.LoadAsset<Sprite>(string.Format(ResourcesPath.ImagePath + "Architecture/{0}.png", kind.ToString()), res => { architectureSpr = res; });
+                cb(architectureSpr);
+            }
+            catch (Exception e)
+            {
+                Debug.LogError("dont happen event" + e);
+            }
+        }
+
+        /// <summary>
+        /// 透過 kind 獲得對應的 functionIcon
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <param name="cb"></param>
+        /// <returns></returns>
+        public async static UniTask GetIngredientSpr(this IngredientKind kind, Action<Sprite> cb)
+        {
+            Sprite ingredientSpr = null;
+            try
+            {
+                await LoadAssetManager.LoadAsset<Sprite>(string.Format(ResourcesPath.IngredientPath, kind), res => { ingredientSpr = res; });
+                cb(ingredientSpr);
+            }
+            catch (Exception e)
+            {
+                Debug.LogError("dont happen event" + e);
+            }
+        }
+
+    }
 
 }

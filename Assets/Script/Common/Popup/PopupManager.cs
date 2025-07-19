@@ -2,17 +2,25 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PopupManager : MonoBehaviour
+namespace PlantPlanet.Common
 {
-    // Start is called before the first frame update
-    void Start()
+    /// <summary>
+    /// 彈窗管理員，掛載在manager
+    /// </summary>
+    public class PopupManager : MonoBehaviour
     {
-        
-    }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+
+
+
+
+
+
+
+
+
+
+
+
     }
 }

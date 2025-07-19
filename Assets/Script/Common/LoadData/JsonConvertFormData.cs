@@ -17,16 +17,16 @@ namespace PlantPlanet._Editor
         public string FileName = "";
 
         /// <summary>
-        /// ¿é¥X
+        /// è¼¸å‡º
         /// </summary>
         /// <returns></returns>
         public async UniTask Export()
         {
-            await ExportJsonToClass(FileName,ArchitectureFixedData.ArchitectureDictionary);
+            await ExportJsonToClass(FileName,ArchitectureFixedData.staticArchitectureDictionary);
             AssetDatabase.Refresh();
         }
         /// <summary>
-        /// ¿é¤J
+        /// è¼¸å…¥
         /// </summary>
         /// <returns></returns>
         public async UniTask Import<T>(string jsonFileName,Action<T>cb)
@@ -35,12 +35,12 @@ namespace PlantPlanet._Editor
         }
 
         /// <summary>
-        /// ¿é¥XClass¨ì«ü©w¸ô®|
+        /// è¼¸å‡ºclass ç‚ºjsonæª”æ¡ˆ
         /// </summary>
         /// <returns></returns>
         public async UniTask ExportJsonToClass(string fileName,object content)
         {
-            var path=ResourcesPath.JsonFixedDataPath+ fileName;
+            var path=string.Format( ResourcesPath.JsonFixedDataPath,fileName);
 
             if (File.Exists(path)) 
             {
@@ -52,11 +52,10 @@ namespace PlantPlanet._Editor
                 }
                 path = path+"_"+nameAddition;
             }
-            path += ".json";
-            Debug.Log("¿é¥XÀÉ®×=>" + path);
+            //Debug.Log("ï¿½ï¿½Xï¿½É®ï¿½=>" + path);
             var text=JsonConvert.SerializeObject(content);
 
-            using (var fs = new FileStream(path, System.IO.FileMode.OpenOrCreate)) 
+            using (var fs = new FileStream(path, FileMode.OpenOrCreate)) 
             {
                 using (var sw=new StreamWriter(new BufferedStream(fs), System.Text.Encoding.UTF8)) 
                 {
@@ -65,11 +64,11 @@ namespace PlantPlanet._Editor
                     sw.Close();
                 }
             }
-            Debug.Log("¿é¥X¦¨¥\=>" + path);
+            //Debug.Log("ï¿½ï¿½Xï¿½ï¿½ï¿½\=>" + path);
         }
 
         /// <summary>
-        /// ±qjsonÀò±oclass
+        /// ï¿½qjsonï¿½ï¿½oclass
         /// </summary>
         /// <typeparam name="T">Any Class</typeparam>
         /// <param name="fileName">Json File Name</param>
@@ -77,7 +76,7 @@ namespace PlantPlanet._Editor
         /// <returns></returns>
         public async UniTask ImportJsonToClass<T>(string fileName, Action<T> cb)
         {
-            var path = ResourcesPath.JsonFixedDataPath + fileName;
+            var path = string.Format(ResourcesPath.JsonFixedDataPath, fileName);
             TextAsset mAssetText = null;
             try
             {
@@ -89,7 +88,7 @@ namespace PlantPlanet._Editor
                 }
                 else
                 {
-                    Debug.LogError("¤£¦s¦b¸ÓÀÉ®×=>" + path);
+                    Debug.LogError("ï¿½ï¿½ï¿½sï¿½bï¿½ï¿½ï¿½É®ï¿½=>" + path);
                 }
 
             }

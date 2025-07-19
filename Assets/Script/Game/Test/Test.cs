@@ -11,23 +11,26 @@ using UnityEngine.UI;
 using Newtonsoft.Json.Converters;
 using Newtonsoft.Json;
 using PlantPlanet.Game;
+using System.Linq;
 
 
 //[ExecuteInEditMode]
 public class Test : MonoBehaviour
 {
-   // [Serializable]
+    // [Serializable]
+
+
     public static class aData
     {
         public static string name = "不知道2";
         public static ArchitectureKind architecture= ArchitectureKind.TreePlantFarm;
-
+        
 
     }
 
     public Dictionary<uint ,string >dict= new Dictionary<uint, string>() 
     {
-                 { 1,"g"},
+         { 1,"g"},
          { 2,"t"},
          { 3,"w"},
          { 5,"a"},
