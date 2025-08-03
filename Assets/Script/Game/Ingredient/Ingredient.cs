@@ -166,7 +166,7 @@ namespace PlantPlanet.Game
         /// </summary>
         Copperwire,
         #endregion
-        #region 食物
+        #region 食材
         /// <summary>
         /// 小麥
         /// </summary>
@@ -191,6 +191,14 @@ namespace PlantPlanet.Game
         /// 水梨
         /// </summary>
         Pear,
+        /// <summary>
+        /// 草莓
+        /// </summary>
+        Strawberry,
+        /// <summary>
+        /// 柳橙
+        /// </summary>
+        Orange,
         /// <summary>
         /// 蛋
         /// </summary>
@@ -239,6 +247,90 @@ namespace PlantPlanet.Game
         /// 羊(食物主要加士氣大量，部分建築，如水族館，需要魚)
         /// </summary>
         Sheep,
+        /// <summary>
+        /// 起司
+        /// </summary>
+        Cheese,
+
+        #endregion
+
+        #region 食物
+        /// <summary>
+        ///  蘋果派
+        /// </summary>
+        ApplePie,
+        /// <summary>
+        /// 牛排
+        /// </summary>
+        Steak,
+        /// <summary>
+        /// 煎蛋
+        /// </summary>
+        FriedEgg,
+        /// <summary>
+        /// 麵包
+        /// </summary>
+        Bread,
+        /// <summary>
+        /// 羊排
+        /// </summary>
+        LambChops,
+        /// <summary>
+        /// 蛋糕
+        /// </summary>
+        Cake,
+        /// <summary>
+        /// 起司蛋糕
+        /// </summary>
+        CheeseCake,
+        /// <summary>
+        /// 奶油蛋糕
+        /// </summary>
+        CreamCake,
+        /// <summary>
+        /// 水果拼盤
+        /// </summary>
+        FruitArrangement,
+        /// <summary>
+        /// 親子丼
+        /// </summary>
+        Oyakodon,
+        /// <summary>
+        /// 燒肉飯
+        /// </summary>
+        RoastPorkRice,
+        /// <summary>
+        /// 牛肉飯
+        /// </summary>
+        RoastBeefRice,
+        /// <summary>
+        /// 橙汁鴨胸
+        /// </summary>
+        DuckBreastwithOrangeSauce,
+        /// <summary>
+        /// 雞腿飯
+        /// </summary>
+        ChickenDrumstickRice,
+        /// <summary>
+        /// 排骨飯
+        /// </summary>
+        PorkRibsRice,
+        /// <summary>
+        /// 義大利麵
+        /// </summary>
+        Pasta,
+        /// <summary>
+        /// 湯麵
+        /// </summary>
+        NoodleSoup,
+        /// <summary>
+        /// 芒果冰
+        /// </summary>
+        MangoIce,
+        /// <summary>
+        /// 水梨冰
+        /// </summary>
+        StrawberryIce,
 
         #endregion
     }

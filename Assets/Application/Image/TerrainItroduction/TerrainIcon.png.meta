@@ -136,7 +136,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: TerrainIconIcon_0
+      name: TerrainIcon_0
       rect:
         serializedVersion: 2
         x: 0
@@ -157,7 +157,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: TerrainIconIcon_1
+      name: TerrainIcon_1
       rect:
         serializedVersion: 2
         x: 268
@@ -178,7 +178,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: TerrainIconIcon_2
+      name: TerrainIcon_2
       rect:
         serializedVersion: 2
         x: 514
@@ -199,7 +199,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: TerrainIconIcon_3
+      name: TerrainIcon_3
       rect:
         serializedVersion: 2
         x: 764
@@ -220,10 +220,10 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: TerrainIconIcon_4
+      name: TerrainIcon_4
       rect:
         serializedVersion: 2
-        x: 1054
+        x: 1053
         y: 12
         width: 225
         height: 189
@@ -251,11 +251,11 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      TerrainIconIcon_0: 2025277074
-      TerrainIconIcon_1: -237247312
-      TerrainIconIcon_2: -1558624192
-      TerrainIconIcon_3: -385468752
-      TerrainIconIcon_4: 495585520
+      TerrainIcon_0: 2025277074
+      TerrainIcon_1: -237247312
+      TerrainIcon_2: -1558624192
+      TerrainIcon_3: -385468752
+      TerrainIcon_4: 495585520
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

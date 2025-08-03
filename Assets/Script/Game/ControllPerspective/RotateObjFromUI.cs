@@ -12,63 +12,64 @@ using UnityEngine.UI;
 
 
 /// <summary>
-/// ³z¹L·Æ°Ê¯S©wUI±ÛÂà
+/// æŒ‡å®šç‰©ä»¶æ—‹è½‰
 /// </summary>
 public class RotateObjFromUI : MonoBehaviour, IDisposable
 {
 
     /// <summary>
-    /// ±ÛÂàªºª«¥ó
+    /// æ—‹è½‰çš„ç‰©ä»¶
     /// </summary>
     [SerializeField]
     private GameObject mRotateObj;
 
     /// <summary>
-    /// ±ÛÂà³t«×
+    /// æ—‹è½‰é€Ÿåº¦
     /// </summary>
     [SerializeField]
     private float rotateSpeed=10;
     /// <summary>
-    /// ÀË´ú¬O§_¥i¿ï±ÛÂàÄá¼v¾÷¨¤«×
+    /// æ˜¯å¦æ­£åœ¨æ…£æ€§å®šå¾‹
     /// </summary>
     private bool detectRotateCameraPerSpective=false;
     /// <summary>
-    /// ÀË´ú¬O§_¥i¿ï±ÛÂàÄá¼v¾÷¨¤«×
+    /// æ˜¯å¦å¯ä»¥ç§»å‹•
     /// </summary>
-    private bool isMoveSpecify = false;
+    public bool canMove = true;
 
-    #region ·Æ°Ê¬ö¿ı°Ñ¼Æ
+    #region ï¿½Æ°Ê¬ï¿½ï¿½ï¿½ï¿½Ñ¼ï¿½
     /// <summary>
-    /// ¤W¦¸·Æ°Ê¦ì¸m
+    /// ï¿½Wï¿½ï¿½ï¿½Æ°Ê¦ï¿½m
     /// </summary>
     private Vector2 lastPosition;
     /// <summary>
-    /// ¶¡¹j®É¶¡
+    /// ï¿½ï¿½ï¿½jï¿½É¶ï¿½
     /// </summary>
     private float lastTime;
     /// <summary>
-    /// ·Æ°Ê²¾³t
+    /// ï¿½Æ°Ê²ï¿½ï¿½t
     /// </summary>
     private Vector2 velocity;
     /// <summary>
-    /// ¬O§_Ä²¸I
+    /// ï¿½Oï¿½_Ä²ï¿½I
     /// </summary>
     private bool isTouching = false;
     #endregion
 
     /// <summary>
-    /// Ãö³¬Äá¼v¾÷±ÛÂàªºtoken
+    /// ç‰©ä»¶æ—‹è½‰taken
     /// </summary>
     private CancellationTokenSource rotatePlanetToken = new CancellationTokenSource();
 
     private void Update()
     {
+        if(!canMove)return;
         TrackMouse();
         ScrollRectToCameraRotate(rotatePlanetToken.Token).Forget();
     }
 
     /// <summary>
-    /// ±ÛÂàÄá¼v¾÷
+    /// æ—‹è½‰ç‰©ä»¶
     /// </summary>
     /// <param name="token"></param>
     /// <returns></returns>
@@ -81,7 +82,6 @@ public class RotateObjFromUI : MonoBehaviour, IDisposable
 
             while (GetReleasedVelocity().x != 0)
             {
-                //Debug.Log("¤Gºû¶i«×=>"+ dragScrollRect.velocity);
                 velocity *=0.99f ;
                 if (Mathf.Abs( velocity.x) <= 0.01f) velocity = Vector2.zero;
                 mRotateObj.transform.Rotate(new Vector3(0, 0, GetReleasedVelocity().x * Time.deltaTime / 100 * rotateSpeed));
@@ -93,9 +93,9 @@ public class RotateObjFromUI : MonoBehaviour, IDisposable
 
     }
 
-    #region §PÂ_·Æ°Ê¤èªk
+    #region ï¿½Pï¿½_ï¿½Æ°Ê¤ï¿½k
     /// <summary>
-    /// ·s¼W·Æ°Êvelocity§PÂ_¦¡
+    /// å‘é‡æ»‘å‹•åˆ†å±¤
     /// </summary>
     private void TrackSlide()
     {
@@ -110,7 +110,7 @@ public class RotateObjFromUI : MonoBehaviour, IDisposable
     }
 
     /// <summary>
-    /// ¤â«ü·Æ°Ê¼vÅTvelocity
+    /// æ‰‹æŒ‡å‘é‡
     /// </summary>
     public void TrackTouch()
     {
@@ -146,7 +146,7 @@ public class RotateObjFromUI : MonoBehaviour, IDisposable
         }
     }
     /// <summary>
-    /// ·Æ¹«·Æ°Ê¼vÅTvelocity
+    /// æ»‘é¼ å‘é‡
     /// </summary>
     public void TrackMouse()
     {
@@ -176,7 +176,7 @@ public class RotateObjFromUI : MonoBehaviour, IDisposable
         }
     }
     /// <summary>
-    /// ©ì¦²µ²§ô«á¨ú±o·Æ°Ê³t«×
+    ///æ˜¯å¦ç²å¾—å®œé€Ÿ(é™åˆ¶æœ€å¤§é€Ÿåº¦)
     /// </summary>
     public Vector2 GetReleasedVelocity()
     {
@@ -184,11 +184,11 @@ public class RotateObjFromUI : MonoBehaviour, IDisposable
         return velocity;
     }
     #endregion
-    #region ÃB¥~¤èªk
+    #region ï¿½Bï¿½~ï¿½ï¿½k
 
     /*
     /// <summary>
-    /// «ü©w¬Y­Ó¨¤«×(³q±`¬Oª±®aÂIÀ»¬Y­Óª«¥ó©ÎUI¡Aª±®a­n±Mª`©ó¬Y­Ó«Ø¿v¤~°õ¦æ)
+    /// ï¿½ï¿½ï¿½wï¿½Yï¿½Ó¨ï¿½ï¿½ï¿½(ï¿½qï¿½`ï¿½Oï¿½ï¿½ï¿½aï¿½Iï¿½ï¿½ï¿½Yï¿½Óªï¿½ï¿½ï¿½ï¿½UIï¿½Aï¿½ï¿½ï¿½aï¿½nï¿½Mï¿½`ï¿½ï¿½Yï¿½Ó«Ø¿vï¿½~ï¿½ï¿½ï¿½ï¿½)
     /// </summary>
     /// <param name="angle"></param>
     public async UniTask FocusAngle(float angle) 

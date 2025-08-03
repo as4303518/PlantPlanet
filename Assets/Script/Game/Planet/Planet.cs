@@ -11,9 +11,6 @@ using UnityEngine.UI;
 namespace PlantPlanet.Game
 {
 
-
-
-
     /// <summary>
     /// 星球的數據,生成土地,npc,自然建築或原本建築
     /// 可與每個土地角度
@@ -42,6 +39,8 @@ namespace PlantPlanet.Game
             mFunc = _mfunc;
             await CreatePiece();
         }
+
+
         /// <summary>
         /// 生成土地
         /// </summary>
@@ -55,7 +54,7 @@ namespace PlantPlanet.Game
 
             //Assets/Application/Game/Planet/Image/Piece/Mask/Radian45.png
             GameObject piece =null;
-            await LoadAssetManager.LoadAsset<GameObject>(ResourcesPath.GamePrefabPath+ "Piece_.prefab", res => piece = res);
+            await LoadAssetManager.LoadAsset<GameObject>(ResourcesPath.PrefabPath+ "Piece/Piece_.prefab", res => piece = res);
 
             //await LoadAssetManager.LoadAsset<Sprite>("Assets/Application/Game/Planet/Image/Piece/Mask/Radian45.png", res => resQuestMask = res);
             //Assets/Application/Game/Planet/Image/Piece/Mask/Circle.png
@@ -73,7 +72,13 @@ namespace PlantPlanet.Game
 
                 await pl.Init
                     (
-                    new PieceLand.PieceLandData(colorRange, new IngredientData(IngredientKind.Wood, 1), mAngle,radian)
+                    new PieceLand.PieceLandData(
+                        colorRange, 
+                        new IngredientData(IngredientKind.Wood, 1),
+                        mAngle,
+                        radian,
+                        mFunc.OpenCreateArchitectureListPopup
+                        )
                     );
 
                 pieceLIst.Add(pl);
@@ -85,7 +90,10 @@ namespace PlantPlanet.Game
         }
         public struct PlanetFunc 
         {
-
+            /// <summary>
+            /// 點選土地
+            /// </summary>
+            public Func<PieceLand, UniTask> OpenCreateArchitectureListPopup;
         }
 
 

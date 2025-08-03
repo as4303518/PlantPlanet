@@ -1,7 +1,10 @@
 ﻿using Cysharp.Threading.Tasks;
+using Support.Expansion;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -22,28 +25,29 @@ namespace PlantPlanet.Game
         [SerializeField]
         private TextMeshProUGUI countCalcText;
 
-        private ConsumeRequireCellData aData;
+        private ConsumeRequireCellFunc mFunc;
 
-        public void Init(ConsumeRequireCellData _data)
+        public async UniTask Init(ConsumeRequireCellFunc _func)
         {
-            aData = _data;
-            UpdateUI();
+            mFunc = _func;
+            await UpdateUI();
         }
-        private void UpdateUI()
+        private async UniTask UpdateUI()
         {
-            ingredientImage.sprite = aData.sprite;
-            countCalcText.text = aData.countCalc;
-            countCalcText.color = aData.textColor;
+
+            await mFunc.kind.GetIngredientSpr(res => { ingredientImage.sprite = res; });
+            countCalcText.text = mFunc.countCalc;
+            countCalcText.color = mFunc.textColor;
             //字體根據完成數量不同而變色
         }
 
 
-        public struct ConsumeRequireCellData 
+        public struct ConsumeRequireCellFunc 
         {
             /// <summary>
             /// 素材圖
             /// </summary>
-            public Sprite sprite;
+            public IngredientKind kind;
             /// <summary>
             /// 數量文字
             /// </summary>

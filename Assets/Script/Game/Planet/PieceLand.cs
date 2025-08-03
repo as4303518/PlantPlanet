@@ -14,6 +14,11 @@ namespace PlantPlanet.Game
     /// 
     public class PieceLand : MonoBehaviour
     {
+        /// <summary>
+        /// 建造建築點
+        /// </summary>
+        [SerializeField]
+        private Transform architecturePoint;
 
         //建築資訊
         //由土地生成建築?
@@ -41,24 +46,59 @@ namespace PlantPlanet.Game
         /// UI控制
         /// </summary>
         [SerializeField]
-        private PieceUIDisplay pieceUI=null;
+        private PieceUIDisplay pieceUI = null;
+
+        private LandState state{
+            set{
+
+                switch (value) 
+                {
+                case LandState.None:
+                        break;
+                case LandState.BuildingConstruction:
+                        break;
+                 case LandState.HaveArchitecture:
+                        break;
+
+                }
+            
+            }
+        }
+
+
+
+        #region prefab
+        [SerializeField]
+        private GameObject buildingConstructionPrefab = null;
 
         private PieceLandData aData;
 
+        #endregion
+        /// <summary>
+        /// 初始化
+        /// </summary>
+        /// <param name="_data"></param>
+        /// <returns></returns>
         public async UniTask Init(PieceLandData _data)
         {
             aData = _data;
             UpdateData();
             await UpdateUI();
-            await pieceUI.Init(new PieceUIDisplayFunc(aData.radian,aData.angleToZ,CreateArchitectureToPiece)) ;
+            await pieceUI.Init(new PieceUIDisplayFunc(aData.radian,aData.angleToZ,OpenArchitectureListPopup)) ;
         }
 
+        /// <summary>
+        /// 數據更新
+        /// </summary>
         private void UpdateData()
         {
             var modification = aData.landType % 3;
             landType = (LandKind)Enum.Parse(typeof(LandKind), Enum.GetNames(typeof(LandKind))[modification]);
         }
-
+        /// <summary>
+        /// UI更新
+        /// </summary>
+        /// <returns></returns>
         private async UniTask UpdateUI()
         {
             Sprite whiteCircle = null;
@@ -67,12 +107,12 @@ namespace PlantPlanet.Game
 
             await LoadAssetManager.LoadAsset<Sprite>
                 (
-                ResourcesPath.GamePath+string.Format("Planet/Image/Piece/Mask/Radian{0}.png",aData.radian), 
+                ResourcesPath.ImagePath + string.Format("Piece/Mask/Radian{0}.png",aData.radian), 
                 res => resQuestMask = res
                 );
             await LoadAssetManager.LoadAsset<Sprite>
                 (
-                ResourcesPath.GamePath + "Planet/Image/Piece/Mask/Circle.png", 
+                ResourcesPath.ImagePath + "Piece/Mask/Circle.png", 
                 res => whiteCircle = res
                 );
 
@@ -86,7 +126,7 @@ namespace PlantPlanet.Game
                 case (int)LandKind.Grass:
                     pieceCol = Color.green;
                     break;
-                case (int)LandKind.Mine:
+                case (int)LandKind.RockyGround:
                     obstacle = true;
                     pieceCol = Color.gray;
                     break;
@@ -105,14 +145,42 @@ namespace PlantPlanet.Game
         }
 
         /// <summary>
+        ///  ///生成建造建築中
+        /// </summary>
+        public void CreateBuildingConstruction(ArchitectureKind kind)
+        {
+            var sp = Instantiate(buildingConstructionPrefab,transform);
+            sp.GetComponent<BuildingUnderConstruction>()
+                .Init(new BuildingUnderConstruction.BuildingUnderConstructionFunc() 
+                { 
+                     maxBuildingTime= ArchitectureFixedData.GetArchitectureBuildTime(kind,1),
+                     buildingComplete=()=>CreateArchitecture(kind)
+                });
+
+
+        }
+        /// <summary>
+        /// 生成建築
+        /// </summary>
+        /// <param name="kind"></param>
+        private void CreateArchitecture(ArchitectureKind kind) 
+        { 
+            //根據類型生成建築prefab
+        
+        
+        }
+
+
+        /// <summary>
         /// 生成建築到土地上
         /// </summary>
         /// <returns></returns>
-        public async UniTask CreateArchitectureToPiece(ArchitectureKind architecture)
+        public void OpenArchitectureListPopup()
         {
+            //部分土地無法點擊，無法使用，出現彈窗
+            //如果已經有房子了，那就是房屋資訊
             
-            await UniTask.Yield();
-
+            aData.OpenCreateArchitectureListPopup(this).Forget();
         }
 
         //必須做ingredient的硬資料 分類哪些是障礙物,哪些是甚麼種類之類
@@ -142,14 +210,19 @@ namespace PlantPlanet.Game
             /// 弧度 45 36
             /// </summary>
             public float radian;
+            /// <summary>
+            /// 點選土地
+            /// </summary>
+            public Func<PieceLand, UniTask> OpenCreateArchitectureListPopup;
 
 
-            public PieceLandData(int _landType, IngredientData _naturalSource, float _angle,float _radian)
+            public PieceLandData(int _landType, IngredientData _naturalSource, float _angle,float _radian, Func<PieceLand, UniTask> _OpenCreateArchitectureListPopup)
             {
                 landType = _landType;
                 naturalSource = _naturalSource;
                 angleToZ = _angle;
                 radian = _radian;
+                OpenCreateArchitectureListPopup = _OpenCreateArchitectureListPopup;
              }
 
         }
@@ -181,13 +254,31 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 礦洞(開採進階礦場)
         /// </summary>
-        Mine,
+        RockyGround,
         /// <summary>
         /// 雪地(適合做倉庫，可以存放特別多東西，特殊建築也有加乘)
         /// </summary>
         Snow,
     }
-
+    /// <summary>
+    /// 土地狀態
+    /// </summary>
+    enum LandState 
+    { 
+        /// <summary>
+        /// 無
+        /// </summary>
+        None,
+        /// <summary>
+        /// 建造中
+        /// </summary>
+        BuildingConstruction,
+        /// <summary>
+        /// 有建築
+        /// </summary>
+        HaveArchitecture
+    
+    }
    
 
 

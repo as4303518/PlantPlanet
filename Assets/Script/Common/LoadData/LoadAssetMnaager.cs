@@ -220,7 +220,7 @@ namespace PlantPlanet.Support
                     }
                     else
                     {
-                        Debug.Log("已存在相同的鍵值在字典=>" + GameObjectName);
+                        //Debug.Log("已存在相同的鍵值在字典=>" + GameObjectName);
                         cb(AssetsList[GameObjectName].mAsset as T);
                     }
 
@@ -574,7 +574,7 @@ namespace PlantPlanet.Support
         public static void ClearLocalCahc(AddressLabel TitleGroup)
         {
             ClearLocalCahc(TitleGroup.ToString());
-
+            
         }
         /// <summary>
         /// 清除本地緩存
@@ -600,6 +600,7 @@ namespace PlantPlanet.Support
             public void AddUseCount()
             {
                 Count++;
+
             }
             public void ReduceUseCount()
             {
@@ -652,6 +653,9 @@ namespace PlantPlanet.Support
                 sceneInstance = _sceneInstance;
                 param = _param;
                 isMainScene = _isMainScene;
+            }
+            public SceneInfoFormAddressable()
+            {
             }
             /// <summary>
             /// 隱含默認為字串

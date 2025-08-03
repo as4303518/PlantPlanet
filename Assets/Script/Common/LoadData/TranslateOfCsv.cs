@@ -22,6 +22,7 @@ namespace Fungus
     /// </summary>
     public enum AssetTextType  
     {
+        NameTable,
         StoryText,
         CharaNumber,
         UINumber
@@ -80,18 +81,28 @@ namespace Fungus
                 Debug.LogWarning("不存在的文本檔案=>"+fileName);
             
             }
-
-
-            if (CsvText == null)
+            if (saveTransLateTextFile.ContainsKey(fileName))
             {
-                Debug.LogWarning("Not Have AssetText");
-                cb(value);
-                return;
+                CsvText = saveTransLateTextFile[fileName];
+                if (CsvText == null)
+                {
+                    Debug.LogWarning("Not Have AssetText");
+                    cb(value);
+                    return;
+                }
+                cb(GetSentenceString(CsvText, value, language));
             }
-
-            cb(GetSentenceString(CsvText, value, language));
-
-
+            else
+            {
+                GetAssetText(fileName, data =>
+                {
+                    if (data != null)
+                    {
+                        CsvText = data;
+                        cb(GetSentenceString(CsvText, value, language));
+                    }
+                }).Forget();
+            }
         }
 
         /// <summary>
@@ -219,20 +230,23 @@ namespace Fungus
 
         }
 
-     /*   /// <summary>
-        /// 根據條件篩選文字
+        /*   /// <summary>
+           /// 根據條件篩選文字
+           /// </summary>
+           public static string  ConditionModification(this string sentence) 
+           {
+               if (sentence.Contains("%NAME%")) {
+                   return sentence.Replace("%NAME%", MessageResponseData.Instance.UserData.name);
+               }
+               else
+               {
+                   return sentence;
+               }
+           }*/
+        /// <summary>
+        /// 避免同時加載TextAsset進saveTransLateTextFile
         /// </summary>
-        public static string  ConditionModification(this string sentence) 
-        {
-            if (sentence.Contains("%NAME%")) {
-                return sentence.Replace("%NAME%", MessageResponseData.Instance.UserData.name);
-            }
-            else
-            {
-                return sentence;
-            }
-        }*/
-
+        private static object _lock = new object();
 
         /// <summary>
         /// 透過參數路徑從Resources回傳文本內容
@@ -252,7 +266,7 @@ namespace Fungus
             try
             {
                 //###使用addressable
-                await LoadAssetManager.LoadAsset<TextAsset>(ResourcesPath.AssetTextPath+ fileName, res => { CsvText = res; });
+                await LoadAssetManager.LoadAsset<TextAsset>(string.Format( ResourcesPath.AssetTextPath, fileName), res => { CsvText = res; });
 
             }
             catch
@@ -260,13 +274,15 @@ namespace Fungus
                 Debug.LogError("No Find Text");
             }
 
-
                 if (CsvText != null)//空的一樣會加載
                 {
-                    if (!saveTransLateTextFile.ContainsKey(fileName))
+                    lock (_lock)
                     {
+                        if (!saveTransLateTextFile.ContainsKey(fileName))
+                        {
 
-                        saveTransLateTextFile.Add(fileName, CsvText.text);
+                            saveTransLateTextFile.Add(fileName, CsvText.text);
+                        }
                     }
                     if (cb != null)
                     {
@@ -282,7 +298,7 @@ namespace Fungus
                     }
                 }
 
-   
+            
         }
         #endregion
     }

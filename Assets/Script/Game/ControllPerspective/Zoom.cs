@@ -10,59 +10,64 @@ public class Zoom : MonoBehaviour
 
     [SerializeField]
     /// <summary>
-    /// ÁY©ñ­È(ÂÇ¦¹±±¨î¤W­­)0-1
+    /// ï¿½Yï¿½ï¿½ï¿½(ï¿½Ç¦ï¿½ï¿½ï¿½ï¿½ï¿½Wï¿½ï¿½)0-1
     /// </summary>
     private float zoomValue=1;
     [SerializeField]
     private Camera cam = null;
     /// <summary>
-    /// Äá¼v¾÷ÁY©ñ¯Å¶Z
+    /// ï¿½ï¿½vï¿½ï¿½ï¿½Yï¿½ï¿½Å¶Z
     /// </summary>
     [SerializeField]
     private float cameraOrthographicZoom=2.5f;
     /// <summary>
-    /// Äá¼v¾÷y¶bÅÜ¤Æ¯Å¶Z  2.1
+    /// ï¿½ï¿½vï¿½ï¿½yï¿½bï¿½Ü¤Æ¯Å¶Z  2.1
     /// </summary>
     [SerializeField]
     private float cameraVexYZoom=2.1f;
+
+    public bool canMove = true;
 
     private CancellationTokenSource zoomToken= new CancellationTokenSource();
 
     public void Init()
     {
-        DetectScaleState(zoomToken.Token).Forget();
+       // DetectScaleState(zoomToken.Token).Forget();
+    }
+
+    private void Update()
+    {
+        if (!canMove) return;
+        DetectScaleState();
     }
 
     /// <summary>
-    /// °»´úÁY©ñª¬ºA
+    /// ï¿½ï¿½ï¿½ï¿½ï¿½Yï¿½ñª¬ºA
     /// </summary>
-    private async UniTask DetectScaleState(CancellationToken token)
+    private void DetectScaleState()
     {
 
-        while (true)
-        {
-            await UniTask.Yield(token);
 #if UNITY_ANDROID || UNITY_IOS
             if (Input.touchCount == 2)
             {
                 Touch touch0 = Input.GetTouch(0);
                 Touch touch1 = Input.GetTouch(1);
 
-                // ·í«e¨â«ü¦ì¸m
+                // ï¿½ï¿½eï¿½ï¿½ï¿½ï¿½ï¿½m
                 Vector2 touch0Cur = touch0.position;
                 Vector2 touch1Cur = touch1.position;
 
-                // «e¤@´Vªº¦ì¸m
+                // ï¿½eï¿½@ï¿½Vï¿½ï¿½ï¿½ï¿½m
                 Vector2 touch0Prev = touch0.position - touch0.deltaPosition;
                 Vector2 touch1Prev = touch1.position - touch1.deltaPosition;
 
-                // «e«á¶ZÂ÷
+                // ï¿½eï¿½ï¿½Zï¿½ï¿½
                 float prevMagnitude = (touch0Prev - touch1Prev).magnitude;
                 float curMagnitude = (touch0Cur - touch1Cur).magnitude;
 
                 float delta = curMagnitude - prevMagnitude;
 
-                // §ïÅÜ¬Û¾÷ÁY©ñ
+                // ï¿½ï¿½ï¿½Ü¬Û¾ï¿½ï¿½Yï¿½ï¿½
                 //  cam.orthographicSize -= delta * zoomSpeed;
                 //   cam.orthographicSize = Mathf.Clamp(cam.orthographicSize, minZoom, maxZoom);
             }
@@ -73,11 +78,10 @@ public class Zoom : MonoBehaviour
             zoomValue = Mathf.Clamp01(zoomValue);
             SetCameraStateFromZoomValue(zoomValue);
 #endif
-        }//---while
 
     }
     /// <summary>
-    /// ®Ú¾Ú³]¸mªº­È§ïÅÜÄá¼v¾÷ªº¼Æ­Èª¬ºA
+    /// ï¿½Ú¾Ú³]ï¿½mï¿½ï¿½ï¿½È§ï¿½ï¿½ï¿½ï¿½ï¿½vï¿½ï¿½ï¿½ï¿½ï¿½Æ­Èªï¿½ï¿½A
     /// </summary>
     private void SetCameraStateFromZoomValue(float zoom)
     {

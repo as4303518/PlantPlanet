@@ -28,14 +28,14 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 
         /// </summary>
-        private IngredientCellFunc aData;
+        private IngredientCellFunc mFunc;
         /// <summary>
         /// 初始化
         /// </summary>
-        /// <param name="_data"></param>
-        public async UniTask Init(IngredientCellFunc _data)
+        /// <param name="_func"></param>
+        public async UniTask Init(IngredientCellFunc _func)
         {
-            aData = _data;
+            mFunc = _func;
             await UpdateUI();
             SetUISetting();
 
@@ -43,8 +43,18 @@ namespace PlantPlanet.Game
 
         private async UniTask UpdateUI()
         {
-            await aData.archType.GetFunctionIcon(res => { functionIconImg.sprite = res; });
-            await aData.IngredKind.GetIngredientSpr(res => { ingredientImg.sprite = res; });
+            if(mFunc.IngredKind== IngredientKind.None)
+            {
+                functionIconImg.gameObject.SetActive(false);
+                //                                                                                       因為材料是主視覺
+                await mFunc.archType.GetFunctionIcon(res => { ingredientImg.sprite = res; },false);
+            }
+            else
+            {
+                functionIconImg.gameObject.SetActive(true);
+                await mFunc.archType.GetFunctionIcon(res => { functionIconImg.sprite = res; });
+                await mFunc.IngredKind.GetIngredientSpr(res => { ingredientImg.sprite = res; });
+            }
         }
         private void SetUISetting()
         {
@@ -54,7 +64,7 @@ namespace PlantPlanet.Game
         private void OnClickIntroduceBtn() 
         {
             ///會跳出材料名稱的提示彈窗
-            if (aData.introduceInfoCb != null) aData.introduceInfoCb(); 
+            if (mFunc.introduceInfoCb != null) mFunc.introduceInfoCb(); 
         }
 
 

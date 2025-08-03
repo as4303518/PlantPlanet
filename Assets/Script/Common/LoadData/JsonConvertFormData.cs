@@ -88,7 +88,7 @@ namespace PlantPlanet._Editor
                 }
                 else
                 {
-                    Debug.LogError("���s�b���ɮ�=>" + path);
+                    Debug.LogError("找不到檔案=>" + path);
                 }
 
             }

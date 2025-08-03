@@ -19,6 +19,16 @@ public class Test : MonoBehaviour
 {
     // [Serializable]
 
+    public struct Asd
+    {
+        public List<string> strList;
+        public int [] numList;
+        public bool boolPro;
+        public string str;
+
+    }
+
+    public Asd asd = new Asd();
 
     public static class aData
     {
@@ -33,20 +43,20 @@ public class Test : MonoBehaviour
          { 1,"g"},
          { 2,"t"},
          { 3,"w"},
-         { 5,"a"},
-    };   
+         { 5,"a"}
+    };
 
+    public string str = "abcdefg";
+    public int index, len;
 
     public void TestA()
     {
-        string text = "{\"1\":\"s\",\"2\":\"d\",\"4\":\"f\",\"5\":\"kljkl\"}";
-        dict=JsonConvert.DeserializeObject<Dictionary<uint ,string>>(text);
-        //Debug.Log("可轉化嗎?=>" + mData.dict.Count);
-        Debug.Log("可轉化嗎?=>"+JsonConvert.SerializeObject(dict)) ;
+        len = 789;
+       // Debug.Log("測試=>"+ JsonConvert.SerializeObject(qwe));
 
+        Debug.Log("測試1=>" + index.GetHashCode());
+        Debug.Log("測試2=>" + len.GetHashCode());
     }
-  
-
     void OnGUI()
     {
         GUI.Box(new Rect(10, 10, 100, 90), "看?里！");

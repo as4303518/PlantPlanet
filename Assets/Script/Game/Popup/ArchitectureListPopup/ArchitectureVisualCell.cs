@@ -1,5 +1,5 @@
 using Cysharp.Threading.Tasks;
-using PlantPlanet.Support;
+using Newtonsoft.Json;
 using Support.Expansion;
 using System;
 using System.Collections;
@@ -43,6 +43,14 @@ namespace PlantPlanet.Game
         /// </summary>
         private ArchitectureVisualCellFunc mFunc;
 
+        public ArchitectureKind GetCellArchitectureKind { get { return mFunc.kind; } }
+
+
+        /// <summary>
+        /// 初始化
+        /// </summary>
+        /// <param name="_func"></param>
+        /// <returns></returns>
         public async UniTask Init(ArchitectureVisualCellFunc  _func) 
         { 
             mFunc= _func;
@@ -50,7 +58,10 @@ namespace PlantPlanet.Game
             SetUISetting();
         
         }
-
+        /// <summary>
+        /// UI更新
+        /// </summary>
+        /// <returns></returns>
         private async UniTask UpdateUI()
         {
             Sprite architectureSpr = null;
@@ -60,27 +71,42 @@ namespace PlantPlanet.Game
 
             if (mFunc.grayMat!=null) 
             {
-                architectureBtn.interactable = true;
+                architectureBtn.interactable = false;
             }
             else
             {
                 architectureImg.material=mFunc.grayMat;
-                architectureBtn.interactable=false;
+                architectureBtn.interactable=true;
             }
-
-            foreach (var ingred in mFunc.ingredientArr) 
+            if (mFunc.ingredientArr.Length <= 0)
             {
-                Debug.Log("尋找路徑=>"+ string.Format(ResourcesPath.IngredientPath, ingred));
-
                 var sp = Instantiate(ingredientCellPrefab, ingredientParent);
                 await sp.GetComponent<IngredientCell>().Init(
-                    new IngredientCell.IngredientCellFunc() 
-                    { 
-                      IngredKind= ingred,
-                      archType= archType,
-                      introduceInfoCb=null// 應該是從popup管理員去抓tipPopup
+                    new IngredientCell.IngredientCellFunc()
+                    {
+                        IngredKind = IngredientKind.None,
+                        archType = archType,
+                        introduceInfoCb = null// 應該是從popup管理員去抓tipPopup
                     });
-                //加載材料圖像
+
+
+                //ingredientParent.gameObject.SetActive(false);
+            }
+            else
+            {
+                foreach (var ingred in mFunc.ingredientArr)
+                {
+                    //  Debug.Log("尋找路徑=>"+ string.Format(ResourcesPath.IngredientPath, ingred));
+                    var sp = Instantiate(ingredientCellPrefab, ingredientParent);
+                    await sp.GetComponent<IngredientCell>().Init(
+                        new IngredientCell.IngredientCellFunc()
+                        {
+                            IngredKind = ingred,
+                            archType = archType,
+                            introduceInfoCb = null// 應該是從popup管理員去抓tipPopup
+                        });
+                    //加載材料圖像
+                }
             }
 
         }
@@ -93,7 +119,7 @@ namespace PlantPlanet.Game
 
         private void OnClickArchitectureBtn()
         {
-            mFunc.clickArchitectureInfo();
+            mFunc.clickArchitectureInfo(mFunc.kind).Forget();
         }
       /*  /// <summary>
         /// 透過 kind 獲得對應的 functionIcon
@@ -156,8 +182,6 @@ namespace PlantPlanet.Game
             /// 生產的
             /// </summary>
             public IngredientKind[] ingredientArr;
-
-
             /// <summary>
             /// 鎖定反灰
             /// </summary>
@@ -165,9 +189,7 @@ namespace PlantPlanet.Game
             /// <summary>
             /// 在建築陣列清單顯示點選的建築資訊
             /// </summary>
-            public Action clickArchitectureInfo;
-        
-        
+            public Func<ArchitectureKind,UniTask> clickArchitectureInfo;
         }
 
     }

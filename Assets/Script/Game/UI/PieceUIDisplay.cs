@@ -9,25 +9,20 @@ using UnityEngine.UI;
 namespace PlantPlanet.Game
 {
     /// <summary>
-    /// ±±¨îÅã¥Ü¤g¦aUI¡A¦p¤g¦aªº¼Æ­È¡A¤g¦aªº«ö¶s¡A«Ø³y«Ø¿vµ¥UI
+    /// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ü¤gï¿½aUIï¿½Aï¿½pï¿½gï¿½aï¿½ï¿½ï¿½Æ­È¡Aï¿½gï¿½aï¿½ï¿½ï¿½ï¿½ï¿½sï¿½Aï¿½Ø³yï¿½Ø¿vï¿½ï¿½UI
     /// </summary>
     public class PieceUIDisplay : MonoBehaviour, IDisposable
     {
 
         /// <summary>
-        /// ¤g¦a«ö¶s
+        /// é»é¸åœŸåœ°æŒ‰éˆ•
         /// </summary>
         [SerializeField]
         private Button pieceBtn;
-
-        private PieceUIDisplayFunc mFunc;
-
         /// <summary>
-        /// «Ø¿v¦Cªí¼uµ¡
+        /// è³‡æ–™
         /// </summary>
-        [Header("Popup")]
-        [SerializeField]
-        private GameObject acrhitectureListPopup = null;
+        private PieceUIDisplayFunc mFunc;
 
         public async UniTask Init(PieceUIDisplayFunc _func)
         {
@@ -38,18 +33,18 @@ namespace PlantPlanet.Game
         private async UniTask UpdateUI(float radian)
         {
             await SetPieceButton(radian);
-            pieceBtn.onClick.AddListener(SetPieceBtnClick);
+            pieceBtn.onClick.AddListener(OnClickPieceBtn);
         }
         /// <summary>
-        /// ¤g¦a«ö¶s¦^½Õ
+        /// é»æ“ŠåœŸåœ°
         /// </summary>
-        private  void SetPieceBtnClick()
+        private void OnClickPieceBtn()
         {
-            Debug.Log("ÂIÀ»ª«¥ó");
-            //mFunc.OpenCreateArchitectureListPopup( ArchitectureKind.Sawmill).Forget();
+            Debug.Log("é»æ“ŠåœŸåœ°");
+            mFunc.OpenCreateArchitectureListPopup( );
         }
         /// <summary>
-        /// ³]¸m¤g¦aªº«ö¶s
+        /// ï¿½]ï¿½mï¿½gï¿½aï¿½ï¿½ï¿½ï¿½ï¿½s
         /// </summary>
         /// <param name="radian"></param>
         /// <returns></returns>
@@ -59,7 +54,7 @@ namespace PlantPlanet.Game
             Sprite tarSprite = null;
             await LoadAssetManager.LoadAsset<Sprite>
                 (
-                ResourcesPath.GamePath + string.Format("Planet/Image/Piece/Mask/Radian{0}.png", radian),
+                ResourcesPath.ImagePath + string.Format("Piece/Mask/Radian{0}.png", radian),
                 res => tarSprite = res
                 );
             pieceImg.sprite = tarSprite;
@@ -68,13 +63,8 @@ namespace PlantPlanet.Game
             pieceImg.color = new Color(0, 0, 0, 0);
 
         }
-
-        public void Dispose()
-        {
-            pieceBtn.onClick.RemoveAllListeners();
-        }
         /// <summary>
-        /// ¦^¶Ç§÷®Æ¶q
+        /// é¡¯ç¤ºææ–™æ•¸é‡
         /// </summary>
         /// <returns></returns>
         public async UniTask DisplayIngredientCount() 
@@ -82,28 +72,32 @@ namespace PlantPlanet.Game
             await UniTask.Yield();
         }
 
-
+        public void Dispose()
+        {
+            pieceBtn.onClick.RemoveAllListeners();
+        }
 
     }
 
     public struct PieceUIDisplayFunc
     {
         /// <summary>
-        /// ÂIÀ»¤g¦a¨ì«ü©w¨¤«×
+        /// æ‰“é–‹å»ºç¯‰é™£åˆ—å½ˆçª—
         /// </summary>
-        public Func<ArchitectureKind, UniTask> OpenCreateArchitectureListPopup;
+        public Action OpenCreateArchitectureListPopup;
 
         /// <summary>
-        /// ©·«×
+        /// è§’åº¦
         /// </summary>
         public float angle;
 
         /// <summary>
-        /// ©·«×
+        /// å¼§åº¦
         /// </summary>
         public float radian;
 
-        public PieceUIDisplayFunc(float _radian,float _angle ,Func<ArchitectureKind, UniTask> _OnClickPieceLandToSpecifyAngle)
+
+        public PieceUIDisplayFunc(float _radian,float _angle ,Action _OnClickPieceLandToSpecifyAngle)
         {
             radian = _radian;
             angle = _angle;
@@ -119,12 +113,12 @@ namespace PlantPlanet.Game
    /* public interface IPieceUI 
     {
         /// <summary>
-        /// ªì©l¤ÆUI
+        /// ï¿½ï¿½lï¿½ï¿½UI
         /// </summary>
         /// <returns></returns>
         public  UniTask Init(float radian);
         /// <summary>
-        /// Åã¥Ü¸Ó¤g¦aªº§÷®Æ¶q
+        /// ï¿½ï¿½Ü¸Ó¤gï¿½aï¿½ï¿½ï¿½ï¿½ï¿½Æ¶q
         /// </summary>
         /// <param name="radian"></param>
         /// <returns></returns>

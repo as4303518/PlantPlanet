@@ -1,5 +1,5 @@
 using System.Collections;
-using System.Collections.Generic;
+using System.Collections.Generic; 
 using UnityEngine;
 namespace PlantPlanet.Game
 {
@@ -30,8 +30,14 @@ namespace PlantPlanet.Game
            ArchitectureKind.Sawmill,
            ArchitectureKind.Quarry,
            ArchitectureKind.StoreHouse,
-           ArchitectureKind.Field
-          }
+           ArchitectureKind.Field,
+           ArchitectureKind.SynthesisTable,
+           ArchitectureKind.DanceHall,
+           ArchitectureKind.Kitchen,
+           ArchitectureKind.AmusementPark,
+           ArchitectureKind.Nightclub,
+           ArchitectureKind.DetectionMachine,
+          },
         };
         }
     }
@@ -72,8 +78,5 @@ namespace PlantPlanet.Game
         /// 居民(造訪其他任務星球)
         /// </summary>
         Reside
-
-
-
     }
 }//----------- PlantPlanet.Game

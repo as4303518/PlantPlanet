@@ -14,198 +14,21 @@ namespace PlantPlanet.Game
 {
     public  class ArchitectureFixedData
     {
+        /// <summary>
+        /// 特殊功能的建築
+        /// </summary>
+        private ArchitectureKind [] specialArchitecture=new ArchitectureKind[] 
+        { 
+            ArchitectureKind.StarTrackBus,
+            ArchitectureKind.StarTrackSpaceShip,
+            ArchitectureKind.DetectionMachine
+        };
         // Start is called before the first frame update
         /// <summary>
         /// (暫定靜態資料)建築的詳細資訊
         /// </summary>
         public static  Dictionary<ArchitectureKind, ArchitectureInfo> staticArchitectureDictionary = new Dictionary<ArchitectureKind, ArchitectureInfo>()
         {
-
-            { ArchitectureKind.Housing,
-                new ArchitectureInfo( )
-            {
-            type= ArchitectureType.Store,
-            canBuildTerrain= new List<LandKind>(){ LandKind.All },
-            buildAndExchangeCondition=new Dictionary<GameMode,Dictionary<uint, ConsumeCondition> >()
-            {
-                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
-                        {1,new ConsumeCondition()
-                            {
-                            additionEffect= ArchitectureAdditionEffect.PopulationGrowth,
-                            effecience=1,
-                            levelUpConsume= new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Stone, 20), new VolumeAndCount(IngredientKind.Wood, 20)},
-                            }
-                        },//-----1
-
-                        {2,new ConsumeCondition()
-                            {
-                            additionEffect= ArchitectureAdditionEffect.PopulationGrowth,
-                            effecience=1,
-                            levelUpConsume= new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Slate, 20), new VolumeAndCount(IngredientKind.Board, 20)},
-                            }
-                        },//-----2
-                         
-                        {3, new ConsumeCondition()
-                            {
-                            additionEffect= ArchitectureAdditionEffect.PopulationGrowth,
-                            effecience=1,
-                            levelUpConsume= new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.LaminateBoard, 40)},
-
-                        }
-                        },//-----3
-                         
-                    }
-                    },
-
-                { GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
-                        {1,new ConsumeCondition()
-                            {
-                            additionEffect= ArchitectureAdditionEffect.PopulationGrowth,
-                            levelUpConsume= new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Stone, 20), new VolumeAndCount(IngredientKind.Wood, 20)},
-                            }
-                        },//-----1
-
-                        {2, new ConsumeCondition()
-                            {
-                            additionEffect= ArchitectureAdditionEffect.PopulationGrowth,
-                            levelUpConsume= new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Slate, 40), new VolumeAndCount(IngredientKind.Board, 40)},
-                            }
-                        },//-----2
-                         
-                        {3,new ConsumeCondition()
-                            {
-                            additionEffect= ArchitectureAdditionEffect.PopulationGrowth,
-                            levelUpConsume= new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.LaminateBoard, 100)},
-                            }
-                        },//-----3
-                         
-                    }
-                    }
-                },//---Home Land mode
-
-                }//---task mode
-            },//-------ArchitectureKind.StoreHouse 倉庫
-
-            { ArchitectureKind.Quarry,
-                new ArchitectureInfo( )
-            {
-            type= ArchitectureType.Production,
-            canBuildTerrain= new List<LandKind>(){ LandKind.Grass },
-            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
-            {
-                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
-                        {1,new ConsumeCondition()
-                            {
-                            additionEffect= ArchitectureAdditionEffect.AddProductKindOrModificationConsumeValue,
-                            levelUpConsume=new List<VolumeAndCount>()
-                            {
-
-                            },
-                            productionAndConsumption=new List<ProductionAndConsumption>()
-                            {
-                            new ProductionAndConsumption(){
-                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Stone,1) },
-                                consumeTime=7f
-                            }
-                            }
-                        }
-                        },//-----1
-
-                        {2,
-                            new ConsumeCondition()
-                            {
-                            additionEffect= ArchitectureAdditionEffect.AddProductKindOrModificationConsumeValue,
-                            productionAndConsumption=new List<ProductionAndConsumption>()
-                            {
-                                new ProductionAndConsumption(){
-                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Slate,1) },
-                                consumeExchange=new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Stone,5) },
-                                consumeTime=12f
-                            }
-                            }
-                            }
-
-                        },//-----2
-                         
-                        {3,
-                            new ConsumeCondition()
-                            {
-                            additionEffect= ArchitectureAdditionEffect.AddProductKindOrModificationConsumeValue,
-                            productionAndConsumption=new List<ProductionAndConsumption>()
-                            {
-                                new ProductionAndConsumption(){
-                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.LaminateBoard,1) },
-                                consumeExchange=new List<VolumeAndCount>(){ new VolumeAndCount(IngredientKind.Slate,3),new VolumeAndCount(IngredientKind.Board,5) },
-                                consumeTime=15f
-                            },
-                                new ProductionAndConsumption(){
-                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Stone,1) },
-                                consumeTime=5f
-                            },
-
-
-                            }
-                        }
-                        }
-                }
-                },//------task mode
-
-                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
-                        {1, new ConsumeCondition()
-                            {
-                            additionEffect= ArchitectureAdditionEffect.AddProductKindOrModificationConsumeValue,
-                            productionAndConsumption=new List<ProductionAndConsumption>()
-                            {
-                            new ProductionAndConsumption(){
-                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Stone,1) },
-                                consumeTime=30f
-                            }
-                            }
-                        }
-                     },
-
-                        {2,new ConsumeCondition()
-                            {
-                            additionEffect= ArchitectureAdditionEffect.AddProductKindOrModificationConsumeValue,
-                            productionAndConsumption=new List<ProductionAndConsumption>()
-                            {
-                                new ProductionAndConsumption(){
-                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Slate,1) },
-                                consumeExchange=new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Stone,5) },
-                                consumeTime=60f
-                            }
-                            }
-                        }
-                        },//-----2
-                         
-                        {3,new ConsumeCondition()
-                            {
-                            additionEffect= ArchitectureAdditionEffect.AddProductKindOrModificationConsumeValue,
-                            productionAndConsumption=new List<ProductionAndConsumption>()
-                            {
-                                new ProductionAndConsumption(){
-                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.LaminateBoard,1) },
-                                consumeExchange=new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Slate,3),new VolumeAndCount(IngredientKind.Board,5) },
-                                consumeTime=30f
-                            },
-                                new ProductionAndConsumption(){
-                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Stone,1) },
-                                consumeTime=26f
-                            },
-                            }
-                            }
-                        }
-
-
-                }
-                }//------GameMode.HomeLand
-
-
-
-
-            }
-            }
-            },//-------ArchitectureKind.Quarry 採石場
 
             { ArchitectureKind.Sawmill,
                 new ArchitectureInfo( )
@@ -217,14 +40,15 @@ namespace PlantPlanet.Game
                 { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
                         {1,new ConsumeCondition()
                             {
-                            additionEffect= ArchitectureAdditionEffect.AddProductKindOrModificationConsumeValue,
+                            buildTime=10,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
+                                  new VolumeAndCount(IngredientKind.Stone, 20), new VolumeAndCount(IngredientKind.Wood, 20)
                             },
                             productionAndConsumption=new List<ProductionAndConsumption>()
                             {
                             new ProductionAndConsumption(){
-                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Stone,1) },
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Wood,1) },
                                 consumeTime=7f
                             }
                             }
@@ -233,12 +57,15 @@ namespace PlantPlanet.Game
                         {2,
                             new ConsumeCondition()
                             {
-                            additionEffect= ArchitectureAdditionEffect.AddProductKindOrModificationConsumeValue,
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                  new VolumeAndCount(IngredientKind.LaminateBoard, 5), new VolumeAndCount(IngredientKind.Slate, 5)
+                            },
                             productionAndConsumption=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption(){
-                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Slate,1) },
-                                consumeExchange=new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Stone,5) },
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Board,1) },
+                                consumeExchange=new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Wood,5) },
                                 consumeTime=12f
                             }
                             }
@@ -247,7 +74,10 @@ namespace PlantPlanet.Game
                         {3,
                             new ConsumeCondition()
                             {
-                            additionEffect= ArchitectureAdditionEffect.AddProductKindOrModificationConsumeValue,
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                  new VolumeAndCount(IngredientKind.LaminateBoard, 20), new VolumeAndCount(IngredientKind.Slate, 20)
+                            },
                             productionAndConsumption=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption(){
@@ -267,7 +97,10 @@ namespace PlantPlanet.Game
                 {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
                         {1, new ConsumeCondition()
                             {
-                            additionEffect= ArchitectureAdditionEffect.AddProductKindOrModificationConsumeValue,
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                  new VolumeAndCount(IngredientKind.Stone, 20), new VolumeAndCount(IngredientKind.Wood, 20)
+                            },
                             productionAndConsumption=new List<ProductionAndConsumption>()
                             {
                             new ProductionAndConsumption(){
@@ -279,7 +112,10 @@ namespace PlantPlanet.Game
                      },
                         {2,new ConsumeCondition()
                             {
-                            additionEffect= ArchitectureAdditionEffect.AddProductKindOrModificationConsumeValue,
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                  new VolumeAndCount(IngredientKind.Stone, 30), new VolumeAndCount(IngredientKind.Slate, 3)
+                            },
                             productionAndConsumption=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption(){
@@ -293,7 +129,10 @@ namespace PlantPlanet.Game
                          
                         {3,new ConsumeCondition()
                             {
-                            additionEffect= ArchitectureAdditionEffect.AddProductKindOrModificationConsumeValue,
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                  new VolumeAndCount(IngredientKind.LaminateBoard, 20), new VolumeAndCount(IngredientKind.Slate, 20)
+                            },
                             productionAndConsumption=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption(){
@@ -312,122 +151,193 @@ namespace PlantPlanet.Game
                 }//------GameMode.HomeLand
             }
             }
-            },//-------ArchitectureKind.Sawmill 伐木場
+            },//-------ArchitectureKind.Sawmill 伐木場 生產
 
-            { ArchitectureKind.MiningField,
+            { ArchitectureKind.Quarry,
                 new ArchitectureInfo( )
             {
-            type= ArchitectureType.Fabrication,
-            canBuildTerrain= new List<LandKind>(){ LandKind.Mine },
+            type= ArchitectureType.Production,
+            canBuildTerrain= new List<LandKind>(){ LandKind.Wild },
             buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
             {
                 { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
                         {1,new ConsumeCondition()
                             {
-                            additionEffect= ArchitectureAdditionEffect.AddProductKindOrModificationConsumeValue,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                                  new VolumeAndCount(IngredientKind.Wood, 15)
                             },
                             productionAndConsumption=new List<ProductionAndConsumption>()
                             {
                             new ProductionAndConsumption(){
-                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,1) },
-                                consumeTime=10f
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Stone,1) },
+                                consumeTime=7f
                             }
                             }
                         }
                         },//-----1
+
                         {2,
                             new ConsumeCondition()
                             {
-                            additionEffect= ArchitectureAdditionEffect.AddProductKindOrModificationConsumeValue,
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                  new VolumeAndCount(IngredientKind.Stone, 20), new VolumeAndCount(IngredientKind.Wood, 20)
+                            },
                             productionAndConsumption=new List<ProductionAndConsumption>()
                             {
-                                new ProductionAndConsumption()
-                            {
-                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.CopperStrip,1) },
-                                consumeExchange=new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,5) },
+                                new ProductionAndConsumption(){
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Slate,1) },
+                                consumeExchange=new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Stone,5) },
                                 consumeTime=12f
                             }
                             }
                             }
+
                         },//-----2
+                         
                         {3,
                             new ConsumeCondition()
                             {
-                            additionEffect= ArchitectureAdditionEffect.AddProductKindOrModificationConsumeValue,
+
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                  new VolumeAndCount(IngredientKind.Slate, 10), new VolumeAndCount(IngredientKind.LaminateBoard, 10)
+                            },
                             productionAndConsumption=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption(){
-                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copperwire,3) },
-                                consumeExchange=new List<VolumeAndCount>(){ new VolumeAndCount(IngredientKind.CopperStrip,1),new VolumeAndCount(IngredientKind.Board,5) },
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.LaminateBoard,1) },
+                                consumeExchange=new List<VolumeAndCount>(){ new VolumeAndCount(IngredientKind.Slate,3),new VolumeAndCount(IngredientKind.Board,5) },
                                 consumeTime=15f
                             },
                                 new ProductionAndConsumption(){
-                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,1) },
-                                consumeTime=7f
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Stone,1) },
+                                consumeTime=5f
                             },
+
+
                             }
                         }
                         }
                 }
                 },//------task mode
+
                 {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
-                            {1,new ConsumeCondition()
+                        {1, new ConsumeCondition()
                             {
-                            additionEffect= ArchitectureAdditionEffect.AddProductKindOrModificationConsumeValue,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                                  new VolumeAndCount(IngredientKind.Stone, 20), new VolumeAndCount(IngredientKind.Wood, 20)
                             },
                             productionAndConsumption=new List<ProductionAndConsumption>()
                             {
                             new ProductionAndConsumption(){
-                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,1) },
-                                consumeTime=10f
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Stone,1) },
+                                consumeTime=30f
                             }
                             }
                         }
-                        },//-----1
-                        {2,
-                            new ConsumeCondition()
+                     },
+
+                        {2,new ConsumeCondition()
                             {
-                            additionEffect= ArchitectureAdditionEffect.AddProductKindOrModificationConsumeValue,
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                  new VolumeAndCount(IngredientKind.Board, 20)
+                            },
                             productionAndConsumption=new List<ProductionAndConsumption>()
                             {
-                                new ProductionAndConsumption()
-                            {
-                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.CopperStrip,1) },
-                                consumeExchange=new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,5) },
-                                consumeTime=12f
+                                new ProductionAndConsumption(){
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Slate,1) },
+                                consumeExchange=new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Stone,5) },
+                                consumeTime=60f
                             }
                             }
-                            }
+                        }
                         },//-----2
-                        {3,
-                            new ConsumeCondition()
+                         
+                        {3,new ConsumeCondition()
                             {
-                            additionEffect= ArchitectureAdditionEffect.AddProductKindOrModificationConsumeValue,
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                  new VolumeAndCount(IngredientKind.Board, 20), new VolumeAndCount(IngredientKind.Slate, 20)
+                            },
                             productionAndConsumption=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption(){
-                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copperwire,3) },
-                                consumeExchange=new List<VolumeAndCount>(){ new VolumeAndCount(IngredientKind.CopperStrip,1),new VolumeAndCount(IngredientKind.Board,5) },
-                                consumeTime=15f
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.LaminateBoard,1) },
+                                consumeExchange=new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Slate,3),new VolumeAndCount(IngredientKind.Board,5) },
+                                consumeTime=30f
                             },
                                 new ProductionAndConsumption(){
-                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,1) },
-                                consumeTime=7f
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Stone,1) },
+                                consumeTime=26f
                             },
                             }
-                        }
+                            }
                         }
                 }
                 }//------GameMode.HomeLand
             }
             }
-            },//-------ArchitectureKind.MiningField 礦場
+            },//-------ArchitectureKind.Quarry 採石場 生產
+            
+            { ArchitectureKind.StoreHouse,
+                new ArchitectureInfo( )
+            {
+            type= ArchitectureType.Store,
+            canBuildTerrain= new List<LandKind>(){ LandKind.All },
+            buildAndExchangeCondition=new Dictionary<GameMode,Dictionary<uint, ConsumeCondition> >()
+            {
+                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                        {1,new ConsumeCondition()
+                            {
+                            effecience=1,
+                            levelUpConsume= new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Stone, 20), new VolumeAndCount(IngredientKind.Wood, 20)},
+                            }
+                        },//-----1
+
+                        {2,new ConsumeCondition()
+                            {
+                            effecience=1,
+                            levelUpConsume= new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Slate, 20), new VolumeAndCount(IngredientKind.Board, 20)},
+                            }
+                        },//-----2
+                         
+                        {3, new ConsumeCondition()
+                            {
+                            effecience=1,
+                            levelUpConsume= new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.LaminateBoard, 40)},
+                        }
+                        },//-----3
+                         
+                    }
+                    },
+
+                { GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                        {1,new ConsumeCondition()
+                            {
+                            levelUpConsume= new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Stone, 20), new VolumeAndCount(IngredientKind.Wood, 20)},
+                            }
+                        },//-----1
+
+                        {2, new ConsumeCondition()
+                            {
+                            levelUpConsume= new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Slate, 40), new VolumeAndCount(IngredientKind.Board, 40)},
+                            }
+                        },//-----2
+                         
+                        {3,new ConsumeCondition()
+                            {
+                            levelUpConsume= new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.LaminateBoard, 100)},
+                            }
+                        },//-----3
+                    }
+                    }
+                },//---Home Land mode
+                }//---task mode
+            },//-------ArchitectureKind.StoreHouse 倉庫 儲存
 
             { ArchitectureKind.Field,
                 new ArchitectureInfo( )
@@ -439,7 +349,6 @@ namespace PlantPlanet.Game
                 { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
                         {1,new ConsumeCondition()
                             {
-                            additionEffect= ArchitectureAdditionEffect.AddProductKindOrModificationConsumeValue,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
                                 new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
@@ -463,7 +372,6 @@ namespace PlantPlanet.Game
                         {2,
                             new ConsumeCondition()
                             {
-                            additionEffect= ArchitectureAdditionEffect.AddProductKindOrModificationConsumeValue,
                             productionAndConsumption=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption()
@@ -482,7 +390,6 @@ namespace PlantPlanet.Game
                         {3,
                             new ConsumeCondition()
                             {
-                            additionEffect= ArchitectureAdditionEffect.AddProductKindOrModificationConsumeValue,
                             productionAndConsumption=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption(){
@@ -501,7 +408,6 @@ namespace PlantPlanet.Game
                  { GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
                         {1,new ConsumeCondition()
                             {
-                            additionEffect= ArchitectureAdditionEffect.AddProductKindOrModificationConsumeValue,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
                                 new VolumeAndCount(){ ingredientKind= IngredientKind.Soil, count=5 },
@@ -525,7 +431,6 @@ namespace PlantPlanet.Game
                         {2,
                             new ConsumeCondition()
                             {
-                            additionEffect= ArchitectureAdditionEffect.AddProductKindOrModificationConsumeValue,
                              levelUpConsume=new List<VolumeAndCount>()
                             {
                                   new VolumeAndCount(){ ingredientKind= IngredientKind.Soil, count=10 },
@@ -549,7 +454,6 @@ namespace PlantPlanet.Game
                         {3,
                             new ConsumeCondition()
                             {
-                            additionEffect= ArchitectureAdditionEffect.AddProductKindOrModificationConsumeValue,
                              levelUpConsume=new List<VolumeAndCount>()
                             {
                                   new VolumeAndCount(){ ingredientKind= IngredientKind.Soil, count=20 },
@@ -572,7 +476,7 @@ namespace PlantPlanet.Game
                 }//------GameMode.HomeLand
             }
             }
-            },//-------ArchitectureKind.Field 田地
+            },//-------ArchitectureKind.Field 田地 生產
 
             { ArchitectureKind.Farm,
                 new ArchitectureInfo( )
@@ -584,7 +488,6 @@ namespace PlantPlanet.Game
                 { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
                         {1,new ConsumeCondition()
                             {
-                            additionEffect= ArchitectureAdditionEffect.AddProductKindOrModificationConsumeValue,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
                                 new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
@@ -603,7 +506,6 @@ namespace PlantPlanet.Game
                         {2,
                             new ConsumeCondition()
                             {
-                            additionEffect= ArchitectureAdditionEffect.AddField,
                             effecience=1,
                             productionAndConsumption=new List<ProductionAndConsumption>()
                             {
@@ -623,7 +525,6 @@ namespace PlantPlanet.Game
                         {3,
                             new ConsumeCondition()
                             {
-                            additionEffect= ArchitectureAdditionEffect.AddProductKindOrModificationConsumeValue,
                             productionAndConsumption=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption(){
@@ -642,7 +543,6 @@ namespace PlantPlanet.Game
                  { GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
                         {1,new ConsumeCondition()
                             {
-                            additionEffect= ArchitectureAdditionEffect.AddProductKindOrModificationConsumeValue,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
                                 new VolumeAndCount(){ ingredientKind= IngredientKind.Soil, count=5 },
@@ -666,7 +566,6 @@ namespace PlantPlanet.Game
                         {2,
                             new ConsumeCondition()
                             {
-                            additionEffect= ArchitectureAdditionEffect.AddProductKindOrModificationConsumeValue,
                              levelUpConsume=new List<VolumeAndCount>()
                             {
                                   new VolumeAndCount(){ ingredientKind= IngredientKind.Soil, count=10 },
@@ -690,7 +589,6 @@ namespace PlantPlanet.Game
                         {3,
                             new ConsumeCondition()
                             {
-                            additionEffect= ArchitectureAdditionEffect.AddProductKindOrModificationConsumeValue,
                              levelUpConsume=new List<VolumeAndCount>()
                             {
                                   new VolumeAndCount(){ ingredientKind= IngredientKind.Soil, count=20 },
@@ -713,8 +611,1210 @@ namespace PlantPlanet.Game
                 }//------GameMode.HomeLand
             }
             }
-            },//-------ArchitectureKind.Field 田地
+            },//-------ArchitectureKind.Farm 農場 生產
 
+            { ArchitectureKind.MiningField,
+                new ArchitectureInfo( )
+            {
+            type= ArchitectureType.Production,
+            canBuildTerrain= new List<LandKind>(){ LandKind.RockyGround },
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            {
+                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                        {1,new ConsumeCondition()
+                            {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                            },
+                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            {
+                            new ProductionAndConsumption(){
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,1) },
+                                consumeTime=10f
+                            }
+                            }
+                        }
+                        },//-----1
+                        {2,
+                            new ConsumeCondition()
+                            {
+                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            {
+                                new ProductionAndConsumption()
+                            {
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.CopperStrip,1) },
+                                consumeExchange=new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,5) },
+                                consumeTime=12f
+                            }
+                            }
+                            }
+                        },//-----2
+                        {3,
+                            new ConsumeCondition()
+                            {
+                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            {
+                                new ProductionAndConsumption(){
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copperwire,3) },
+                                consumeExchange=new List<VolumeAndCount>(){ new VolumeAndCount(IngredientKind.CopperStrip,1),new VolumeAndCount(IngredientKind.Board,5) },
+                                consumeTime=15f
+                            },
+                                new ProductionAndConsumption(){
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,1) },
+                                consumeTime=7f
+                            },
+                            }
+                        }
+                        }
+                }
+                },//------task mode
+                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                            {1,new ConsumeCondition()
+                            {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                            },
+                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            {
+                            new ProductionAndConsumption(){
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,1) },
+                                consumeTime=10f
+                            }
+                            }
+                        }
+                        },//-----1
+                        {2,
+                            new ConsumeCondition()
+                            {
+                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            {
+                                new ProductionAndConsumption()
+                            {
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.CopperStrip,1) },
+                                consumeExchange=new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,5) },
+                                consumeTime=12f
+                            }
+                            }
+                            }
+                        },//-----2
+                        {3,
+                            new ConsumeCondition()
+                            {
+                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            {
+                                new ProductionAndConsumption(){
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copperwire,3) },
+                                consumeExchange=new List<VolumeAndCount>(){ new VolumeAndCount(IngredientKind.CopperStrip,1),new VolumeAndCount(IngredientKind.Board,5) },
+                                consumeTime=15f
+                            },
+                                new ProductionAndConsumption(){
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,1) },
+                                consumeTime=7f
+                            },
+                            }
+                        }
+                        }
+                }
+                }//------GameMode.HomeLand
+            }
+            }
+            },//-------ArchitectureKind.MiningField 採礦場 生產
+
+            { ArchitectureKind.SynthesisTable,
+                new ArchitectureInfo( )
+            {
+            type= ArchitectureType.Fabrication,
+            canBuildTerrain= new List<LandKind>(){ LandKind.Wild,LandKind.Grass },
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            {
+                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                        {1,new ConsumeCondition()
+                            {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                            },
+                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            {
+                            new ProductionAndConsumption(){
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,1) },
+                                consumeTime=10f
+                            }
+                            }
+                        }
+                        },//-----1
+                        {2,
+                            new ConsumeCondition()
+                            {
+                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            {
+                                new ProductionAndConsumption()
+                            {
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.CopperStrip,1) },
+                                consumeExchange=new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,5) },
+                                consumeTime=12f
+                            }
+                            }
+                            }
+                        },//-----2
+                        {3,
+                            new ConsumeCondition()
+                            {
+                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            {
+                                new ProductionAndConsumption(){
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copperwire,3) },
+                                consumeExchange=new List<VolumeAndCount>(){ new VolumeAndCount(IngredientKind.CopperStrip,1),new VolumeAndCount(IngredientKind.Board,5) },
+                                consumeTime=15f
+                            },
+                                new ProductionAndConsumption(){
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,1) },
+                                consumeTime=7f
+                            },
+                            }
+                        }
+                        }
+                }
+                },//------task mode
+                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                            {1,new ConsumeCondition()
+                            {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                            },
+                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            {
+                            new ProductionAndConsumption(){
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,1) },
+                                consumeTime=10f
+                            }
+                            }
+                        }
+                        },//-----1
+                        {2,
+                            new ConsumeCondition()
+                            {
+                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            {
+                                new ProductionAndConsumption()
+                            {
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.CopperStrip,1) },
+                                consumeExchange=new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,5) },
+                                consumeTime=12f
+                            }
+                            }
+                            }
+                        },//-----2
+                        {3,
+                            new ConsumeCondition()
+                            {
+                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            {
+                                new ProductionAndConsumption(){
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copperwire,3) },
+                                consumeExchange=new List<VolumeAndCount>(){ new VolumeAndCount(IngredientKind.CopperStrip,1),new VolumeAndCount(IngredientKind.Board,5) },
+                                consumeTime=15f
+                            },
+                                new ProductionAndConsumption(){
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,1) },
+                                consumeTime=7f
+                            },
+                            }
+                        }
+                        }
+                }
+                }//------GameMode.HomeLand
+            }
+            }
+            },//-------ArchitectureKind.SynthesisTable 合成台 製作
+
+            { ArchitectureKind.Furnace,
+                new ArchitectureInfo( )
+            {
+            type= ArchitectureType.Fabrication,
+            canBuildTerrain= new List<LandKind>(){ LandKind.Wild,LandKind.Grass },
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            {
+                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                        {1,new ConsumeCondition()
+                            {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                            },
+                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            {
+                            new ProductionAndConsumption(){
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,1) },
+                                consumeTime=10f
+                            }
+                            }
+                        }
+                        },//-----1
+                        {2,
+                            new ConsumeCondition()
+                            {
+                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            {
+                                new ProductionAndConsumption()
+                            {
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.CopperStrip,1) },
+                                consumeExchange=new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,5) },
+                                consumeTime=12f
+                            }
+                            }
+                            }
+                        },//-----2
+                        {3,
+                            new ConsumeCondition()
+                            {
+                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            {
+                                new ProductionAndConsumption(){
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copperwire,3) },
+                                consumeExchange=new List<VolumeAndCount>(){ new VolumeAndCount(IngredientKind.CopperStrip,1),new VolumeAndCount(IngredientKind.Board,5) },
+                                consumeTime=15f
+                            },
+                                new ProductionAndConsumption(){
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,1) },
+                                consumeTime=7f
+                            },
+                            }
+                        }
+                        }
+                }
+                },//------task mode
+                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                            {1,new ConsumeCondition()
+                            {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                            },
+                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            {
+                            new ProductionAndConsumption(){
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,1) },
+                                consumeTime=10f
+                            }
+                            }
+                        }
+                        },//-----1
+                        {2,
+                            new ConsumeCondition()
+                            {
+                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            {
+                                new ProductionAndConsumption()
+                            {
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.CopperStrip,1) },
+                                consumeExchange=new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,5) },
+                                consumeTime=12f
+                            }
+                            }
+                            }
+                        },//-----2
+                        {3,
+                            new ConsumeCondition()
+                            {
+                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            {
+                                new ProductionAndConsumption(){
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copperwire,3) },
+                                consumeExchange=new List<VolumeAndCount>(){ new VolumeAndCount(IngredientKind.CopperStrip,1),new VolumeAndCount(IngredientKind.Board,5) },
+                                consumeTime=15f
+                            },
+                                new ProductionAndConsumption(){
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,1) },
+                                consumeTime=7f
+                            },
+                            }
+                        }
+                        }
+                }
+                }//------GameMode.HomeLand
+            }
+            }
+            },//-------ArchitectureKind.Furnace 熔爐 製作
+
+            { ArchitectureKind.CuttingMachine,
+                new ArchitectureInfo( )
+            {
+            type= ArchitectureType.Fabrication,
+            canBuildTerrain= new List<LandKind>(){ LandKind.Wild,LandKind.Grass },
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            {
+                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                        {1,new ConsumeCondition()
+                            {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                            },
+                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            {
+                            new ProductionAndConsumption(){
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,1) },
+                                consumeTime=10f
+                            }
+                            }
+                        }
+                        },//-----1
+                        {2,
+                            new ConsumeCondition()
+                            {
+                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            {
+                                new ProductionAndConsumption()
+                            {
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.CopperStrip,1) },
+                                consumeExchange=new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,5) },
+                                consumeTime=12f
+                            }
+                            }
+                            }
+                        },//-----2
+                        {3,
+                            new ConsumeCondition()
+                            {
+                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            {
+                                new ProductionAndConsumption(){
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copperwire,3) },
+                                consumeExchange=new List<VolumeAndCount>(){ new VolumeAndCount(IngredientKind.CopperStrip,1),new VolumeAndCount(IngredientKind.Board,5) },
+                                consumeTime=15f
+                            },
+                                new ProductionAndConsumption(){
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,1) },
+                                consumeTime=7f
+                            },
+                            }
+                        }
+                        }
+                }
+                },//------task mode
+                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                            {1,new ConsumeCondition()
+                            {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                            },
+                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            {
+                            new ProductionAndConsumption(){
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,1) },
+                                consumeTime=10f
+                            }
+                            }
+                        }
+                        },//-----1
+                        {2,
+                            new ConsumeCondition()
+                            {
+                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            {
+                                new ProductionAndConsumption()
+                            {
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.CopperStrip,1) },
+                                consumeExchange=new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,5) },
+                                consumeTime=12f
+                            }
+                            }
+                            }
+                        },//-----2
+                        {3,
+                            new ConsumeCondition()
+                            {
+                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            {
+                                new ProductionAndConsumption(){
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copperwire,3) },
+                                consumeExchange=new List<VolumeAndCount>(){ new VolumeAndCount(IngredientKind.CopperStrip,1),new VolumeAndCount(IngredientKind.Board,5) },
+                                consumeTime=15f
+                            },
+                                new ProductionAndConsumption(){
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,1) },
+                                consumeTime=7f
+                            },
+                            }
+                        }
+                        }
+                }
+                }//------GameMode.HomeLand
+            }
+            }
+            },//-------ArchitectureKind.CuttingMachine 切割機 製作
+
+            { ArchitectureKind.Kitchen,
+                new ArchitectureInfo( )
+            {
+            type= ArchitectureType.Fabrication,
+            canBuildTerrain= new List<LandKind>(){ LandKind.Wild,LandKind.Grass },
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            {
+                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                        {1,new ConsumeCondition()
+                            {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                            },
+                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            {
+                            new ProductionAndConsumption()
+                            {
+                                productIngredient =new List<VolumeAndCount>()
+                                {
+                                    new VolumeAndCount(IngredientKind.ApplePie,1)
+                                },
+                                consumeExchange=new List<VolumeAndCount>()
+                                {
+                                    new VolumeAndCount(IngredientKind.Apple,5) ,
+                                    new VolumeAndCount(IngredientKind.Wheat,10)
+                                },
+                                consumeTime=10f
+                             },
+
+                             new ProductionAndConsumption()
+                            {
+                                productIngredient =new List<VolumeAndCount>()
+                                {
+                                    new VolumeAndCount(IngredientKind.MangoIce,1)
+                                },
+                                consumeExchange=new List<VolumeAndCount>()
+                                {
+                                    new VolumeAndCount(IngredientKind.Milk,1) ,
+                                    new VolumeAndCount(IngredientKind.Mango,3)
+                                },
+                                consumeTime=10f
+                             },
+                             new ProductionAndConsumption()
+                            {
+                                productIngredient =new List<VolumeAndCount>()
+                                {
+                                    new VolumeAndCount(IngredientKind.FriedEgg,1)
+                                },
+                                consumeExchange=new List<VolumeAndCount>()
+                                {
+                                    new VolumeAndCount(IngredientKind.Egg,2) ,
+                                },
+                                consumeTime=10f
+                             },
+
+                            }
+                        }
+                        },//-----1
+                        {2,
+                            new ConsumeCondition()
+                            {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=5 },
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.CopperStrip, count=5 }
+                            },
+                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            {
+                                new ProductionAndConsumption()
+                            {
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.ChickenDrumstickRice,1) },
+                                consumeExchange=new List<VolumeAndCount>()
+                                {
+                                    new VolumeAndCount(IngredientKind.Rice,5),
+                                    new VolumeAndCount(IngredientKind.ChickenMeat,1),
+                                    new VolumeAndCount(IngredientKind.Egg,1)
+                                },
+                                consumeTime=12f
+                            },
+                             new ProductionAndConsumption()
+                            {
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.DuckBreastwithOrangeSauce,1) },
+                                consumeExchange=new List<VolumeAndCount>()
+                                {
+                                    new VolumeAndCount(IngredientKind.Rice,5),
+                                    new VolumeAndCount(IngredientKind.Orange,1),
+                                    new VolumeAndCount(IngredientKind.DuckMeat,1)
+                                },
+                                consumeTime=12f
+                            }
+                            }
+                            }
+                        },//-----2
+                        {3,
+                            new ConsumeCondition()
+                            {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.IronPlate, count=5 },
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.CopperStrip, count=5 }
+                            },
+                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            {
+                                   new ProductionAndConsumption()
+                            {
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.PorkRibsRice,1) },
+                                consumeExchange=new List<VolumeAndCount>()
+                                {
+                                    new VolumeAndCount(IngredientKind.Rice,5),
+                                    new VolumeAndCount(IngredientKind.Pork,1),
+                                    new VolumeAndCount(IngredientKind.Egg,1)
+                                },
+                                consumeTime=12f
+                            },
+                             new ProductionAndConsumption()
+                            {
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.RoastPorkRice, 1) },
+                                consumeExchange=new List<VolumeAndCount>()
+                                {
+                                    new VolumeAndCount(IngredientKind.Rice,5),
+                                    new VolumeAndCount(IngredientKind.Beef,1),
+                                    new VolumeAndCount(IngredientKind.Egg,1)
+                                },
+                                consumeTime=12f
+                            }
+                            }
+                        }
+                        }
+                }
+                },//------task mode
+                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                            {1,new ConsumeCondition()
+                            {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                            },
+                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            {
+                            new ProductionAndConsumption(){
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,1) },
+                                consumeTime=10f
+                            }
+                            }
+                        }
+                        },//-----1
+                        {2,
+                            new ConsumeCondition()
+                            {
+                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            {
+                                new ProductionAndConsumption()
+                            {
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.CopperStrip,1) },
+                                consumeExchange=new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,5) },
+                                consumeTime=12f
+                            }
+                            }
+                            }
+                        },//-----2
+                        {3,
+                            new ConsumeCondition()
+                            {
+                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            {
+                                new ProductionAndConsumption(){
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copperwire,3) },
+                                consumeExchange=new List<VolumeAndCount>(){ new VolumeAndCount(IngredientKind.CopperStrip,1),new VolumeAndCount(IngredientKind.Board,5) },
+                                consumeTime=15f
+                            },
+                                new ProductionAndConsumption(){
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,1) },
+                                consumeTime=7f
+                            },
+                            }
+                        }
+                        }
+                }
+                }//------GameMode.HomeLand
+            }
+            }
+            },//-------ArchitectureKind.Kitchen 廚房 製作
+
+            { ArchitectureKind.Market,
+                new ArchitectureInfo( )
+            {
+            type= ArchitectureType.Sale,
+            canBuildTerrain= new List<LandKind>(){  LandKind.All },
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            {
+                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                        {1,new ConsumeCondition()
+                        {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                            }
+                        }
+                        },//-----1
+                        {2,
+                            new ConsumeCondition()
+                            {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=5 },
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.CopperStrip, count=5 }
+                            }
+                            }
+                        },//-----2
+                        {3,
+                            new ConsumeCondition()
+                            {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.IronPlate, count=5 },
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.CopperStrip, count=5 }
+                            }
+                        }
+                        }
+                }
+                },//------task mode
+                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                            {1,new ConsumeCondition()
+                            {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                            }
+                        }
+                        },//-----1
+                        {2,
+                            new ConsumeCondition()
+                            {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                            }
+                            }
+                        },//-----2
+                        {3,
+                            new ConsumeCondition()
+                            {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                            }
+                            }
+                        }
+                }
+                }//------GameMode.HomeLand
+            }
+            }
+            },//-------ArchitectureKind.Market 市場 銷售
+
+            { ArchitectureKind.TreePlantFarm,
+                new ArchitectureInfo( )
+            {
+            type= ArchitectureType.Consume,
+            canBuildTerrain= new List<LandKind>(){  LandKind.Grass },
+            becomeTerrain= LandKind.Forest,
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            {
+                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                        {1,new ConsumeCondition()
+                        {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                            }
+                        }
+                        }
+                }
+                },//------task mode
+                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                            {1,new ConsumeCondition()
+                            {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                            }
+                        }
+                        }
+                }
+                }//------GameMode.HomeLand
+            }
+            }
+            },//-------ArchitectureKind.TreePlantFarm 植樹場(變樹林)(消耗)
+
+            { ArchitectureKind.ShovelTreeFarm,
+                new ArchitectureInfo( )
+            {
+            type= ArchitectureType.Consume,
+            canBuildTerrain= new List<LandKind>(){  LandKind.Forest },
+             becomeTerrain= LandKind.Grass,
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            {
+                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                        {1,new ConsumeCondition()
+                        {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                            }
+                        }
+                        }
+                }
+                },//------task mode
+                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                            {1,new ConsumeCondition()
+                            {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                            }
+                        }
+                        }
+                }
+                }//------GameMode.HomeLand
+            }
+            }
+            },//-------ArchitectureKind.ShovelTreeFarm 鏟樹場(變草地)(消耗)
+
+            { ArchitectureKind.GrassPlantFarm,
+                new ArchitectureInfo( )
+            {
+            type= ArchitectureType.Consume,
+            canBuildTerrain= new List<LandKind>(){  LandKind.Wild },
+            becomeTerrain= LandKind.Grass,
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            {
+                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                        {1,new ConsumeCondition()
+                        {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                            }
+                        }
+                        }
+                }
+                },//------task mode
+                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                            {1,new ConsumeCondition()
+                            {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                            }
+                        }
+                        }
+                }
+                }//------GameMode.HomeLand
+            }
+            }
+            },//-------ArchitectureKind.GrassPlantFarm  植草場(變草地)(消耗)
+
+            { ArchitectureKind.DetectionMachine,
+                new ArchitectureInfo( )
+            {
+            type= ArchitectureType.Consume,
+            canBuildTerrain= new List<LandKind>(){  LandKind.All },
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            {
+                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                        {1,new ConsumeCondition()
+                        {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                            }
+                        }
+                        }
+                }
+                },//------task mode
+                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                            {1,new ConsumeCondition()
+                            {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                            }
+                        }
+                        }
+                }
+                }//------GameMode.HomeLand
+            }
+            }
+            },//-------ArchitectureKind.DetectionMachine  探測機(找到新的星球)(消耗)
+
+            { ArchitectureKind.DanceHall,
+                new ArchitectureInfo( )
+            {
+            type= ArchitectureType.ImproveMorale,
+            canBuildTerrain= new List<LandKind>(){  LandKind.Wild },
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            {
+                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                        {1,new ConsumeCondition()
+                        {
+                            effecience=0.7f,
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                            }
+                        }
+                        },
+                        {2,new ConsumeCondition()
+                        {
+                            effecience=1.0f,
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                            }
+                        }
+                        },
+                        {3,new ConsumeCondition()
+                        {
+                            effecience=1.3f,
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                            }
+                        }
+                        }
+                }
+                },//------task mode
+                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                            {1,new ConsumeCondition()
+                            {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                            }
+                        }
+                        },                        
+                            {2,new ConsumeCondition()
+                        {
+                            effecience=1.0f,
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                            }
+                        }
+                        },
+                            {3,new ConsumeCondition()
+                        {
+                            effecience=1.3f,
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                            }
+                        }
+                        }
+                }
+                }//------GameMode.HomeLand
+            }
+            }
+            },//-------ArchitectureKind.DanceHall  歌舞廳(提升士氣)
+
+            { ArchitectureKind.GameRoom,
+                new ArchitectureInfo( )
+            {
+            type= ArchitectureType.ImproveSpeed,
+            canBuildTerrain= new List<LandKind>(){  LandKind.Wild },
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            {
+                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                        {1,new ConsumeCondition()
+                        {
+                            effecience=0.7f,
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                            }
+                        }
+                        },
+                        {2,new ConsumeCondition()
+                        {
+                            effecience=1.0f,
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                            }
+                        }
+                        },
+                        {3,new ConsumeCondition()
+                        {
+                            effecience=1.3f,
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                            }
+                        }
+                        }
+                }
+                },//------task mode
+                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                            {1,new ConsumeCondition()
+                            {
+                            effecience=0.7f,
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                            }
+                        }
+                        },
+                            {2,new ConsumeCondition()
+                        {
+                            effecience=1.0f,
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                            }
+                        }
+                        },
+                            {3,new ConsumeCondition()
+                        {
+                            effecience=1.3f,
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                            }
+                        }
+                        }
+                }
+                }//------GameMode.HomeLand
+            }
+            }
+            },//-------ArchitectureKind.GameRoom  遊戲廳(提升速度)
+
+            { ArchitectureKind.AmusementPark,
+                new ArchitectureInfo( )
+            {
+            type= ArchitectureType.ImproveProduct,
+            canBuildTerrain= new List<LandKind>(){  LandKind.Grass },
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            {
+                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                        {1,new ConsumeCondition()
+                        {
+                            effecience=0.7f,
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                            }
+                        }
+                        },
+                        {2,new ConsumeCondition()
+                        {
+                            effecience=1.0f,
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                            }
+                        }
+                        },
+                        {3,new ConsumeCondition()
+                        {
+                            effecience=1.3f,
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                            }
+                        }
+                        }
+                }
+                },//------task mode
+                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                            {1,new ConsumeCondition()
+                            {
+                            effecience=0.7f,
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                            }
+                        }
+                        },
+                            {2,new ConsumeCondition()
+                        {
+                            effecience=1.0f,
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                            }
+                        }
+                        },
+                            {3,new ConsumeCondition()
+                        {
+                            effecience=1.3f,
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                            }
+                        }
+                        }
+                }
+                }//------GameMode.HomeLand
+            }
+            }
+            },//-------ArchitectureKind.AmusementPark  遊樂園(提升產能)
+
+            { ArchitectureKind.Nightclub,
+                new ArchitectureInfo( )
+            {
+            type= ArchitectureType.ImproveProduct,
+            canBuildTerrain= new List<LandKind>(){  LandKind.Wild },
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            {
+                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                        {1,new ConsumeCondition()
+                        {
+                            effecience=0.7f,
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                            }
+                        }
+                        },
+                        {2,new ConsumeCondition()
+                        {
+                            effecience=1.0f,
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                            }
+                        }
+                        },
+                        {3,new ConsumeCondition()
+                        {
+                            effecience=1.3f,
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                            }
+                        }
+                        }
+                }
+                },//------task mode
+                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                            {1,new ConsumeCondition()
+                            {
+                            effecience=0.7f,
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                            }
+                        }
+                        },
+                            {2,new ConsumeCondition()
+                        {
+                            effecience=1.0f,
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                            }
+                        }
+                        },
+                            {3,new ConsumeCondition()
+                        {
+                            effecience=1.3f,
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                            }
+                        }
+                        }
+                }
+                }//------GameMode.HomeLand
+            }
+            }
+            },//-------ArchitectureKind.Nightclub  夜店(提升產能)
+
+            { ArchitectureKind.StarTrackBus,
+                new ArchitectureInfo( )
+            {
+            type= ArchitectureType.Consume,
+            canBuildTerrain= new List<LandKind>(){  LandKind.All },
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            {
+                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                        {1,new ConsumeCondition()
+                        {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                            }
+                        }
+                        }
+                }
+                },//------task mode
+                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                            {1,new ConsumeCondition()
+                            {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                            }
+                        }
+                        }
+                }
+                }//------GameMode.HomeLand
+            }
+            }
+            },//-------ArchitectureKind.StarTrackBus  星軌巴士(帶居民逃生到其他星球)(消耗)
+
+            { ArchitectureKind.StarTrackSpaceShip,
+                new ArchitectureInfo( )
+            {
+            type= ArchitectureType.Consume,
+            canBuildTerrain= new List<LandKind>(){  LandKind.All },
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            {
+                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                        {1,new ConsumeCondition()
+                        {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                            }
+                        }
+                        }
+                }
+                },//------task mode
+                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                            {1,new ConsumeCondition()
+                            {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                            }
+                        }
+                        }
+                }
+                }//------GameMode.HomeLand
+            }
+            }
+            },//-------ArchitectureKind.StarTrackSpaceShip  星軌飛船(讓居民可直接脫離危險)(消耗)
 
         };
 
@@ -723,19 +1823,49 @@ namespace PlantPlanet.Game
         /// </summary>
         public Dictionary<ArchitectureKind, ArchitectureInfo> ArchitectureDictionary = new Dictionary<ArchitectureKind, ArchitectureInfo>();
 
+        
 
         /// <summary>
         /// 根據建築的類型尋找對應的資訊
         /// </summary>
         /// <param name="kind"></param>
         /// <returns></returns>
-        public   List<ArchitectureInfo> GetArchitectureInfo(ArchitectureType type)
+        public static  List<ArchitectureInfo> GetArchitectureInfoList(ArchitectureType type)
         {
-
             return staticArchitectureDictionary.Values.Where(dic => dic.type == type).ToList();
         }
 
-        
+        /// <summary>
+        /// 根據建築的類型尋找對應的資訊
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <returns></returns>
+        public static float GetArchitectureBuildTime(ArchitectureKind kind,uint level)
+        {
+            return staticArchitectureDictionary[kind].buildAndExchangeCondition[MUser.curMode][level].buildTime;
+        }
+
+        /// <summary>
+        /// 根據建築的類型尋找對應的資訊
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <returns></returns>
+        public static ConsumeCondition GetArchitectureConsumeInfo(GameMode mode,ArchitectureKind kind,uint level)
+        {
+            return staticArchitectureDictionary[kind].buildAndExchangeCondition[mode][level];
+        }
+
+
+        /// <summary>
+        /// 根據建築的類型尋找對應的資訊
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <returns></returns>
+        public static ArchitectureType GetArchitectureType(ArchitectureKind kind)
+        {
+
+            return staticArchitectureDictionary[kind].type;
+        }
 
     }
 
@@ -754,6 +1884,10 @@ namespace PlantPlanet.Game
         /// 可建造的地形
         /// </summary>
         public List<LandKind> canBuildTerrain;
+        /// <summary>
+        /// 轉換的地貌(給消耗型建築使用)
+        /// </summary>
+        public LandKind becomeTerrain;
         /// <summary>
         /// 建造條件(不同模式的建造條件不同) 消耗與生產條件 
         /// 遊戲模式    等級   對應升級花費  與  生產消耗
@@ -819,10 +1953,6 @@ namespace PlantPlanet.Game
     /// </summary>
     public struct ConsumeCondition
     {
-        /// <summary>
-        /// 附加效果功能
-        /// </summary>
-        public ArchitectureAdditionEffect additionEffect;
         /// <summary>
         /// 效率
         /// </summary>
@@ -897,49 +2027,101 @@ namespace PlantPlanet.Game
         /// </summary>
         None,
         /// <summary>
-        /// 火箭，民防，倉庫
+        /// 火箭，民防，倉庫(儲存)
         /// </summary>
         Housing,
         /// <summary>
-        /// 伐木場
+        /// 伐木場(生產)
         /// </summary>
         Sawmill,
         /// <summary>
-        /// 採石場
+        /// 採石場(生產)
         /// </summary>
         Quarry,
         /// <summary>
-        /// 倉庫
+        /// 倉庫(儲存)
         /// </summary>
         StoreHouse,
         /// <summary>
-        /// 田地
+        /// 田地(生產)
         /// </summary>
         Field,
         /// <summary>
-        /// 農場
+        /// 農場(生產)
         /// </summary>
         Farm,
         /// <summary>
-        /// 廚房
-        /// </summary>
-        Restaurant,
-        /// <summary>
-        /// 採礦場
+        /// 採礦場(生產)
         /// </summary>
         MiningField,
         /// <summary>
-        /// 植樹場(變樹林)
+        /// 合成台(製作)
+        /// </summary>
+        SynthesisTable,
+        /// <summary>
+        /// 熔爐(製作)
+        /// </summary>
+        Furnace,
+        /// <summary>
+        /// 切割機(製作)
+        /// </summary>
+        CuttingMachine,
+        /// <summary>
+        /// 廚房(製作)
+        /// </summary>
+        Kitchen,
+        /// <summary>
+        /// 市場(儲存功能， 交易用)(儲存)
+        /// </summary>
+        Market,
+        /// <summary>
+        /// 植樹場(變樹林)(消耗)
         /// </summary>
         TreePlantFarm,
         /// <summary>
-        /// 鏟樹場(變草地)
+        /// 鏟樹場(變草地)(消耗)
         /// </summary>
         ShovelTreeFarm,
         /// <summary>
-        /// 植草場(變草地)
+        /// 植草場(變草地)(消耗)
         /// </summary>
         GrassPlantFarm,
+        /// <summary>
+        /// 探測機(找到新的星球)(消耗)
+        /// </summary>
+        DetectionMachine,
+        /// <summary>
+        /// 歌舞廳(提升士氣)
+        /// </summary>
+        DanceHall,
+        /// <summary>
+        /// 遊戲廳(提升速度)
+        /// </summary>
+        GameRoom,
+        /// <summary>
+        /// 遊樂園(提升產能)
+        /// </summary>
+        AmusementPark,
+        /// <summary>
+        /// 夜店(提升產能)
+        /// </summary>
+        Nightclub,
+
+        #region 特殊(少數關卡或家園星球才有)
+        /// <summary>
+        /// 星軌巴士(帶居民逃生到其他星球)(消耗)
+        /// </summary>
+        StarTrackBus,
+        /// <summary>
+        /// 星軌飛船(讓居民可直接脫離危險)(消耗)
+        /// </summary>
+        StarTrackSpaceShip,
+        /// <summary>
+        /// 台北101(裝飾)
+        /// </summary>
+        Taipel101,
+
+        #endregion
 
     }
 
@@ -984,21 +2166,38 @@ namespace PlantPlanet.Game
         /// 裝飾
         /// </summary>
         Decorate,
+        /// <summary>
+        /// 銷售(市場)升級能增加更新時間跟打折
+        /// </summary>
+        Sale,
 
     }
     /// <summary>
     /// 建築的附加能力(通常會隨等級提升而擁有
+    /// 好像不需要，因為可以通過數值判斷
     /// </summary>
     public enum ArchitectureAdditionEffect
     {
         /// <summary>
-        /// 增加物件兌換的總類(ex:1等只有木板，2等有加強木板...等等)或修改已有物品的數值
+        /// 增加效率(提供士氣，運送速度，運貨量等
         /// </summary>
-        AddProductKindOrModificationConsumeValue,
+        Efficiency,
+
         /// <summary>
         /// 增加建築工作人口
         /// </summary>
         PopulationGrowth,
+        /// <summary>
+        /// 種植或畜牧欄位增加
+        /// </summary>
+        AddField,
+
+
+
+        /// <summary>
+        /// 增加物件兌換的總類(ex:1等只有木板，2等有加強木板...等等)或修改已有物品的數值
+        /// </summary>
+        AddProductKindOrModificationConsumeValue,
         /// <summary>
         /// 減少製造時間
         /// </summary>
@@ -1008,21 +2207,14 @@ namespace PlantPlanet.Game
         /// </summary>
         ReducedProductionTime,
         /// <summary>
-        /// 增加效率(提供士氣，運送速度，運貨量等
-        /// </summary>
-        Efficiency,
-        /// <summary>
         /// 增加產能
         /// </summary>
         IncreasedProduction,
         /// <summary>
         /// 減少消耗
         /// </summary>
-        ReduceConsume,
-        /// <summary>
-        /// 種植或畜牧欄位增加
-        /// </summary>
-        AddField,
+        ReduceConsume
+
     }
     #endregion
 
