@@ -5,6 +5,7 @@ using System;
 using Cysharp.Threading.Tasks;
 using UnityEngine.Playables;
 using PlantPlanet.Support;
+using Common.Support;
 
 namespace PlantPlanet.Game
 {
@@ -12,7 +13,7 @@ namespace PlantPlanet.Game
     /// 每片土地的腳本
     /// </summary>
     /// 
-    public class PieceLand : MonoBehaviour
+    public class PieceLand : PoolObject
     {
         /// <summary>
         /// 建造建築點
@@ -71,7 +72,7 @@ namespace PlantPlanet.Game
         [SerializeField]
         private GameObject buildingConstructionPrefab = null;
 
-        private PieceLandData aData;
+        private PieceLandFunc aData;
 
         #endregion
         /// <summary>
@@ -79,7 +80,7 @@ namespace PlantPlanet.Game
         /// </summary>
         /// <param name="_data"></param>
         /// <returns></returns>
-        public async UniTask Init(PieceLandData _data)
+        public async UniTask Init(PieceLandFunc _data)
         {
             aData = _data;
             UpdateData();
@@ -92,7 +93,7 @@ namespace PlantPlanet.Game
         /// </summary>
         private void UpdateData()
         {
-            var modification = aData.landType % 3;
+            var modification = aData.landType ;
             landType = (LandKind)Enum.Parse(typeof(LandKind), Enum.GetNames(typeof(LandKind))[modification]);
         }
         /// <summary>
@@ -116,7 +117,7 @@ namespace PlantPlanet.Game
                 res => whiteCircle = res
                 );
 
-            var modification = aData.landType % 3;
+            var modification = aData.landType ;
 
             switch (modification)
             {
@@ -125,6 +126,9 @@ namespace PlantPlanet.Game
                     break;
                 case (int)LandKind.Grass:
                     pieceCol = Color.green;
+                    break;
+                case (int)LandKind.Forest:
+                    pieceCol = new Color(0,0.55f,0,1);
                     break;
                 case (int)LandKind.RockyGround:
                     obstacle = true;
@@ -149,11 +153,13 @@ namespace PlantPlanet.Game
         /// </summary>
         public void CreateBuildingConstruction(ArchitectureKind kind)
         {
-            var sp = Instantiate(buildingConstructionPrefab,transform);
+            // var sp = Instantiate(buildingConstructionPrefab,transform);
+            var sp = ObjectPoolManager.Instance.Spawn( ObjectPoolManager.PoolObjectType.BuildingConstruction);
+            var maxValue = ArchitectureFixedData.GetArchitectureBuildTime(kind, 1);
             sp.GetComponent<BuildingUnderConstruction>()
                 .Init(new BuildingUnderConstruction.BuildingUnderConstructionFunc() 
-                { 
-                     maxBuildingTime= ArchitectureFixedData.GetArchitectureBuildTime(kind,1),
+                {
+                    calcDateTime = new CalculateTime(maxValue),
                      buildingComplete=()=>CreateArchitecture(kind)
                 });
 
@@ -192,7 +198,7 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 土地加載后所需的資料
         /// </summary>
-        public struct PieceLandData
+        public struct PieceLandFunc
         {
             /// <summary>
             /// 土地種類(含顏色跟enum
@@ -216,7 +222,7 @@ namespace PlantPlanet.Game
             public Func<PieceLand, UniTask> OpenCreateArchitectureListPopup;
 
 
-            public PieceLandData(int _landType, IngredientData _naturalSource, float _angle,float _radian, Func<PieceLand, UniTask> _OpenCreateArchitectureListPopup)
+            public PieceLandFunc(int _landType, IngredientData _naturalSource, float _angle,float _radian, Func<PieceLand, UniTask> _OpenCreateArchitectureListPopup)
             {
                 landType = _landType;
                 naturalSource = _naturalSource;
@@ -234,7 +240,6 @@ namespace PlantPlanet.Game
     /// </summary>
     public enum LandKind
     {
-        None,
         /// <summary>
         /// 全部都適合
         /// </summary>
@@ -259,6 +264,10 @@ namespace PlantPlanet.Game
         /// 雪地(適合做倉庫，可以存放特別多東西，特殊建築也有加乘)
         /// </summary>
         Snow,
+        /// <summary>
+        /// 阻礙
+        /// </summary>
+        Obstacle
     }
     /// <summary>
     /// 土地狀態

@@ -2191,9 +2191,6 @@ namespace PlantPlanet.Game
         /// 種植或畜牧欄位增加
         /// </summary>
         AddField,
-
-
-
         /// <summary>
         /// 增加物件兌換的總類(ex:1等只有木板，2等有加強木板...等等)或修改已有物品的數值
         /// </summary>

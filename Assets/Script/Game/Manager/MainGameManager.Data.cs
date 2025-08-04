@@ -17,11 +17,20 @@ namespace PlantPlanet.Game
         /// 遊戲執行所需參數
         /// </summary>
         public MainGameExecuteParam Param { get { return param; } }
+
+        public GameData aData = new GameData();
+
         /// <summary>
         /// 假傳入參數
         /// </summary>
         private void FakeParamData()
         { 
+
+            aData = new GameData()
+            { 
+            
+            };
+
         param = new MainGameExecuteParam() 
         { 
          mode=GameMode.Task,
@@ -41,6 +50,42 @@ namespace PlantPlanet.Game
         };
         }
     }
+    /// <summary>
+    /// 遊戲執行數據(紀錄  士氣，速度  等數值)
+    /// </summary>
+    public struct GameData
+    {
+        /// <summary>
+        /// 士氣
+        /// </summary>
+        public float morale;
+        /// <summary>
+        /// 產能
+        /// </summary>
+        public float product;
+        /// <summary>
+        /// 速度
+        /// </summary>
+        public float speed;
+
+        /// <summary>
+        /// 建造完成度預設完成趴數 (1-architectureBuildingPercent)
+        /// 0~1
+        /// </summary>
+        public float architectureBuildingPercent;
+
+        public GameData(float _morale=1,float _product=1,float _speed=1, float _architectureBuildingPercent=1) 
+        {
+            morale = _morale;
+            product = _product;
+            speed = _speed;
+            architectureBuildingPercent = _architectureBuildingPercent;
+        
+        
+        }
+
+
+    }
 
     /// <summary>
     /// 遊戲執行所需的參數
@@ -57,6 +102,7 @@ namespace PlantPlanet.Game
         public List<ArchitectureKind> canBuildingArchitecture;
 
     }
+
     /// <summary>
     /// 遊戲模式
     /// </summary>

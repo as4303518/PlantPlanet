@@ -6,6 +6,7 @@ using UnityEngine.Rendering;
 using Cysharp.Threading.Tasks;
 using PlantPlanet.Support;
 using UnityEngine.UI;
+using Common.Support;
 
 
 namespace PlantPlanet.Game
@@ -50,29 +51,21 @@ namespace PlantPlanet.Game
             int sizeRange=UnityEngine.Random.Range(2, 3);
             size = sizeRange * 4;
             var radian = 360 / size;
-            //Sprite resQuestMask = null;
 
-            //Assets/Application/Game/Planet/Image/Piece/Mask/Radian45.png
-            GameObject piece =null;
-            await LoadAssetManager.LoadAsset<GameObject>(ResourcesPath.PrefabPath+ "Piece/Piece_.prefab", res => piece = res);
-
-            //await LoadAssetManager.LoadAsset<Sprite>("Assets/Application/Game/Planet/Image/Piece/Mask/Radian45.png", res => resQuestMask = res);
-            //Assets/Application/Game/Planet/Image/Piece/Mask/Circle.png
 
             for (int i=0;i<size;i++) 
             { 
                int mAngle=radian * i;
 
-                //GameObject sp = new GameObject("Piece_" + i, typeof(PieceLand), typeof(SpriteRenderer),typeof(SpriteMask),typeof(SortingGroup));
-                GameObject sp = Instantiate(piece);
+                GameObject sp = ObjectPoolManager.Instance.Spawn(ObjectPoolManager.PoolObjectType.Piece_);
                 sp.transform.SetParent(transform);
                 sp.transform.eulerAngles =new Vector3(0,0,mAngle);
                 PieceLand pl = sp.GetComponent<PieceLand>();
-                var colorRange = UnityEngine.Random.Range(0, 5);
+                var colorRange = UnityEngine.Random.Range(1, 6);
 
                 await pl.Init
                     (
-                    new PieceLand.PieceLandData(
+                    new PieceLand.PieceLandFunc(
                         colorRange, 
                         new IngredientData(IngredientKind.Wood, 1),
                         mAngle,

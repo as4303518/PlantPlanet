@@ -1,0 +1,176 @@
+using Cysharp.Threading.Tasks;
+using PlantPlanet.Common;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Reflection;
+using System.Threading.Tasks;
+using UnityEngine;
+using UnityEngine.Pool;
+
+namespace Common.Support
+{
+    public class ObjectPoolManager : SingletonMonoBehaviour<ObjectPoolManager>
+    {
+        public static BindingFlags DefaultBindingFlags = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
+        /// <summary>
+        /// 物件池
+        /// </summary>
+        [Header("Pool Settings")]
+        private Dictionary<PoolObjectType, Queue<GameObject>> poolDictionary;
+        /// <summary>
+        /// 根據string來釋放poolDictionary對應的gameobject
+        /// </summary>
+        private Dictionary<PoolObjectClearKind, PoolObjectType[]> disuseObjectPool;
+
+        #region prefab
+        /// <summary>
+        /// 土地prefab
+        /// </summary>
+        [SerializeField]
+        protected GameObject Piece_Prefab;
+
+        [SerializeField]
+        protected GameObject NpcPrefab;
+        #endregion
+
+        protected override void Init()
+        {
+
+            poolDictionary = new Dictionary<PoolObjectType, Queue<GameObject>>();
+
+            disuseObjectPool= new Dictionary<PoolObjectClearKind, PoolObjectType[]>() 
+            {
+                {  PoolObjectClearKind.Game,new PoolObjectType[]{ PoolObjectType.Piece_} }
+            
+            
+            };
+            //InitializePools();
+        }
+
+        void InitializePools()
+        {
+           /* foreach (var pool in pools)
+            {
+                Queue<GameObject> objectQueue = new Queue<GameObject>();
+
+                for (int i = 0; i < pool.initialSize; i++)
+                {
+                    GameObject obj = Instantiate(pool.prefab);
+                    obj.SetActive(false);
+                    objectQueue.Enqueue(obj);
+                }
+
+                poolDictionary[pool.obj] = objectQueue;
+                prefabLookup[pool.obj] = pool.prefab;
+            }*/
+        }
+
+        public GameObject Spawn(PoolObjectType type)
+        {
+            if (!poolDictionary.ContainsKey(type))
+            {
+                poolDictionary.Add(type, new Queue<GameObject>());
+            }
+            if (poolDictionary[type].Count == 0)
+            {
+
+                GameObject newObj = Instantiate((GameObject)GetType().GetField(type.ToString()+"Prefab", DefaultBindingFlags).GetValue(this));
+                newObj.SetActive(false);
+                poolDictionary[type].Enqueue(newObj);
+            }
+
+            GameObject obj = poolDictionary[type].Dequeue();
+            obj.SetActive(true);
+
+            return obj;
+        }
+        /// <summary>
+        /// 返回物件池
+        /// </summary>
+        /// <param name="type"></param>
+        /// <param name="obj"></param>
+        public void ReturnToPool(PoolObjectType type, GameObject obj)
+        {
+            if (!poolDictionary.ContainsKey(type))
+            {
+                Debug.LogWarning($"No pool for type {type}. Destroying object.");
+                Destroy(obj);
+                return;
+            }
+
+            if (obj.GetComponent<PoolObject>()) 
+                obj.GetComponent<PoolObject>()?.EndState();
+            else 
+                obj.SetActive(false);
+
+            poolDictionary[type].Enqueue(obj);
+        }
+        /// <summary>
+        /// 清理釋放
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <returns></returns>
+        public async UniTask ClearPool(PoolObjectClearKind kind ) 
+        {
+
+            var objArray = disuseObjectPool[kind];
+            List<UniTask> tasks = new List<UniTask>();
+            for (int i=0;i<objArray.Length;i++)
+            {
+                var tarObjType=objArray[i];
+                var tarEnumObj=poolDictionary[tarObjType];
+
+                for (int a = 0; a < tarEnumObj.Count; a++)
+                {
+                    var tarObj=tarEnumObj.Dequeue();
+
+                    if(tarObj.GetComponent<PoolObject>())
+                    tasks.Add(tarObj.GetComponent<PoolObject>().Release());
+                    else
+                    Destroy(tarObj);
+                }
+                    poolDictionary[tarObjType].Clear();
+            }
+
+            await UniTask.WhenAll(tasks);
+        }
+
+        /// <summary>
+        /// 池子分類(因為同樣的type也會有不同的material,所以打算用enum去區分比較快)
+        /// </summary>
+        public enum PoolObjectType
+        {
+            Npc,
+            /// <summary>
+            /// 土地
+            /// </summary>
+            Piece_ ,
+            /// <summary>
+            /// 建造中的模型特效
+            /// </summary>
+            BuildingConstruction,
+            /// <summary>
+            /// 建築
+            /// </summary>
+            Architecture,
+            /// <summary>
+            /// 提示文字
+            /// </summary>
+            TipText
+        }
+
+        /// <summary>
+        /// 池子分類(因為同樣的type也會有不同的material,所以打算用enum去區分比較快)
+        /// </summary>
+        public enum PoolObjectClearKind
+        {
+            /// <summary>
+            /// 遊戲類物件
+            /// </summary>
+            Game
+        }
+
+
+    }//------class
+}//----- namespace

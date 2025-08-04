@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Common.Support;
 
 public class BuildingUnderConstruction : MonoBehaviour
 {
@@ -13,8 +14,15 @@ public class BuildingUnderConstruction : MonoBehaviour
     /// </summary>
     [SerializeField]
     private Image loadingBarImg;
+    /// <summary>
+    /// 顯示時間文字
+    /// </summary>
     [SerializeField]
     private TextMeshProUGUI displayTime;
+    /// <summary>
+    /// 計時腳本
+    /// </summary>
+    private CalculateTime calcDateTime;
 
     #region prefab data
     /// <summary>
@@ -22,14 +30,17 @@ public class BuildingUnderConstruction : MonoBehaviour
     /// </summary>
     private BuildingUnderConstructionFunc mfunc=new BuildingUnderConstructionFunc();
     #endregion
-
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="_func"></param>
     public void Init(BuildingUnderConstructionFunc _func)
     {
         mfunc = _func;
+        calcDateTime = mfunc.calcDateTime;
+        calcDateTime.StartCalc(timeStr => { displayTime.text = timeStr; });
     }
-
-
-
+    
     public struct BuildingUnderConstructionFunc
     {
         /// <summary>
@@ -39,12 +50,8 @@ public class BuildingUnderConstruction : MonoBehaviour
         /// <summary>
         /// 最大建造時間
         /// </summary>
-        public float maxBuildingTime;
-    
+        public CalculateTime calcDateTime;
+
     }
-
-
-
-
 
 }
