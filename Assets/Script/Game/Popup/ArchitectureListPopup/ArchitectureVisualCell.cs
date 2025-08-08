@@ -1,10 +1,8 @@
+using Common.Support;
 using Cysharp.Threading.Tasks;
-using Newtonsoft.Json;
-using Support.Expansion;
+using PlantPlanet.Common;
+using PlantPlanet.Expansion;
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -58,6 +56,8 @@ namespace PlantPlanet.Game
             SetUISetting();
         
         }
+
+
         /// <summary>
         /// UI更新
         /// </summary>
@@ -86,11 +86,8 @@ namespace PlantPlanet.Game
                     {
                         IngredKind = IngredientKind.None,
                         archType = archType,
-                        introduceInfoCb = null// 應該是從popup管理員去抓tipPopup
+                         cbKind= IngredientCell.IngredientCellFunc.IngredientCellCbKind.TipPopup
                     });
-
-
-                //ingredientParent.gameObject.SetActive(false);
             }
             else
             {
@@ -103,13 +100,14 @@ namespace PlantPlanet.Game
                         {
                             IngredKind = ingred,
                             archType = archType,
-                            introduceInfoCb = null// 應該是從popup管理員去抓tipPopup
+                             cbKind= IngredientCell.IngredientCellFunc.IngredientCellCbKind.TipPopup
                         });
-                    //加載材料圖像
                 }
             }
 
         }
+
+
 
         private void SetUISetting()
         {

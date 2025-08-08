@@ -1,5 +1,7 @@
 using Cysharp.Threading.Tasks;
+using PlantPlanet.Common;
 using PlantPlanet.User;
+using Support.Expansion;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
@@ -40,7 +42,6 @@ namespace PlantPlanet.Game
 
         public void Init()
         {
-            
             rotatePlanetUI=GetComponent<RotateObjFromUI>();
             zoom=GetComponent<Zoom>();
             //zoom.Init();
@@ -52,7 +53,8 @@ namespace PlantPlanet.Game
         public async UniTask OpenArchitectureListPopup(PieceLand _land)
         {
             CanMove = false;
-            var sp=Instantiate(architectureListPopupPrefab,popupParent);
+            var sp=Instantiate(architectureListPopupPrefab);
+            sp.SetCanvasGroup(0);
             await sp.GetComponent<ArchitectureListPopup>().Init(
                 new ArchitectureListPopupFunc()
                 {
@@ -60,13 +62,11 @@ namespace PlantPlanet.Game
                     appearArchitectureList = MainGameManager.Instance.Param.canBuildingArchitecture.ToArray(),
                     gameMode = MainGameManager.Instance.Param.mode,
                     land = _land,
-                    closePopupCB =()=> CanMove = true
+                    closeBtnCB =()=>  CanMove = true
                 });
+            await PopupManager.Instance.OpenPopup(sp.GetComponent<ArchitectureListPopup>());
         }
-
-
-
-
+ 
     }
 
 

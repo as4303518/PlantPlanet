@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic; 
 using UnityEngine;
@@ -17,7 +18,9 @@ namespace PlantPlanet.Game
         /// 遊戲執行所需參數
         /// </summary>
         public MainGameExecuteParam Param { get { return param; } }
-
+        /// <summary>
+        /// 玩家遊戲內相關數值
+        /// </summary>
         public GameData aData = new GameData();
 
         /// <summary>
@@ -28,7 +31,10 @@ namespace PlantPlanet.Game
 
             aData = new GameData()
             { 
-            
+             architectureBuildingPercent=0,
+              morale=0.7f,
+              product=1,
+              speed=1
             };
 
         param = new MainGameExecuteParam() 
@@ -50,6 +56,7 @@ namespace PlantPlanet.Game
         };
         }
     }
+    [Serializable]
     /// <summary>
     /// 遊戲執行數據(紀錄  士氣，速度  等數值)
     /// </summary>
@@ -73,6 +80,8 @@ namespace PlantPlanet.Game
         /// 0~1
         /// </summary>
         public float architectureBuildingPercent;
+
+
 
         public GameData(float _morale=1,float _product=1,float _speed=1, float _architectureBuildingPercent=1) 
         {

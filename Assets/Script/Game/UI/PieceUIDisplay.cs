@@ -4,12 +4,13 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 namespace PlantPlanet.Game
 {
     /// <summary>
-    /// ������ܤg�aUI�A�p�g�a���ƭȡA�g�a�����s�A�سy�ؿv��UI
+    /// 土地的UI
     /// </summary>
     public class PieceUIDisplay : MonoBehaviour, IDisposable
     {
@@ -24,44 +25,37 @@ namespace PlantPlanet.Game
         /// </summary>
         private PieceUIDisplayFunc mFunc;
 
-        public async UniTask Init(PieceUIDisplayFunc _func)
+        public void Init(PieceUIDisplayFunc _func)
         {
             mFunc = _func;
-            await UpdateUI(mFunc.radian);
+             UpdateUI();
         }
 
-        private async UniTask UpdateUI(float radian)
+        private void UpdateUI()
         {
-            await SetPieceButton(radian);
-            pieceBtn.onClick.AddListener(OnClickPieceBtn);
+             SetPieceButton();
+            
         }
+
         /// <summary>
-        /// 點擊土地
-        /// </summary>
-        private void OnClickPieceBtn()
-        {
-            Debug.Log("點擊土地");
-            mFunc.OpenCreateArchitectureListPopup( );
-        }
-        /// <summary>
-        /// �]�m�g�a�����s
+        /// 設置土地形狀(對應角度)
         /// </summary>
         /// <param name="radian"></param>
         /// <returns></returns>
-        private async UniTask SetPieceButton(float radian)
+        private void SetPieceButton()
         {
             var pieceImg = pieceBtn.GetComponent<Image>();
-            Sprite tarSprite = null;
-            await LoadAssetManager.LoadAsset<Sprite>
-                (
-                ResourcesPath.ImagePath + string.Format("Piece/Mask/Radian{0}.png", radian),
-                res => tarSprite = res
-                );
-            pieceImg.sprite = tarSprite;
+            pieceImg.sprite =mFunc.radianSpr;
             pieceImg.SetNativeSize();
             pieceImg.alphaHitTestMinimumThreshold = 0.1f;
             pieceImg.color = new Color(0, 0, 0, 0);
 
+        }
+
+        public void SetPieceBtn(UnityAction OnClickAction=null)
+        {
+            pieceBtn.onClick.RemoveAllListeners();
+            if(OnClickAction!=null)pieceBtn.onClick.AddListener(OnClickAction);
         }
         /// <summary>
         /// 顯示材料數量
@@ -82,28 +76,20 @@ namespace PlantPlanet.Game
     public struct PieceUIDisplayFunc
     {
         /// <summary>
-        /// 打開建築陣列彈窗
+        /// 角度
         /// </summary>
-        public Action OpenCreateArchitectureListPopup;
+        public Sprite radianSpr;
 
         /// <summary>
         /// 角度
         /// </summary>
         public float angle;
 
-        /// <summary>
-        /// 弧度
-        /// </summary>
-        public float radian;
 
-
-        public PieceUIDisplayFunc(float _radian,float _angle ,Action _OnClickPieceLandToSpecifyAngle)
+        public PieceUIDisplayFunc(float _angle , Sprite _radianSpr)
         {
-            radian = _radian;
             angle = _angle;
-            OpenCreateArchitectureListPopup = _OnClickPieceLandToSpecifyAngle;
-
-
+            radianSpr = _radianSpr;
         }
 
 

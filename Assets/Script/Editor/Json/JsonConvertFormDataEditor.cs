@@ -6,7 +6,7 @@ using UnityEditor;
 using PlantPlanet._Editor;
 using Unity.VisualScripting.YamlDotNet.Core.Tokens;
 using Cysharp.Threading.Tasks;
-namespace PlantPlanet._Editor
+namespace Common._Editor
 {
     /// <summary>
     /// Json匯出

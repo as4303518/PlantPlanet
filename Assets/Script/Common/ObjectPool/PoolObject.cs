@@ -1,10 +1,12 @@
 using Cysharp.Threading.Tasks;
 using PlantPlanet.Common;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
 using UnityEngine.Pool;
+using static Common.Support.ObjectPoolManager;
 
 namespace Common.Support
 {
@@ -14,7 +16,7 @@ namespace Common.Support
         /// <summary>
         /// 設定結束後的狀態
         /// </summary>
-        public void EndState()
+        public virtual void EndState()
         {
             gameObject.SetActive(false);
         }
@@ -23,13 +25,11 @@ namespace Common.Support
         /// 釋放
         /// </summary>
         /// <returns></returns>
-        public async UniTask Release()
+        public virtual async UniTask Release()
         {
             await UniTask.Yield();
             Destroy(gameObject);
         }
-
-
-
     }
+
 }

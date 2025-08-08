@@ -1,7 +1,7 @@
 ﻿using Cysharp.Threading.Tasks;
 using PlantPlanet.Common;
 using PlantPlanet.Support;
-using System.Collections;
+using PlantPlanet.Expansion;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
@@ -10,9 +10,9 @@ using UnityEngine.UI;
 using Support.Expansion;
 using PlantPlanet.User;
 using System;
-using Fungus;
-using System.Threading;
 using DG.Tweening;
+using Unity.VisualScripting;
+using Common.Support;
 
 
 namespace PlantPlanet.Game
@@ -20,8 +20,13 @@ namespace PlantPlanet.Game
     /// <summary>
     /// 建築列表
     /// </summary>
-    public class ArchitectureListPopup : BasePopup<ArchitectureListPopupFunc>
+    public class ArchitectureListPopup : BasePopup
     {
+        private BasePopupParam param=new BasePopupParam() 
+        { 
+             popupName= PopupName.ArchitectureListPopup
+        };
+        public override BasePopupParam Param { get { return param; } }
         #region UI
         //拿建築列表的靜態靜態資料
         /// <summary>
@@ -140,15 +145,13 @@ namespace PlantPlanet.Game
         /// </summary>
         private ArchitectureKind curArchKind= ArchitectureKind.None;
 
-        private CancellationTokenSource switchBlocksColorToken=new CancellationTokenSource();
         #endregion
 
-        public override  async  UniTask Init(ArchitectureListPopupFunc _Func) 
+        public  async  UniTask Init(ArchitectureListPopupFunc _Func) 
         {
             mFunc = _Func;
             await UpdateUI();
             SetButtonSetting();
-
         }
         /// <summary>
         /// 更新UI
@@ -174,11 +177,12 @@ namespace PlantPlanet.Game
         private void SetButtonSetting()
         {
             cancelBtn.onClick.AddListener(OnClickCancelBtn);
-
+            confirmBtn.onClick.AddListener(OnClickComfirmBtn);
             for (int i=0;i<architectureTypeListBtn.Length;i++) 
             { 
                 var btn=architectureTypeListBtn[i];
-                btn.onClick.AddListener(()=> { OnClickArchitectureTypeTab(btn.gameObject, switchBlocksColorToken.Token); });
+                
+                btn.onClick.AddListener(()=> { OnClickArchitectureTypeTab(btn.gameObject); });
             }
         }
 
@@ -190,10 +194,11 @@ namespace PlantPlanet.Game
         {
             await BottomArchitecIcon();
             await SetArchitectureInfo(mFunc.appearArchitectureList[0]);
+            gameObject.SetActive(true);
         }
 
         //Key=Assets/Application/Image/SpriteAtlas/IngredientSpriteAtlas.spriteatlasv2[Wood]
-        //          Assets/Application/Image/SpriteAtlas/IngredientSpriteAtlasSpriteAtlas.spriteatlasv2[Wood]
+        //Assets/Application/Image/SpriteAtlas/IngredientSpriteAtlasSpriteAtlas.spriteatlasv2[Wood]
 
         /// <summary>
         /// 設置建築至主顯示
@@ -206,11 +211,13 @@ namespace PlantPlanet.Game
             List<UniTask> tasks=new List<UniTask>();
             var archInfo=ArchitectureFixedData.staticArchitectureDictionary[kind];
 
-            TranslateOfCsv.GetSpecifyValueOfCsvFile(kind.ToString(), AssetTextType.NameTable, SettingLanguage.TW, str => { architectureNameText.text = str; });
-            TranslateOfCsv.GetSpecifyValueOfCsvFile(archInfo.type.ToString(), AssetTextType.NameTable, SettingLanguage.TW, str => { architectureTypeText.text = str; });
+            // TranslateOfCsv.GetSpecifyValueOfCsvFile(kind.ToString(), AssetTextType.NameTable, SettingLanguage.TW, str => { architectureNameText.text = str; });
+            // TranslateOfCsv.GetSpecifyValueOfCsvFile(archInfo.type.ToString(), AssetTextType.NameTable, SettingLanguage.TW, str => { architectureTypeText.text = str; });
+
+            kind.ToString().Translate(str=> architectureNameText.text=str);
+            archInfo.type.ToString().Translate(str=> architectureTypeText.text=str);
 
             await LoadArchitectureImg(kind);
-            Debug.Log("加載的建築=>"+kind);
             ClearParent();
             //設定  terrain  UI
             foreach (var terrain in archInfo.canBuildTerrain) 
@@ -223,7 +230,6 @@ namespace PlantPlanet.Game
             //建設建築消耗的資源
             foreach (var vol in archInfo.buildAndExchangeCondition[mFunc.gameMode][1].levelUpConsume) 
             {
-                Debug.Log("加載消耗=>" + vol); 
                 tasks.Add(LoadArchitectureConsumeRes(vol));
             }
 
@@ -235,19 +241,59 @@ namespace PlantPlanet.Game
 
             foreach (var ingred in ingreds) 
             {
-                    
-                    var sp = Instantiate(introduceFunctionPrefab, functionListParent);
+                string mDisplayStr = "";
+                kind.ToString().Translate(str => mDisplayStr = str);
+                var sp = Instantiate(introduceFunctionPrefab, functionListParent);
                     tasks.Add(sp.GetComponent<IngredientCell>().Init(new IngredientCell.IngredientCellFunc()
                     {
                         archType = ingred.Item1,
                         IngredKind = ingred.Item2,
-                        introduceInfoCb = null
+                       cbKind= IngredientCell.IngredientCellFunc.IngredientCellCbKind.TipPopup
                     }));
                 //####introduceInfoCb會顯示材料名稱的小視窗
             }
 
             await UniTask.WhenAll(tasks);
             tasks.Clear();
+
+        }
+        /*
+        /// <summary>
+        /// 顯示材料名稱提示文字
+        /// </summary>
+        private TipPopup.TipPopupFunc DisplayIntroduceTextFunction(IngredientKind kind)
+        {
+            string mDisplayStr = "";
+            kind.ToString().Translate(str => mDisplayStr=str);
+            return new TipPopup.TipPopupFunc() 
+            { 
+             displayStr=mDisplayStr,
+             whetherToScale=true,
+             ease= Ease.OutElastic,
+             duration=1
+            };
+
+        }
+        */
+        /// <summary>
+        /// 顯示地形名稱提示文字
+        /// </summary>
+        private void OnClickTerrainTextFunction(GameObject obj,TerrainKind kind)
+        {
+
+            string mDisplayStr = "";
+            kind.ToString().Translate(str => mDisplayStr = str);
+            var func=new TipPopup.TipPopupFunc()
+            {
+                 direction= TipPopup.Direction.Down,
+                distance=50,
+                displayStr = mDisplayStr,
+                whetherToScale = true,
+                ease = Ease.OutElastic,
+                duration = 1
+            };
+
+            obj.CreateTipPopup(func);
 
         }
 
@@ -296,13 +342,16 @@ namespace PlantPlanet.Game
         /// </summary>
         /// <param name="terrain"></param>
         /// <returns></returns>
-        private async UniTask LoadTerrain(LandKind terrain)
+        private async UniTask LoadTerrain(TerrainKind terrain)
         {
                 Sprite terrainSpr = null;
                 var sp = Instantiate(terrainPrefab, canBuildTerrainParent);
                 await terrain.GetTerrainSpr(res => { terrainSpr = res; });
                 sp.GetComponent<Image>().sprite = terrainSpr;
-            
+                var btn = sp.GetComponent<Button>();
+                btn.onClick.AddListener(() => OnClickTerrainTextFunction(sp,terrain));
+                btn.interactable = false;
+                this.WaitSecond(1, () => { btn.interactable = true; }).Forget();
         }
 
 
@@ -413,9 +462,9 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 按下建築類型分類標籤
         /// </summary>
-        private void OnClickArchitectureTypeTab(GameObject tab ,CancellationToken token)
+        private void OnClickArchitectureTypeTab(GameObject tab)
         {
-            token.ThrowIfCancellationRequested();
+            //token.ThrowIfCancellationRequested();
             string tabName=tab.name;
             var tabEnum = (TabName)Enum.Parse(typeof(TabName), tabName);
 
@@ -467,29 +516,46 @@ namespace PlantPlanet.Game
                         break;
                 }
             }
-            OnClickSwitchBlockColor(tab.GetComponent<RectTransform>(),token).Forget();
+            OnClickSwitchBlockColor(tab.GetComponent<RectTransform>()).Forget();
         }
 
+        /// <summary>
+        /// 建築類別背景板塊位移token
+        /// </summary>
+        private Tween switchMoveToken=null;
 
         /// <summary>
         /// 移動背景色塊
         /// </summary>
-        private async UniTask OnClickSwitchBlockColor(RectTransform tarTransform,CancellationToken token)
+        private async UniTask OnClickSwitchBlockColor(RectTransform tarTransform)
         {
 
-           await tabsSwitchBlockColors.DOMoveX(tarTransform.position.x, 0.25f).AsyncWaitForCompletion();
-
-            await UniTask.Yield(token);
+            switchMoveToken?.Kill();
+            switchMoveToken = tabsSwitchBlockColors.DOMoveX(tarTransform.position.x, 0.2f);
+            await switchMoveToken.AsyncWaitForCompletion();
+            /*await tabsSwitchBlockColors
+            .DOMoveX(tarTransform.position.x, 1f)
+            .OnUpdate(() => { Debug.Log("測試看看dotween" + qq); })
+            .AsyncWaitForCompletion().AsUniTask()
+            .AttachExternalCancellation(token);*/
         }
-
-
-
-
-
+        /// <summary>
+        /// 確認按鈕
+        /// </summary>
+        private void OnClickComfirmBtn()
+        {
+            Dispose();
+            mFunc.land.CreateBuildingConstruction(curArchKind);
+            mFunc.closeBtnCB?.Invoke();
+            Destroy(this.gameObject);
+        }
+        /// <summary>
+        /// 關閉按鈕
+        /// </summary>
         private void OnClickCancelBtn()
         {
             Dispose();
-            mFunc.closePopupCB?.Invoke();
+            mFunc.closeBtnCB?.Invoke();
             Destroy(this.gameObject);
         }
 
@@ -513,12 +579,9 @@ namespace PlantPlanet.Game
 
     }//--ArchitectureListPopup
 
-   
-
-    
-
-
-
+   /// <summary>
+   /// 建築陣列視窗的功能
+   /// </summary>
     public struct ArchitectureListPopupFunc 
     {
         #region Common
@@ -540,8 +603,10 @@ namespace PlantPlanet.Game
         /// 生成的土地位置
         /// </summary>
         public PieceLand land;
-
-        public Action closePopupCB;
+        /// <summary>
+        /// 關閉按鈕
+        /// </summary>
+        public Action closeBtnCB;
 
         #endregion
 

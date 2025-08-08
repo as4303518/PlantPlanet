@@ -5,6 +5,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Threading.Tasks;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Pool;
 
@@ -17,7 +18,7 @@ namespace Common.Support
         /// 物件池
         /// </summary>
         [Header("Pool Settings")]
-        private Dictionary<PoolObjectType, Queue<GameObject>> poolDictionary;
+        private Dictionary<PoolObjectType, Queue<PoolObject>> poolDictionary;
         /// <summary>
         /// 根據string來釋放poolDictionary對應的gameobject
         /// </summary>
@@ -25,29 +26,25 @@ namespace Common.Support
 
         #region prefab
         /// <summary>
-        /// 土地prefab
+        /// 物件池的prefab
         /// </summary>
         [SerializeField]
-        protected GameObject Piece_Prefab;
-
-        [SerializeField]
-        protected GameObject NpcPrefab;
+        private PoolObjectPrefabs prefabManager;
         #endregion
 
         protected override void Init()
         {
 
-            poolDictionary = new Dictionary<PoolObjectType, Queue<GameObject>>();
+            poolDictionary = new Dictionary<PoolObjectType, Queue<PoolObject>>();
 
             disuseObjectPool= new Dictionary<PoolObjectClearKind, PoolObjectType[]>() 
             {
                 {  PoolObjectClearKind.Game,new PoolObjectType[]{ PoolObjectType.Piece_} }
-            
-            
             };
+
             //InitializePools();
         }
-
+        #region public function
         void InitializePools()
         {
            /* foreach (var pool in pools)
@@ -66,22 +63,21 @@ namespace Common.Support
             }*/
         }
 
-        public GameObject Spawn(PoolObjectType type)
+        public PoolObject Spawn(PoolObjectType type)
         {
             if (!poolDictionary.ContainsKey(type))
             {
-                poolDictionary.Add(type, new Queue<GameObject>());
+                poolDictionary.Add(type, new Queue<PoolObject>());
             }
             if (poolDictionary[type].Count == 0)
             {
-
-                GameObject newObj = Instantiate((GameObject)GetType().GetField(type.ToString()+"Prefab", DefaultBindingFlags).GetValue(this));
-                newObj.SetActive(false);
+                var tarSp = prefabManager.GetType().GetField(type.ToString() + "Prefab", DefaultBindingFlags).GetValue(prefabManager) as PoolObject;
+                PoolObject newObj = Instantiate(tarSp).GetComponent<PoolObject>();
+                //newObj.SetActive(false);
                 poolDictionary[type].Enqueue(newObj);
             }
 
-            GameObject obj = poolDictionary[type].Dequeue();
-            obj.SetActive(true);
+            PoolObject obj = poolDictionary[type].Dequeue();
 
             return obj;
         }
@@ -90,7 +86,7 @@ namespace Common.Support
         /// </summary>
         /// <param name="type"></param>
         /// <param name="obj"></param>
-        public void ReturnToPool(PoolObjectType type, GameObject obj)
+        public void ReturnToPool(PoolObjectType type, PoolObject obj)
         {
             if (!poolDictionary.ContainsKey(type))
             {
@@ -102,12 +98,13 @@ namespace Common.Support
             if (obj.GetComponent<PoolObject>()) 
                 obj.GetComponent<PoolObject>()?.EndState();
             else 
-                obj.SetActive(false);
-
+            obj.gameObject.SetActive(false);
+            obj.transform.SetParent(transform);
             poolDictionary[type].Enqueue(obj);
         }
+
         /// <summary>
-        /// 清理釋放
+        /// 清理部分物件池釋放
         /// </summary>
         /// <param name="kind"></param>
         /// <returns></returns>
@@ -135,42 +132,54 @@ namespace Common.Support
 
             await UniTask.WhenAll(tasks);
         }
+        #endregion
 
-        /// <summary>
-        /// 池子分類(因為同樣的type也會有不同的material,所以打算用enum去區分比較快)
-        /// </summary>
-        public enum PoolObjectType
-        {
-            Npc,
-            /// <summary>
-            /// 土地
-            /// </summary>
-            Piece_ ,
-            /// <summary>
-            /// 建造中的模型特效
-            /// </summary>
-            BuildingConstruction,
-            /// <summary>
-            /// 建築
-            /// </summary>
-            Architecture,
-            /// <summary>
-            /// 提示文字
-            /// </summary>
-            TipText
-        }
-
-        /// <summary>
-        /// 池子分類(因為同樣的type也會有不同的material,所以打算用enum去區分比較快)
-        /// </summary>
-        public enum PoolObjectClearKind
-        {
-            /// <summary>
-            /// 遊戲類物件
-            /// </summary>
-            Game
-        }
-
+       
 
     }//------class
+    #region enum
+
+    /// <summary>
+    /// 池子分類(因為同樣的type也會有不同的material,所以打算用enum去區分比較快)
+    /// </summary>
+    public enum PoolObjectType
+    {
+        /// <summary>
+        /// 無
+        /// </summary>
+        None,
+        /// <summary>
+        /// 任務人
+        /// </summary>
+        Npc,
+        /// <summary>
+        /// 土地
+        /// </summary>
+        Piece_,
+        /// <summary>
+        /// 建造中的模型特效
+        /// </summary>
+        BuildingConstruction,
+        /// <summary>
+        /// 建築
+        /// </summary>
+        Architecture,
+        /// <summary>
+        /// 提示文字
+        /// </summary>
+        TipPopup
+    }
+
+    /// <summary>
+    /// 池子分類(因為同樣的type也會有不同的material,所以打算用enum去區分比較快)
+    /// </summary>
+    public enum PoolObjectClearKind
+    {
+        /// <summary>
+        /// 遊戲類物件
+        /// </summary>
+        Game
+    }
+    #endregion
+
 }//----- namespace

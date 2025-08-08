@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8233524599106899101}
   - component: {fileID: 7732994318406167045}
   - component: {fileID: 6161499582377543373}
-  - component: {fileID: 4573669592936247072}
+  - component: {fileID: 2706495013352088311}
   m_Layer: 5
   m_Name: IngredientImg-Button
   m_TagString: Untagged
@@ -77,7 +77,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &4573669592936247072
+--- !u!114 &2706495013352088311
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -86,7 +86,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 2197495482107707095}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: a957b43a2fa5c8042aef58b0d9ac5ac3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -121,6 +121,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  againClickTime: 1
 --- !u!1 &2606138357903986874
 GameObject:
   m_ObjectHideFlags: 0
@@ -247,4 +248,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ingredientImg: {fileID: 6161499582377543373}
   functionIconImg: {fileID: 6141856666168825052}
-  introduceInfoBtn: {fileID: 4573669592936247072}
+  introduceInfoBtn: {fileID: 2706495013352088311}

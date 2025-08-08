@@ -9,10 +9,11 @@ using UnityEngine;
 namespace Common.Support
 {
 
-    public struct CalculateTime
+    public class CalculateTime 
     {
         /// <summary>
         /// 當前值
+        /// 三種情況(正常建造,秒建造好，有進度加成的提前建造)
         /// </summary>
         private float curValue;
         /// <summary>
@@ -22,36 +23,41 @@ namespace Common.Support
         /// <summary>
         /// 設置減少的速度
         /// </summary>
-        public float SetRecudeValue { set { recudeValue = value; } }
+        public float SetRecudeValue { set {
+                recudeValue = value;
+            } }
         /// <summary>
         /// 最大值
         /// </summary>
         private float maxValue;
 
-
         private CancellationTokenSource token;
 
-        public CalculateTime(float _maxValue, float _recudeValue = 0, float _curValue = 0)
+        public CalculateTime(float _maxValue, float _curValue, float _recudeValue = 0)
         {
             curValue = _curValue;
             recudeValue = _recudeValue;
             maxValue = _maxValue;
-            token = new CancellationTokenSource();
+            token = null;
         }
 
         /// <summary>
         ///    開始時間(返回當前時間字串)
         /// </summary>
-        public void StartCalc(Action<string> cb)
+        public async UniTask StartCalc(Action<string,float> keepCb,Action complete=null)
         {
-            CountDown(cb).Forget();
+            token?.Cancel();
+            token = new CancellationTokenSource();
+            await CountDown(keepCb);
+            complete?.Invoke();
         }
         /// <summary>
         /// 暫停時間
         /// </summary>
         public void StopCalc()
         {
-            token.Cancel();
+            token?.Cancel();
+            token?.Dispose();
         }
 
         /// <summary>
@@ -60,6 +66,9 @@ namespace Common.Support
         /// <returns></returns>
         public float GetLoadingPercent()
         {
+            /*Debug.Log("最大=>"+maxValue);
+            Debug.Log("當前=>"+curValue);
+            Debug.Log("減=>"+recudeValue);*/
             return (maxValue - curValue) / maxValue;
         }
 
@@ -78,9 +87,9 @@ namespace Common.Support
         private string GetDisplayTime()
         {
             //如果沒有減少計時正在暫停
-            if (recudeValue <= 0) return GetLoadingPercent().ToString("F2") + "%";
+            if (recudeValue <= 0) return Mathf.FloorToInt( GetLoadingPercent()) + "%";
 
-            var second = Mathf.FloorToInt(curValue / recudeValue);
+            var second = Mathf.CeilToInt(curValue / recudeValue);
             return TimeFormatter.FormatRemainingSecondsAuto(second);
         }
 
@@ -88,25 +97,15 @@ namespace Common.Support
         /// 倒數計時
         /// </summary>
         /// <returns></returns>
-        private async UniTask CountDown(Action<string> cb)
+        private async UniTask CountDown(Action<string,float> cb)
         {
-            while (curValue > 0)
+            while (curValue >= 0)
             {
-                await UniTask.WaitForSeconds(1, cancellationToken: token.Token);
-                curValue -= recudeValue;
-                cb(GetDisplayTime());
+                await UniTask.WaitForSeconds(Time.deltaTime, cancellationToken: token.Token);
+                curValue -= recudeValue*Time.deltaTime;
+                cb(GetDisplayTime(), GetLoadingPercent());
             }
         }
-
-
-
-
-
-
-
-
-
-
 
     }
 }

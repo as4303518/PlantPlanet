@@ -6,9 +6,15 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Common.Support;
+using Cysharp.Threading.Tasks;
 
-public class BuildingUnderConstruction : MonoBehaviour
+public class BuildingUnderConstruction : PoolObject
 {
+
+    [SerializeField]
+    private SpriteRenderer mainSprRender;
+
+
     /// <summary>
     /// 進度bar
     /// </summary>
@@ -20,9 +26,15 @@ public class BuildingUnderConstruction : MonoBehaviour
     [SerializeField]
     private TextMeshProUGUI displayTime;
     /// <summary>
-    /// 計時腳本
+    /// 查看建設資訊的按鈕
+    /// (查看建設的建築資訊，建設人數調整)
     /// </summary>
-    private CalculateTime calcDateTime;
+    [SerializeField]
+    private Button ConstructionInfoBtn;
+    /// <summary>
+    /// 建設人數
+    /// </summary>
+    private uint buildingPopulate;
 
     #region prefab data
     /// <summary>
@@ -37,8 +49,21 @@ public class BuildingUnderConstruction : MonoBehaviour
     public void Init(BuildingUnderConstructionFunc _func)
     {
         mfunc = _func;
-        calcDateTime = mfunc.calcDateTime;
-        calcDateTime.StartCalc(timeStr => { displayTime.text = timeStr; });
+        //calcDateTime = mfunc.calcDateTime;
+        StartCountDown().Forget();
+    }
+
+    public async UniTask StartCountDown()
+    {
+       // calcDateTime.SetRecudeValue = MainGameManager.Instance.aData.morale;
+        await mfunc.calcDateTime.StartCalc((timeStr, bar) => 
+        {
+            displayTime.text = timeStr;
+            loadingBarImg.fillAmount = bar;
+            mfunc.calcDateTime.SetRecudeValue = MainGameManager.Instance.aData.morale;
+        },
+        mfunc.buildingComplete
+        );
     }
     
     public struct BuildingUnderConstructionFunc
@@ -52,6 +77,12 @@ public class BuildingUnderConstruction : MonoBehaviour
         /// </summary>
         public CalculateTime calcDateTime;
 
+    }
+
+    public void OnDestroy()
+    {
+        //建造失敗後的人口與材料返回
+        mfunc.calcDateTime.StopCalc();
     }
 
 }

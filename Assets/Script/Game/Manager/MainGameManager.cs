@@ -56,7 +56,7 @@ namespace PlantPlanet.Game
             {
                 OpenCreateArchitectureListPopup=UIManager.OpenArchitectureListPopup 
             }
-            ) .Forget();
+            ).Forget();
         }
 
     }

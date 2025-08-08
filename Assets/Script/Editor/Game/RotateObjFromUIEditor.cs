@@ -1,45 +1,35 @@
-using Cysharp.Threading.Tasks;
-using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting.YamlDotNet.Core.Tokens;
+#if UNITY_EDITOR
 using UnityEditor;
 using UnityEngine;
 
-
-[CustomEditor(typeof(RotateObjFromUI))]
-public class RotateObjFromUIEditor : Editor
+namespace Common._Editor
 {
-    private RotateObjFromUI tar = null;
-    private SerializedProperty specifyAngleProp;
-
-
-    private void OnEnable()
+    [CustomEditor(typeof(RotateObjFromUI))]
+    public class RotateObjFromUIEditor : Editor
     {
-        tar = (RotateObjFromUI)target;
-        specifyAngleProp = serializedObject.FindProperty("specifyAngle");
-    }
+        private RotateObjFromUI tar = null;
+        private SerializedProperty specifyAngleProp;
 
-    public override void OnInspectorGUI()
-    {
-        base.OnInspectorGUI();
 
-       // EditorGUILayout.FloatField(specifyAngle);
-       /* if (GUILayout.Button("¶}©l"))
+        private void OnEnable()
         {
-            tar.FocusAngle(specifyAngleProp.floatValue).Forget();
-        }*/
+            tar = (RotateObjFromUI)target;
+            specifyAngleProp = serializedObject.FindProperty("specifyAngle");
+        }
 
+        public override void OnInspectorGUI()
+        {
+            base.OnInspectorGUI();
+
+            // EditorGUILayout.FloatField(specifyAngle);
+            /* if (GUILayout.Button("ï¿½}ï¿½l"))
+             {
+                 tar.FocusAngle(specifyAngleProp.floatValue).Forget();
+             }*/
+
+
+        }
 
     }
-
-
-
-
-
-
-
-
-
-
-
 }
+#endif

@@ -40,23 +40,13 @@ namespace PlantPlanet._Editor
             EditorGUILayout.PropertyField(moveTypeProp);
             EditorGUILayout.PropertyField(underPieceProp);
 
-
-           /* if (GUILayout.Button("¨«©¹¥Ø¼Ð"))
-            {
-                //tar.StartCoroutine(tar.NormalMoveToTargetAngle(tar.TargetAngle));
-                //tar.StartCoroutine(tar.ReverseMoveToTargetAngle(tar.TargetAngle));
-                tar.StartCoroutine(tar.MoveChara(tar.TargetAngle, direction =>
-                {
-                    Debug.Log("¨«¸ôªº¤è¦V=>" + direction);
-                }));
-            }*/
-            if (GUILayout.Button("¨«©¹¥Ø¼Ð"))
+            if (GUILayout.Button("é–‹å§‹ç§»å‹•"))
             {
                 //tar.StartCoroutine(tar.NormalMoveToTargetAngle(tar.TargetAngle));
                 //tar.StartCoroutine(tar.ReverseMoveToTargetAngle(tar.TargetAngle));
                 tar.MoveChara(tar.TargetAngle, direction =>
                 {
-                    Debug.Log("¨«¸ôªº¤è¦V=>" + direction);
+                    Debug.Log("æ–¹å‘=>" + direction);
                 }).Forget();
             }
 

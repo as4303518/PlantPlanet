@@ -11,20 +11,6 @@ namespace PlantPlanet.Main
     public class MainManager : SingletonMonoBehaviour<MainManager>
     {
 
-            
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

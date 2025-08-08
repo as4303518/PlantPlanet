@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 
 namespace Common.Support
 {
@@ -66,6 +67,7 @@ namespace Common.Support
         /// <returns></returns>
         public static string FormatRemainingSecondsAuto(float totalSeconds)
         {
+           // Debug.Log("測試2");
             if (totalSeconds <= 0)
                 return "已完成";
 

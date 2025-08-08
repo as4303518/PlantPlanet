@@ -1,11 +1,13 @@
 using Cysharp.Threading.Tasks;
-using Support.Expansion;
 using System;
-using System.Collections;
-using System.Collections.Generic;
+using PlantPlanet.Expansion;
 using UnityEngine;
 using UnityEngine.UI;
-using static Test;
+using PlantPlanet.Common;
+using Common.Support;
+using System.IO;
+
+
 namespace PlantPlanet.Game
 {
     public class IngredientCell : MonoBehaviour
@@ -24,7 +26,7 @@ namespace PlantPlanet.Game
         /// 材料按鈕
         /// </summary>
         [SerializeField]
-        private Button introduceInfoBtn = null;
+        private CustomButton introduceInfoBtn = null;
         /// <summary>
         /// 
         /// </summary>
@@ -37,7 +39,7 @@ namespace PlantPlanet.Game
         {
             mFunc = _func;
             await UpdateUI();
-            SetUISetting();
+            SetButtonSetting();
 
         }
 
@@ -47,24 +49,56 @@ namespace PlantPlanet.Game
             {
                 functionIconImg.gameObject.SetActive(false);
                 //                                                                                       因為材料是主視覺
-                await mFunc.archType.GetFunctionIcon(res => { ingredientImg.sprite = res; },false);
+                await mFunc.archType.GetArchTypeSpr(res => { ingredientImg.sprite = res; },false);
             }
             else
             {
                 functionIconImg.gameObject.SetActive(true);
-                await mFunc.archType.GetFunctionIcon(res => { functionIconImg.sprite = res; });
+                await mFunc.archType.GetArchTypeSpr(res => { functionIconImg.sprite = res; });
                 await mFunc.IngredKind.GetIngredientSpr(res => { ingredientImg.sprite = res; });
             }
         }
-        private void SetUISetting()
+        /// <summary>
+        /// 設定按鈕
+        /// </summary>
+        private void SetButtonSetting()
         {
+            introduceInfoBtn.againClickTime = mFunc.againClickTime;
             introduceInfoBtn.onClick.AddListener(OnClickIntroduceBtn);
-
         }
+        /// <summary>
+        /// 點擊素材
+        /// </summary>
         private void OnClickIntroduceBtn() 
         {
-            ///會跳出材料名稱的提示彈窗
-            if (mFunc.introduceInfoCb != null) mFunc.introduceInfoCb(); 
+            /* if (mFunc.introduceInfoCb!=null) 
+             {
+                 mFunc.introduceInfoCb();
+             }*/
+            switch (mFunc.cbKind) 
+            {
+                case IngredientCellFunc.IngredientCellCbKind.TipPopup:
+                    DisplayTipPopup();
+                    break;
+            }
+
+        }
+
+        private void DisplayTipPopup()
+        {
+            var mDisplayStr = "";
+
+            if(mFunc.IngredKind== IngredientKind.None)
+                mFunc.archType.ToString().Translate(str => mDisplayStr = str);
+            else
+                mFunc.IngredKind.ToString().Translate(str => mDisplayStr = str);
+
+            gameObject.CreateTipPopup(new TipPopup.TipPopupFunc()
+            {
+                displayStr=mDisplayStr,
+                tipStyle = TipPopup.TipStyle.StyleClass
+            });
+
         }
 
 
@@ -79,17 +113,39 @@ namespace PlantPlanet.Game
             /// </summary>
             public ArchitectureType archType;
             /// <summary>
-            ///介紹材料名稱
+            /// 點擊按鈕後反應的種類
             /// </summary>
-            public Action introduceInfoCb;
+            public IngredientCellCbKind cbKind;
+            /// <summary>
+            /// 等待回傳時間
+            /// </summary>
+            public float againClickTime;
 
-            public IngredientCellFunc(IngredientKind _IngredKind, ArchitectureType _archType, Action _introduceCb)
+            public IngredientCellFunc(IngredientKind _IngredKind, ArchitectureType _archType, IngredientCellCbKind _cbKind= IngredientCellCbKind.None, float _againClickTime=1)
             {
                 IngredKind = _IngredKind;
                 archType = _archType;
-                introduceInfoCb = _introduceCb;
+                cbKind = _cbKind;
+                againClickTime = _againClickTime;
             }
+            /// <summary>
+            /// 點擊按鈕後反應的種類
+            /// </summary>
+            public enum IngredientCellCbKind
+            {
+                None,
+                /// <summary>
+                /// 開啟提示彈窗
+                /// </summary>
+                TipPopup,
+                /// <summary>
+                /// 開啟字典
+                /// </summary>
+                CallDictionary,
+                //顯示數量?
 
+
+            }
 
         }
 

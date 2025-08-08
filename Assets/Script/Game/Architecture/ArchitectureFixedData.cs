@@ -34,7 +34,7 @@ namespace PlantPlanet.Game
                 new ArchitectureInfo( )
             {
             type= ArchitectureType.Production,
-            canBuildTerrain= new List<LandKind>(){ LandKind.Grass },
+            canBuildTerrain= new List<TerrainKind>(){ TerrainKind.Grass },
             buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
             {
                 { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
@@ -157,7 +157,7 @@ namespace PlantPlanet.Game
                 new ArchitectureInfo( )
             {
             type= ArchitectureType.Production,
-            canBuildTerrain= new List<LandKind>(){ LandKind.Wild },
+            canBuildTerrain= new List<TerrainKind>(){ TerrainKind.Wild },
             buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
             {
                 { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
@@ -287,7 +287,7 @@ namespace PlantPlanet.Game
                 new ArchitectureInfo( )
             {
             type= ArchitectureType.Store,
-            canBuildTerrain= new List<LandKind>(){ LandKind.All },
+            canBuildTerrain= new List<TerrainKind>(){ TerrainKind.All },
             buildAndExchangeCondition=new Dictionary<GameMode,Dictionary<uint, ConsumeCondition> >()
             {
                 { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
@@ -343,7 +343,7 @@ namespace PlantPlanet.Game
                 new ArchitectureInfo( )
             {
             type= ArchitectureType.Production,
-            canBuildTerrain= new List<LandKind>(){ LandKind.Grass },
+            canBuildTerrain= new List<TerrainKind>(){ TerrainKind.Grass },
             buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
             {
                 { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
@@ -482,7 +482,7 @@ namespace PlantPlanet.Game
                 new ArchitectureInfo( )
             {
             type= ArchitectureType.Production,
-            canBuildTerrain= new List<LandKind>(){ LandKind.Grass },
+            canBuildTerrain= new List<TerrainKind>(){ TerrainKind.Grass },
             buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
             {
                 { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
@@ -617,7 +617,7 @@ namespace PlantPlanet.Game
                 new ArchitectureInfo( )
             {
             type= ArchitectureType.Production,
-            canBuildTerrain= new List<LandKind>(){ LandKind.RockyGround },
+            canBuildTerrain= new List<TerrainKind>(){ TerrainKind.RockyGround },
             buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
             {
                 { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
@@ -726,7 +726,7 @@ namespace PlantPlanet.Game
                 new ArchitectureInfo( )
             {
             type= ArchitectureType.Fabrication,
-            canBuildTerrain= new List<LandKind>(){ LandKind.Wild,LandKind.Grass },
+            canBuildTerrain= new List<TerrainKind>(){ TerrainKind.Wild,TerrainKind.Grass },
             buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
             {
                 { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
@@ -835,7 +835,7 @@ namespace PlantPlanet.Game
                 new ArchitectureInfo( )
             {
             type= ArchitectureType.Fabrication,
-            canBuildTerrain= new List<LandKind>(){ LandKind.Wild,LandKind.Grass },
+            canBuildTerrain= new List<TerrainKind>(){ TerrainKind.Wild,TerrainKind.Grass },
             buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
             {
                 { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
@@ -944,7 +944,7 @@ namespace PlantPlanet.Game
                 new ArchitectureInfo( )
             {
             type= ArchitectureType.Fabrication,
-            canBuildTerrain= new List<LandKind>(){ LandKind.Wild,LandKind.Grass },
+            canBuildTerrain= new List<TerrainKind>(){ TerrainKind.Wild,TerrainKind.Grass },
             buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
             {
                 { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
@@ -1053,7 +1053,7 @@ namespace PlantPlanet.Game
                 new ArchitectureInfo( )
             {
             type= ArchitectureType.Fabrication,
-            canBuildTerrain= new List<LandKind>(){ LandKind.Wild,LandKind.Grass },
+            canBuildTerrain= new List<TerrainKind>(){ TerrainKind.Wild,TerrainKind.Grass },
             buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
             {
                 { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
@@ -1238,7 +1238,7 @@ namespace PlantPlanet.Game
                 new ArchitectureInfo( )
             {
             type= ArchitectureType.Sale,
-            canBuildTerrain= new List<LandKind>(){  LandKind.All },
+            canBuildTerrain= new List<TerrainKind>(){  TerrainKind.All },
             buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
             {
                 { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
@@ -1310,8 +1310,8 @@ namespace PlantPlanet.Game
                 new ArchitectureInfo( )
             {
             type= ArchitectureType.Consume,
-            canBuildTerrain= new List<LandKind>(){  LandKind.Grass },
-            becomeTerrain= LandKind.Forest,
+            canBuildTerrain= new List<TerrainKind>(){  TerrainKind.Grass },
+            becomeTerrain= TerrainKind.Forest,
             buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
             {
                 { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
@@ -1345,8 +1345,8 @@ namespace PlantPlanet.Game
                 new ArchitectureInfo( )
             {
             type= ArchitectureType.Consume,
-            canBuildTerrain= new List<LandKind>(){  LandKind.Forest },
-             becomeTerrain= LandKind.Grass,
+            canBuildTerrain= new List<TerrainKind>(){  TerrainKind.Forest },
+             becomeTerrain= TerrainKind.Grass,
             buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
             {
                 { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
@@ -1380,8 +1380,8 @@ namespace PlantPlanet.Game
                 new ArchitectureInfo( )
             {
             type= ArchitectureType.Consume,
-            canBuildTerrain= new List<LandKind>(){  LandKind.Wild },
-            becomeTerrain= LandKind.Grass,
+            canBuildTerrain= new List<TerrainKind>(){  TerrainKind.Wild },
+            becomeTerrain= TerrainKind.Grass,
             buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
             {
                 { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
@@ -1415,7 +1415,7 @@ namespace PlantPlanet.Game
                 new ArchitectureInfo( )
             {
             type= ArchitectureType.Consume,
-            canBuildTerrain= new List<LandKind>(){  LandKind.All },
+            canBuildTerrain= new List<TerrainKind>(){  TerrainKind.All },
             buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
             {
                 { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
@@ -1449,7 +1449,7 @@ namespace PlantPlanet.Game
                 new ArchitectureInfo( )
             {
             type= ArchitectureType.ImproveMorale,
-            canBuildTerrain= new List<LandKind>(){  LandKind.Wild },
+            canBuildTerrain= new List<TerrainKind>(){  TerrainKind.Wild },
             buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
             {
                 { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
@@ -1524,7 +1524,7 @@ namespace PlantPlanet.Game
                 new ArchitectureInfo( )
             {
             type= ArchitectureType.ImproveSpeed,
-            canBuildTerrain= new List<LandKind>(){  LandKind.Wild },
+            canBuildTerrain= new List<TerrainKind>(){  TerrainKind.Wild },
             buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
             {
                 { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
@@ -1600,7 +1600,7 @@ namespace PlantPlanet.Game
                 new ArchitectureInfo( )
             {
             type= ArchitectureType.ImproveProduct,
-            canBuildTerrain= new List<LandKind>(){  LandKind.Grass },
+            canBuildTerrain= new List<TerrainKind>(){  TerrainKind.Grass },
             buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
             {
                 { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
@@ -1676,7 +1676,7 @@ namespace PlantPlanet.Game
                 new ArchitectureInfo( )
             {
             type= ArchitectureType.ImproveProduct,
-            canBuildTerrain= new List<LandKind>(){  LandKind.Wild },
+            canBuildTerrain= new List<TerrainKind>(){  TerrainKind.Wild },
             buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
             {
                 { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
@@ -1752,7 +1752,7 @@ namespace PlantPlanet.Game
                 new ArchitectureInfo( )
             {
             type= ArchitectureType.Consume,
-            canBuildTerrain= new List<LandKind>(){  LandKind.All },
+            canBuildTerrain= new List<TerrainKind>(){  TerrainKind.All },
             buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
             {
                 { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
@@ -1786,7 +1786,7 @@ namespace PlantPlanet.Game
                 new ArchitectureInfo( )
             {
             type= ArchitectureType.Consume,
-            canBuildTerrain= new List<LandKind>(){  LandKind.All },
+            canBuildTerrain= new List<TerrainKind>(){  TerrainKind.All },
             buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
             {
                 { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
@@ -1883,11 +1883,11 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 可建造的地形
         /// </summary>
-        public List<LandKind> canBuildTerrain;
+        public List<TerrainKind> canBuildTerrain;
         /// <summary>
         /// 轉換的地貌(給消耗型建築使用)
         /// </summary>
-        public LandKind becomeTerrain;
+        public TerrainKind becomeTerrain;
         /// <summary>
         /// 建造條件(不同模式的建造條件不同) 消耗與生產條件 
         /// 遊戲模式    等級   對應升級花費  與  生產消耗

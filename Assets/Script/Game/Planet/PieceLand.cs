@@ -6,6 +6,7 @@ using Cysharp.Threading.Tasks;
 using UnityEngine.Playables;
 using PlantPlanet.Support;
 using Common.Support;
+using Support.Expansion;
 
 namespace PlantPlanet.Game
 {
@@ -20,14 +21,32 @@ namespace PlantPlanet.Game
         /// </summary>
         [SerializeField]
         private Transform architecturePoint;
+        /// <summary>
+        /// 土地效果遮罩
+        /// </summary>
+        [SerializeField]
+        private SpriteMask mask;
+        /// <summary>
+        /// 土地效果遮罩
+        /// </summary>
+        [SerializeField]
+        private SpriteRenderer mRenderer;
+
+
 
         //建築資訊
         //由土地生成建築?
 
+
+
+        #region prefab & data
+
+        private PoolObject curArchitectureObj = null;
+
         /// <summary>
         /// 土地種類(可改變
         /// </summary>
-        public LandKind landType;
+        public TerrainKind landType;
 
         /// <summary>
         /// 自然資源(會被挖光 會以建築的形式做分類
@@ -49,29 +68,29 @@ namespace PlantPlanet.Game
         [SerializeField]
         private PieceUIDisplay pieceUI = null;
 
-        private LandState state{
-            set{
+        private LandState State
+        {
+            set
+            {
 
-                switch (value) 
+                switch (value)
                 {
-                case LandState.None:
+                    case LandState.None:
+                        pieceUI.SetPieceBtn(OpenArchitectureListPopup);
                         break;
-                case LandState.BuildingConstruction:
+                    case LandState.BuildingConstruction:
+                        //正在建造建築時的資訊視窗(分配工人)
+                        pieceUI.SetPieceBtn();
                         break;
-                 case LandState.HaveArchitecture:
+                    case LandState.HaveArchitecture:
+                        //已完成建築時，開啟建築面板
+                        pieceUI.SetPieceBtn();
                         break;
 
                 }
-            
+
             }
         }
-
-
-
-        #region prefab
-        [SerializeField]
-        private GameObject buildingConstructionPrefab = null;
-
         private PieceLandFunc aData;
 
         #endregion
@@ -85,7 +104,8 @@ namespace PlantPlanet.Game
             aData = _data;
             UpdateData();
             await UpdateUI();
-            await pieceUI.Init(new PieceUIDisplayFunc(aData.radian,aData.angleToZ,OpenArchitectureListPopup)) ;
+            pieceUI.Init(new PieceUIDisplayFunc(aData.angleToZ,mask.sprite)) ;
+            State = LandState.None;
         }
 
         /// <summary>
@@ -94,7 +114,7 @@ namespace PlantPlanet.Game
         private void UpdateData()
         {
             var modification = aData.landType ;
-            landType = (LandKind)Enum.Parse(typeof(LandKind), Enum.GetNames(typeof(LandKind))[modification]);
+            landType = (TerrainKind)Enum.Parse(typeof(TerrainKind), Enum.GetNames(typeof(TerrainKind))[modification]);
         }
         /// <summary>
         /// UI更新
@@ -121,29 +141,27 @@ namespace PlantPlanet.Game
 
             switch (modification)
             {
-                case (int)LandKind.Wild:
+                case (int)TerrainKind.Wild:
                     pieceCol = Color.yellow;
                     break;
-                case (int)LandKind.Grass:
+                case (int)TerrainKind.Grass:
                     pieceCol = Color.green;
                     break;
-                case (int)LandKind.Forest:
+                case (int)TerrainKind.Forest:
                     pieceCol = new Color(0,0.55f,0,1);
                     break;
-                case (int)LandKind.RockyGround:
+                case (int)TerrainKind.RockyGround:
                     obstacle = true;
                     pieceCol = Color.gray;
                     break;
             }
 
-            SpriteRenderer sr = GetComponent<SpriteRenderer>();
-            sr.sprite = whiteCircle;
-            sr.color = pieceCol;
-            sr.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
-
-            SpriteMask sm = GetComponent<SpriteMask>();
-            sm.sprite = resQuestMask;
-            sm.alphaCutoff = 0.273f;
+            mRenderer.sprite = whiteCircle;
+            mRenderer.color = pieceCol;
+            mRenderer.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
+           
+            mask.sprite = resQuestMask;
+            mask.alphaCutoff = 0.273f;
 
 
         }
@@ -154,15 +172,18 @@ namespace PlantPlanet.Game
         public void CreateBuildingConstruction(ArchitectureKind kind)
         {
             // var sp = Instantiate(buildingConstructionPrefab,transform);
-            var sp = ObjectPoolManager.Instance.Spawn( ObjectPoolManager.PoolObjectType.BuildingConstruction);
+            var sp = this.Spawn( PoolObjectType.BuildingConstruction);
+            sp.transform.SetParentAndInit(architecturePoint);
             var maxValue = ArchitectureFixedData.GetArchitectureBuildTime(kind, 1);
             sp.GetComponent<BuildingUnderConstruction>()
                 .Init(new BuildingUnderConstruction.BuildingUnderConstructionFunc() 
                 {
-                    calcDateTime = new CalculateTime(maxValue),
+                    calcDateTime = new CalculateTime(maxValue,maxValue),
                      buildingComplete=()=>CreateArchitecture(kind)
                 });
-
+            sp.gameObject.SetActive(true);
+            curArchitectureObj = sp;
+            State = LandState.BuildingConstruction;
 
         }
         /// <summary>
@@ -170,9 +191,11 @@ namespace PlantPlanet.Game
         /// </summary>
         /// <param name="kind"></param>
         private void CreateArchitecture(ArchitectureKind kind) 
-        { 
+        {
             //根據類型生成建築prefab
-        
+            curArchitectureObj.ReturnToPool();
+            curArchitectureObj = null;
+            Debug.Log("生成建築=>"+kind.ToString());
         
         }
 
@@ -183,9 +206,6 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         public void OpenArchitectureListPopup()
         {
-            //部分土地無法點擊，無法使用，出現彈窗
-            //如果已經有房子了，那就是房屋資訊
-            
             aData.OpenCreateArchitectureListPopup(this).Forget();
         }
 
@@ -238,7 +258,7 @@ namespace PlantPlanet.Game
     /// <summary>
     /// 土地種類
     /// </summary>
-    public enum LandKind
+    public enum TerrainKind
     {
         /// <summary>
         /// 全部都適合

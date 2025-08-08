@@ -46,17 +46,37 @@ public class Test : MonoBehaviour
          { 5,"a"}
     };
 
-    public string str = "abcdefg";
-    public int index, len;
+    public TestName testName;
+
+    public void Awake()
+    {
+        Invoke(testName.ToString(), 1f);
+    }
+
 
     public void TestA()
     {
-        len = 789;
-       // Debug.Log("測試=>"+ JsonConvert.SerializeObject(qwe));
-
-        Debug.Log("測試1=>" + index.GetHashCode());
-        Debug.Log("測試2=>" + len.GetHashCode());
+        Debug.Log("執行a");
     }
+
+    public void TestC()
+    {
+        Debug.Log("執行c");
+    }
+
+    public enum TestName
+    {
+        TestA,
+        TestB,
+        TestC
+
+    }
+
+    public void OnDestroy()
+    {
+    }
+
+
     void OnGUI()
     {
         GUI.Box(new Rect(10, 10, 100, 90), "看?里！");

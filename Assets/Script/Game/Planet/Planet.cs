@@ -56,8 +56,8 @@ namespace PlantPlanet.Game
             for (int i=0;i<size;i++) 
             { 
                int mAngle=radian * i;
-
-                GameObject sp = ObjectPoolManager.Instance.Spawn(ObjectPoolManager.PoolObjectType.Piece_);
+                
+                PoolObject sp = this.Spawn(PoolObjectType.Piece_);
                 sp.transform.SetParent(transform);
                 sp.transform.eulerAngles =new Vector3(0,0,mAngle);
                 PieceLand pl = sp.GetComponent<PieceLand>();
