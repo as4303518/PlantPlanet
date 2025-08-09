@@ -82,7 +82,7 @@ GameObject:
   - component: {fileID: 6076086517444274943}
   - component: {fileID: 6783473996602792416}
   - component: {fileID: 6969410472051706644}
-  - component: {fileID: 7310346368049974976}
+  - component: {fileID: 3442553601626707343}
   m_Layer: 5
   m_Name: Architecture-Btn
   m_TagString: Untagged
@@ -147,7 +147,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &7310346368049974976
+--- !u!114 &3442553601626707343
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -156,7 +156,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 3967822388325273274}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: a957b43a2fa5c8042aef58b0d9ac5ac3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -191,6 +191,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  againClickTime: 0
 --- !u!1 &4932605014405973284
 GameObject:
   m_ObjectHideFlags: 0
@@ -243,7 +244,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ingredientParent: {fileID: 4055014579765650439}
   architectureImg: {fileID: 6969410472051706644}
-  architectureBtn: {fileID: 7310346368049974976}
+  architectureBtn: {fileID: 3442553601626707343}
   ingredientCellPrefab: {fileID: 8163781350629558943, guid: f8fef2b5cdf7ddb4fbf1041c26ac0ad1, type: 3}
 --- !u!1 &8033425056004846484
 GameObject:

@@ -6,7 +6,6 @@ using Cysharp.Threading.Tasks;
 using UnityEngine.Playables;
 using PlantPlanet.Support;
 using Common.Support;
-using Support.Expansion;
 
 namespace PlantPlanet.Game
 {
@@ -169,17 +168,17 @@ namespace PlantPlanet.Game
         /// <summary>
         ///  ///生成建造建築中
         /// </summary>
-        public void CreateBuildingConstruction(ArchitectureKind kind)
+        public void CreateBuildingConstruction(ArchitectureKind kind,uint level)
         {
             // var sp = Instantiate(buildingConstructionPrefab,transform);
             var sp = this.Spawn( PoolObjectType.BuildingConstruction);
             sp.transform.SetParentAndInit(architecturePoint);
-            var maxValue = ArchitectureFixedData.GetArchitectureBuildTime(kind, 1);
+            var maxValue = ArchitectureFixedData.GetArchitectureBuildTime(kind, level);
             sp.GetComponent<BuildingUnderConstruction>()
                 .Init(new BuildingUnderConstruction.BuildingUnderConstructionFunc() 
                 {
                     calcDateTime = new CalculateTime(maxValue,maxValue),
-                     buildingComplete=()=>CreateArchitecture(kind)
+                     buildingComplete=()=>CreateArchitecture(kind,level)
                 });
             sp.gameObject.SetActive(true);
             curArchitectureObj = sp;
@@ -190,7 +189,7 @@ namespace PlantPlanet.Game
         /// 生成建築
         /// </summary>
         /// <param name="kind"></param>
-        private void CreateArchitecture(ArchitectureKind kind) 
+        private void CreateArchitecture(ArchitectureKind kind,uint level) 
         {
             //根據類型生成建築prefab
             curArchitectureObj.ReturnToPool();

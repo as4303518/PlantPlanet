@@ -4,25 +4,31 @@ using System.Collections.Generic;
 using UnityEngine;
 
 
+namespace Common.Support
+{
 
+    /// <summary>
+    /// 物件池加載的Prefab
+    /// </summary>
 
-/// <summary>
-/// 物件池加載的Prefab
-/// </summary>
-
-[CreateAssetMenu
+    [CreateAssetMenu
     (
     fileName = "PoolObjectPrefabsManager",
     menuName = "CustomCreate/PoolObjectPrefabsManager"
     )
     ]
-public class PoolObjectPrefabs : ScriptableObject
-{
-    public PoolObject Piece_Prefab;
-    public PoolObject BuildingConstructionPrefab;
-    public PoolObject TipPopupPrefab;
-    public PoolObject NpcPrefab;
-
-
+    public class PoolObjectPrefabs : ScriptableObject
+    {
+        public PoolObject NpcPrefab;
+        public PoolObject Piece_Prefab;
+        public PoolObject BuildingConstructionPrefab;
+        public PoolObject TipPopupPrefab;
+        public PoolObject MaskUIPrefab;
+        public PoolObject MaskObjPrefab;
+        public PoolObject ProductionArchPrefab;
+        public PoolObject ConsumeArchPrefab;
+        public PoolObject ImproveArchPrefab;
+        public PoolObject StoreArchPrefab;
+    }
 
 }

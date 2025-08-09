@@ -161,13 +161,33 @@ namespace Common.Support
         /// </summary>
         BuildingConstruction,
         /// <summary>
-        /// 建築
-        /// </summary>
-        Architecture,
-        /// <summary>
         /// 提示文字
         /// </summary>
-        TipPopup
+        TipPopup,
+        /// <summary>
+        /// 遮罩UI版本
+        /// </summary>
+        MaskUI,
+        /// <summary>
+        /// obj版本
+        /// </summary>
+        MaskObj,
+        /// <summary>
+        /// (生產，製造)建築
+        /// </summary>
+        ProductionArch,
+        /// <summary>
+        /// 消耗 建築
+        /// </summary>
+        ConsumeArch,
+        /// <summary>
+        /// 提升(士氣，速度，產能)建築
+        /// </summary>
+        ImproveArch,
+        /// <summary>
+        /// (增加人口,銷售,儲存,裝飾，其他特殊開面板)建築
+        /// </summary>
+        StoreArch,
     }
 
     /// <summary>

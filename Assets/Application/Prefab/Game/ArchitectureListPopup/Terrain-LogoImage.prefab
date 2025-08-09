@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1102146273913897570}
   - component: {fileID: 6642716113257429134}
   - component: {fileID: 7452943835340338232}
-  - component: {fileID: 8443500927219002991}
+  - component: {fileID: -1753463065399767542}
   m_Layer: 5
   m_Name: Terrain-LogoImage
   m_TagString: Untagged
@@ -76,7 +76,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &8443500927219002991
+--- !u!114 &-1753463065399767542
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -85,7 +85,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 2706338957243059450}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: a957b43a2fa5c8042aef58b0d9ac5ac3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -120,3 +120,4 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  againClickTime: 1

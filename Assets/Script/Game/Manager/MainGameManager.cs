@@ -29,14 +29,10 @@ namespace PlantPlanet.Game
 
 
 
-        void Start()
-        {
-            Init().Forget();
-        }
 
-        private new  async UniTask Init() 
+        public new  async UniTask Init() 
         {
-            MUser.Init();
+
             FakeParamData();
             UIManager.Init();
             CreatePlant();

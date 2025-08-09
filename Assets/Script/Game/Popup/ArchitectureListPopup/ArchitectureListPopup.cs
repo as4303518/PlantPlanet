@@ -7,7 +7,6 @@ using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using Support.Expansion;
 using PlantPlanet.User;
 using System;
 using DG.Tweening;
@@ -349,9 +348,9 @@ namespace PlantPlanet.Game
                 await terrain.GetTerrainSpr(res => { terrainSpr = res; });
                 sp.GetComponent<Image>().sprite = terrainSpr;
                 var btn = sp.GetComponent<Button>();
-                btn.onClick.AddListener(() => OnClickTerrainTextFunction(sp,terrain));
-                btn.interactable = false;
-                this.WaitSecond(1, () => { btn.interactable = true; }).Forget();
+                btn.onClick.AddListener(() => { 
+                    OnClickTerrainTextFunction(sp, terrain);
+                });
         }
 
 
@@ -545,7 +544,7 @@ namespace PlantPlanet.Game
         private void OnClickComfirmBtn()
         {
             Dispose();
-            mFunc.land.CreateBuildingConstruction(curArchKind);
+            mFunc.land.CreateBuildingConstruction(curArchKind,1);
             mFunc.closeBtnCB?.Invoke();
             Destroy(this.gameObject);
         }

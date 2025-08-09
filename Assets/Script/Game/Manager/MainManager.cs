@@ -1,7 +1,10 @@
+using Cysharp.Threading.Tasks;
+using Fungus;
+using PlantPlanet.Game;
+using PlantPlanet.User;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using static UnityEditor.ShaderGraph.Internal.KeywordDependentCollection;
 
 namespace PlantPlanet.Main
 {
@@ -11,6 +14,20 @@ namespace PlantPlanet.Main
     public class MainManager : SingletonMonoBehaviour<MainManager>
     {
 
+        [SerializeField]
+        private MainGameManager mainGameManager;
+
+        void  Start()
+        {
+            Init().Forget();
+        }
+
+        public new async UniTask Init()
+        {
+            MUser.Init();
+            await TranslateOfCsv.LoadAllAssestText();//一次加載所有文本
+            await mainGameManager.Init();
+        }
 
 
 

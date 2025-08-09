@@ -14,6 +14,8 @@ public class CustomButton : Button
     /// </summary>
     public float againClickTime=1;
 
+    //後面還有點擊的統一音效設置
+
     public override void OnPointerClick(PointerEventData eventData)
     {
         if (!IsInteractable())

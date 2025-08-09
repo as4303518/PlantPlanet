@@ -9,7 +9,7 @@ using PlantPlanet.Support;
 using Unity.VisualScripting;
 using Newtonsoft.Json;
 
-namespace Support.Expansion
+namespace Common.Support
 {
     /// <summary>
     /// 方便gameObject設置CanvasGroup
@@ -155,6 +155,7 @@ namespace Support.Expansion
         }
 
         #endregion
+
 
 
     }

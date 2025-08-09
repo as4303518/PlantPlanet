@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 
 
-namespace Support.Expansion
+namespace Common.Support
 {
     /// <summary>
     /// UI輔助功能

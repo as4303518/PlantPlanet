@@ -1,10 +1,8 @@
 using Common.Support;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
-using Support.Expansion;
 using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
 
 
 namespace PlantPlanet.Common

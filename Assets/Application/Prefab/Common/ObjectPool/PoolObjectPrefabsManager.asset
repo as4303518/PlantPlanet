@@ -12,7 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c8dd33f04cc93a04695ec9705128e1de, type: 3}
   m_Name: PoolObjectPrefabsManager
   m_EditorClassIdentifier: 
+  NpcPrefab: {fileID: 0}
   Piece_Prefab: {fileID: 1447297511988971228, guid: d519bde7e5c05094eb70498713e47d8d, type: 3}
   BuildingConstructionPrefab: {fileID: 4773578605437856732, guid: 7e3fe4464e6534847bd9a7945a67a1ba, type: 3}
   TipPopupPrefab: {fileID: 6152964731237601558, guid: 67fe77cf7c56e0e408141c321f3cff1a, type: 3}
-  NpcPrefab: {fileID: 0}
+  MaskUIPrefab: {fileID: 932450446959744092, guid: 6751d7ff368b27240be218259792e166, type: 3}
+  MaskObjPrefab: {fileID: 1265169265613327419, guid: a6ed7d1bbba190340ad90cfc5cd64b9d, type: 3}
+  ProductionArchPrefab: {fileID: 0}
+  ConsumeArchPrefab: {fileID: 0}
+  ImproveArchPrefab: {fileID: 0}
+  StoreArchPrefab: {fileID: 0}

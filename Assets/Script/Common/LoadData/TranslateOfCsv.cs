@@ -22,10 +22,18 @@ namespace Fungus
     /// </summary>
     public enum AssetTextType  
     {
+        /// <summary>
+        /// 物件 UI 名稱
+        /// </summary>
         NameTable,
-        StoryText,
-        CharaNumber,
-        UINumber
+      /*  /// <summary>
+        /// 故事對話
+        /// </summary>
+        StoryTable,
+        /// <summary>
+        /// 冗長說明文
+        /// </summary>
+        IllustrateTable,*/
     }
 
     public static class TranslateOfCsv
@@ -36,7 +44,17 @@ namespace Fungus
         public static Dictionary<string, string> saveTransLateTextFile = new Dictionary<string, string>();
 
         #region public function
-
+        public static async UniTask LoadAllAssestText()
+        {
+            var strArr=Enum.GetNames(typeof(AssetTextType));
+            Queue<UniTask> list=new Queue<UniTask>();
+            for (int i=0; i<strArr.Length;i++) 
+            {
+                var assestText=strArr[i];
+                list.Enqueue(GetAssetText(assestText));
+            }
+            await UniTask.WhenAll(list);
+        }
         /// <summary>
         /// 透過指定檔案名稱 加載多語言
         /// </summary>

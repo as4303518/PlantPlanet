@@ -2,63 +2,64 @@
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using Common.Support;
+using Cysharp.Threading.Tasks;
+using PlantPlanet.Expansion;
 
 namespace PlantPlanet.Game
 {
 
-    public class Architecture : MonoBehaviour
+    public abstract class Architecture<T> : PoolObject,IArchitecture  where T :struct
     {
 
 
-        //建築做成prefab(每個房子有細節要做微調
-
-        //建造時間
-        //圖檔路徑?
-        //解鎖的條件 等級?材料?任務進度?
-        //建築等級
-        //可點擊，點擊會跳出版面
 
         //生產或合成所產生的物件(還未放倉庫，留在建築的，後面如果有角色要去拿，會提前先對該建築做判斷，沒材料的角色會原地等待材料)
 
-        //部會在遊戲內被更改的資料
-        //所需消耗的材料(字典
-        //建築介紹(字典
-
-
-
         /// <summary>
-        /// 剩餘建造時間
+        /// 主視覺
+        /// (根據不同等級1,4,7,10有不同的主視覺)
         /// </summary>
-        public float remainingBuildTime = 0;
+        [SerializeField]
+        private SpriteRenderer mainSprRender;
+        /// <summary>
+        /// 個別建築的種類
+        /// </summary>
+        private ArchitectureKind kind= ArchitectureKind.None;
+
+        public ArchitectureKind Kind { get { return kind; } }
+
+        protected uint level = 0;
+        public uint Level { get { return level; } }
+
+        protected T mFunc=new T();
+
+        public async UniTask Init(T t) 
+        {
+            mFunc = t;
+            await LoadMainRenderer();
         
-        /// <summary>
-        /// 核對給予的消耗材料後,開始製作
-        /// </summary>
-        public virtual  void StartMake() 
-        {
-            //conditionList.Add(new Condition(IngredientKind.Wood, 2));
         }
 
-        /// <summary>
-        /// 生產
-        /// </summary>
-        public virtual void Proudect()
-        {
-          
-
-
-        }
 
         /// <summary>
-        /// 消耗
+        /// 加載建築主視覺
         /// </summary>
-        public virtual void Consume()
+        private async UniTask LoadMainRenderer()
         {
-
-
-
+            await kind.GetArchitectureSpr(res=> mainSprRender.sprite=res);
         }
 
+        public virtual void OnDestoryArchitecture()
+        {
+            Debug.Log("Not Destory Function");
+
+        }
+        public virtual void OnClickArchitecture()
+        {
+            Debug.Log("Not On Click Function");
+
+        }
 
     }
 
