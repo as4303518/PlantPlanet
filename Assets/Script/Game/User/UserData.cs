@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using PlantPlanet.Game;
-using DG.Tweening;
 
 namespace PlantPlanet.User
 {
@@ -14,7 +13,7 @@ namespace PlantPlanet.User
         /// <summary>
         /// 物件倉庫(大倉庫)
         /// </summary>
-        public Dictionary<GameMode, Dictionary<IngredientKind, uint>> depositary;
+        private Dictionary<GameMode, Dictionary<IngredientKind, uint>> depositary;
         /// <summary>
         /// 研究室(藍圖解鎖狀況)
         /// </summary>
@@ -29,10 +28,56 @@ namespace PlantPlanet.User
         /// </summary>
         public Dictionary<uint,bool> questNum;
 
+        /// <summary>
+        /// 獲得材料數量
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <returns></returns>
+        public uint GetIngredientCount(IngredientKind kind) 
+        {
+            if (depositary[MUser.curMode].ContainsKey(kind))
+                return depositary[MUser.curMode][kind];
+            else
+            return 0;
+        }
 
-        
+        /// <summary>
+        /// 獲得材料
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <returns></returns>
+        public void GetIngredient(IngredientKind kind,uint count)
+        {
+            if (depositary[MUser.curMode].ContainsKey(kind))
+                 depositary[MUser.curMode][kind]+=count;
+            else
+                depositary[MUser.curMode].Add(kind,count);
+        }
 
         //玩家設定的資料
+        /// <summary>
+        /// 假資料
+        /// </summary>
+        public void SetFakeData()
+        {
+            researchRoomUnlockArchitectureKind = new ArchitectureKind[]
+            {
+                ArchitectureKind.Sawmill,
+                ArchitectureKind.Quarry,
+                ArchitectureKind.StoreHouse,
+                ArchitectureKind.Field,
+                ArchitectureKind.DanceHall,
+                ArchitectureKind.AmusementPark,
+                ArchitectureKind.Nightclub,
+                ArchitectureKind.DetectionMachine,
+            };
+            depositary = new Dictionary<GameMode, Dictionary<IngredientKind, uint>>()
+            {
+                { GameMode.Task,new Dictionary<IngredientKind, uint>(){ } },
+                { GameMode.HomeLand,new Dictionary<IngredientKind, uint>(){ } }
+            };
+        }
+
 
     }
 }

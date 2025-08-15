@@ -4,14 +4,10 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading;
-using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEditor;
 using UnityEngine;
-using UnityEngine.UI;
-using Newtonsoft.Json.Converters;
-using Newtonsoft.Json;
 using PlantPlanet.Game;
-using System.Linq;
+
 
 
 //[ExecuteInEditMode]
@@ -50,13 +46,21 @@ public class Test : MonoBehaviour
 
     public void Awake()
     {
-        Invoke(testName.ToString(), 1f);
+        ExeAni().Forget();
     }
-
+    public CancellationTokenSource token=new CancellationTokenSource();
+    public Transform tar;
 
     public void TestA()
     {
+        token.Cancel();
         Debug.Log("執行a");
+    }
+    
+    public async UniTask ExeAni()
+    {
+        await tar.DOScale(new Vector3(3,3,3),5).SetEase( Ease.InOutElastic).WithCancellation(token.Token); 
+      //  await tar.DOScale(new Vector3(3, 3, 3), 5).SetEase(Ease.InOutElastic);
     }
 
     public void TestC()

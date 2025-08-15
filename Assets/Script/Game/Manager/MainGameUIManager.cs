@@ -53,13 +53,13 @@ namespace PlantPlanet.Game
         {
             CanMove = false;
             var sp=Instantiate(architectureListPopupPrefab);
-            sp.SetCanvasGroup(0);
+            sp.SetUICanvasGroup(0);
             await sp.GetComponent<ArchitectureListPopup>().Init(
                 new ArchitectureListPopupFunc()
                 {
-                    unlockArchitectureList = MUser.userData.researchRoomUnlockArchitectureKind,
+                    unlockArchitectureList = MUser.mUserData.researchRoomUnlockArchitectureKind,
                     appearArchitectureList = MainGameManager.Instance.Param.canBuildingArchitecture.ToArray(),
-                    gameMode = MainGameManager.Instance.Param.mode,
+                    gameMode = MUser.curMode,
                     land = _land,
                     closeBtnCB =()=>  CanMove = true
                 });

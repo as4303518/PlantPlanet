@@ -86,7 +86,8 @@ namespace PlantPlanet.Game
                     {
                         IngredKind = IngredientKind.None,
                         archType = archType,
-                         cbKind= IngredientCell.IngredientCellFunc.IngredientCellCbKind.TipPopup
+                        againClickTime=1,
+                        cbKind= IngredientCell.IngredientCellFunc.IngredientCellCbKind.TipPopup
                     });
             }
             else
@@ -100,6 +101,7 @@ namespace PlantPlanet.Game
                         {
                             IngredKind = ingred,
                             archType = archType,
+                             againClickTime = 1,
                              cbKind= IngredientCell.IngredientCellFunc.IngredientCellCbKind.TipPopup
                         });
                 }

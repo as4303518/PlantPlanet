@@ -19,6 +19,7 @@ namespace Common.Support
     ]
     public class PoolObjectPrefabs : ScriptableObject
     {
+        public PoolObject PlanetPrefab;
         public PoolObject NpcPrefab;
         public PoolObject Piece_Prefab;
         public PoolObject BuildingConstructionPrefab;

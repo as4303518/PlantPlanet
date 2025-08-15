@@ -454,8 +454,8 @@ MonoBehaviour:
   architectureBuildConsumeScrollRect: {fileID: 3775601969981240924}
   functionListParent: {fileID: 7365384900792636196}
   functionListScrollRect: {fileID: 3280573117091779860}
-  architectureTypeParent: {fileID: 17378880384615540}
   architectureParent: {fileID: 73295311944602854}
+  architectureScrollRect: {fileID: 2255652877808046176}
   tabsSwitchBlockColors: {fileID: 6093866607863720225}
   architectureImgBtn: {fileID: 8271316102707260297}
   architectureTypeListBtn:
@@ -2851,7 +2851,7 @@ MonoBehaviour:
   m_Content: {fileID: 3969619514079630740}
   m_Horizontal: 0
   m_Vertical: 1
-  m_MovementType: 1
+  m_MovementType: 2
   m_Elasticity: 0.1
   m_Inertia: 1
   m_DecelerationRate: 0.135

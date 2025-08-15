@@ -12,7 +12,7 @@ public class CustomButton : Button
     /// <summary>
     /// 可再次點擊的時間
     /// </summary>
-    public float againClickTime=1;
+    public float againClickTime=0;
 
     //後面還有點擊的統一音效設置
 

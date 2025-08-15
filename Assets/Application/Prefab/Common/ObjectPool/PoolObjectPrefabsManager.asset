@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c8dd33f04cc93a04695ec9705128e1de, type: 3}
   m_Name: PoolObjectPrefabsManager
   m_EditorClassIdentifier: 
+  PlanetPrefab: {fileID: 4261316495755475673, guid: 4383cedaa11fdab4ca8dd89c59fbbecb, type: 3}
   NpcPrefab: {fileID: 0}
   Piece_Prefab: {fileID: 1447297511988971228, guid: d519bde7e5c05094eb70498713e47d8d, type: 3}
   BuildingConstructionPrefab: {fileID: 4773578605437856732, guid: 7e3fe4464e6534847bd9a7945a67a1ba, type: 3}

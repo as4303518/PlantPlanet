@@ -37,6 +37,18 @@ public class BuildingUnderConstruction : PoolObject
     private uint buildingPopulate;
 
     #region prefab data
+
+    /// <summary>
+    /// 要求的數量
+    /// (先以般材料為主，如果材料缺少，就根據需求量來判定能蓋幾趴)
+    /// </summary>
+    private List<VolumeAndCount> requestQuantity;
+
+    /// <summary>
+    /// 當前存貨數量
+    /// </summary>
+    private List<VolumeAndCount> inventoryQuantity;
+
     /// <summary>
     /// Data
     /// </summary>

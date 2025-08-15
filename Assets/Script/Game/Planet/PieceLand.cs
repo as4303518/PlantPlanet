@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 using Cysharp.Threading.Tasks;
-using UnityEngine.Playables;
 using PlantPlanet.Support;
 using Common.Support;
+using static PlantPlanet.Game.Planet.PlanetFunc;
 
 namespace PlantPlanet.Game
 {
@@ -24,14 +24,7 @@ namespace PlantPlanet.Game
         /// 土地效果遮罩
         /// </summary>
         [SerializeField]
-        private SpriteMask mask;
-        /// <summary>
-        /// 土地效果遮罩
-        /// </summary>
-        [SerializeField]
         private SpriteRenderer mRenderer;
-
-
 
         //建築資訊
         //由土地生成建築?
@@ -39,8 +32,10 @@ namespace PlantPlanet.Game
 
 
         #region prefab & data
-
-        private PoolObject curArchitectureObj = null;
+        /// <summary>
+        /// 當前的建築物
+        /// </summary>
+        private Architecture curArchitectureObj = null;
 
         /// <summary>
         /// 土地種類(可改變
@@ -54,7 +49,7 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 土地位於的角度
         /// </summary>
-        public float anglePosition { get { return aData.angleToZ; } }
+        public float anglePosition { get { return mFunc.angleToZ; } }
         /// <summary>
         /// 是否會阻礙通行
         /// </summary>
@@ -90,7 +85,7 @@ namespace PlantPlanet.Game
 
             }
         }
-        private PieceLandFunc aData;
+        private PieceLandFunc mFunc;
 
         #endregion
         /// <summary>
@@ -100,43 +95,42 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         public async UniTask Init(PieceLandFunc _data)
         {
-            aData = _data;
+            mFunc = _data;
             UpdateData();
             await UpdateUI();
-            pieceUI.Init(new PieceUIDisplayFunc(aData.angleToZ,mask.sprite)) ;
+            pieceUI.Init(new PieceUIDisplayFunc(mFunc.angleToZ,mRenderer.sprite)) ;
             State = LandState.None;
         }
+
+
+
 
         /// <summary>
         /// 數據更新
         /// </summary>
         private void UpdateData()
         {
-            var modification = aData.landType ;
+            var modification = mFunc.landType ;
             landType = (TerrainKind)Enum.Parse(typeof(TerrainKind), Enum.GetNames(typeof(TerrainKind))[modification]);
         }
         /// <summary>
         /// UI更新
+        /// (根據不同的星球大小，調整生成建築的大小與高度，攝影機zoom的大小也必須調整)
         /// </summary>
         /// <returns></returns>
         private async UniTask UpdateUI()
         {
-            Sprite whiteCircle = null;
-            Sprite resQuestMask = null;
+            transform.eulerAngles = new Vector3(0, 0, mFunc.angleToZ);
+            Sprite radianSpr = null;
             Color pieceCol = Color.white;
 
             await LoadAssetManager.LoadAsset<Sprite>
                 (
-                ResourcesPath.ImagePath + string.Format("Piece/Mask/Radian{0}.png",aData.radian), 
-                res => resQuestMask = res
-                );
-            await LoadAssetManager.LoadAsset<Sprite>
-                (
-                ResourcesPath.ImagePath + "Piece/Mask/Circle.png", 
-                res => whiteCircle = res
+                ResourcesPath.ImagePath + string.Format("Piece/Mask/Radian{0}.png",(360f/(uint)mFunc.radian)), 
+                res => radianSpr = res
                 );
 
-            var modification = aData.landType ;
+            var modification = mFunc.landType ;
 
             switch (modification)
             {
@@ -155,14 +149,8 @@ namespace PlantPlanet.Game
                     break;
             }
 
-            mRenderer.sprite = whiteCircle;
+            mRenderer.sprite = radianSpr;
             mRenderer.color = pieceCol;
-            mRenderer.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
-           
-            mask.sprite = resQuestMask;
-            mask.alphaCutoff = 0.273f;
-
-
         }
 
         /// <summary>
@@ -181,7 +169,7 @@ namespace PlantPlanet.Game
                      buildingComplete=()=>CreateArchitecture(kind,level)
                 });
             sp.gameObject.SetActive(true);
-            curArchitectureObj = sp;
+            curArchitectureObj = sp.GetComponent<Architecture>();
             State = LandState.BuildingConstruction;
 
         }
@@ -192,6 +180,7 @@ namespace PlantPlanet.Game
         private void CreateArchitecture(ArchitectureKind kind,uint level) 
         {
             //根據類型生成建築prefab
+            //調整星球大小調整建築大小
             curArchitectureObj.ReturnToPool();
             curArchitectureObj = null;
             Debug.Log("生成建築=>"+kind.ToString());
@@ -205,7 +194,7 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         public void OpenArchitectureListPopup()
         {
-            aData.OpenCreateArchitectureListPopup(this).Forget();
+            mFunc.OpenCreateArchitectureListPopup(this).Forget();
         }
 
         //必須做ingredient的硬資料 分類哪些是障礙物,哪些是甚麼種類之類
@@ -234,14 +223,14 @@ namespace PlantPlanet.Game
             /// <summary>
             /// 弧度 45 36
             /// </summary>
-            public float radian;
+            public PlanetSize radian;
             /// <summary>
             /// 點選土地
             /// </summary>
             public Func<PieceLand, UniTask> OpenCreateArchitectureListPopup;
 
 
-            public PieceLandFunc(int _landType, IngredientData _naturalSource, float _angle,float _radian, Func<PieceLand, UniTask> _OpenCreateArchitectureListPopup)
+            public PieceLandFunc(int _landType, IngredientData _naturalSource, float _angle, PlanetSize _radian, Func<PieceLand, UniTask> _OpenCreateArchitectureListPopup)
             {
                 landType = _landType;
                 naturalSource = _naturalSource;

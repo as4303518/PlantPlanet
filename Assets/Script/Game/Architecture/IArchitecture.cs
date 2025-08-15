@@ -1,6 +1,8 @@
+using Cysharp.Threading.Tasks;
 using PlantPlanet.Game;
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading;
 using UnityEngine;
 
 public interface IArchitecture 
@@ -22,9 +24,17 @@ public interface IArchitecture
     /// </summary>
     public  void OnClickArchitecture();
 
-
-
-
+    public UniTask OnBuildArchitectureTween(CancellationTokenSource token);
 
 
 }
+/// <summary>
+/// 紀錄 struct func
+/// </summary>
+public interface IArchitectureFunc
+{
+    public ArchitectureKind kind{get;}
+
+
+}
+

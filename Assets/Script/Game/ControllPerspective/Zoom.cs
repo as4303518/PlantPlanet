@@ -10,18 +10,18 @@ public class Zoom : MonoBehaviour
 
     [SerializeField]
     /// <summary>
-    /// �Y���(�Ǧ�����W��)0-1
+    /// 滑鼠滾輪的值
     /// </summary>
     private float zoomValue=1;
     [SerializeField]
     private Camera cam = null;
     /// <summary>
-    /// ��v���Y��ŶZ
+    /// 最高增加上限
     /// </summary>
     [SerializeField]
     private float cameraOrthographicZoom=2.5f;
     /// <summary>
-    /// ��v��y�b�ܤƯŶZ  2.1
+    /// 高度
     /// </summary>
     [SerializeField]
     private float cameraVexYZoom=2.1f;
@@ -81,7 +81,7 @@ public class Zoom : MonoBehaviour
 
     }
     /// <summary>
-    /// �ھڳ]�m���ȧ�����v�����ƭȪ��A
+    /// 設置zoom值反饋到攝影機的設定上
     /// </summary>
     private void SetCameraStateFromZoomValue(float zoom)
     {

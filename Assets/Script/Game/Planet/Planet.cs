@@ -17,7 +17,7 @@ namespace PlantPlanet.Game
     /// 可與每個土地角度
     /// </summary>
     
-    public class Planet : MonoBehaviour
+    public class Planet : PoolObject
     {
         /// <summary>
         /// 星球上的土地列表(有哪些土地?
@@ -48,8 +48,7 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         public async UniTask CreatePiece()
         {
-            int sizeRange=UnityEngine.Random.Range(2, 3);
-            size = sizeRange * 4;
+            size = (int)mFunc.size;
             var radian = 360 / size;
 
 
@@ -58,8 +57,7 @@ namespace PlantPlanet.Game
                int mAngle=radian * i;
                 
                 PoolObject sp = this.Spawn(PoolObjectType.Piece_);
-                sp.transform.SetParent(transform);
-                sp.transform.eulerAngles =new Vector3(0,0,mAngle);
+                sp.transform.SetParentAndInit(transform);
                 PieceLand pl = sp.GetComponent<PieceLand>();
                 var colorRange = UnityEngine.Random.Range(1, 6);
 
@@ -69,7 +67,7 @@ namespace PlantPlanet.Game
                         colorRange, 
                         new IngredientData(IngredientKind.Wood, 1),
                         mAngle,
-                        radian,
+                        mFunc.size,
                         mFunc.OpenCreateArchitectureListPopup
                         )
                     );
@@ -87,6 +85,32 @@ namespace PlantPlanet.Game
             /// 點選土地
             /// </summary>
             public Func<PieceLand, UniTask> OpenCreateArchitectureListPopup;
+
+            public PlanetSize size;
+
+            /// <summary>
+            /// 星球大小
+            /// </summary>
+            public enum PlanetSize
+            {
+                /// <summary>
+                /// 弧度45 8片土地
+                /// </summary>
+                PieceOf8 = 8,
+                /// <summary>
+                /// 弧度36 10片土地
+                /// </summary>
+                PieceOf10 = 10,
+                /// <summary>
+                /// 弧度30 12片土地
+                /// </summary>
+                PieceOf12 = 12,
+                /// <summary>
+                /// 弧度24 15片土地
+                /// </summary>
+                PieceOf15 = 15,
+
+            }
         }
 
 

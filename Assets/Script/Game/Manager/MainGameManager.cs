@@ -1,9 +1,11 @@
+using Common.Support;
 using Cysharp.Threading.Tasks;
 using PlantPlanet.User;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
+using UnityEngine.Pool;
 
 
 namespace PlantPlanet.Game
@@ -44,12 +46,11 @@ namespace PlantPlanet.Game
         /// </summary>
         private void CreatePlant()
         {
-            
-            curPlanet=new GameObject("",typeof(Planet)).GetComponent<Planet>();
-            curPlanet.name = "Plant";
-            curPlanet.transform.SetParent(gameParent);
+            curPlanet=this.Spawn(PoolObjectType.Planet).GetComponent<Planet>();
+            curPlanet.transform.SetParentAndInit(gameParent);
             curPlanet.Init(new Planet.PlanetFunc() 
             {
+                size= Planet.PlanetFunc.PlanetSize.PieceOf8,
                 OpenCreateArchitectureListPopup=UIManager.OpenArchitectureListPopup 
             }
             ).Forget();

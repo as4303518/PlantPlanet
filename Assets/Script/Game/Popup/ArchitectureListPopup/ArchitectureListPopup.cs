@@ -64,17 +64,17 @@ namespace PlantPlanet.Game
         /// </summary>
         [SerializeField]
         private ScrollRect functionListScrollRect;
-        /// <summary>
-        /// 介紹功能(生產及消耗)母物件
-        /// </summary>
-        [SerializeField]
-        private Transform architectureTypeParent;
 
         /// <summary>
         /// 選擇建築(主要顯示)
         /// </summary>
         [SerializeField]
         private Transform architectureParent;
+        /// <summary>
+        /// 選擇建築(主要顯示)
+        /// </summary>
+        [SerializeField]
+        private ScrollRect architectureScrollRect;
 
         /// <summary>
         /// tab標示色塊
@@ -247,6 +247,7 @@ namespace PlantPlanet.Game
                     {
                         archType = ingred.Item1,
                         IngredKind = ingred.Item2,
+                        againClickTime=1,
                        cbKind= IngredientCell.IngredientCellFunc.IngredientCellCbKind.TipPopup
                     }));
                 //####introduceInfoCb會顯示材料名稱的小視窗
@@ -362,13 +363,7 @@ namespace PlantPlanet.Game
         private async UniTask LoadArchitectureConsumeRes(VolumeAndCount consume)
         {
                 var sp = Instantiate(architectureBuildConsumePrefab, architectureBuildConsumeParent);
-                string curCountText = "0";
-
-            if (MUser.userData.depositary[mFunc.gameMode].ContainsKey(consume.ingredientKind))
-            {
-                curCountText = MUser.userData.depositary[mFunc.gameMode][consume.ingredientKind].ToString();
-            }
-
+                string curCountText = MUser.mUserData.GetIngredientCount(consume.ingredientKind).ToString();
                 string countText = consume.count.ToString() + "/" + curCountText;
                  await  sp.GetComponent<ConsumeRequireCell>().Init(new ConsumeRequireCell.ConsumeRequireCellFunc()
                 {
@@ -424,7 +419,8 @@ namespace PlantPlanet.Game
             canBuildTerrainParent.ClearChildObj();
             architectureBuildConsumeParent.ClearChildObj();
             functionListParent.ClearChildObj();
-            architectureBuildConsumeScrollRect.normalizedPosition = Vector3.zero;
+          //  architectureBuildConsumeScrollRect.normalizedPosition = Vector3.zero;
+            architectureBuildConsumeScrollRect.verticalNormalizedPosition = 0;
             functionListScrollRect.normalizedPosition = Vector3.zero;
 
         }
@@ -515,6 +511,7 @@ namespace PlantPlanet.Game
                         break;
                 }
             }
+            architectureScrollRect.horizontalNormalizedPosition = 0;
             OnClickSwitchBlockColor(tab.GetComponent<RectTransform>()).Forget();
         }
 

@@ -39,7 +39,6 @@ namespace PlantPlanet.Game
 
         param = new MainGameExecuteParam() 
         { 
-         mode=GameMode.Task,
           canBuildingArchitecture=new List<ArchitectureKind>() 
           { 
            ArchitectureKind.Sawmill,
@@ -101,10 +100,6 @@ namespace PlantPlanet.Game
     /// </summary>
     public struct MainGameExecuteParam
     {
-        /// <summary>
-        /// 遊戲模式
-        /// </summary>
-        public GameMode mode;
         /// <summary>
         /// 可建造的建築
         /// </summary>

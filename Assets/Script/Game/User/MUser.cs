@@ -23,41 +23,13 @@ namespace PlantPlanet.User
         /// <summary>
         /// 玩家儲存數據
         /// </summary>
-        public static UserData userData=new UserData();
+        public static UserData mUserData=new UserData();
 
 
         public static  void Init() 
         { 
-        
-            SetFakeData();
-        
-        
-        }
-
-        /// <summary>
-        /// 假資料
-        /// </summary>
-        private static void SetFakeData() { 
-        
-            userData=new UserData();
-            userData.researchRoomUnlockArchitectureKind = new ArchitectureKind[] 
-            {
-                ArchitectureKind.Sawmill,
-                ArchitectureKind.Quarry,
-                ArchitectureKind.StoreHouse,
-                ArchitectureKind.Field,
-                ArchitectureKind.DanceHall,
-                ArchitectureKind.AmusementPark,
-                ArchitectureKind.Nightclub,
-                ArchitectureKind.DetectionMachine,
-            };
-            userData.depositary = new Dictionary<GameMode, Dictionary<IngredientKind, uint>>()
-            {
-                { GameMode.Task,new Dictionary<IngredientKind, uint>(){ } },
-                { GameMode.HomeLand,new Dictionary<IngredientKind, uint>(){ } },
-            };
-
-
+            mUserData=new UserData();
+            mUserData.SetFakeData();
         }
 
 

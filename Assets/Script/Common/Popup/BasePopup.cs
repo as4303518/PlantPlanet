@@ -20,13 +20,13 @@ namespace PlantPlanet.Common
         {
             Debug.Log("Not yet TweenIn");
             cb?.Invoke();
-            await gameObject.eSetCanvasGroup(1);
+            await gameObject.eSetUICanvasGroup(1);
         }
         public virtual async UniTask TweenOut(Action cb=null)
         {
             Debug.Log("Not yet TweenOut");
             cb?.Invoke();
-            await gameObject.eSetCanvasGroup(0);
+            await gameObject.eSetUICanvasGroup(0);
         }
 
         /* public virtual async UniTask TweenIn(Action cb)

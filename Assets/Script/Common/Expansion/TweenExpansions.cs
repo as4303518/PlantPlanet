@@ -1,4 +1,5 @@
 using Cysharp.Threading.Tasks;
+using DG.Tweening;
 using System;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -11,9 +12,10 @@ namespace Common.Support
     {
         /// <summary>
         /// 反白漸漸淡出(白色淡出)
+        /// ui版本
         /// </summary>
         /// <returns></returns>
-        public static async UniTask AniSpriteFade(this Image img, float dur=1,bool fadeOut=true,bool switchRaycast = true,Action cb=null)
+        public static async UniTask tSpriteForWhiteFade(this Image img, float dur=1,bool fadeOut=true,bool switchRaycast = true,Action cb=null)
         {
             var sp=ObjectPoolManager.Instance.Spawn(PoolObjectType.MaskUI);
             sp.GetComponent<MaskUI>().Init(new MaskUI.MaskUIFunc(img,dur,fadeOut,switchRaycast));
@@ -40,9 +42,10 @@ namespace Common.Support
 
         /// <summary>
         /// 反白漸漸淡出(白色淡出)
+        /// 物件版本
         /// </summary>
         /// <returns></returns>
-        public static async UniTask AniSpriteFade(this SpriteRenderer render, float dur = 1, bool fadeOut = true, Action cb = null)
+        public static async UniTask tSpriteForWhiteFade(this SpriteRenderer render, float dur = 1, bool fadeOut = true, Action cb = null)
         {
             var sp = ObjectPoolManager.Instance.Spawn(PoolObjectType.MaskObj);
             sp.GetComponent<MaskObj>().Init(new MaskObj.MaskObjFunc(render,dur,fadeOut));
@@ -50,18 +53,31 @@ namespace Common.Support
             cb?.Invoke();
         }
 
-
-       /* /// <summary>
-        /// 兩個顏色間反覆閃爍變換
+        /// <summary>
+        /// 反白漸漸淡出(白色淡出)
+        /// 物件版本
         /// </summary>
         /// <returns></returns>
-        public static IEnumerator ColorFlashing(this MaskableGraphic obj,Color startColor,Color tarColor, float interval)
+        public static async UniTask tScale(this Transform trans,Vector3 tarScale,Vector3 startScale=default, float dur = 1, Action cb = null)
         {
+            trans.localScale = startScale;
+            trans.DOScale(tarScale, dur).SetEase( Ease.OutElastic);
+            await UniTask.WaitForSeconds(dur);
+            cb?.Invoke();
+        }
 
-            obj.color = startColor;
-            yield return obj.DOColor(tarColor, interval).SetLoops(-1, LoopType.Yoyo);
 
-        }*/
+        /* /// <summary>
+         /// 兩個顏色間反覆閃爍變換
+         /// </summary>
+         /// <returns></returns>
+         public static IEnumerator ColorFlashing(this MaskableGraphic obj,Color startColor,Color tarColor, float interval)
+         {
+
+             obj.color = startColor;
+             yield return obj.DOColor(tarColor, interval).SetLoops(-1, LoopType.Yoyo);
+
+         }*/
 
 
 

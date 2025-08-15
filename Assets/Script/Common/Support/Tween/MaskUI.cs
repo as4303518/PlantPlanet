@@ -47,8 +47,8 @@ namespace Common.Support {
             uint fadeVal = 0;//淡入淡出決定值
             if(mFunc.fadeOut)fadeVal = 1;
 
-            maskImg.gameObject.SetCanvasGroup(fadeVal);
-            maskImg.gameObject.eSetCanvasGroup(
+            maskImg.gameObject.SetUICanvasGroup(fadeVal);
+            maskImg.gameObject.eSetUICanvasGroup(
                 1-fadeVal,
                 cb:()=>
                 {

@@ -149,6 +149,10 @@ namespace Common.Support
         /// </summary>
         None,
         /// <summary>
+        /// 星球
+        /// </summary>
+        Planet,
+        /// <summary>
         /// 任務人
         /// </summary>
         Npc,

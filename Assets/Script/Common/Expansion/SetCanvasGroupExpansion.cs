@@ -23,7 +23,7 @@ namespace Common.Support
         /// </summary>
         /// <param name="obj"></param>
         /// <param name="value"></param>
-        public static void SetCanvasGroup(this GameObject obj, float value)
+        public static void SetUICanvasGroup(this GameObject obj, float value)
             {
                 CanvasGroup canvasGroup = null;
 
@@ -39,7 +39,7 @@ namespace Common.Support
         /// </summary>
         /// <param name="obj"></param>
         /// <param name="value"></param>
-        public static  void SetCanvasToOrder(this GameObject obj, int value,string orderName=null,MonoBehaviour mono=null)
+        public static  void SetUICanvasToOrder(this GameObject obj, int value,string orderName=null,MonoBehaviour mono=null)
         {
 
             Canvas canvas = null;
@@ -83,7 +83,16 @@ namespace Common.Support
         }
 
         #region Coroutinue Func
-        public static async UniTask eSetCanvasGroup(this GameObject obj, float value, Action cb = null, float delay = 0, float duration = 0.2f)
+        /// <summary>
+        /// 調整ui透明度
+        /// </summary>
+        /// <param name="obj"></param>
+        /// <param name="value"></param>
+        /// <param name="cb"></param>
+        /// <param name="delay"></param>
+        /// <param name="duration"></param>
+        /// <returns></returns>
+        public static async UniTask eSetUICanvasGroup(this GameObject obj, float value, Action cb = null, float delay = 0, float duration = 0.2f)
         {
             //Debug.Log("進入淡出入=>"+duration);
             CanvasGroup canvasGroup = null;
@@ -98,6 +107,32 @@ namespace Common.Support
             .OnComplete(() => { cb(); })
             .AsyncWaitForCompletion();
         }
+
+        /// <summary>
+        /// 設定SpriteRenderer 透明度(包含物件自己與物件所有仔物件)
+        /// </summary>
+        /// <param name="obj"></param>
+        /// <param name="value"></param>
+        /// <param name="cb"></param>
+        /// <param name="delay"></param>
+        /// <param name="duration"></param>
+        /// <returns></returns>
+        public static async UniTask eSetSpriteGroupRendererTransparency(this GameObject obj, float value, Action cb = null, float delay = 0, float duration = 0.2f)
+        {
+            var childs=obj.GetComponentsInChildren<SpriteRenderer>();
+
+            for (int i = 0; i < childs.Length; i++) 
+                childs[i].DOColor(new Color(childs[i].color.r, childs[i].color.g, childs[i].color.b, value),duration);
+            
+
+
+            await UniTask.WaitForSeconds(duration);
+
+
+
+        }
+
+
         #endregion
 
         #endregion
