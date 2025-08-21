@@ -102,12 +102,6 @@ namespace PlantPlanet.Game
         [SerializeField]
         private Button confirmBtn;
 
-        /// <summary>
-        /// 取消按鈕(建造建築)
-        /// </summary>
-        [SerializeField]
-        private Button cancelBtn;
-
 
         #endregion
 
@@ -175,7 +169,7 @@ namespace PlantPlanet.Game
         /// </summary>
         private void SetButtonSetting()
         {
-            cancelBtn.onClick.AddListener(OnClickCancelBtn);
+            filterBtn.onClick.AddListener(OnClickCancelBtn);
             confirmBtn.onClick.AddListener(OnClickComfirmBtn);
             for (int i=0;i<architectureTypeListBtn.Length;i++) 
             { 
@@ -385,8 +379,8 @@ namespace PlantPlanet.Game
             {
                 foreach (var consume in archInfo.buildAndExchangeCondition[mFunc.gameMode].Values)
 
-                    if(consume.productionAndConsumption!=null)
-                    foreach (var pac in consume.productionAndConsumption)
+                    if(consume.productionAndConsumptionList!=null)
+                    foreach (var pac in consume.productionAndConsumptionList)
                     {
                         foreach (var ing in pac.productIngredient.TidyListOutPutIngredientArr())
                          ingreds.Add((ArchitectureType.Production, ing));
@@ -435,7 +429,7 @@ namespace PlantPlanet.Game
 
             for (int level = 1; level <= dic.Count; level++)
             {
-                var pac = dic[(uint)level].productionAndConsumption;
+                var pac = dic[(uint)level].productionAndConsumptionList;
 
 
                 if (pac == null) continue; 
@@ -556,8 +550,8 @@ namespace PlantPlanet.Game
         }
 
         private void Dispose() 
-        { 
-            cancelBtn.onClick.RemoveAllListeners();
+        {
+            filterBtn.onClick.RemoveAllListeners();
             confirmBtn.onClick.RemoveAllListeners();
         }
 

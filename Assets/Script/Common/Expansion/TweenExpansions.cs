@@ -1,6 +1,7 @@
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using System;
+using System.Threading;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
@@ -45,11 +46,11 @@ namespace Common.Support
         /// 物件版本
         /// </summary>
         /// <returns></returns>
-        public static async UniTask tSpriteForWhiteFade(this SpriteRenderer render, float dur = 1, bool fadeOut = true, Action cb = null)
+        public static async UniTask tSpriteForWhiteFade(this SpriteRenderer render, float dur = 1, bool fadeOut = true, Action cb = null, CancellationTokenSource token = null)
         {
             var sp = ObjectPoolManager.Instance.Spawn(PoolObjectType.MaskObj);
             sp.GetComponent<MaskObj>().Init(new MaskObj.MaskObjFunc(render,dur,fadeOut));
-            await UniTask.WaitForSeconds(dur);
+            await UniTask.WaitForSeconds(dur,cancellationToken:token.Token);
             cb?.Invoke();
         }
 
@@ -58,11 +59,14 @@ namespace Common.Support
         /// 物件版本
         /// </summary>
         /// <returns></returns>
-        public static async UniTask tScale(this Transform trans,Vector3 tarScale,Vector3 startScale=default, float dur = 1, Action cb = null)
+        public static async UniTask tScale(this Transform trans,Vector3 tarScale, float dur = 1, Vector3 startScale=default , Action cb = null,CancellationTokenSource token=null)
         {
             trans.localScale = startScale;
-            trans.DOScale(tarScale, dur).SetEase( Ease.OutElastic);
-            await UniTask.WaitForSeconds(dur);
+            var t= trans.DOScale(tarScale, dur).SetEase( Ease.OutElastic);
+            if (token != null)
+                await t.WithCancellation(token.Token);
+            else
+                await t.AsyncWaitForCompletion();
             cb?.Invoke();
         }
 

@@ -8,12 +8,8 @@ using UnityEngine.UI;
 using Common.Support;
 using Cysharp.Threading.Tasks;
 
-public class BuildingUnderConstruction : PoolObject
+public class BuildingUnderConstruction : Architecture
 {
-
-    [SerializeField]
-    private SpriteRenderer mainSprRender;
-
 
     /// <summary>
     /// 進度bar
@@ -25,12 +21,7 @@ public class BuildingUnderConstruction : PoolObject
     /// </summary>
     [SerializeField]
     private TextMeshProUGUI displayTime;
-    /// <summary>
-    /// 查看建設資訊的按鈕
-    /// (查看建設的建築資訊，建設人數調整)
-    /// </summary>
-    [SerializeField]
-    private Button ConstructionInfoBtn;
+
     /// <summary>
     /// 建設人數
     /// </summary>

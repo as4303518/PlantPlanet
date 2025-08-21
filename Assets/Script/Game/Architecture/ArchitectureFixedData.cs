@@ -19,9 +19,6 @@ namespace PlantPlanet.Game
         /// </summary>
         private ArchitectureKind [] specialArchitecture=new ArchitectureKind[] 
         { 
-            ArchitectureKind.StarTrackBus,
-            ArchitectureKind.StarTrackSpaceShip,
-            ArchitectureKind.DetectionMachine
         };
         // Start is called before the first frame update
         /// <summary>
@@ -45,7 +42,7 @@ namespace PlantPlanet.Game
                             {
                                   new VolumeAndCount(IngredientKind.Stone, 20), new VolumeAndCount(IngredientKind.Wood, 20)
                             },
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                             new ProductionAndConsumption(){
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Wood,1) },
@@ -61,7 +58,7 @@ namespace PlantPlanet.Game
                             {
                                   new VolumeAndCount(IngredientKind.LaminateBoard, 5), new VolumeAndCount(IngredientKind.Slate, 5)
                             },
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption(){
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Board,1) },
@@ -78,7 +75,7 @@ namespace PlantPlanet.Game
                             {
                                   new VolumeAndCount(IngredientKind.LaminateBoard, 20), new VolumeAndCount(IngredientKind.Slate, 20)
                             },
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption(){
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.LaminateBoard,1) },
@@ -101,7 +98,7 @@ namespace PlantPlanet.Game
                             {
                                   new VolumeAndCount(IngredientKind.Stone, 20), new VolumeAndCount(IngredientKind.Wood, 20)
                             },
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                             new ProductionAndConsumption(){
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Stone,1) },
@@ -116,7 +113,7 @@ namespace PlantPlanet.Game
                             {
                                   new VolumeAndCount(IngredientKind.Stone, 30), new VolumeAndCount(IngredientKind.Slate, 3)
                             },
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption(){
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Slate,1) },
@@ -133,7 +130,7 @@ namespace PlantPlanet.Game
                             {
                                   new VolumeAndCount(IngredientKind.LaminateBoard, 20), new VolumeAndCount(IngredientKind.Slate, 20)
                             },
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption(){
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.LaminateBoard,1) },
@@ -167,7 +164,7 @@ namespace PlantPlanet.Game
                             {
                                   new VolumeAndCount(IngredientKind.Wood, 15)
                             },
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                             new ProductionAndConsumption(){
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Stone,1) },
@@ -184,7 +181,7 @@ namespace PlantPlanet.Game
                             {
                                   new VolumeAndCount(IngredientKind.Stone, 20), new VolumeAndCount(IngredientKind.Wood, 20)
                             },
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption(){
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Slate,1) },
@@ -204,7 +201,7 @@ namespace PlantPlanet.Game
                             {
                                   new VolumeAndCount(IngredientKind.Slate, 10), new VolumeAndCount(IngredientKind.LaminateBoard, 10)
                             },
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption(){
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.LaminateBoard,1) },
@@ -230,7 +227,7 @@ namespace PlantPlanet.Game
                             {
                                   new VolumeAndCount(IngredientKind.Stone, 20), new VolumeAndCount(IngredientKind.Wood, 20)
                             },
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                             new ProductionAndConsumption(){
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Stone,1) },
@@ -246,7 +243,7 @@ namespace PlantPlanet.Game
                             {
                                   new VolumeAndCount(IngredientKind.Board, 20)
                             },
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption(){
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Slate,1) },
@@ -263,7 +260,7 @@ namespace PlantPlanet.Game
                             {
                                   new VolumeAndCount(IngredientKind.Board, 20), new VolumeAndCount(IngredientKind.Slate, 20)
                             },
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption(){
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.LaminateBoard,1) },
@@ -354,7 +351,7 @@ namespace PlantPlanet.Game
                                 new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
                                 new VolumeAndCount(){ ingredientKind= IngredientKind.Stone, count=5 }
                             },
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
 
                             new ProductionAndConsumption(){
@@ -372,7 +369,7 @@ namespace PlantPlanet.Game
                         {2,
                             new ConsumeCondition()
                             {
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption()
                             {
@@ -390,7 +387,7 @@ namespace PlantPlanet.Game
                         {3,
                             new ConsumeCondition()
                             {
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption(){
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Rice,1) },
@@ -413,7 +410,7 @@ namespace PlantPlanet.Game
                                 new VolumeAndCount(){ ingredientKind= IngredientKind.Soil, count=5 },
                                 new VolumeAndCount(){ ingredientKind= IngredientKind.Stone, count=5 }
                             },
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
 
                             new ProductionAndConsumption(){
@@ -436,7 +433,7 @@ namespace PlantPlanet.Game
                                   new VolumeAndCount(){ ingredientKind= IngredientKind.Soil, count=10 },
                                 new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=3 },
                             },
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption()
                             {
@@ -459,7 +456,7 @@ namespace PlantPlanet.Game
                                   new VolumeAndCount(){ ingredientKind= IngredientKind.Soil, count=20 },
                                 new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=8 },
                             },
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption(){
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Rice,1) },
@@ -493,7 +490,7 @@ namespace PlantPlanet.Game
                                 new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
                                 new VolumeAndCount(){ ingredientKind= IngredientKind.Stone, count=5 }
                             },
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
 
                             new ProductionAndConsumption(){
@@ -507,7 +504,7 @@ namespace PlantPlanet.Game
                             new ConsumeCondition()
                             {
                             effecience=1,
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption()
                             {
@@ -525,7 +522,7 @@ namespace PlantPlanet.Game
                         {3,
                             new ConsumeCondition()
                             {
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption(){
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Sheep,1) },
@@ -548,7 +545,7 @@ namespace PlantPlanet.Game
                                 new VolumeAndCount(){ ingredientKind= IngredientKind.Soil, count=5 },
                                 new VolumeAndCount(){ ingredientKind= IngredientKind.Stone, count=5 }
                             },
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
 
                             new ProductionAndConsumption(){
@@ -571,7 +568,7 @@ namespace PlantPlanet.Game
                                   new VolumeAndCount(){ ingredientKind= IngredientKind.Soil, count=10 },
                                 new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=3 },
                             },
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption()
                             {
@@ -594,7 +591,7 @@ namespace PlantPlanet.Game
                                   new VolumeAndCount(){ ingredientKind= IngredientKind.Soil, count=20 },
                                 new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=8 },
                             },
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption(){
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Rice,1) },
@@ -627,7 +624,7 @@ namespace PlantPlanet.Game
                             {
                                 new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
                             },
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                             new ProductionAndConsumption(){
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,1) },
@@ -639,7 +636,7 @@ namespace PlantPlanet.Game
                         {2,
                             new ConsumeCondition()
                             {
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption()
                             {
@@ -653,7 +650,7 @@ namespace PlantPlanet.Game
                         {3,
                             new ConsumeCondition()
                             {
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption(){
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copperwire,3) },
@@ -676,7 +673,7 @@ namespace PlantPlanet.Game
                             {
                                 new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
                             },
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                             new ProductionAndConsumption(){
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,1) },
@@ -688,7 +685,7 @@ namespace PlantPlanet.Game
                         {2,
                             new ConsumeCondition()
                             {
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption()
                             {
@@ -702,7 +699,7 @@ namespace PlantPlanet.Game
                         {3,
                             new ConsumeCondition()
                             {
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption(){
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copperwire,3) },
@@ -736,7 +733,7 @@ namespace PlantPlanet.Game
                             {
                                 new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
                             },
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                             new ProductionAndConsumption(){
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,1) },
@@ -748,7 +745,7 @@ namespace PlantPlanet.Game
                         {2,
                             new ConsumeCondition()
                             {
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption()
                             {
@@ -762,7 +759,7 @@ namespace PlantPlanet.Game
                         {3,
                             new ConsumeCondition()
                             {
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption(){
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copperwire,3) },
@@ -785,7 +782,7 @@ namespace PlantPlanet.Game
                             {
                                 new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
                             },
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                             new ProductionAndConsumption(){
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,1) },
@@ -797,7 +794,7 @@ namespace PlantPlanet.Game
                         {2,
                             new ConsumeCondition()
                             {
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption()
                             {
@@ -811,7 +808,7 @@ namespace PlantPlanet.Game
                         {3,
                             new ConsumeCondition()
                             {
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption(){
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copperwire,3) },
@@ -845,7 +842,7 @@ namespace PlantPlanet.Game
                             {
                                 new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
                             },
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                             new ProductionAndConsumption(){
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,1) },
@@ -857,7 +854,7 @@ namespace PlantPlanet.Game
                         {2,
                             new ConsumeCondition()
                             {
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption()
                             {
@@ -871,7 +868,7 @@ namespace PlantPlanet.Game
                         {3,
                             new ConsumeCondition()
                             {
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption(){
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copperwire,3) },
@@ -894,7 +891,7 @@ namespace PlantPlanet.Game
                             {
                                 new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
                             },
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                             new ProductionAndConsumption(){
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,1) },
@@ -906,7 +903,7 @@ namespace PlantPlanet.Game
                         {2,
                             new ConsumeCondition()
                             {
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption()
                             {
@@ -920,7 +917,7 @@ namespace PlantPlanet.Game
                         {3,
                             new ConsumeCondition()
                             {
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption(){
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copperwire,3) },
@@ -954,7 +951,7 @@ namespace PlantPlanet.Game
                             {
                                 new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
                             },
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                             new ProductionAndConsumption(){
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,1) },
@@ -966,7 +963,7 @@ namespace PlantPlanet.Game
                         {2,
                             new ConsumeCondition()
                             {
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption()
                             {
@@ -980,7 +977,7 @@ namespace PlantPlanet.Game
                         {3,
                             new ConsumeCondition()
                             {
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption(){
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copperwire,3) },
@@ -1003,7 +1000,7 @@ namespace PlantPlanet.Game
                             {
                                 new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
                             },
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                             new ProductionAndConsumption(){
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,1) },
@@ -1015,7 +1012,7 @@ namespace PlantPlanet.Game
                         {2,
                             new ConsumeCondition()
                             {
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption()
                             {
@@ -1029,7 +1026,7 @@ namespace PlantPlanet.Game
                         {3,
                             new ConsumeCondition()
                             {
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption(){
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copperwire,3) },
@@ -1064,7 +1061,7 @@ namespace PlantPlanet.Game
                                 new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
                                 new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
                             },
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                             new ProductionAndConsumption()
                             {
@@ -1117,7 +1114,7 @@ namespace PlantPlanet.Game
                                 new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=5 },
                                 new VolumeAndCount(){ ingredientKind= IngredientKind.CopperStrip, count=5 }
                             },
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption()
                             {
@@ -1152,7 +1149,7 @@ namespace PlantPlanet.Game
                                 new VolumeAndCount(){ ingredientKind= IngredientKind.IronPlate, count=5 },
                                 new VolumeAndCount(){ ingredientKind= IngredientKind.CopperStrip, count=5 }
                             },
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                    new ProductionAndConsumption()
                             {
@@ -1188,7 +1185,7 @@ namespace PlantPlanet.Game
                             {
                                 new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
                             },
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                             new ProductionAndConsumption(){
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copper,1) },
@@ -1200,7 +1197,7 @@ namespace PlantPlanet.Game
                         {2,
                             new ConsumeCondition()
                             {
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption()
                             {
@@ -1214,7 +1211,7 @@ namespace PlantPlanet.Game
                         {3,
                             new ConsumeCondition()
                             {
-                            productionAndConsumption=new List<ProductionAndConsumption>()
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption(){
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Copperwire,3) },
@@ -1305,6 +1302,108 @@ namespace PlantPlanet.Game
             }
             }
             },//-------ArchitectureKind.Market 市場 銷售
+
+            { ArchitectureKind.Laboratory,
+                new ArchitectureInfo( )
+            {
+            type= ArchitectureType.Consume,
+            canBuildTerrain= new List<TerrainKind>(){  TerrainKind.Grass },
+            becomeTerrain= TerrainKind.Forest,
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            {
+                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                        {1,new ConsumeCondition()
+                        {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.CopperStrip, count=5 },
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Copperwire, count=5 }
+                            },
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
+                            {
+                               new ProductionAndConsumption()
+                               { 
+                                frequency= ProductionAndConsumption.FabricateFrequency.Collaborative,
+                                 consumeExchange=new List<VolumeAndCount>()
+                                 { 
+                                     new VolumeAndCount(){  ingredientKind= IngredientKind.Copperwire,count=10},
+                                     new VolumeAndCount(){  ingredientKind= IngredientKind.Opticallenses,count=5},
+                                 },
+                                  productIngredient=new List<VolumeAndCount>()
+                                  {
+                                     new VolumeAndCount(){  ingredientKind= IngredientKind.DetectionMachine,count=1},
+                                  }
+                               }
+                            }
+                        }
+                        }
+                }
+                },//------task mode
+                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                            {1,new ConsumeCondition()
+                            {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                            }
+                        }
+                        }
+                }
+                }//------GameMode.HomeLand
+            }
+            }
+            },//-------ArchitectureKind.Laboratory  研究室 (消耗)
+
+              { ArchitectureKind.RDCenter,
+                new ArchitectureInfo( )
+            {
+            type= ArchitectureType.Consume,
+            canBuildTerrain= new List<TerrainKind>(){  TerrainKind.Grass },
+            becomeTerrain= TerrainKind.Forest,
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            {
+                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                        {1,new ConsumeCondition()
+                        {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.CopperStrip, count=5 },
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.Copperwire, count=5 }
+                            },
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
+                            {
+                               new ProductionAndConsumption()
+                               {
+                                frequency= ProductionAndConsumption.FabricateFrequency.Once,
+                                 consumeExchange=new List<VolumeAndCount>()
+                                 {
+                                     new VolumeAndCount(){  ingredientKind= IngredientKind.Copperwire,count=10},
+                                     new VolumeAndCount(){  ingredientKind= IngredientKind.Opticallenses,count=5},
+                                 },
+                                  productIngredient=new List<VolumeAndCount>()
+                                  {
+                                     new VolumeAndCount(){  ingredientKind= IngredientKind.Mango,count=1},
+                                  }
+                               }
+                            }
+                        }
+                        }
+                }
+                },//------task mode
+                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                            {1,new ConsumeCondition()
+                            {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                            }
+                        }
+                        }
+                }
+                }//------GameMode.HomeLand
+            }
+            }
+            },//-------ArchitectureKind.RDCenter  研究中心 (消耗)
 
             { ArchitectureKind.TreePlantFarm,
                 new ArchitectureInfo( )
@@ -1410,40 +1509,6 @@ namespace PlantPlanet.Game
             }
             }
             },//-------ArchitectureKind.GrassPlantFarm  植草場(變草地)(消耗)
-
-            { ArchitectureKind.DetectionMachine,
-                new ArchitectureInfo( )
-            {
-            type= ArchitectureType.Consume,
-            canBuildTerrain= new List<TerrainKind>(){  TerrainKind.All },
-            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
-            {
-                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
-                        {1,new ConsumeCondition()
-                        {
-                            levelUpConsume=new List<VolumeAndCount>()
-                            {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
-                            }
-                        }
-                        }
-                }
-                },//------task mode
-                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
-                            {1,new ConsumeCondition()
-                            {
-                            levelUpConsume=new List<VolumeAndCount>()
-                            {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
-                            }
-                        }
-                        }
-                }
-                }//------GameMode.HomeLand
-            }
-            }
-            },//-------ArchitectureKind.DetectionMachine  探測機(找到新的星球)(消耗)
 
             { ArchitectureKind.DanceHall,
                 new ArchitectureInfo( )
@@ -1748,74 +1813,6 @@ namespace PlantPlanet.Game
             }
             },//-------ArchitectureKind.Nightclub  夜店(提升產能)
 
-            { ArchitectureKind.StarTrackBus,
-                new ArchitectureInfo( )
-            {
-            type= ArchitectureType.Consume,
-            canBuildTerrain= new List<TerrainKind>(){  TerrainKind.All },
-            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
-            {
-                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
-                        {1,new ConsumeCondition()
-                        {
-                            levelUpConsume=new List<VolumeAndCount>()
-                            {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
-                            }
-                        }
-                        }
-                }
-                },//------task mode
-                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
-                            {1,new ConsumeCondition()
-                            {
-                            levelUpConsume=new List<VolumeAndCount>()
-                            {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
-                            }
-                        }
-                        }
-                }
-                }//------GameMode.HomeLand
-            }
-            }
-            },//-------ArchitectureKind.StarTrackBus  星軌巴士(帶居民逃生到其他星球)(消耗)
-
-            { ArchitectureKind.StarTrackSpaceShip,
-                new ArchitectureInfo( )
-            {
-            type= ArchitectureType.Consume,
-            canBuildTerrain= new List<TerrainKind>(){  TerrainKind.All },
-            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
-            {
-                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
-                        {1,new ConsumeCondition()
-                        {
-                            levelUpConsume=new List<VolumeAndCount>()
-                            {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
-                            }
-                        }
-                        }
-                }
-                },//------task mode
-                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
-                            {1,new ConsumeCondition()
-                            {
-                            levelUpConsume=new List<VolumeAndCount>()
-                            {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
-                            }
-                        }
-                        }
-                }
-                }//------GameMode.HomeLand
-            }
-            }
-            },//-------ArchitectureKind.StarTrackSpaceShip  星軌飛船(讓居民可直接脫離危險)(消耗)
-
         };
 
         /// <summary>
@@ -1863,7 +1860,6 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         public static ArchitectureType GetArchitectureType(ArchitectureKind kind)
         {
-
             return staticArchitectureDictionary[kind].type;
         }
 
@@ -1970,7 +1966,7 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 對應的生產與消耗，附加時間
         /// </summary>
-        public List<ProductionAndConsumption> productionAndConsumption;
+        public List<ProductionAndConsumption> productionAndConsumptionList;
 
     }
 
@@ -1992,6 +1988,34 @@ namespace PlantPlanet.Game
         /// 消耗時間
         /// </summary>
         public float consumeTime;
+        /// <summary>
+        /// 
+        /// </summary>
+        public FabricateFrequency frequency;
+
+        /// <summary>
+        /// 可以製造的次數
+        /// </summary>
+        public enum FabricateFrequency 
+        { 
+            /// <summary>
+            /// 一次性
+            /// (研究室,通常是科技研發畜牧跟農場解鎖)
+            /// </summary>
+            Once,
+            /// <summary>
+            /// 協力研發(像世紀帝國蓋房子那樣)
+            /// (科技實驗室，衛星，星軌飛船，星軌巴士)可能之後改成火箭有這個功能
+            /// </summary>
+            Collaborative,
+            /// <summary>
+            /// 單人
+            /// (通常生產，製造，農場培育)
+            /// </summary>
+            Single
+
+        }
+
 
     }
     /// <summary>
@@ -2087,9 +2111,13 @@ namespace PlantPlanet.Game
         /// </summary>
         GrassPlantFarm,
         /// <summary>
-        /// 探測機(找到新的星球)(消耗)
+        /// 實驗室(消耗)
         /// </summary>
-        DetectionMachine,
+        Laboratory,
+        /// <summary>
+        /// 研發中心(消耗)
+        /// </summary>
+        RDCenter,
         /// <summary>
         /// 歌舞廳(提升士氣)
         /// </summary>
@@ -2108,14 +2136,6 @@ namespace PlantPlanet.Game
         Nightclub,
 
         #region 特殊(少數關卡或家園星球才有)
-        /// <summary>
-        /// 星軌巴士(帶居民逃生到其他星球)(消耗)
-        /// </summary>
-        StarTrackBus,
-        /// <summary>
-        /// 星軌飛船(讓居民可直接脫離危險)(消耗)
-        /// </summary>
-        StarTrackSpaceShip,
         /// <summary>
         /// 台北101(裝飾)
         /// </summary>
@@ -2143,7 +2163,7 @@ namespace PlantPlanet.Game
         /// </summary>
         Fabrication,
         /// <summary>
-        /// 改造消耗型(改造地貌，改造完消失，所以沒有升級這種事情
+        /// 改造消耗型(改造地貌，研究室，研發室
         /// </summary>
         Consume,
         /// <summary>

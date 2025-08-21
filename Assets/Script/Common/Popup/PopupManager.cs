@@ -49,7 +49,16 @@ namespace PlantPlanet.Common
             sp.transform.localScale = Vector3.one;
             sp.GetComponent<TipPopup>().Init(func);
         }
-
+        /// <summary>
+        /// 生成告示(告知玩家訊息)
+        /// </summary>
+        /// <param name="parent"></param>
+        /// <param name="func"></param>
+        /// <returns></returns>
+        public void CreateNotice(string content)
+        {
+            Debug.Log("create=>" + content);
+        }
 
 
 

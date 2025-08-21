@@ -6,18 +6,21 @@ using Common.Support;
 using Cysharp.Threading.Tasks;
 using PlantPlanet.Expansion;
 using System.Threading;
+using UnityEngine.UI;
 
 namespace PlantPlanet.Game
 {
 
-    public abstract class Architecture<T> : Architecture,IArchitecture  where T :IArchitectureFunc
+    public abstract class Architecture<T> : Architecture,IArchitecture  where T :struct, IArchitectureFunc
     {
         protected T mFunc;
 
         public virtual async UniTask Init(T t) 
         {
             mFunc = t;
+            kind = mFunc.mKind;
             await LoadMainRenderer();
+            await OnBuildArchitectureTween();
         }
 
     }
@@ -36,19 +39,21 @@ namespace PlantPlanet.Game
         /// 建築的主按鈕
         /// </summary>
         [SerializeField]
-        private CustomButton archBtn;
+        protected CustomButton archBtn;
         /// <summary>
         /// 個別建築的種類
         /// </summary>
         protected ArchitectureKind kind = ArchitectureKind.None;
-
         public ArchitectureKind Kind { get { return kind; } }
 
         protected uint level = 0;
         public uint Level { get { return level; } }
 
         #region token 
-        protected CancellationTokenSource token;
+        /// <summary>
+        /// tween動畫紀錄
+        /// </summary>
+        protected CancellationTokenSource tweenToken;
         #endregion
 
         /// <summary>
@@ -56,7 +61,12 @@ namespace PlantPlanet.Game
         /// </summary>
         protected async UniTask LoadMainRenderer()
         {
-            await kind.GetArchitectureSpr(res => mainSprRender.sprite = res);
+            Sprite tarSpr = null;
+            await kind.GetArchitectureSpr(res => tarSpr = res);
+            mainSprRender.sprite=tarSpr;
+            var btnImg = archBtn.GetComponent<Image>();
+            btnImg.sprite = tarSpr;
+            btnImg.SetNativeSize();
         }
 
         public virtual void OnDestoryArchitecture()
@@ -67,15 +77,33 @@ namespace PlantPlanet.Game
         {
             Debug.Log("Not On Click Function");
         }
-        public virtual async UniTask OnBuildArchitectureTween(CancellationTokenSource _token)
+        protected void StopTween()
         {
-            transform.tScale(Vector3.one).Forget();
-            await mainSprRender.tSpriteForWhiteFade();
+            tweenToken.Cancel();
         }
-        public virtual async UniTask OnDestoryArchitectureTween(CancellationTokenSource _token)
+        /// <summary>
+        /// 建立建築時的tween
+        /// </summary>
+        /// <param name="_token"></param>
+        /// <returns></returns>
+        public virtual async UniTask OnBuildArchitectureTween()
         {
+            Debug.Log("進入建築tween");
+            tweenToken = new CancellationTokenSource();
             transform.tScale(Vector3.one).Forget();
-            await mainSprRender.tSpriteForWhiteFade();
+            await mainSprRender.tSpriteForWhiteFade(token:tweenToken);
+        }
+        /// <summary>
+        /// 摧毀建築時的tween
+        /// </summary>
+        /// <param name="_token"></param>
+        /// <returns></returns>
+        public virtual async UniTask OnDestoryArchitectureTween()
+        {
+            Debug.Log("進入建築tween out");
+            tweenToken = new CancellationTokenSource();
+            transform.tScale(Vector3.zero).Forget();
+            await mainSprRender.tSpriteForWhiteFade(token:tweenToken);
         }
 
     }
@@ -83,4 +111,4 @@ namespace PlantPlanet.Game
 
 
 
-}//-------namespace
+}//-------namespace 

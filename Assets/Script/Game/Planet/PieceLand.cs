@@ -6,6 +6,7 @@ using Cysharp.Threading.Tasks;
 using PlantPlanet.Support;
 using Common.Support;
 using static PlantPlanet.Game.Planet.PlanetFunc;
+using PlantPlanet.Common;
 
 namespace PlantPlanet.Game
 {
@@ -36,7 +37,6 @@ namespace PlantPlanet.Game
         /// 當前的建築物
         /// </summary>
         private Architecture curArchitectureObj = null;
-
         /// <summary>
         /// 土地種類(可改變
         /// </summary>
@@ -46,6 +46,8 @@ namespace PlantPlanet.Game
         /// 自然資源(會被挖光 會以建築的形式做分類
         /// </summary>
         private IngredientData naturalSource;//到時候應該會是包含這個資料的建築
+
+
         /// <summary>
         /// 土地位於的角度
         /// </summary>
@@ -54,7 +56,9 @@ namespace PlantPlanet.Game
         /// 是否會阻礙通行
         /// </summary>
         private bool obstacle = false;
-
+        /// <summary>
+        /// 是否為障礙物
+        /// </summary>
         public bool getObstacle { get { return obstacle; } }
         /// <summary>
         /// UI控制
@@ -70,7 +74,7 @@ namespace PlantPlanet.Game
                 switch (value)
                 {
                     case LandState.None:
-                        pieceUI.SetPieceBtn(OpenArchitectureListPopup);
+                        pieceUI.SetPieceBtn(() => mFunc.OpenCreateArchitectureListPopup(this).Forget());
                         break;
                     case LandState.BuildingConstruction:
                         //正在建造建築時的資訊視窗(分配工人)
@@ -166,7 +170,7 @@ namespace PlantPlanet.Game
                 .Init(new BuildingUnderConstruction.BuildingUnderConstructionFunc() 
                 {
                     calcDateTime = new CalculateTime(maxValue,maxValue),
-                     buildingComplete=()=>CreateArchitecture(kind,level)
+                     buildingComplete=()=>CreateArchitecture(kind,level).Forget()
                 });
             sp.gameObject.SetActive(true);
             curArchitectureObj = sp.GetComponent<Architecture>();
@@ -177,25 +181,48 @@ namespace PlantPlanet.Game
         /// 生成建築
         /// </summary>
         /// <param name="kind"></param>
-        private void CreateArchitecture(ArchitectureKind kind,uint level) 
+        private async UniTask CreateArchitecture(ArchitectureKind kind,uint level) 
         {
             //根據類型生成建築prefab
             //調整星球大小調整建築大小
-            curArchitectureObj.ReturnToPool();
-            curArchitectureObj = null;
+            if (curArchitectureObj!=null) {
+                curArchitectureObj.ReturnToPool();
+                curArchitectureObj = null;
+            }
+
+            var type = ArchitectureFixedData.GetArchitectureType(kind);
+            switch (type)
+            {
+                case ArchitectureType.Production:
+                case ArchitectureType.Fabrication:
+                    curArchitectureObj=(Architecture)this.Spawn(PoolObjectType.ProductionArch);
+                    curArchitectureObj.transform.SetParentAndInit(architecturePoint);
+                    await curArchitectureObj.GetComponent<ProductionArch>().Init(new ProductionArch.ProductionArchFunc(this,kind));
+                    break;
+                case ArchitectureType.Consume:
+                    curArchitectureObj = (Architecture)this.Spawn(PoolObjectType.ConsumeArch);
+                    break;
+                case ArchitectureType.ImproveProduct:
+                case ArchitectureType.ImproveSpeed:
+                case ArchitectureType.ImproveMorale:
+                    curArchitectureObj = (Architecture)this.Spawn(PoolObjectType.ImproveArch);
+                    break;
+                default:
+                    curArchitectureObj = (Architecture)this.Spawn(PoolObjectType.StoreArch);
+                    break;
+            }
+            State = LandState.HaveArchitecture;
             Debug.Log("生成建築=>"+kind.ToString());
         
         }
 
-
-        /// <summary>
-        /// 生成建築到土地上
-        /// </summary>
-        /// <returns></returns>
-        public void OpenArchitectureListPopup()
+        private void RecycleArchitecture() 
         {
-            mFunc.OpenCreateArchitectureListPopup(this).Forget();
+            curArchitectureObj.ReturnToPool();
+            curArchitectureObj = null;
+
         }
+
 
         //必須做ingredient的硬資料 分類哪些是障礙物,哪些是甚麼種類之類
 
@@ -228,15 +255,24 @@ namespace PlantPlanet.Game
             /// 點選土地
             /// </summary>
             public Func<PieceLand, UniTask> OpenCreateArchitectureListPopup;
+            /// <summary>
+            /// 開啟對應的建築功能彈窗
+            /// </summary>
+            public Func<Architecture, UniTask> OpenCorrespondArchitecturePopup;
 
 
-            public PieceLandFunc(int _landType, IngredientData _naturalSource, float _angle, PlanetSize _radian, Func<PieceLand, UniTask> _OpenCreateArchitectureListPopup)
+            public PieceLandFunc(
+                int _landType, IngredientData _naturalSource, float _angle,
+                PlanetSize _radian, Func<PieceLand, UniTask> _OpenCreateArchitectureListPopup,
+                Func<Architecture, UniTask> _OpenCorrespondArchitecturePopup
+                )
             {
                 landType = _landType;
                 naturalSource = _naturalSource;
                 angleToZ = _angle;
                 radian = _radian;
                 OpenCreateArchitectureListPopup = _OpenCreateArchitectureListPopup;
+                OpenCorrespondArchitecturePopup=_OpenCorrespondArchitecturePopup;
              }
 
         }

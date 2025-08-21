@@ -19,7 +19,7 @@ MonoBehaviour:
   TipPopupPrefab: {fileID: 6152964731237601558, guid: 67fe77cf7c56e0e408141c321f3cff1a, type: 3}
   MaskUIPrefab: {fileID: 932450446959744092, guid: 6751d7ff368b27240be218259792e166, type: 3}
   MaskObjPrefab: {fileID: 1265169265613327419, guid: a6ed7d1bbba190340ad90cfc5cd64b9d, type: 3}
-  ProductionArchPrefab: {fileID: 0}
+  ProductionArchPrefab: {fileID: 4918131097541394727, guid: 60ca735efdc39d441b30dd456cc9580e, type: 3}
   ConsumeArchPrefab: {fileID: 0}
   ImproveArchPrefab: {fileID: 0}
   StoreArchPrefab: {fileID: 0}

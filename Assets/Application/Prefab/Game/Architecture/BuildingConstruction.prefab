@@ -227,9 +227,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   mainSprRender: {fileID: 1498429282566527042}
+  archBtn: {fileID: 5301210555680693906}
   loadingBarImg: {fileID: 6782694653799585039}
   displayTime: {fileID: 3643937223766615645}
-  ConstructionInfoBtn: {fileID: 2609605889601971829}
 --- !u!1 &5987154809125025240
 GameObject:
   m_ObjectHideFlags: 0
@@ -534,7 +534,7 @@ GameObject:
   - component: {fileID: 5053642374057487119}
   - component: {fileID: 2306748330379209805}
   - component: {fileID: 6136415489355067993}
-  - component: {fileID: 2609605889601971829}
+  - component: {fileID: 5301210555680693906}
   m_Layer: 0
   m_Name: BuildingConstructionInfo-Button
   m_TagString: Untagged
@@ -599,7 +599,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &2609605889601971829
+--- !u!114 &5301210555680693906
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -608,7 +608,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 8943148055070952507}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: a957b43a2fa5c8042aef58b0d9ac5ac3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -643,3 +643,4 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  againClickTime: 0

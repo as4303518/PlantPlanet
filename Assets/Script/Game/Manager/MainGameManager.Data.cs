@@ -49,8 +49,7 @@ namespace PlantPlanet.Game
            ArchitectureKind.DanceHall,
            ArchitectureKind.Kitchen,
            ArchitectureKind.AmusementPark,
-           ArchitectureKind.Nightclub,
-           ArchitectureKind.DetectionMachine,
+           ArchitectureKind.Nightclub
           },
         };
         }
@@ -61,6 +60,11 @@ namespace PlantPlanet.Game
     /// </summary>
     public struct GameData
     {
+        /// <summary>
+        /// 人口
+        /// </summary>
+        public uint population;
+
         /// <summary>
         /// 士氣
         /// </summary>
@@ -82,14 +86,13 @@ namespace PlantPlanet.Game
 
 
 
-        public GameData(float _morale=1,float _product=1,float _speed=1, float _architectureBuildingPercent=1) 
+        public GameData(uint _population,float _morale=1,float _product=1,float _speed=1, float _architectureBuildingPercent=1) 
         {
+            population = _population;
             morale = _morale;
             product = _product;
             speed = _speed;
             architectureBuildingPercent = _architectureBuildingPercent;
-        
-        
         }
 
 

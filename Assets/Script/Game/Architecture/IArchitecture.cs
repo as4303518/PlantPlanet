@@ -7,10 +7,6 @@ using UnityEngine;
 
 public interface IArchitecture 
 {
-    /// <summary>
-    /// 個別建築種類
-    /// </summary>
-    public ArchitectureKind Kind { get;  }
 
     public uint Level { get; }
 
@@ -24,16 +20,27 @@ public interface IArchitecture
     /// </summary>
     public  void OnClickArchitecture();
 
-    public UniTask OnBuildArchitectureTween(CancellationTokenSource token);
+    public UniTask OnBuildArchitectureTween();
 
+    public UniTask OnDestoryArchitectureTween();
 
 }
-/// <summary>
-/// 紀錄 struct func
-/// </summary>
+
+
 public interface IArchitectureFunc
 {
-    public ArchitectureKind kind{get;}
+    /// <summary>
+    /// 對應的土地
+    /// 設定土地按鈕，設定土地貼圖變化,調整土地狀態等
+    /// </summary>
+    public PieceLand mLand { get; }
+
+    /// <summary>
+    /// 個別建築種類
+    /// </summary>
+    public ArchitectureKind mKind { get; }
+
+
 
 
 }

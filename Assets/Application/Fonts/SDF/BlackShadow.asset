@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 71c1514a6bd24e1e882cebbe1904ce04, type: 3}
-  m_Name: ComfirmFonts 1
+  m_Name: BlackShadow
   m_EditorClassIdentifier: 
-  hashCode: 195824736
+  hashCode: 603604977
   material: {fileID: 1345087724314259026}
-  materialHashCode: 809923264
+  materialHashCode: 249973425
   m_Version: 1.1.0
   m_SourceFontFileGUID: c4e4dc70e9f71c54c944a41bb735c57f
   m_SourceFontFile_EditorRef: {fileID: 12800000, guid: c4e4dc70e9f71c54c944a41bb735c57f, type: 3}
@@ -116383,7 +116383,7 @@ Material:
     - _ColorMask: 15
     - _CullMode: 0
     - _Diffuse: 0.5
-    - _FaceDilate: 0.12
+    - _FaceDilate: 0.16
     - _FaceUVSpeedX: 0
     - _FaceUVSpeedY: 0
     - _GlowInner: 0.043
@@ -116397,12 +116397,12 @@ Material:
     - _OutlineSoftness: 0
     - _OutlineUVSpeedX: 0
     - _OutlineUVSpeedY: 0
-    - _OutlineWidth: 0.345
+    - _OutlineWidth: 0.246
     - _PerspectiveFilter: 0.875
     - _Reflectivity: 10
     - _ScaleRatioA: 0.8333333
-    - _ScaleRatioB: 0.57708335
-    - _ScaleRatioC: 0.28854167
+    - _ScaleRatioB: 0.54375
+    - _ScaleRatioC: 0.271875
     - _ScaleX: 1
     - _ScaleY: 1
     - _ShaderFlags: 0
@@ -116429,11 +116429,11 @@ Material:
     - _FaceColor: {r: 1, g: 1, b: 1, a: 1}
     - _GlowColor: {r: 1, g: 0, b: 0.36017084, a: 0.5}
     - _MaskCoord: {r: 0, g: 0, b: 32767, a: 32767}
-    - _OutlineColor: {r: 0, g: 0.2, b: 0.010219336, a: 1}
+    - _OutlineColor: {r: 0, g: 0, b: 0, a: 1}
     - _ReflectFaceColor: {r: 0, g: 0, b: 0, a: 1}
     - _ReflectOutlineColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
-    - _UnderlayColor: {r: 0.4811321, g: 0.19083872, b: 0, a: 1}
+    - _UnderlayColor: {r: 0, g: 0, b: 0, a: 1}
   m_BuildTextureStacks: []
 --- !u!28 &7763303059080737851
 Texture2D:

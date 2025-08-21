@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71c1514a6bd24e1e882cebbe1904ce04, type: 3}
   m_Name: TitleDefult
   m_EditorClassIdentifier: 
-  hashCode: -904848517
+  hashCode: -92688438
   material: {fileID: 1345087724314259026}
-  materialHashCode: 1713596923
+  materialHashCode: 1695476906
   m_Version: 1.1.0
   m_SourceFontFileGUID: c4e4dc70e9f71c54c944a41bb735c57f
   m_SourceFontFile_EditorRef: {fileID: 12800000, guid: c4e4dc70e9f71c54c944a41bb735c57f, type: 3}
@@ -116397,7 +116397,7 @@ Material:
     - _OutlineSoftness: 0
     - _OutlineUVSpeedX: 0
     - _OutlineUVSpeedY: 0
-    - _OutlineWidth: 0.345
+    - _OutlineWidth: 0.3
     - _PerspectiveFilter: 0.875
     - _Reflectivity: 10
     - _ScaleRatioA: 0.8333333
@@ -116429,11 +116429,11 @@ Material:
     - _FaceColor: {r: 1, g: 1, b: 1, a: 1}
     - _GlowColor: {r: 1, g: 0, b: 0.36017084, a: 0.5}
     - _MaskCoord: {r: 0, g: 0, b: 32767, a: 32767}
-    - _OutlineColor: {r: 0.1981132, g: 0.03050913, b: 0, a: 1}
+    - _OutlineColor: {r: 0, g: 0.010718046, b: 0.16037738, a: 1}
     - _ReflectFaceColor: {r: 0, g: 0, b: 0, a: 1}
     - _ReflectOutlineColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
-    - _UnderlayColor: {r: 0.4811321, g: 0.19083872, b: 0, a: 1}
+    - _UnderlayColor: {r: 0.24528301, g: 0.097714365, b: 0, a: 1}
   m_BuildTextureStacks: []
 --- !u!28 &7763303059080737851
 Texture2D:

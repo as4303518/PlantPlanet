@@ -7,6 +7,7 @@ using System.Threading;
 using UnityEditor;
 using UnityEngine;
 using PlantPlanet.Game;
+using Common.Support;
 
 
 
@@ -46,7 +47,6 @@ public class Test : MonoBehaviour
 
     public void Awake()
     {
-        ExeAni().Forget();
     }
     public CancellationTokenSource token=new CancellationTokenSource();
     public Transform tar;
@@ -54,16 +54,19 @@ public class Test : MonoBehaviour
     public void TestA()
     {
         token.Cancel();
+        tt?.Kill();
         Debug.Log("執行a");
     }
-    
+    Tween tt;
     public async UniTask ExeAni()
     {
-        await tar.DOScale(new Vector3(3,3,3),5).SetEase( Ease.InOutElastic).WithCancellation(token.Token); 
-      //  await tar.DOScale(new Vector3(3, 3, 3), 5).SetEase(Ease.InOutElastic);
+        token = new CancellationTokenSource();
+         await tar.DOScale(new Vector3(3,3,3),5).SetEase( Ease.InOutElastic).WithCancellation(token.Token); ;
+         await tar.DOMoveX(tar.position.x+10, 5).SetEase(Ease.InOutElastic);
+        Debug.Log("執行exeAni");
     }
 
-    public void TestC()
+    public void TestB()
     {
         Debug.Log("執行c");
     }
@@ -117,6 +120,10 @@ public class TestEditor : Editor
         if (GUILayout.Button("開始"))
         {
             tar.TestA();
+        }
+        if (GUILayout.Button("執行"))
+        {
+            tar.ExeAni().Forget();
         }
 
     }

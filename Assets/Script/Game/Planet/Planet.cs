@@ -68,7 +68,8 @@ namespace PlantPlanet.Game
                         new IngredientData(IngredientKind.Wood, 1),
                         mAngle,
                         mFunc.size,
-                        mFunc.OpenCreateArchitectureListPopup
+                        mFunc.OpenCreateArchitectureListPopup,
+                        mFunc.OpenCorrespondArchitecturePopup
                         )
                     );
 
@@ -82,9 +83,13 @@ namespace PlantPlanet.Game
         public struct PlanetFunc 
         {
             /// <summary>
-            /// 點選土地
+            /// 點選土地(沒建築時)
             /// </summary>
             public Func<PieceLand, UniTask> OpenCreateArchitectureListPopup;
+            /// <summary>
+            /// 點選土地(有建築時)
+            /// </summary>
+            public Func<Architecture, UniTask> OpenCorrespondArchitecturePopup;
 
             public PlanetSize size;
 

@@ -28,6 +28,15 @@ namespace PlantPlanet.Game
         /// </summary>
         [SerializeField]
         private GameObject architectureListPopupPrefab = null;
+
+        /// <summary>
+        /// 生產功能建築彈窗
+        /// </summary>
+        [SerializeField]
+        private GameObject archProductionPopupPrefab = null;
+
+
+
         /// <summary>
         /// 進用互動式UI
         /// (ex: 放大縮小， 旋轉視角)
@@ -65,7 +74,16 @@ namespace PlantPlanet.Game
                 });
             await PopupManager.Instance.OpenPopup(sp.GetComponent<ArchitectureListPopup>());
         }
- 
+        /// <summary>
+        /// 開啟生產與製造功能建築彈窗
+        /// </summary>
+        public async UniTask OpenArchProductionPopup(Architecture arch)
+        {
+            CanMove = false;
+            await UniTask.Yield();
+        }
+
+
     }
 
 

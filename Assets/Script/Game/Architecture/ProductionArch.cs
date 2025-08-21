@@ -13,28 +13,67 @@ namespace PlantPlanet.Game
         /// 除了自己生產自己放以外,都必須放回倉庫)
         /// </summary>
         private List<VolumeAndCount> InventoryQuantity;
+        /// <summary>
+        /// 目前建築被派遣人口
+        /// </summary>
+        private uint curPopulation = 0;
+
+        /// <summary>
+        /// 普通生產紀錄哪些人在甚麼崗位 ex: {2 4 4 }兩個人在排序4的崗位
+        /// 農莊與農場 紀錄正在生產幾號商品 ex: 田地{2 4 4} 假如一個2是小麥，4是番茄，那就是一個小麥跟兩個番茄
+        /// </summary>
+        private uint[] taskPosArr;
+
+        /// <summary>
+        /// 儲存材料到本地
+        /// </summary>
+        private bool saveIngredient = false;
+        /// <summary>
+        /// 儲存副產品
+        /// </summary>
+        private bool[] saveProduct;
 
 
+        /// <summary>
+        /// 初始化
+        /// </summary>
+        /// <param name="_func"></param>
+        /// <returns></returns>
         public override async UniTask Init(ProductionArchFunc _func)
         {
             await base.Init(_func);
-            
         }
-
-
+        
 
 
         public struct ProductionArchFunc:IArchitectureFunc
         {
-
-            public ArchitectureKind kind { get; }
-
-            public ProductionArchFunc(ArchitectureKind _kind) 
+            /// <summary>
+            /// 對應的土地
+            /// </summary>
+            private PieceLand pieceLand;
+            /// <summary>
+            /// 顯示土地
+            /// </summary>
+            public PieceLand mLand{ get { return pieceLand; } }
+            /// <summary>
+            /// 建築的類型
+            /// </summary>
+            private ArchitectureKind kind;
+            /// <summary>
+            /// 建築的類型
+            /// </summary>
+            public ArchitectureKind mKind { get { return kind; } }
+            public ProductionArchFunc(PieceLand _land,ArchitectureKind _kind) 
             { 
-                 kind = _kind;
+                pieceLand = _land;
+                kind = _kind;
             }
 
+
         }
+
+
 
     }
 

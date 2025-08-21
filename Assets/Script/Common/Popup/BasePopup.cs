@@ -4,12 +4,18 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 
 namespace PlantPlanet.Common
 {
     public abstract class BasePopup : MonoBehaviour, IBasePopup
     {
+        /// <summary>
+        /// 黑色背景
+        /// </summary>
+        [SerializeField]
+        protected CustomButton filterBtn;
 
         public abstract BasePopupParam Param { get; }
         //public  BasePopupParam Param { get { return param; } set { param = value; } }

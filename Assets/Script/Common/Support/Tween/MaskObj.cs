@@ -24,6 +24,8 @@ public class MaskObj : PoolObject
     private void UpdateUI() 
     { 
         mSpr.sprite=mFunc.render.sprite;
+        mSpr.sortingLayerName = mFunc.render.sortingLayerName;
+        mSpr.sortingOrder = mFunc.render.sortingOrder + 1;
         gameObject.SetActive(true);
         uint fadeVal = 0;//淡入淡出決定值
         if (mFunc.fadeOut) fadeVal = 1;

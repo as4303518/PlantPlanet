@@ -69,7 +69,6 @@ namespace PlantPlanet.User
                 ArchitectureKind.DanceHall,
                 ArchitectureKind.AmusementPark,
                 ArchitectureKind.Nightclub,
-                ArchitectureKind.DetectionMachine,
             };
             depositary = new Dictionary<GameMode, Dictionary<IngredientKind, uint>>()
             {

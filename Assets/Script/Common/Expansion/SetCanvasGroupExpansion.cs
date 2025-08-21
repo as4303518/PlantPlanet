@@ -153,6 +153,8 @@ namespace Common.Support
             //   trans.localPosition
         }
 
+
+
         /// <summary>
         /// 設置物件層級(因為物件有canvas其子物件沒有組件canvas的會參照有canvas的母物件
         /// 所以當角色設置圖層時,要另外給予layer
@@ -190,7 +192,27 @@ namespace Common.Support
         }
 
         #endregion
+        #region RectTransform
 
+        /// <summary>
+        /// 擴展RectTransform的邊框對齊母物件
+        /// </summary>
+        /// <param name=""></param>
+        public static void SetExtensionsBoundary(this RectTransform trans, Transform parent, Vector3? max = null, Vector3? min = default)
+        {
+            trans.SetParent(parent);
+            trans.anchorMin = min??Vector3.zero;
+            trans.anchorMax = max ?? Vector3.one;
+            trans.offsetMax = Vector3.zero;
+            trans.offsetMin = Vector3.zero;
+            trans.localPosition = Vector3.zero;
+            trans.localScale = Vector3.one;
+            trans.localEulerAngles = Vector3.zero;
+            //   trans.localPosition
+        }
+
+
+        #endregion
 
 
     }
