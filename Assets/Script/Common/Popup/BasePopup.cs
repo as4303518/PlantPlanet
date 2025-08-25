@@ -17,7 +17,9 @@ namespace PlantPlanet.Common
         [SerializeField]
         protected CustomButton filterBtn;
 
-        public abstract BasePopupParam Param { get; }
+        private BasePopupParam param=new BasePopupParam();
+
+        public virtual BasePopupParam Param { get { return param; } }
         //public  BasePopupParam Param { get { return param; } set { param = value; } }
 
         // public virtual BasePopupParam Param;
@@ -33,6 +35,14 @@ namespace PlantPlanet.Common
             Debug.Log("Not yet TweenOut");
             cb?.Invoke();
             await gameObject.eSetUICanvasGroup(0);
+        }
+        /// <summary>
+        /// 按鈕訂閱釋放
+        /// </summary>
+        protected virtual void ButtonDispose() 
+        {
+            Debug.Log("Not btn subject release");
+
         }
 
         /* public virtual async UniTask TweenIn(Action cb)

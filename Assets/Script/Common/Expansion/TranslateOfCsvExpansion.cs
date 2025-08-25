@@ -1,11 +1,9 @@
 using Cysharp.Threading.Tasks;
-using Fungus;
 using PlantPlanet.User;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using static UnityEngine.InputManagerEntry;
 
 namespace Common.Support {
 
@@ -16,9 +14,10 @@ namespace Common.Support {
     {
         /// <summary>
         /// 翻譯文字
+        /// 物件  建築  材料 地形  偏單字
         /// </summary>
         /// <param name="str"></param>
-        public static void Translate(this string str,Action<string> cb)
+        public static void Translate(this string str, Action<string> cb)
         {
             TranslateOfCsv.GetSpecifyValueOfCsvFile(str, AssetTextType.NameTable, MUser.MyLanguage, cb);
         }
@@ -30,12 +29,42 @@ namespace Common.Support {
         /// <param name="str"></param>
         public static async UniTask eTranslate(this string str, Action<string> cb)
         {
-           await TranslateOfCsv.eGetSpecifyValueOfCsvFile(str, AssetTextType.NameTable, MUser.MyLanguage, cb);
+            await TranslateOfCsv.eGetSpecifyValueOfCsvFile(str, AssetTextType.NameTable, MUser.MyLanguage, cb);
+        }
+
+        public static void Translate(this UICodeName str, Action<string> cb)
+        {
+            TranslateOfCsv.GetSpecifyValueOfCsvFile(str.ToString(), AssetTextType.UITable, MUser.MyLanguage, cb);
         }
 
 
-
-
+        /// <summary>
+        /// 翻譯文字
+        /// </summary>
+        /// <param name="str"></param>
+        public static async UniTask eTranslate(this UICodeName str, Action<string> cb)
+        {
+            await TranslateOfCsv.eGetSpecifyValueOfCsvFile(str.ToString(), AssetTextType.UITable, MUser.MyLanguage, cb);
+        }
 
     }
+    /// <summary>
+    /// 按鈕代稱
+    /// </summary>
+    public enum UICodeName
+    {
+        #region 公用
+        Destory,
+        LevelUp,
+        #endregion
+
+        #region 少數關鍵字
+        ArchitectureProductionPopup,
+        DispatchPersonnel,
+        ReserveProducts,
+        #endregion
+    }
+
+
+
 }

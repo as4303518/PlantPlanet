@@ -1,7 +1,9 @@
 using Common.Support;
 using Cysharp.Threading.Tasks;
+using PlantPlanet.Support;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -13,8 +15,21 @@ public class CustomButton : Button
     /// 可再次點擊的時間
     /// </summary>
     public float againClickTime=0;
+    /// <summary>
+    /// 按鈕上的字
+    /// </summary>
+    [SerializeField]
+    private TextMeshProUGUI btnText=null;
+    /// <summary>
+    /// 按鈕的圖片
+    /// </summary>
+    [SerializeField]
+    private Image btnImg = null;
 
     //後面還有點擊的統一音效設置
+
+
+
 
     public override void OnPointerClick(PointerEventData eventData)
     {
@@ -30,8 +45,34 @@ public class CustomButton : Button
         await this.WaitSecond(againClickTime, () => { interactable = true; });
 
     }
+    /// <summary>
+    /// 設置按鈕上的文字
+    /// </summary>
+    public void SetChildBtnText(string str) 
+    {
+        if (btnText == null) 
+        {
+            btnText.GetComponentInChildren<TextMeshProUGUI>();
+        }
+        //判斷有沒有getcomonment成功
+        if (btnText != null) btnText.text = str;
+    }
+    /// <summary>
+    /// 設置按鈕圖片
+    /// </summary>
+    public void SetBtnImg(string path)
+    {
+        if (btnImg == null)
+        {
+            btnImg.GetComponent<Image>();
+        }
+        //判斷有沒有getcomonment成功
+        if (btnImg != null)
+             LoadAssetManager.LoadAsset<Sprite>(string.Format(ResourcesPath.BtnGroupPath ,path), res => btnImg.sprite = res).Forget();
+        else
+            Debug.LogWarning("沒抓到圖片=>"+path);
 
 
-
+    }
 
 }

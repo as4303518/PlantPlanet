@@ -26,7 +26,7 @@ namespace PlantPlanet.Expansion
 
             foreach (var list in _list)
             {
-                if (!ingreds.Contains(list.ingredientKind)) ingreds.Add(list.ingredientKind);
+                if (!ingreds.Contains(list.kind)) ingreds.Add(list.kind);
             }
             return ingreds.ToArray();
         }

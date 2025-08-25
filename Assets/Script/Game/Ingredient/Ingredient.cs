@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -13,51 +14,51 @@ namespace PlantPlanet.Game
         public static IngredientFixedData[] IngredientDictionary = new IngredientFixedData[]
         {
 
-        new IngredientFixedData( IngredientKind.Wood,""),
-        new IngredientFixedData( IngredientKind.Board,""),
-        new IngredientFixedData( IngredientKind.LaminateBoard,""),
-        new IngredientFixedData( IngredientKind.Soil,""),
-        new IngredientFixedData( IngredientKind.Wheat,""),
-        new IngredientFixedData( IngredientKind.Tomato,""),
-        new IngredientFixedData( IngredientKind.Rice,""),
-        new IngredientFixedData( IngredientKind.Milk,""),
-        new IngredientFixedData( IngredientKind.CottonTree,""),
-        new IngredientFixedData( IngredientKind.Stone,""),
-        new IngredientFixedData( IngredientKind.Slate,""),
-        new IngredientFixedData( IngredientKind.Copper,""),
-        new IngredientFixedData( IngredientKind.Mango,""),
-        new IngredientFixedData( IngredientKind.Pear,""),
-        new IngredientFixedData( IngredientKind.Egg,""),
-        new IngredientFixedData( IngredientKind.Iron,""),
-        new IngredientFixedData( IngredientKind.IronStrip,""),
-        new IngredientFixedData( IngredientKind.Diamond,""),
-        new IngredientFixedData( IngredientKind.IronPlate,""),
-        new IngredientFixedData( IngredientKind.Pig,""),
-        new IngredientFixedData( IngredientKind.Cow,""),
-        new IngredientFixedData( IngredientKind.Apple,""),
-        new IngredientFixedData( IngredientKind.StoneStrip,""),
-        new IngredientFixedData( IngredientKind.CopperStrip,""),
-        new IngredientFixedData( IngredientKind.Opticallenses,""),
-        new IngredientFixedData( IngredientKind.Copperwire,""),
-        new IngredientFixedData( IngredientKind.Sheep,""),
-        new IngredientFixedData( IngredientKind.Chicken,""),
-        new IngredientFixedData( IngredientKind.Duck,""),
+        new IngredientFixedData( IngredientKind.Wood,1,""),
+        new IngredientFixedData( IngredientKind.Board,1,""),
+        new IngredientFixedData( IngredientKind.LaminateBoard,1, ""),
+        new IngredientFixedData( IngredientKind.Soil,1, ""),
+        new IngredientFixedData( IngredientKind.Wheat,1, ""),
+        new IngredientFixedData( IngredientKind.Tomato,1, ""),
+        new IngredientFixedData( IngredientKind.Rice,1, ""),
+        new IngredientFixedData( IngredientKind.Milk,1, ""),
+        new IngredientFixedData( IngredientKind.CottonTree,1, ""),
+        new IngredientFixedData( IngredientKind.Stone,1, ""),
+        new IngredientFixedData( IngredientKind.Slate,1, ""),
+        new IngredientFixedData( IngredientKind.Copper,1, ""),
+        new IngredientFixedData( IngredientKind.Mango,1, ""),
+        new IngredientFixedData( IngredientKind.Pear,1, ""),
+        new IngredientFixedData( IngredientKind.Egg,1, ""),
+        new IngredientFixedData( IngredientKind.Iron,1, ""),
+        new IngredientFixedData( IngredientKind.IronStrip,1, ""),
+        new IngredientFixedData( IngredientKind.Diamond,1, ""),
+        new IngredientFixedData( IngredientKind.IronPlate,1, ""),
+        new IngredientFixedData( IngredientKind.Pig,1, ""),
+        new IngredientFixedData( IngredientKind.Cow,1, ""),
+        new IngredientFixedData( IngredientKind.Apple,1, ""),
+        new IngredientFixedData( IngredientKind.StoneStrip,1, ""),
+        new IngredientFixedData( IngredientKind.CopperStrip,1, ""),
+        new IngredientFixedData( IngredientKind.Opticallenses,1,    ""),
+        new IngredientFixedData( IngredientKind.Copperwire,1,""),
+        new IngredientFixedData( IngredientKind.Sheep,1, ""),
+        new IngredientFixedData( IngredientKind.Chicken,1, ""),
+        new IngredientFixedData( IngredientKind.Duck,1, ""),
         };
         #region Public Func
         /// <summary>
         /// 查詢材料的詳細資訊(不可變的固定資料
         /// </summary>
-        /// <param name="name"></param>
+        /// <param name="kind"></param>
         /// <returns></returns>
-        public static IngredientFixedData GetDcitionaryData(IngredientKind name)
+        public static IngredientFixedData GetDcitionaryData(IngredientKind kind)
         {
             try
             {
-                return IngredientDictionary.FirstOrDefault(res=>name==res.kind);
+                return IngredientDictionary.FirstOrDefault(res=>kind==res.kind);
             } 
             catch
             {
-                Debug.Log("Not Register Ingredient=>" + name.ToString());
+                Debug.Log("Not Register Ingredient=>" + kind.ToString());
                 return default;
             }
         }
@@ -72,11 +73,13 @@ namespace PlantPlanet.Game
     public struct  IngredientFixedData
     {
         public IngredientKind kind;
+        public uint level;
         public string description;
 
-        public IngredientFixedData(IngredientKind _kind, string _description)
+        public IngredientFixedData(IngredientKind _kind,uint _level ,string _description="")
         {
             kind = _kind;
+            level = _level;
             description = _description;
         }
 

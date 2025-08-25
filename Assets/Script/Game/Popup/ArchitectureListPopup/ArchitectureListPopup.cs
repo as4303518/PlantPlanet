@@ -129,6 +129,8 @@ namespace PlantPlanet.Game
         private GameObject architectureImagePrefab;
         #endregion
         #region data類型
+        private bool firstInit = true;
+
         /// <summary>
         /// 數據加載與方法
         /// </summary>
@@ -145,6 +147,8 @@ namespace PlantPlanet.Game
             mFunc = _Func;
             await UpdateUI();
             SetButtonSetting();
+            if (firstInit)
+                firstInit = false;
         }
         /// <summary>
         /// 更新UI
@@ -169,14 +173,16 @@ namespace PlantPlanet.Game
         /// </summary>
         private void SetButtonSetting()
         {
+            
             filterBtn.onClick.AddListener(OnClickCancelBtn);
             confirmBtn.onClick.AddListener(OnClickComfirmBtn);
+
             for (int i=0;i<architectureTypeListBtn.Length;i++) 
             { 
                 var btn=architectureTypeListBtn[i];
-                
                 btn.onClick.AddListener(()=> { OnClickArchitectureTypeTab(btn.gameObject); });
             }
+
         }
 
         /// <summary>
@@ -297,6 +303,8 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         private async UniTask BottomArchitecIcon() 
         {
+            if (!firstInit)return;
+
             List<UniTask> tasks = new List<UniTask>();
             Material grayMat = null;
             await LoadAssetManager.LoadAsset<Material>(ResourcesPath.MaterialPath + "Color/AdjustColorForShader.mat", res => { grayMat = res; });
@@ -357,11 +365,11 @@ namespace PlantPlanet.Game
         private async UniTask LoadArchitectureConsumeRes(VolumeAndCount consume)
         {
                 var sp = Instantiate(architectureBuildConsumePrefab, architectureBuildConsumeParent);
-                string curCountText = MUser.mUserData.GetIngredientCount(consume.ingredientKind).ToString();
+                string curCountText = MUser.mUserData.GetIngredientCount(consume.kind).ToString();
                 string countText = consume.count.ToString() + "/" + curCountText;
                  await  sp.GetComponent<ConsumeRequireCell>().Init(new ConsumeRequireCell.ConsumeRequireCellFunc()
                 {
-                    kind = consume.ingredientKind,
+                    kind = consume.kind,
                     countCalc = countText,
                     textColor = Color.white
                 });
@@ -438,7 +446,7 @@ namespace PlantPlanet.Game
                     foreach (var product in consume.productIngredient)
                     {
                         if (ingredients.Count >= 3) goto Done;
-                        if (!ingredients.Contains(product.ingredientKind)) ingredients.Add(product.ingredientKind);
+                        if (!ingredients.Contains(product.kind)) ingredients.Add(product.kind);
                     }
                 }
 
@@ -521,7 +529,7 @@ namespace PlantPlanet.Game
         {
 
             switchMoveToken?.Kill();
-            switchMoveToken = tabsSwitchBlockColors.DOMoveX(tarTransform.position.x, 0.2f);
+            switchMoveToken = tabsSwitchBlockColors.DOMove(tarTransform.position, 0.2f);
             await switchMoveToken.AsyncWaitForCompletion();
             /*await tabsSwitchBlockColors
             .DOMoveX(tarTransform.position.x, 1f)
@@ -534,25 +542,32 @@ namespace PlantPlanet.Game
         /// </summary>
         private void OnClickComfirmBtn()
         {
-            Dispose();
+            ButtonDispose();
             mFunc.land.CreateBuildingConstruction(curArchKind,1);
             mFunc.closeBtnCB?.Invoke();
-            Destroy(this.gameObject);
+            gameObject.SetActive(false);
+          //  Destroy(this.gameObject);
         }
         /// <summary>
         /// 關閉按鈕
         /// </summary>
         private void OnClickCancelBtn()
         {
-            Dispose();
+            ButtonDispose();
             mFunc.closeBtnCB?.Invoke();
-            Destroy(this.gameObject);
+            gameObject.SetActive(false);
+           // Destroy(this.gameObject);
         }
 
-        private void Dispose() 
+        protected override void ButtonDispose() 
         {
             filterBtn.onClick.RemoveAllListeners();
             confirmBtn.onClick.RemoveAllListeners();
+            for (int i = 0; i < architectureTypeListBtn.Length; i++)
+            {
+                var btn = architectureTypeListBtn[i];
+                btn.onClick.RemoveAllListeners();
+            }
         }
 
         private enum TabName

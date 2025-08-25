@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
-using System.Collections.Generic; 
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 namespace PlantPlanet.Game
 {
@@ -19,9 +20,25 @@ namespace PlantPlanet.Game
         /// </summary>
         public MainGameExecuteParam Param { get { return param; } }
         /// <summary>
+        /// 目前擁有的角色
+        /// </summary>
+        public List<Chara> charas = new List<Chara>();
+
+
+        /// <summary>
         /// 玩家遊戲內相關數值
         /// </summary>
         public GameData aData = new GameData();
+
+        /// <summary>
+        /// 顯示部分狀態的人數
+        /// </summary>
+        /// <returns></returns>
+        public int StatePeopleCount(Worker.WorkerState state= Worker.WorkerState.Idle) 
+        {
+            return charas.Where(c => c.curState == state).Count();
+        }
+
 
         /// <summary>
         /// 假傳入參數

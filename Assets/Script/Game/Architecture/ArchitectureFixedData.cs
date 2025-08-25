@@ -4,10 +4,7 @@ using UnityEngine;
 using System;
 using System.Linq;
 using PlantPlanet.User;
-using Cysharp.Threading.Tasks;
-using PlantPlanet.Support;
-using System.IO;
-using Unity.VisualScripting;
+
 
 
 namespace PlantPlanet.Game
@@ -348,8 +345,8 @@ namespace PlantPlanet.Game
                             {
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Stone, count=5 }
+                                new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.Stone, count=5 }
                             },
                             productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
@@ -407,8 +404,8 @@ namespace PlantPlanet.Game
                             {
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Soil, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Stone, count=5 }
+                                new VolumeAndCount(){ kind= IngredientKind.Soil, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.Stone, count=5 }
                             },
                             productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
@@ -430,8 +427,8 @@ namespace PlantPlanet.Game
                             {
                              levelUpConsume=new List<VolumeAndCount>()
                             {
-                                  new VolumeAndCount(){ ingredientKind= IngredientKind.Soil, count=10 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=3 },
+                                  new VolumeAndCount(){ kind= IngredientKind.Soil, count=10 },
+                                new VolumeAndCount(){ kind= IngredientKind.Board, count=3 },
                             },
                             productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
@@ -453,8 +450,8 @@ namespace PlantPlanet.Game
                             {
                              levelUpConsume=new List<VolumeAndCount>()
                             {
-                                  new VolumeAndCount(){ ingredientKind= IngredientKind.Soil, count=20 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=8 },
+                                  new VolumeAndCount(){ kind= IngredientKind.Soil, count=20 },
+                                new VolumeAndCount(){ kind= IngredientKind.Board, count=8 },
                             },
                             productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
@@ -487,8 +484,8 @@ namespace PlantPlanet.Game
                             {
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Stone, count=5 }
+                                new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.Stone, count=5 }
                             },
                             productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
@@ -542,8 +539,8 @@ namespace PlantPlanet.Game
                             {
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Soil, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Stone, count=5 }
+                                new VolumeAndCount(){ kind= IngredientKind.Soil, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.Stone, count=5 }
                             },
                             productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
@@ -565,8 +562,8 @@ namespace PlantPlanet.Game
                             {
                              levelUpConsume=new List<VolumeAndCount>()
                             {
-                                  new VolumeAndCount(){ ingredientKind= IngredientKind.Soil, count=10 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=3 },
+                                  new VolumeAndCount(){ kind= IngredientKind.Soil, count=10 },
+                                new VolumeAndCount(){ kind= IngredientKind.Board, count=3 },
                             },
                             productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
@@ -588,8 +585,8 @@ namespace PlantPlanet.Game
                             {
                              levelUpConsume=new List<VolumeAndCount>()
                             {
-                                  new VolumeAndCount(){ ingredientKind= IngredientKind.Soil, count=20 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=8 },
+                                  new VolumeAndCount(){ kind= IngredientKind.Soil, count=20 },
+                                new VolumeAndCount(){ kind= IngredientKind.Board, count=8 },
                             },
                             productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
@@ -622,7 +619,7 @@ namespace PlantPlanet.Game
                             {
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                                new VolumeAndCount(){ kind= IngredientKind.LaminateBoard, count=10 }
                             },
                             productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
@@ -671,7 +668,7 @@ namespace PlantPlanet.Game
                             {
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                                new VolumeAndCount(){ kind= IngredientKind.LaminateBoard, count=10 }
                             },
                             productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
@@ -731,7 +728,7 @@ namespace PlantPlanet.Game
                             {
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                                new VolumeAndCount(){ kind= IngredientKind.LaminateBoard, count=10 }
                             },
                             productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
@@ -780,7 +777,7 @@ namespace PlantPlanet.Game
                             {
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                                new VolumeAndCount(){ kind= IngredientKind.LaminateBoard, count=10 }
                             },
                             productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
@@ -840,7 +837,7 @@ namespace PlantPlanet.Game
                             {
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                                new VolumeAndCount(){ kind= IngredientKind.LaminateBoard, count=10 }
                             },
                             productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
@@ -889,7 +886,7 @@ namespace PlantPlanet.Game
                             {
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                                new VolumeAndCount(){ kind= IngredientKind.LaminateBoard, count=10 }
                             },
                             productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
@@ -949,7 +946,7 @@ namespace PlantPlanet.Game
                             {
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                                new VolumeAndCount(){ kind= IngredientKind.LaminateBoard, count=10 }
                             },
                             productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
@@ -998,7 +995,7 @@ namespace PlantPlanet.Game
                             {
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                                new VolumeAndCount(){ kind= IngredientKind.LaminateBoard, count=10 }
                             },
                             productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
@@ -1058,8 +1055,8 @@ namespace PlantPlanet.Game
                             {
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                                new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.Slate, count=5 }
                             },
                             productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
@@ -1111,8 +1108,8 @@ namespace PlantPlanet.Game
                             {
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.CopperStrip, count=5 }
+                                new VolumeAndCount(){ kind= IngredientKind.LaminateBoard, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.CopperStrip, count=5 }
                             },
                             productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
@@ -1146,8 +1143,8 @@ namespace PlantPlanet.Game
                             {
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.IronPlate, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.CopperStrip, count=5 }
+                                new VolumeAndCount(){ kind= IngredientKind.IronPlate, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.CopperStrip, count=5 }
                             },
                             productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
@@ -1183,7 +1180,7 @@ namespace PlantPlanet.Game
                             {
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                                new VolumeAndCount(){ kind= IngredientKind.LaminateBoard, count=10 }
                             },
                             productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
@@ -1243,8 +1240,8 @@ namespace PlantPlanet.Game
                         {
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                                new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.Slate, count=5 }
                             }
                         }
                         },//-----1
@@ -1253,8 +1250,8 @@ namespace PlantPlanet.Game
                             {
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.CopperStrip, count=5 }
+                                new VolumeAndCount(){ kind= IngredientKind.LaminateBoard, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.CopperStrip, count=5 }
                             }
                             }
                         },//-----2
@@ -1263,8 +1260,8 @@ namespace PlantPlanet.Game
                             {
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.IronPlate, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.CopperStrip, count=5 }
+                                new VolumeAndCount(){ kind= IngredientKind.IronPlate, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.CopperStrip, count=5 }
                             }
                         }
                         }
@@ -1275,7 +1272,7 @@ namespace PlantPlanet.Game
                             {
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                                new VolumeAndCount(){ kind= IngredientKind.LaminateBoard, count=10 }
                             }
                         }
                         },//-----1
@@ -1284,7 +1281,7 @@ namespace PlantPlanet.Game
                             {
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                                new VolumeAndCount(){ kind= IngredientKind.LaminateBoard, count=10 }
                             }
                             }
                         },//-----2
@@ -1293,7 +1290,7 @@ namespace PlantPlanet.Game
                             {
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                                new VolumeAndCount(){ kind= IngredientKind.LaminateBoard, count=10 }
                             }
                             }
                         }
@@ -1316,8 +1313,8 @@ namespace PlantPlanet.Game
                         {
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.CopperStrip, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Copperwire, count=5 }
+                                new VolumeAndCount(){ kind= IngredientKind.CopperStrip, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.Copperwire, count=5 }
                             },
                             productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
@@ -1326,12 +1323,12 @@ namespace PlantPlanet.Game
                                 frequency= ProductionAndConsumption.FabricateFrequency.Collaborative,
                                  consumeExchange=new List<VolumeAndCount>()
                                  { 
-                                     new VolumeAndCount(){  ingredientKind= IngredientKind.Copperwire,count=10},
-                                     new VolumeAndCount(){  ingredientKind= IngredientKind.Opticallenses,count=5},
+                                     new VolumeAndCount(){  kind= IngredientKind.Copperwire,count=10},
+                                     new VolumeAndCount(){  kind= IngredientKind.Opticallenses,count=5},
                                  },
                                   productIngredient=new List<VolumeAndCount>()
                                   {
-                                     new VolumeAndCount(){  ingredientKind= IngredientKind.DetectionMachine,count=1},
+                                     new VolumeAndCount(){  kind= IngredientKind.DetectionMachine,count=1},
                                   }
                                }
                             }
@@ -1344,7 +1341,7 @@ namespace PlantPlanet.Game
                             {
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                                new VolumeAndCount(){ kind= IngredientKind.LaminateBoard, count=10 }
                             }
                         }
                         }
@@ -1367,8 +1364,8 @@ namespace PlantPlanet.Game
                         {
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.CopperStrip, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Copperwire, count=5 }
+                                new VolumeAndCount(){ kind= IngredientKind.CopperStrip, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.Copperwire, count=5 }
                             },
                             productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
@@ -1377,12 +1374,12 @@ namespace PlantPlanet.Game
                                 frequency= ProductionAndConsumption.FabricateFrequency.Once,
                                  consumeExchange=new List<VolumeAndCount>()
                                  {
-                                     new VolumeAndCount(){  ingredientKind= IngredientKind.Copperwire,count=10},
-                                     new VolumeAndCount(){  ingredientKind= IngredientKind.Opticallenses,count=5},
+                                     new VolumeAndCount(){  kind= IngredientKind.Copperwire,count=10},
+                                     new VolumeAndCount(){  kind= IngredientKind.Opticallenses,count=5},
                                  },
                                   productIngredient=new List<VolumeAndCount>()
                                   {
-                                     new VolumeAndCount(){  ingredientKind= IngredientKind.Mango,count=1},
+                                     new VolumeAndCount(){  kind= IngredientKind.Mango,count=1},
                                   }
                                }
                             }
@@ -1395,7 +1392,7 @@ namespace PlantPlanet.Game
                             {
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                                new VolumeAndCount(){ kind= IngredientKind.LaminateBoard, count=10 }
                             }
                         }
                         }
@@ -1418,8 +1415,8 @@ namespace PlantPlanet.Game
                         {
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                                new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.Slate, count=5 }
                             }
                         }
                         }
@@ -1430,7 +1427,7 @@ namespace PlantPlanet.Game
                             {
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                                new VolumeAndCount(){ kind= IngredientKind.LaminateBoard, count=10 }
                             }
                         }
                         }
@@ -1453,8 +1450,8 @@ namespace PlantPlanet.Game
                         {
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                                new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.Slate, count=5 }
                             }
                         }
                         }
@@ -1465,7 +1462,7 @@ namespace PlantPlanet.Game
                             {
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                                new VolumeAndCount(){ kind= IngredientKind.LaminateBoard, count=10 }
                             }
                         }
                         }
@@ -1488,8 +1485,8 @@ namespace PlantPlanet.Game
                         {
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                                new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.Slate, count=5 }
                             }
                         }
                         }
@@ -1500,7 +1497,7 @@ namespace PlantPlanet.Game
                             {
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                                new VolumeAndCount(){ kind= IngredientKind.LaminateBoard, count=10 }
                             }
                         }
                         }
@@ -1523,8 +1520,8 @@ namespace PlantPlanet.Game
                             effecience=0.7f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                                new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.Slate, count=5 }
                             }
                         }
                         },
@@ -1533,8 +1530,8 @@ namespace PlantPlanet.Game
                             effecience=1.0f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                                new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.Slate, count=5 }
                             }
                         }
                         },
@@ -1543,8 +1540,8 @@ namespace PlantPlanet.Game
                             effecience=1.3f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                                new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.Slate, count=5 }
                             }
                         }
                         }
@@ -1555,7 +1552,7 @@ namespace PlantPlanet.Game
                             {
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                                new VolumeAndCount(){ kind= IngredientKind.LaminateBoard, count=10 }
                             }
                         }
                         },                        
@@ -1564,8 +1561,8 @@ namespace PlantPlanet.Game
                             effecience=1.0f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                                new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.Slate, count=5 }
                             }
                         }
                         },
@@ -1574,8 +1571,8 @@ namespace PlantPlanet.Game
                             effecience=1.3f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                                new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.Slate, count=5 }
                             }
                         }
                         }
@@ -1598,8 +1595,8 @@ namespace PlantPlanet.Game
                             effecience=0.7f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                                new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.Slate, count=5 }
                             }
                         }
                         },
@@ -1608,8 +1605,8 @@ namespace PlantPlanet.Game
                             effecience=1.0f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                                new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.Slate, count=5 }
                             }
                         }
                         },
@@ -1618,8 +1615,8 @@ namespace PlantPlanet.Game
                             effecience=1.3f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                                new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.Slate, count=5 }
                             }
                         }
                         }
@@ -1631,7 +1628,7 @@ namespace PlantPlanet.Game
                             effecience=0.7f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                                new VolumeAndCount(){ kind= IngredientKind.LaminateBoard, count=10 }
                             }
                         }
                         },
@@ -1640,8 +1637,8 @@ namespace PlantPlanet.Game
                             effecience=1.0f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                                new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.Slate, count=5 }
                             }
                         }
                         },
@@ -1650,8 +1647,8 @@ namespace PlantPlanet.Game
                             effecience=1.3f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                                new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.Slate, count=5 }
                             }
                         }
                         }
@@ -1674,8 +1671,8 @@ namespace PlantPlanet.Game
                             effecience=0.7f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                                new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.Slate, count=5 }
                             }
                         }
                         },
@@ -1684,8 +1681,8 @@ namespace PlantPlanet.Game
                             effecience=1.0f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                                new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.Slate, count=5 }
                             }
                         }
                         },
@@ -1694,8 +1691,8 @@ namespace PlantPlanet.Game
                             effecience=1.3f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                                new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.Slate, count=5 }
                             }
                         }
                         }
@@ -1707,7 +1704,7 @@ namespace PlantPlanet.Game
                             effecience=0.7f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                                new VolumeAndCount(){ kind= IngredientKind.LaminateBoard, count=10 }
                             }
                         }
                         },
@@ -1716,8 +1713,8 @@ namespace PlantPlanet.Game
                             effecience=1.0f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                                new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.Slate, count=5 }
                             }
                         }
                         },
@@ -1726,8 +1723,8 @@ namespace PlantPlanet.Game
                             effecience=1.3f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                                new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.Slate, count=5 }
                             }
                         }
                         }
@@ -1750,8 +1747,8 @@ namespace PlantPlanet.Game
                             effecience=0.7f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                                new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.Slate, count=5 }
                             }
                         }
                         },
@@ -1760,8 +1757,8 @@ namespace PlantPlanet.Game
                             effecience=1.0f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                                new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.Slate, count=5 }
                             }
                         }
                         },
@@ -1770,8 +1767,8 @@ namespace PlantPlanet.Game
                             effecience=1.3f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                                new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.Slate, count=5 }
                             }
                         }
                         }
@@ -1783,7 +1780,7 @@ namespace PlantPlanet.Game
                             effecience=0.7f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.LaminateBoard, count=10 }
+                                new VolumeAndCount(){ kind= IngredientKind.LaminateBoard, count=10 }
                             }
                         }
                         },
@@ -1792,8 +1789,8 @@ namespace PlantPlanet.Game
                             effecience=1.0f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                                new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.Slate, count=5 }
                             }
                         }
                         },
@@ -1802,8 +1799,8 @@ namespace PlantPlanet.Game
                             effecience=1.3f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Board, count=5 },
-                                new VolumeAndCount(){ ingredientKind= IngredientKind.Slate, count=5 }
+                                new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.Slate, count=5 }
                             }
                         }
                         }
@@ -1989,7 +1986,7 @@ namespace PlantPlanet.Game
         /// </summary>
         public float consumeTime;
         /// <summary>
-        /// 
+        /// 製造與消耗統計
         /// </summary>
         public FabricateFrequency frequency;
 
@@ -2026,14 +2023,16 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 物品種類
         /// </summary>
-        public IngredientKind ingredientKind;
+        public IngredientKind kind;
         /// <summary>
         /// 數量
         /// </summary>
         public int count;
-        public VolumeAndCount(IngredientKind kind, int _count)
+
+
+        public VolumeAndCount(IngredientKind _kind, int _count)
         {
-            ingredientKind = kind;
+            kind = _kind;
             count = _count;
         }
 

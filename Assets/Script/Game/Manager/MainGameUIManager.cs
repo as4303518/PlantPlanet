@@ -61,7 +61,9 @@ namespace PlantPlanet.Game
         public async UniTask OpenArchitectureListPopup(PieceLand _land)
         {
             CanMove = false;
-            var sp=Instantiate(architectureListPopupPrefab);
+            GameObject sp = PopupManager.Instance.FindPopupFromPopupParent(typeof(ArchitectureListPopup));
+             if(sp==null)sp=Instantiate(architectureListPopupPrefab);
+
             sp.SetUICanvasGroup(0);
             await sp.GetComponent<ArchitectureListPopup>().Init(
                 new ArchitectureListPopupFunc()

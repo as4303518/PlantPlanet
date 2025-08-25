@@ -6,7 +6,7 @@ using System.Linq;
 using Cysharp.Threading.Tasks;
 using PlantPlanet.Support;
 
-namespace Fungus
+namespace Common.Support
 {
 
     public enum SettingLanguage
@@ -26,14 +26,18 @@ namespace Fungus
         /// 物件 UI 名稱
         /// </summary>
         NameTable,
-      /*  /// <summary>
+        /// <summary>
+        /// UI物件名稱，按鈕上的字或UI介紹,彈窗名稱
+        /// </summary>
+        UITable,
+        /// <summary>
         /// 故事對話
         /// </summary>
         StoryTable,
         /// <summary>
         /// 冗長說明文
         /// </summary>
-        IllustrateTable,*/
+        IllustrateTable,
     }
 
     public static class TranslateOfCsv

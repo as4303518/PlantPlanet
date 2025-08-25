@@ -45,17 +45,11 @@ public class Test : MonoBehaviour
 
     public TestName testName;
 
-    public void Awake()
-    {
-    }
     public CancellationTokenSource token=new CancellationTokenSource();
     public Transform tar;
 
     public void TestA()
     {
-        token.Cancel();
-        tt?.Kill();
-        Debug.Log("執行a");
     }
     Tween tt;
     public async UniTask ExeAni()
@@ -63,7 +57,6 @@ public class Test : MonoBehaviour
         token = new CancellationTokenSource();
          await tar.DOScale(new Vector3(3,3,3),5).SetEase( Ease.InOutElastic).WithCancellation(token.Token); ;
          await tar.DOMoveX(tar.position.x+10, 5).SetEase(Ease.InOutElastic);
-        Debug.Log("執行exeAni");
     }
 
     public void TestB()
@@ -125,6 +118,9 @@ public class TestEditor : Editor
         {
             tar.ExeAni().Forget();
         }
+
+        serializedObject.ApplyModifiedProperties();
+
 
     }
 

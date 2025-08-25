@@ -1,6 +1,7 @@
 using Common.Support;
 using Cysharp.Threading.Tasks;
 using PlantPlanet.Game;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -25,10 +26,9 @@ namespace PlantPlanet.Common
 
         public async UniTask OpenPopup(BasePopup popup)
         {
-            popup.transform.SetParent(popupParent);
+             popup.name= popup.GetType().Name;
+            popup.transform.SetParentAndInit(popupParent);
             popup.GetComponent<RectTransform>().anchoredPosition=new Vector2(0, 0);
-            popup.transform.localScale = Vector3.one;
-            popup.transform.localEulerAngles = Vector3.zero;
             popup.gameObject.SetActive(true);
             PopupParams.Enqueue(popup.Param);
             await popup.TweenIn();
@@ -49,6 +49,7 @@ namespace PlantPlanet.Common
             sp.transform.localScale = Vector3.one;
             sp.GetComponent<TipPopup>().Init(func);
         }
+
         /// <summary>
         /// 生成告示(告知玩家訊息)
         /// </summary>
@@ -59,7 +60,28 @@ namespace PlantPlanet.Common
         {
             Debug.Log("create=>" + content);
         }
+        /// <summary>
+        /// 尋找彈窗是否開啟過
+        /// 優化方案，不需重新生成彈窗
+        /// </summary>
+        /// <param name="type"></param>
+        /// <returns></returns>
+        public GameObject FindPopupFromPopupParent(Type type) 
+        {
+            /*  var typeArr=popupParent.GetComponentsInChildren(type);
 
+              if (typeArr.Length >0)
+              {
+                  for (int i=1;i<typeArr.Length-1;i++) Destroy(typeArr[i].gameObject);
+                  return typeArr[1].gameObject;
+              }
+
+              else  return null;*/
+
+            var tarPopup = popupParent.Find(type.Name);
+             if (tarPopup == null) return null;
+            return tarPopup.gameObject;
+        }
 
 
     }

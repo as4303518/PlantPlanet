@@ -4,6 +4,8 @@ using UnityEngine;
 
 public static class ResourcesPath 
 {
+    public static readonly string SpriteAtlas = "Assets/Application/Image/SpriteAtlas/";
+
     /// <summary>
     /// 遊戲內的物件路徑
     /// </summary>
@@ -22,24 +24,27 @@ public static class ResourcesPath
     /// <summary>
     /// 建築路徑
     /// </summary>
-    public static readonly string ArchitectureKindPath = "Assets/Application/Image/SpriteAtlas/ArchitectureSpriteAtlas.spriteatlasv2[{0}]";
+    public static readonly string ArchitectureKindPath = SpriteAtlas+"ArchitectureSpriteAtlas.spriteatlasv2[{0}]";
 
     /// <summary>
     /// 遊戲內的物件路徑
     /// </summary>
     //public static readonly string ArchitectureTypeIconPath = "Assets/Application/Image/ArchitectureFunctionIcon/StateDisplay.png[StateDisplay_{0}]";
-    public static readonly string ArchitectureTypeIconPath = "Assets/Application/Image/SpriteAtlas/FunctionStatus.spriteatlasv2[{0}]";
+    public static readonly string ArchitectureTypeIconPath = SpriteAtlas + "FunctionStatus.spriteatlasv2[{0}]";
     /// <summary>
     /// 遊戲內的物件路徑
     /// </summary>
     //public static readonly string IngredientPath = "Assets/Application/Image/IngredientIcon/Ingredients.png[Ingredients_{0}]";
-    public static readonly string IngredientPath = "Assets/Application/Image/SpriteAtlas/IngredientSpriteAtlas.spriteatlasv2[{0}]";
+    public static readonly string IngredientPath = SpriteAtlas+"IngredientSpriteAtlas.spriteatlasv2[{0}]";
     /// <summary>
     /// 遊戲內的物件路徑
     /// </summary>
-    public static readonly string TerrainIconPath = "Assets/Application/Image/SpriteAtlas/FunctionStatus.spriteatlasv2[{0}]";
+    public static readonly string TerrainIconPath = SpriteAtlas+"ButtonGroup.spriteatlasv2[{0}]";
 
-
+    /// <summary>
+    /// 遊戲內的按鈕路徑
+    /// </summary>
+    public static readonly string BtnGroupPath = SpriteAtlas+"FunctionStatus.spriteatlasv2[{0}]";
 
 
     #region SaveFixedDataPath
