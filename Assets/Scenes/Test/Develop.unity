@@ -543,8 +543,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84df56572c7b90a41827d25caa68f1f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  testName: 0
-  tar: {fileID: 918849104}
+  mlevel: 4
+  ints: 01000000050000000300000002000000
 --- !u!4 &702071567
 Transform:
   m_ObjectHideFlags: 0

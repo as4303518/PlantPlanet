@@ -435,9 +435,9 @@ namespace PlantPlanet.Game
             List<IngredientKind> ingredients = new List<IngredientKind>();
             var dic = ArchitectureFixedData.staticArchitectureDictionary[kind].buildAndExchangeCondition[mFunc.gameMode];
 
-            for (int level = 1; level <= dic.Count; level++)
+            for (byte level = 1; level <= dic.Count; level++)
             {
-                var pac = dic[(uint)level].productionAndConsumptionList;
+                var pac = dic[level].productionAndConsumptionList;
 
 
                 if (pac == null) continue; 

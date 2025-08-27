@@ -89,7 +89,7 @@ namespace PlantPlanet.Game
             /// <summary>
             /// 點選土地(有建築時)
             /// </summary>
-            public Func<Architecture, UniTask> OpenCorrespondArchitecturePopup;
+            public Func<ProductionArch, UniTask> OpenCorrespondArchitecturePopup;
 
             public PlanetSize size;
 

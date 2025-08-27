@@ -10,8 +10,9 @@ using System.IO;
 
 namespace PlantPlanet.Game
 {
-    public class IngredientCell : MonoBehaviour
+    public class IngredientCell : PoolObject
     {
+
         /// <summary>
         /// 材料圖像
         /// </summary>
@@ -28,9 +29,9 @@ namespace PlantPlanet.Game
         [SerializeField]
         private CustomButton introduceInfoBtn = null;
         /// <summary>
-        /// 
+        ///  方法與數據
         /// </summary>
-        private IngredientCellFunc mFunc;
+        protected IngredientCellFunc mFunc;
         /// <summary>
         /// 初始化
         /// </summary>
@@ -43,7 +44,7 @@ namespace PlantPlanet.Game
 
         }
 
-        private async UniTask UpdateUI()
+        protected virtual async UniTask UpdateUI()
         {
             if(mFunc.IngredKind== IngredientKind.None)
             {
@@ -54,6 +55,7 @@ namespace PlantPlanet.Game
             else
             {
                 functionIconImg.gameObject.SetActive(true);
+
                 await mFunc.archType.GetArchTypeSpr(res => { functionIconImg.sprite = res; });
                 await mFunc.IngredKind.GetIngredientSpr(res => { ingredientImg.sprite = res; });
             }
@@ -61,7 +63,7 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 設定按鈕
         /// </summary>
-        private void SetButtonSetting()
+        private  void SetButtonSetting()
         {
             introduceInfoBtn.againClickTime = mFunc.againClickTime;
             introduceInfoBtn.onClick.AddListener(OnClickIntroduceBtn);
@@ -69,12 +71,8 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 點擊素材
         /// </summary>
-        private void OnClickIntroduceBtn() 
+        protected virtual void OnClickIntroduceBtn() 
         {
-            /* if (mFunc.introduceInfoCb!=null) 
-             {
-                 mFunc.introduceInfoCb();
-             }*/
             switch (mFunc.cbKind) 
             {
                 case IngredientCellFunc.IngredientCellCbKind.TipPopup:

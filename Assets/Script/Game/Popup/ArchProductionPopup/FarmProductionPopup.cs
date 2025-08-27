@@ -47,10 +47,6 @@ namespace PlantPlanet.Game
             await UniTask.Yield();
         }
 
-        protected override void ClearParent()
-        {
-        }
-
         /// <summary>
         /// data
         /// </summary>

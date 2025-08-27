@@ -172,7 +172,38 @@ namespace Common.Support
             trans.DetachChildren();
             
             }
+        }
 
+        /// <summary>
+        /// 關閉所有子物件的動態
+        /// </summary>
+        /// <param name=""></param>
+        public static void SetActiveChildObj(this Transform trans,bool active)
+        {
+            if (trans.childCount > 0)
+            {
+                for (int i = 0; i < trans.childCount; i++)
+                {
+                    var child = trans.GetChild(i);
+                    child.gameObject.SetActive(active);
+                }
+            }
+        }
+
+        /// <summary>
+        /// 遍歷 子物件
+        /// </summary>
+        /// <param name=""></param>
+        public static void EveryChild(this Transform trans, Action<Transform> cb)
+        {
+            if (trans.childCount > 0)
+            {
+                for (int i = 0; i < trans.childCount; i++)
+                {
+                    var child = trans.GetChild(i);
+                    cb(child);
+                }
+            }
         }
 
         /// <summary>

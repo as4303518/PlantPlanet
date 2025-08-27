@@ -4,6 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.UIElements;
 
 namespace PlantPlanet.Game
@@ -53,24 +54,18 @@ namespace PlantPlanet.Game
         /// 升級按鈕
         /// </summary>
         [SerializeField]
-        protected CustomButton LevelUpBtn;
+        protected CustomButton levelUpBtn;
         /// <summary>
         /// 摧毀按鈕
         /// </summary>
         [SerializeField]
-        protected CustomButton DestoryBtn;
+        protected CustomButton destoryBtn;
 
         /// <summary>
         /// 方便初始化vec=1用,避免cell閃跳的效果;
         /// </summary>
         [SerializeField]
-        protected ScrollView archPorductionScrollView;
-
-        /// <summary>
-        /// production cell 母物件
-        /// </summary>
-        [SerializeField]
-        protected Transform CellContentParent;
+        protected ScrollRect archPorductionScrollView;
 
         #endregion
 
@@ -79,11 +74,6 @@ namespace PlantPlanet.Game
         /// 切換 保留生產物件
         /// </summary>
         protected bool switchReserveProductsBtn=false;
-        /// <summary>
-        /// Cell
-        /// </summary>
-        [SerializeField]
-        protected GameObject Productioncell;
 
         #endregion
         /// <summary>
@@ -101,7 +91,6 @@ namespace PlantPlanet.Game
         public virtual async UniTask Init(T t)
         {
             mFunc = t;
-            ClearParent();
             await UpdateUI();
             SetButtonSetting();
 
@@ -116,10 +105,6 @@ namespace PlantPlanet.Game
         /// </summary>
         /// <returns></returns>
         protected abstract UniTask UpdateUI();
-        /// <summary>
-        /// 初始化前的物件整理
-        /// </summary>
-        protected abstract void  ClearParent();
 
 
 

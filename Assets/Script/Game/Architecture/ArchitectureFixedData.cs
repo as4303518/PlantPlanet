@@ -4,24 +4,25 @@ using UnityEngine;
 using System;
 using System.Linq;
 using PlantPlanet.User;
+using System.Numerics;
 
 
 
 namespace PlantPlanet.Game
 {
-    public  class ArchitectureFixedData
+    public class ArchitectureFixedData
     {
         /// <summary>
         /// 特殊功能的建築
         /// </summary>
-        private ArchitectureKind [] specialArchitecture=new ArchitectureKind[] 
-        { 
+        private ArchitectureKind[] specialArchitecture = new ArchitectureKind[]
+        {
         };
         // Start is called before the first frame update
         /// <summary>
         /// (暫定靜態資料)建築的詳細資訊
         /// </summary>
-        public static  Dictionary<ArchitectureKind, ArchitectureInfo> staticArchitectureDictionary = new Dictionary<ArchitectureKind, ArchitectureInfo>()
+        public static Dictionary<ArchitectureKind, ArchitectureInfo> staticArchitectureDictionary = new Dictionary<ArchitectureKind, ArchitectureInfo>()
         {
 
             { ArchitectureKind.Sawmill,
@@ -29,9 +30,9 @@ namespace PlantPlanet.Game
             {
             type= ArchitectureType.Production,
             canBuildTerrain= new List<TerrainKind>(){ TerrainKind.Grass },
-            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<byte, ConsumeCondition>>()
             {
-                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                { GameMode.Task,new Dictionary<byte, ConsumeCondition>(){
                         {1,new ConsumeCondition()
                             {
                             buildTime=10,
@@ -74,21 +75,46 @@ namespace PlantPlanet.Game
                             },
                             productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
-                                new ProductionAndConsumption(){
+                                new ProductionAndConsumption()
+                            {
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.LaminateBoard,1) },
                                 consumeExchange=new List<VolumeAndCount>(){ new VolumeAndCount(IngredientKind.Slate,3),new VolumeAndCount(IngredientKind.Board,5) },
                                 consumeTime=15f
                             },
-                                new ProductionAndConsumption(){
+                                new ProductionAndConsumption()
+                            {
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Stone,1) },
                                 consumeTime=5f
+                            },
+                            }
+                        }
+                        },
+                            {4,
+                            new ConsumeCondition()
+                            {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                  new VolumeAndCount(IngredientKind.LaminateBoard, 20), new VolumeAndCount(IngredientKind.Slate, 20)
+                            },
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
+                            {
+                                new ProductionAndConsumption()
+                            {
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.LaminateBoard,1) },
+                                consumeExchange=new List<VolumeAndCount>(){ new VolumeAndCount(IngredientKind.Slate,2),new VolumeAndCount(IngredientKind.Board,5) },
+                                consumeTime=12f
+                            },
+                                new ProductionAndConsumption()
+                            {
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Wood,1) },
+                                consumeTime=3f
                             },
                             }
                         }
                         }
                 }
                 },//------task mode
-                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                {GameMode.HomeLand,new Dictionary<byte, ConsumeCondition>(){
                         {1, new ConsumeCondition()
                             {
                             levelUpConsume=new List<VolumeAndCount>()
@@ -152,9 +178,9 @@ namespace PlantPlanet.Game
             {
             type= ArchitectureType.Production,
             canBuildTerrain= new List<TerrainKind>(){ TerrainKind.Wild },
-            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<byte, ConsumeCondition>>()
             {
-                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                { GameMode.Task,new Dictionary<byte, ConsumeCondition>(){
                         {1,new ConsumeCondition()
                             {
                             levelUpConsume=new List<VolumeAndCount>()
@@ -217,7 +243,7 @@ namespace PlantPlanet.Game
                 }
                 },//------task mode
 
-                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                {GameMode.HomeLand,new Dictionary<byte, ConsumeCondition>(){
                         {1, new ConsumeCondition()
                             {
                             levelUpConsume=new List<VolumeAndCount>()
@@ -282,9 +308,9 @@ namespace PlantPlanet.Game
             {
             type= ArchitectureType.Store,
             canBuildTerrain= new List<TerrainKind>(){ TerrainKind.All },
-            buildAndExchangeCondition=new Dictionary<GameMode,Dictionary<uint, ConsumeCondition> >()
+            buildAndExchangeCondition=new Dictionary<GameMode,Dictionary<byte, ConsumeCondition> >()
             {
-                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                { GameMode.Task,new Dictionary<byte, ConsumeCondition>(){
                         {1,new ConsumeCondition()
                             {
                             effecience=1,
@@ -309,7 +335,7 @@ namespace PlantPlanet.Game
                     }
                     },
 
-                { GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                { GameMode.HomeLand,new Dictionary<byte, ConsumeCondition>(){
                         {1,new ConsumeCondition()
                             {
                             levelUpConsume= new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Stone, 20), new VolumeAndCount(IngredientKind.Wood, 20)},
@@ -338,9 +364,9 @@ namespace PlantPlanet.Game
             {
             type= ArchitectureType.Production,
             canBuildTerrain= new List<TerrainKind>(){ TerrainKind.Grass },
-            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<byte, ConsumeCondition>>()
             {
-                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                { GameMode.Task,new Dictionary<byte, ConsumeCondition>(){
                         {1,new ConsumeCondition()
                             {
                             levelUpConsume=new List<VolumeAndCount>()
@@ -399,7 +425,7 @@ namespace PlantPlanet.Game
                         }
                 }
                 },//------task mode
-                 { GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                 { GameMode.HomeLand,new Dictionary<byte, ConsumeCondition>(){
                         {1,new ConsumeCondition()
                             {
                             levelUpConsume=new List<VolumeAndCount>()
@@ -477,9 +503,9 @@ namespace PlantPlanet.Game
             {
             type= ArchitectureType.Production,
             canBuildTerrain= new List<TerrainKind>(){ TerrainKind.Grass },
-            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<byte, ConsumeCondition>>()
             {
-                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                { GameMode.Task,new Dictionary<byte, ConsumeCondition>(){
                         {1,new ConsumeCondition()
                             {
                             levelUpConsume=new List<VolumeAndCount>()
@@ -534,7 +560,7 @@ namespace PlantPlanet.Game
                         }
                 }
                 },//------task mode
-                 { GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                 { GameMode.HomeLand,new Dictionary<byte, ConsumeCondition>(){
                         {1,new ConsumeCondition()
                             {
                             levelUpConsume=new List<VolumeAndCount>()
@@ -612,9 +638,9 @@ namespace PlantPlanet.Game
             {
             type= ArchitectureType.Production,
             canBuildTerrain= new List<TerrainKind>(){ TerrainKind.RockyGround },
-            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<byte, ConsumeCondition>>()
             {
-                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                { GameMode.Task,new Dictionary<byte, ConsumeCondition>(){
                         {1,new ConsumeCondition()
                             {
                             levelUpConsume=new List<VolumeAndCount>()
@@ -663,7 +689,7 @@ namespace PlantPlanet.Game
                         }
                 }
                 },//------task mode
-                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                {GameMode.HomeLand,new Dictionary<byte, ConsumeCondition>(){
                             {1,new ConsumeCondition()
                             {
                             levelUpConsume=new List<VolumeAndCount>()
@@ -721,9 +747,9 @@ namespace PlantPlanet.Game
             {
             type= ArchitectureType.Fabrication,
             canBuildTerrain= new List<TerrainKind>(){ TerrainKind.Wild,TerrainKind.Grass },
-            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<byte, ConsumeCondition>>()
             {
-                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                { GameMode.Task,new Dictionary<byte, ConsumeCondition>(){
                         {1,new ConsumeCondition()
                             {
                             levelUpConsume=new List<VolumeAndCount>()
@@ -772,7 +798,7 @@ namespace PlantPlanet.Game
                         }
                 }
                 },//------task mode
-                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                {GameMode.HomeLand,new Dictionary<byte, ConsumeCondition>(){
                             {1,new ConsumeCondition()
                             {
                             levelUpConsume=new List<VolumeAndCount>()
@@ -830,9 +856,9 @@ namespace PlantPlanet.Game
             {
             type= ArchitectureType.Fabrication,
             canBuildTerrain= new List<TerrainKind>(){ TerrainKind.Wild,TerrainKind.Grass },
-            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<byte, ConsumeCondition>>()
             {
-                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                { GameMode.Task,new Dictionary<byte, ConsumeCondition>(){
                         {1,new ConsumeCondition()
                             {
                             levelUpConsume=new List<VolumeAndCount>()
@@ -881,7 +907,7 @@ namespace PlantPlanet.Game
                         }
                 }
                 },//------task mode
-                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                {GameMode.HomeLand,new Dictionary<byte, ConsumeCondition>(){
                             {1,new ConsumeCondition()
                             {
                             levelUpConsume=new List<VolumeAndCount>()
@@ -939,9 +965,9 @@ namespace PlantPlanet.Game
             {
             type= ArchitectureType.Fabrication,
             canBuildTerrain= new List<TerrainKind>(){ TerrainKind.Wild,TerrainKind.Grass },
-            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<byte, ConsumeCondition>>()
             {
-                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                { GameMode.Task,new Dictionary<byte, ConsumeCondition>(){
                         {1,new ConsumeCondition()
                             {
                             levelUpConsume=new List<VolumeAndCount>()
@@ -990,7 +1016,7 @@ namespace PlantPlanet.Game
                         }
                 }
                 },//------task mode
-                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                {GameMode.HomeLand,new Dictionary<byte, ConsumeCondition>(){
                             {1,new ConsumeCondition()
                             {
                             levelUpConsume=new List<VolumeAndCount>()
@@ -1048,9 +1074,9 @@ namespace PlantPlanet.Game
             {
             type= ArchitectureType.Fabrication,
             canBuildTerrain= new List<TerrainKind>(){ TerrainKind.Wild,TerrainKind.Grass },
-            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<byte, ConsumeCondition>>()
             {
-                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                { GameMode.Task,new Dictionary<byte, ConsumeCondition>(){
                         {1,new ConsumeCondition()
                             {
                             levelUpConsume=new List<VolumeAndCount>()
@@ -1175,7 +1201,7 @@ namespace PlantPlanet.Game
                         }
                 }
                 },//------task mode
-                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                {GameMode.HomeLand,new Dictionary<byte, ConsumeCondition>(){
                             {1,new ConsumeCondition()
                             {
                             levelUpConsume=new List<VolumeAndCount>()
@@ -1233,9 +1259,9 @@ namespace PlantPlanet.Game
             {
             type= ArchitectureType.Sale,
             canBuildTerrain= new List<TerrainKind>(){  TerrainKind.All },
-            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<byte, ConsumeCondition>>()
             {
-                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                { GameMode.Task,new Dictionary<byte, ConsumeCondition>(){
                         {1,new ConsumeCondition()
                         {
                             levelUpConsume=new List<VolumeAndCount>()
@@ -1267,7 +1293,7 @@ namespace PlantPlanet.Game
                         }
                 }
                 },//------task mode
-                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                {GameMode.HomeLand,new Dictionary<byte, ConsumeCondition>(){
                             {1,new ConsumeCondition()
                             {
                             levelUpConsume=new List<VolumeAndCount>()
@@ -1306,9 +1332,9 @@ namespace PlantPlanet.Game
             type= ArchitectureType.Consume,
             canBuildTerrain= new List<TerrainKind>(){  TerrainKind.Grass },
             becomeTerrain= TerrainKind.Forest,
-            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<byte, ConsumeCondition>>()
             {
-                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                { GameMode.Task,new Dictionary<byte, ConsumeCondition>(){
                         {1,new ConsumeCondition()
                         {
                             levelUpConsume=new List<VolumeAndCount>()
@@ -1319,10 +1345,10 @@ namespace PlantPlanet.Game
                             productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                new ProductionAndConsumption()
-                               { 
+                               {
                                 frequency= ProductionAndConsumption.FabricateFrequency.Collaborative,
                                  consumeExchange=new List<VolumeAndCount>()
-                                 { 
+                                 {
                                      new VolumeAndCount(){  kind= IngredientKind.Copperwire,count=10},
                                      new VolumeAndCount(){  kind= IngredientKind.Opticallenses,count=5},
                                  },
@@ -1336,7 +1362,7 @@ namespace PlantPlanet.Game
                         }
                 }
                 },//------task mode
-                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                {GameMode.HomeLand,new Dictionary<byte, ConsumeCondition>(){
                             {1,new ConsumeCondition()
                             {
                             levelUpConsume=new List<VolumeAndCount>()
@@ -1357,9 +1383,9 @@ namespace PlantPlanet.Game
             type= ArchitectureType.Consume,
             canBuildTerrain= new List<TerrainKind>(){  TerrainKind.Grass },
             becomeTerrain= TerrainKind.Forest,
-            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<byte, ConsumeCondition>>()
             {
-                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                { GameMode.Task,new Dictionary<byte, ConsumeCondition>(){
                         {1,new ConsumeCondition()
                         {
                             levelUpConsume=new List<VolumeAndCount>()
@@ -1387,7 +1413,7 @@ namespace PlantPlanet.Game
                         }
                 }
                 },//------task mode
-                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                {GameMode.HomeLand,new Dictionary<byte, ConsumeCondition>(){
                             {1,new ConsumeCondition()
                             {
                             levelUpConsume=new List<VolumeAndCount>()
@@ -1408,9 +1434,9 @@ namespace PlantPlanet.Game
             type= ArchitectureType.Consume,
             canBuildTerrain= new List<TerrainKind>(){  TerrainKind.Grass },
             becomeTerrain= TerrainKind.Forest,
-            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<byte, ConsumeCondition>>()
             {
-                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                { GameMode.Task,new Dictionary<byte, ConsumeCondition>(){
                         {1,new ConsumeCondition()
                         {
                             levelUpConsume=new List<VolumeAndCount>()
@@ -1422,7 +1448,7 @@ namespace PlantPlanet.Game
                         }
                 }
                 },//------task mode
-                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                {GameMode.HomeLand,new Dictionary<byte, ConsumeCondition>(){
                             {1,new ConsumeCondition()
                             {
                             levelUpConsume=new List<VolumeAndCount>()
@@ -1443,9 +1469,9 @@ namespace PlantPlanet.Game
             type= ArchitectureType.Consume,
             canBuildTerrain= new List<TerrainKind>(){  TerrainKind.Forest },
              becomeTerrain= TerrainKind.Grass,
-            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<byte, ConsumeCondition>>()
             {
-                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                { GameMode.Task,new Dictionary<byte, ConsumeCondition>(){
                         {1,new ConsumeCondition()
                         {
                             levelUpConsume=new List<VolumeAndCount>()
@@ -1457,7 +1483,7 @@ namespace PlantPlanet.Game
                         }
                 }
                 },//------task mode
-                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                {GameMode.HomeLand,new Dictionary<byte, ConsumeCondition>(){
                             {1,new ConsumeCondition()
                             {
                             levelUpConsume=new List<VolumeAndCount>()
@@ -1478,9 +1504,9 @@ namespace PlantPlanet.Game
             type= ArchitectureType.Consume,
             canBuildTerrain= new List<TerrainKind>(){  TerrainKind.Wild },
             becomeTerrain= TerrainKind.Grass,
-            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<byte, ConsumeCondition>>()
             {
-                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                { GameMode.Task,new Dictionary<byte, ConsumeCondition>(){
                         {1,new ConsumeCondition()
                         {
                             levelUpConsume=new List<VolumeAndCount>()
@@ -1492,7 +1518,7 @@ namespace PlantPlanet.Game
                         }
                 }
                 },//------task mode
-                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                {GameMode.HomeLand,new Dictionary<byte, ConsumeCondition>(){
                             {1,new ConsumeCondition()
                             {
                             levelUpConsume=new List<VolumeAndCount>()
@@ -1512,9 +1538,9 @@ namespace PlantPlanet.Game
             {
             type= ArchitectureType.ImproveMorale,
             canBuildTerrain= new List<TerrainKind>(){  TerrainKind.Wild },
-            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<byte, ConsumeCondition>>()
             {
-                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                { GameMode.Task,new Dictionary<byte, ConsumeCondition>(){
                         {1,new ConsumeCondition()
                         {
                             effecience=0.7f,
@@ -1547,7 +1573,7 @@ namespace PlantPlanet.Game
                         }
                 }
                 },//------task mode
-                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                {GameMode.HomeLand,new Dictionary<byte, ConsumeCondition>(){
                             {1,new ConsumeCondition()
                             {
                             levelUpConsume=new List<VolumeAndCount>()
@@ -1555,7 +1581,7 @@ namespace PlantPlanet.Game
                                 new VolumeAndCount(){ kind= IngredientKind.LaminateBoard, count=10 }
                             }
                         }
-                        },                        
+                        },
                             {2,new ConsumeCondition()
                         {
                             effecience=1.0f,
@@ -1587,9 +1613,9 @@ namespace PlantPlanet.Game
             {
             type= ArchitectureType.ImproveSpeed,
             canBuildTerrain= new List<TerrainKind>(){  TerrainKind.Wild },
-            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<byte, ConsumeCondition>>()
             {
-                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                { GameMode.Task,new Dictionary<byte, ConsumeCondition>(){
                         {1,new ConsumeCondition()
                         {
                             effecience=0.7f,
@@ -1622,7 +1648,7 @@ namespace PlantPlanet.Game
                         }
                 }
                 },//------task mode
-                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                {GameMode.HomeLand,new Dictionary<byte, ConsumeCondition>(){
                             {1,new ConsumeCondition()
                             {
                             effecience=0.7f,
@@ -1663,9 +1689,9 @@ namespace PlantPlanet.Game
             {
             type= ArchitectureType.ImproveProduct,
             canBuildTerrain= new List<TerrainKind>(){  TerrainKind.Grass },
-            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<byte, ConsumeCondition>>()
             {
-                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                { GameMode.Task,new Dictionary<byte, ConsumeCondition>(){
                         {1,new ConsumeCondition()
                         {
                             effecience=0.7f,
@@ -1698,7 +1724,7 @@ namespace PlantPlanet.Game
                         }
                 }
                 },//------task mode
-                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                {GameMode.HomeLand,new Dictionary<byte, ConsumeCondition>(){
                             {1,new ConsumeCondition()
                             {
                             effecience=0.7f,
@@ -1739,9 +1765,9 @@ namespace PlantPlanet.Game
             {
             type= ArchitectureType.ImproveProduct,
             canBuildTerrain= new List<TerrainKind>(){  TerrainKind.Wild },
-            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<uint, ConsumeCondition>>()
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<byte, ConsumeCondition>>()
             {
-                { GameMode.Task,new Dictionary<uint, ConsumeCondition>(){
+                { GameMode.Task,new Dictionary<byte, ConsumeCondition>(){
                         {1,new ConsumeCondition()
                         {
                             effecience=0.7f,
@@ -1774,7 +1800,7 @@ namespace PlantPlanet.Game
                         }
                 }
                 },//------task mode
-                {GameMode.HomeLand,new Dictionary<uint, ConsumeCondition>(){
+                {GameMode.HomeLand,new Dictionary<byte, ConsumeCondition>(){
                             {1,new ConsumeCondition()
                             {
                             effecience=0.7f,
@@ -1817,24 +1843,32 @@ namespace PlantPlanet.Game
         /// </summary>
         public Dictionary<ArchitectureKind, ArchitectureInfo> ArchitectureDictionary = new Dictionary<ArchitectureKind, ArchitectureInfo>();
 
-        
+
 
         /// <summary>
         /// 根據建築的類型尋找對應的資訊
         /// </summary>
         /// <param name="kind"></param>
         /// <returns></returns>
-        public static  List<ArchitectureInfo> GetArchitectureInfoList(ArchitectureType type)
+        public static List<ArchitectureInfo> GetArchitectureInfoList(ArchitectureType type)
         {
             return staticArchitectureDictionary.Values.Where(dic => dic.type == type).ToList();
         }
-
+        /// <summary>
+        /// 根據建築的類型與等級尋找對應的資訊
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <returns></returns>
+        public static ConsumeCondition GetArchitectureInfoOfLevel(ArchitectureKind kind, byte level)
+        {
+            return staticArchitectureDictionary[kind].buildAndExchangeCondition[MUser.curMode][level];
+        }
         /// <summary>
         /// 根據建築的類型尋找對應的資訊
         /// </summary>
         /// <param name="kind"></param>
         /// <returns></returns>
-        public static float GetArchitectureBuildTime(ArchitectureKind kind,uint level)
+        public static float GetArchitectureBuildTime(ArchitectureKind kind, byte level)
         {
             return staticArchitectureDictionary[kind].buildAndExchangeCondition[MUser.curMode][level].buildTime;
         }
@@ -1844,7 +1878,7 @@ namespace PlantPlanet.Game
         /// </summary>
         /// <param name="kind"></param>
         /// <returns></returns>
-        public static ConsumeCondition GetArchitectureConsumeInfo(GameMode mode,ArchitectureKind kind,uint level)
+        public static ConsumeCondition GetArchitectureConsumeInfo(GameMode mode, ArchitectureKind kind, byte level)
         {
             return staticArchitectureDictionary[kind].buildAndExchangeCondition[mode][level];
         }
@@ -1859,6 +1893,58 @@ namespace PlantPlanet.Game
         {
             return staticArchitectureDictionary[kind].type;
         }
+        /// <summary>
+        /// 獲得該建築的生產陣列
+        /// 按照等級，壘加升級的效果
+        /// </summary>
+        /// <returns></returns>
+        public static List<ProductionAndConsumption> GetArchitectureProduceList(ArchitectureKind kind,byte level)
+        {
+            List<ProductionAndConsumption> list=new List<ProductionAndConsumption>();
+
+            for (byte i=1;i<=level;i++) 
+            {
+                var fixedData = GetArchitectureInfoOfLevel(kind, i).productionAndConsumptionList;
+                if (i == 1)
+                    list.AddRange(fixedData);
+                else 
+                {
+                    for (int a = 0; a < fixedData.Count; a++)
+                    {
+                        ProductionAndConsumption fpac = fixedData[a];
+                        ProductionAndConsumption lpac = default;
+                        bool isSame = false;
+                        int num = 0;
+                        for (num=0; num< list.Count; num++)
+                        {
+                             lpac = list[num];
+                            if (fpac == lpac) 
+                            { 
+                                isSame = true;
+                                break;
+                            }
+                        }
+
+                        if (isSame)
+                        {
+                            list[num] = fpac;
+                        }
+                        else
+                        {
+                            list.Add(fpac);
+                        }
+
+                    }
+
+                }
+
+            }
+            
+
+            return list;
+
+        }
+
 
     }
 
@@ -1885,7 +1971,7 @@ namespace PlantPlanet.Game
         /// 建造條件(不同模式的建造條件不同) 消耗與生產條件 
         /// 遊戲模式    等級   對應升級花費  與  生產消耗
         /// </summary>
-        public Dictionary<GameMode, Dictionary<uint, ConsumeCondition>> buildAndExchangeCondition;
+        public Dictionary<GameMode, Dictionary<byte, ConsumeCondition>> buildAndExchangeCondition;
         /// <summary>
         /// 對於建築的說明
         /// </summary>
@@ -1929,13 +2015,13 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 建築建造條件
         /// </summary>
-        public List<(IngredientKind, uint)> BuildCondtion;
+        public List<(IngredientKind, byte)> BuildCondtion;
 
         /// <summary>
         /// 根據不同等級，所獲得的材料與擴充的功能等
-        /// uint為等級,List<ConsumeCondition>解鎖功能對應生產與消耗(有可能解鎖複數，修改原本的消耗或時間之類)
+        /// byte為等級,List<ConsumeCondition>解鎖功能對應生產與消耗(有可能解鎖複數，修改原本的消耗或時間之類)
         /// </summary>
-        public Dictionary<uint, ConsumeCondition> productToLevel;
+        public Dictionary<byte, ConsumeCondition> productToLevel;
 
     }
     */
@@ -2010,7 +2096,30 @@ namespace PlantPlanet.Game
             /// (通常生產，製造，農場培育)
             /// </summary>
             Single
+        }
+        public static bool operator ==(ProductionAndConsumption a, ProductionAndConsumption b)
+        {
+            //  a.productIngredient[0].
+            var proArrA = a.productIngredient.Select(v => v.kind).ToArray();
+            var proArrB = b.productIngredient.Select(v => v.kind).ToArray();
 
+            IngredientKind[] conArrA = a.consumeExchange?.Select(v => v.kind).ToArray();
+            IngredientKind[] conArrB = b.consumeExchange?.Select(v => v.kind).ToArray();
+            if(conArrA==null)conArrA=new IngredientKind[0];
+            if(conArrB == null) conArrB = new IngredientKind[0];
+            return proArrA.SequenceEqual(proArrB) && conArrA.SequenceEqual(conArrB);
+        }
+
+        public static bool operator !=(ProductionAndConsumption a, ProductionAndConsumption b)
+        {
+            var proArrA = a.productIngredient.Select(v => v.kind).ToArray();
+            var proArrB = b.productIngredient.Select(v => v.kind).ToArray();
+
+            var conArrA = a.consumeExchange.Select(v => v.kind).ToArray();
+            var conArrB = b.consumeExchange.Select(v => v.kind).ToArray();
+            if (conArrA == null) conArrA = new IngredientKind[0];
+            if (conArrB == null) conArrB = new IngredientKind[0];
+            return proArrA.SequenceEqual(proArrB) && conArrA.SequenceEqual(conArrB);
         }
 
 

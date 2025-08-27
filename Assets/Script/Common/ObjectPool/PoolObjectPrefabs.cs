@@ -30,6 +30,7 @@ namespace Common.Support
         public PoolObject ConsumeArchPrefab;
         public PoolObject ImproveArchPrefab;
         public PoolObject StoreArchPrefab;
+        public PoolObject IngredientCellBackground150Prefab;
     }
 
 }

@@ -39,12 +39,12 @@ public static class ResourcesPath
     /// <summary>
     /// 遊戲內的物件路徑
     /// </summary>
-    public static readonly string TerrainIconPath = SpriteAtlas+"ButtonGroup.spriteatlasv2[{0}]";
+    public static readonly string TerrainIconPath = SpriteAtlas+ "FunctionStatus.spriteatlasv2[{0}]";
 
     /// <summary>
     /// 遊戲內的按鈕路徑
     /// </summary>
-    public static readonly string BtnGroupPath = SpriteAtlas+"FunctionStatus.spriteatlasv2[{0}]";
+    public static readonly string BtnGroupPath = SpriteAtlas+ "ButtonGroup.spriteatlasv2[{0}]";
 
 
     #region SaveFixedDataPath

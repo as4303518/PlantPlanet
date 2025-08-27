@@ -7,6 +7,7 @@ using PlantPlanet.Support;
 using Common.Support;
 using static PlantPlanet.Game.Planet.PlanetFunc;
 using PlantPlanet.Common;
+using static UnityEngine.InputManagerEntry;
 
 namespace PlantPlanet.Game
 {
@@ -82,7 +83,7 @@ namespace PlantPlanet.Game
                         break;
                     case LandState.HaveArchitecture:
                         //已完成建築時，開啟建築面板
-                        pieceUI.SetPieceBtn();
+                        pieceUI.SetPieceBtn(()=> SetHaveArchitectureSetPieceUIBtn());
                         break;
 
                 }
@@ -160,7 +161,7 @@ namespace PlantPlanet.Game
         /// <summary>
         ///  ///生成建造建築中
         /// </summary>
-        public void CreateBuildingConstruction(ArchitectureKind kind,uint level)
+        public void CreateBuildingConstruction(ArchitectureKind kind,byte level)
         {
             // var sp = Instantiate(buildingConstructionPrefab,transform);
             var sp = this.Spawn( PoolObjectType.BuildingConstruction);
@@ -181,7 +182,7 @@ namespace PlantPlanet.Game
         /// 生成建築
         /// </summary>
         /// <param name="kind"></param>
-        private async UniTask CreateArchitecture(ArchitectureKind kind,uint level) 
+        private async UniTask CreateArchitecture(ArchitectureKind kind,byte level) 
         {
             //根據類型生成建築prefab
             //調整星球大小調整建築大小
@@ -197,7 +198,9 @@ namespace PlantPlanet.Game
                 case ArchitectureType.Fabrication:
                     curArchitectureObj=(Architecture)this.Spawn(PoolObjectType.ProductionArch);
                     curArchitectureObj.transform.SetParentAndInit(architecturePoint);
-                    await curArchitectureObj.GetComponent<ProductionArch>().Init(new ProductionArch.ProductionArchFunc(this,kind));
+                    await curArchitectureObj.GetComponent<ProductionArch>().Init(
+                        new ProductionArch.ProductionArchFunc(this,kind,level,mFunc.OpenCorrespondArchitecturePopup)
+                        );
                     break;
                 case ArchitectureType.Consume:
                     curArchitectureObj = (Architecture)this.Spawn(PoolObjectType.ConsumeArch);
@@ -215,7 +218,40 @@ namespace PlantPlanet.Game
             Debug.Log("生成建築=>"+kind.ToString());
         
         }
+        /// <summary>
+        /// 設定當有建築時，點選土地UI的反饋
+        /// </summary>
+        private void SetHaveArchitectureSetPieceUIBtn()
+        {
+            if (curArchitectureObj == null) 
+            {
+                Debug.LogWarning("Theoretically, it is impossible to have no buildings=>"+curArchitectureObj);
+                return;
+            }
+            switch (ArchitectureFixedData.GetArchitectureType(curArchitectureObj.Kind)) 
+            {
+                case ArchitectureType.Production:
+                case ArchitectureType.Fabrication:
+                    mFunc.OpenCorrespondArchitecturePopup(curArchitectureObj.GetComponent<ProductionArch>());
+                    break;
+                case ArchitectureType.Consume:
+                    curArchitectureObj = (Architecture)this.Spawn(PoolObjectType.ConsumeArch);
+                    break;
+                case ArchitectureType.ImproveProduct:
+                case ArchitectureType.ImproveSpeed:
+                case ArchitectureType.ImproveMorale:
+                    curArchitectureObj = (Architecture)this.Spawn(PoolObjectType.ImproveArch);
+                    break;
+                default:
+                    curArchitectureObj = (Architecture)this.Spawn(PoolObjectType.StoreArch);
+                    break;
 
+            }
+        
+        }
+        /// <summary>
+        /// 回收建築
+        /// </summary>
         private void RecycleArchitecture() 
         {
             curArchitectureObj.ReturnToPool();
@@ -258,13 +294,13 @@ namespace PlantPlanet.Game
             /// <summary>
             /// 開啟對應的建築功能彈窗
             /// </summary>
-            public Func<Architecture, UniTask> OpenCorrespondArchitecturePopup;
+            public Func<ProductionArch, UniTask> OpenCorrespondArchitecturePopup;
 
 
             public PieceLandFunc(
                 int _landType, IngredientData _naturalSource, float _angle,
                 PlanetSize _radian, Func<PieceLand, UniTask> _OpenCreateArchitectureListPopup,
-                Func<Architecture, UniTask> _OpenCorrespondArchitecturePopup
+                Func<ProductionArch, UniTask> _OpenCorrespondArchitecturePopup
                 )
             {
                 landType = _landType;

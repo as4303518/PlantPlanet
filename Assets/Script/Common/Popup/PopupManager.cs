@@ -66,7 +66,7 @@ namespace PlantPlanet.Common
         /// </summary>
         /// <param name="type"></param>
         /// <returns></returns>
-        public GameObject FindPopupFromPopupParent(Type type) 
+        public GameObject FindPopupFromPopupParent(Type type,GameObject sparePrefab) 
         {
             /*  var typeArr=popupParent.GetComponentsInChildren(type);
 
@@ -79,7 +79,7 @@ namespace PlantPlanet.Common
               else  return null;*/
 
             var tarPopup = popupParent.Find(type.Name);
-             if (tarPopup == null) return null;
+             if (tarPopup == null) return Instantiate(sparePrefab);
             return tarPopup.gameObject;
         }
 

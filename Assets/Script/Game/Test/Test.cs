@@ -8,6 +8,8 @@ using UnityEditor;
 using UnityEngine;
 using PlantPlanet.Game;
 using Common.Support;
+using Newtonsoft.Json;
+using System.Linq;
 
 
 
@@ -43,34 +45,25 @@ public class Test : MonoBehaviour
          { 5,"a"}
     };
 
-    public TestName testName;
+    public byte mlevel = 0;
 
-    public CancellationTokenSource token=new CancellationTokenSource();
-    public Transform tar;
-
+    public List<int> ints= new List<int>();
     public void TestA()
     {
-    }
-    Tween tt;
-    public async UniTask ExeAni()
-    {
-        token = new CancellationTokenSource();
-         await tar.DOScale(new Vector3(3,3,3),5).SetEase( Ease.InOutElastic).WithCancellation(token.Token); ;
-         await tar.DOMoveX(tar.position.x+10, 5).SetEase(Ease.InOutElastic);
-    }
+        ints.Remove(mlevel);
+        //Debug.Log("狀態=>"+arrA.SequenceEqual(arrb));
+     //   var data = ArchitectureFixedData.GetArchitectureProduceList(ArchitectureKind.Sawmill, mlevel);
 
-    public void TestB()
-    {
-        Debug.Log("執行c");
-    }
-
-    public enum TestName
-    {
-        TestA,
-        TestB,
-        TestC
+        //Debug.Log("等級是"+mlevel+"測試=>"+JsonConvert.SerializeObject(data));
 
     }
+
+    public void Zero() 
+    {
+
+
+    }
+
 
     public void OnDestroy()
     {
@@ -116,7 +109,8 @@ public class TestEditor : Editor
         }
         if (GUILayout.Button("執行"))
         {
-            tar.ExeAni().Forget();
+           // tar.ExeAni().Forget();
+           tar.Zero();
         }
 
         serializedObject.ApplyModifiedProperties();

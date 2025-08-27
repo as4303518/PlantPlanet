@@ -23,3 +23,4 @@ MonoBehaviour:
   ConsumeArchPrefab: {fileID: 0}
   ImproveArchPrefab: {fileID: 0}
   StoreArchPrefab: {fileID: 0}
+  IngredientCellBackground150Prefab: {fileID: 3139606318688438583, guid: 9b02920f09a80f842aca57d10e535449, type: 3}

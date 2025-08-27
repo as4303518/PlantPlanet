@@ -192,6 +192,10 @@ namespace Common.Support
         /// (增加人口,銷售,儲存,裝飾，其他特殊開面板)建築
         /// </summary>
         StoreArch,
+        /// <summary>
+        /// 材料cell
+        /// </summary>
+        IngredientCellBackground150
     }
 
     /// <summary>

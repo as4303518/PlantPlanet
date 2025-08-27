@@ -1,5 +1,6 @@
 using Common.Support;
 using Cysharp.Threading.Tasks;
+using Newtonsoft.Json;
 using PlantPlanet.Common;
 using PlantPlanet.User;
 using System.Collections;
@@ -35,7 +36,11 @@ namespace PlantPlanet.Game
         [SerializeField]
         private GameObject archProductionPopupPrefab = null;
 
-
+        /// <summary>
+        /// 升級建築彈窗
+        /// </summary>
+        [SerializeField]
+        private GameObject LevelUpPopupPrefab = null;
 
         /// <summary>
         /// 進用互動式UI
@@ -61,11 +66,11 @@ namespace PlantPlanet.Game
         public async UniTask OpenArchitectureListPopup(PieceLand _land)
         {
             CanMove = false;
-            GameObject sp = PopupManager.Instance.FindPopupFromPopupParent(typeof(ArchitectureListPopup));
-             if(sp==null)sp=Instantiate(architectureListPopupPrefab);
+            GameObject sp = PopupManager.Instance.FindPopupFromPopupParent(typeof(ArchitectureListPopup), architectureListPopupPrefab);
 
             sp.SetUICanvasGroup(0);
-            await sp.GetComponent<ArchitectureListPopup>().Init(
+            var spPopup = sp.GetComponent<ArchitectureListPopup>();
+            await spPopup.Init(
                 new ArchitectureListPopupFunc()
                 {
                     unlockArchitectureList = MUser.mUserData.researchRoomUnlockArchitectureKind,
@@ -74,16 +79,65 @@ namespace PlantPlanet.Game
                     land = _land,
                     closeBtnCB =()=>  CanMove = true
                 });
-            await PopupManager.Instance.OpenPopup(sp.GetComponent<ArchitectureListPopup>());
+            await PopupManager.Instance.OpenPopup(spPopup);
         }
         /// <summary>
         /// 開啟生產與製造功能建築彈窗
         /// </summary>
-        public async UniTask OpenArchProductionPopup(Architecture arch)
+        public async UniTask OpenArchProductionPopup(ProductionArch arch)
         {
             CanMove = false;
+
+            switch (arch.GetKind())
+            {
+                case ArchitectureKind.Farm:
+                case ArchitectureKind.Field:
+                    Debug.Log("跑農場");
+                    return;
+                default:
+                    Debug.Log("跑其他");
+                    break;
+            }
+
+
+            GameObject sp = PopupManager.Instance.FindPopupFromPopupParent(typeof(ArchitectureProductionPopup), archProductionPopupPrefab);
+            sp.SetUICanvasGroup(0);
+
+            var spPopup = sp.GetComponent<ArchitectureProductionPopup>();
+            await spPopup.Init(
+                new ArchitectureProductionPopup.ArchitectureProductionPopupFunc() 
+                { 
+                    openLevelUpPopup=()=>OpenLevelPopup(arch.GetCondition()),
+                    openInfoPopup=OpenConsumeInfoPopup
+                    
+                });
+            await PopupManager.Instance.OpenPopup(spPopup);
+
+
+
+        }
+
+        /// <summary>
+        /// 開啟建築等級升級彈窗
+        /// </summary>
+        /// <param name="condition"></param>
+        /// <returns></returns>
+        public async UniTask OpenLevelPopup(ConsumeCondition condition)
+        {
+            Debug.Log("開啟升級彈窗=>"+JsonConvert.SerializeObject(condition));
             await UniTask.Yield();
         }
+        /// <summary>
+        /// 開啟細項消耗與生產資訊
+        /// </summary>
+        /// <param name="pac"></param>
+        /// <returns></returns>
+        public async UniTask OpenConsumeInfoPopup( ProductionAndConsumption pac) 
+        {
+            Debug.Log("開啟細項彈窗=>" + JsonConvert.SerializeObject(pac));
+            await UniTask.Yield();
+        }
+
 
 
     }
