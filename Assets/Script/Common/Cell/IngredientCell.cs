@@ -10,24 +10,25 @@ using System.IO;
 
 namespace PlantPlanet.Game
 {
-    public class IngredientCell : PoolObject
+    public abstract class IngredientCell : PoolObject
     {
 
         /// <summary>
         /// 材料圖像
         /// </summary>
         [SerializeField]
-        private Image ingredientImg = null;
+        protected Image ingredientImg = null;
         /// <summary>
         /// 材料狀態圖像
         /// </summary>
         [SerializeField]
-        private Image functionIconImg = null;
+        protected Image functionIconImg = null;
         /// <summary>
         /// 材料按鈕
         /// </summary>
         [SerializeField]
-        private CustomButton introduceInfoBtn = null;
+        protected CustomButton introduceInfoBtn = null;
+
         /// <summary>
         ///  方法與數據
         /// </summary>
@@ -36,42 +37,27 @@ namespace PlantPlanet.Game
         /// 初始化
         /// </summary>
         /// <param name="_func"></param>
-        public async UniTask Init(IngredientCellFunc _func)
+        public virtual async UniTask Init(IngredientCellFunc _func)
         {
             mFunc = _func;
             await UpdateUI();
             SetButtonSetting();
-
         }
 
-        protected virtual async UniTask UpdateUI()
-        {
-            if(mFunc.IngredKind== IngredientKind.None)
-            {
-                functionIconImg.gameObject.SetActive(false);
-                //                                                                                       因為材料是主視覺
-                await mFunc.archType.GetArchTypeSpr(res => { ingredientImg.sprite = res; },false);
-            }
-            else
-            {
-                functionIconImg.gameObject.SetActive(true);
-
-                await mFunc.archType.GetArchTypeSpr(res => { functionIconImg.sprite = res; });
-                await mFunc.IngredKind.GetIngredientSpr(res => { ingredientImg.sprite = res; });
-            }
-        }
+        protected abstract  UniTask UpdateUI();
         /// <summary>
         /// 設定按鈕
         /// </summary>
-        private  void SetButtonSetting()
+        protected void SetButtonSetting()
         {
-            introduceInfoBtn.againClickTime = mFunc.againClickTime;
+            //introduceBtn.againClickTime = mFunc.againClickTime;
             introduceInfoBtn.onClick.AddListener(OnClickIntroduceBtn);
         }
+
         /// <summary>
         /// 點擊素材
         /// </summary>
-        protected virtual void OnClickIntroduceBtn() 
+        protected  void OnClickIntroduceBtn() 
         {
             switch (mFunc.cbKind) 
             {
@@ -115,16 +101,21 @@ namespace PlantPlanet.Game
             /// </summary>
             public IngredientCellCbKind cbKind;
             /// <summary>
+            /// 道具數量
+            /// </summary>
+            public int count;
+            /// <summary>
             /// 等待回傳時間
             /// </summary>
             public float againClickTime;
 
-            public IngredientCellFunc(IngredientKind _IngredKind, ArchitectureType _archType, IngredientCellCbKind _cbKind= IngredientCellCbKind.None, float _againClickTime=1)
+            public IngredientCellFunc(IngredientKind _IngredKind, ArchitectureType _archType= ArchitectureType.None, int _count=0, IngredientCellCbKind _cbKind= IngredientCellCbKind.None, float _againClickTime=1)
             {
                 IngredKind = _IngredKind;
                 archType = _archType;
                 cbKind = _cbKind;
                 againClickTime = _againClickTime;
+                count = _count;
             }
             /// <summary>
             /// 點擊按鈕後反應的種類
@@ -141,8 +132,6 @@ namespace PlantPlanet.Game
                 /// </summary>
                 CallDictionary,
                 //顯示數量?
-
-
             }
 
         }

@@ -26,9 +26,14 @@ namespace PlantPlanet.Common
 
         public async UniTask OpenPopup(BasePopup popup)
         {
+            
              popup.name= popup.GetType().Name;
             popup.transform.SetParentAndInit(popupParent);
-            popup.GetComponent<RectTransform>().anchoredPosition=new Vector2(0, 0);
+            var rect = popup.GetComponent<RectTransform>();
+            rect.anchoredPosition=new Vector2(0, 0);
+            rect.offsetMax=new Vector2(0, 0);
+            rect.offsetMin=new Vector2(0, 0);
+
             popup.gameObject.SetActive(true);
             PopupParams.Enqueue(popup.Param);
             await popup.TweenIn();

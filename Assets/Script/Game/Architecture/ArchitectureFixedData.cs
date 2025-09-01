@@ -5,6 +5,7 @@ using System;
 using System.Linq;
 using PlantPlanet.User;
 using System.Numerics;
+using Newtonsoft.Json;
 
 
 
@@ -1883,7 +1884,6 @@ namespace PlantPlanet.Game
             return staticArchitectureDictionary[kind].buildAndExchangeCondition[mode][level];
         }
 
-
         /// <summary>
         /// 根據建築的類型尋找對應的資訊
         /// </summary>
@@ -1893,6 +1893,7 @@ namespace PlantPlanet.Game
         {
             return staticArchitectureDictionary[kind].type;
         }
+
         /// <summary>
         /// 獲得該建築的生產陣列
         /// 按照等級，壘加升級的效果
@@ -2100,6 +2101,10 @@ namespace PlantPlanet.Game
         public static bool operator ==(ProductionAndConsumption a, ProductionAndConsumption b)
         {
             //  a.productIngredient[0].
+            //Debug.Log("a的狀況=>"+JsonConvert.SerializeObject(a));
+            //Debug.Log("b的狀況=>" + JsonConvert.SerializeObject(b));
+            if(a.productIngredient==null||b.productIngredient==null)
+                return false;
             var proArrA = a.productIngredient.Select(v => v.kind).ToArray();
             var proArrB = b.productIngredient.Select(v => v.kind).ToArray();
 

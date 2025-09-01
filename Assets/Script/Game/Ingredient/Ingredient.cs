@@ -352,6 +352,7 @@ namespace PlantPlanet.Game
         #endregion
     }
 
+
     /*/// <summary>
     /// 材料種類 ex固體,液體
     /// </summary>

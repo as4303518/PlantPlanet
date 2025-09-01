@@ -7,20 +7,47 @@ using Cysharp.Threading.Tasks;
 using PlantPlanet.Expansion;
 using System.Threading;
 using UnityEngine.UI;
+using PlantPlanet.User;
+using Unity.VisualScripting;
+using static UnityEngine.InputManagerEntry;
 
 namespace PlantPlanet.Game
 {
 
-    public abstract class Architecture<T> : Architecture,IArchitecture  where T :struct, IArchitectureFunc
+    public abstract class Architecture<T> : Architecture  where T :IArchitectureFunc
     {
-        protected T mFunc;
+        public T mFunc;
+
+        public override ArchitectureKind Kind { get { return mFunc.Kind; } }
+
 
         public virtual async UniTask Init(T t) 
         {
             mFunc = t;
-            kind = mFunc.mKind;
             await LoadMainRenderer();
             await OnBuildArchitectureTween();
+        }
+        /// <summary>
+        /// 加載建築主視覺
+        /// </summary>
+        protected async UniTask LoadMainRenderer()
+        {
+            Sprite tarSpr = null;
+            await mFunc.Kind.GetArchitectureSpr(res => tarSpr = res);
+            mainSprRender.sprite = tarSpr;
+            var btnImg = archBtn.GetComponent<Image>();
+            btnImg.sprite = tarSpr;
+           // btnImg.SetNativeSize();
+        }
+        /// <summary>
+        /// 查看升級條件
+        /// </summary>
+        /// <returns></returns>
+        public ConsumeCondition GetLevelUpCondition()
+        {
+            byte level = mFunc.Level < (byte)10 ?  (byte)(mFunc.Level+1): (byte)10 ;
+
+            return ArchitectureFixedData.GetArchitectureConsumeInfo(MUser.curMode, mFunc.Kind, level);
         }
 
     }
@@ -34,20 +61,12 @@ namespace PlantPlanet.Game
         /// (根據不同等級1,4,7,10有不同的主視覺)
         /// </summary>
         [SerializeField]
-        private SpriteRenderer mainSprRender;
+        protected SpriteRenderer mainSprRender;
         /// <summary>
         /// 建築的主按鈕
         /// </summary>
         [SerializeField]
         protected CustomButton archBtn;
-        /// <summary>
-        /// 個別建築的種類
-        /// </summary>
-        protected ArchitectureKind kind = ArchitectureKind.None;
-        public ArchitectureKind Kind { get { return kind; } }
-
-        protected uint level = 0;
-        public uint Level { get { return level; } }
 
         #region token 
         /// <summary>
@@ -56,21 +75,12 @@ namespace PlantPlanet.Game
         protected CancellationTokenSource tweenToken;
         #endregion
 
-        /// <summary>
-        /// 加載建築主視覺
-        /// </summary>
-        protected async UniTask LoadMainRenderer()
-        {
-            Sprite tarSpr = null;
-            await kind.GetArchitectureSpr(res => tarSpr = res);
-            mainSprRender.sprite=tarSpr;
-            var btnImg = archBtn.GetComponent<Image>();
-            btnImg.sprite = tarSpr;
-            btnImg.SetNativeSize();
-        }
+        public abstract ArchitectureKind Kind { get; }
+
 
         public virtual void OnDestoryArchitecture()
         {
+            //必須把材料搬空才行，有材料的話會連材料一起銷毀
             Debug.Log("Not Destory Function");
         }
         public virtual void OnClickArchitecture()

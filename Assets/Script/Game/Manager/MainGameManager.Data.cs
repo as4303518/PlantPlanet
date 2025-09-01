@@ -19,10 +19,6 @@ namespace PlantPlanet.Game
         /// 遊戲執行所需參數
         /// </summary>
         public MainGameExecuteParam Param { get { return param; } }
-        /// <summary>
-        /// 目前擁有的角色
-        /// </summary>
-        public List<Chara> charas = new List<Chara>();
 
 
         /// <summary>
@@ -30,14 +26,6 @@ namespace PlantPlanet.Game
         /// </summary>
         public GameData aData = new GameData();
 
-        /// <summary>
-        /// 顯示部分狀態的人數
-        /// </summary>
-        /// <returns></returns>
-        public int StatePeopleCount(Worker.WorkerState state= Worker.WorkerState.Idle) 
-        {
-            return charas.Where(c => c.curState == state).Count();
-        }
 
 
         /// <summary>
@@ -49,7 +37,7 @@ namespace PlantPlanet.Game
             aData = new GameData()
             { 
              architectureBuildingPercent=0,
-              morale=0.7f,
+              morale=5f,
               product=1,
               speed=1
             };

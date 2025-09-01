@@ -65,7 +65,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1761292107, guid: f2965b6e234d87044834fcf150ba8b90, type: 3}
+  m_Sprite: {fileID: 21300000, guid: b3fdd5d8ba0e5a441a1af57f95eb2d39, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -208,7 +208,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6207118882717440898}
-  - component: {fileID: 2306705672528753955}
+  - component: {fileID: 6553156194900140548}
   m_Layer: 5
   m_Name: IngredientCell_50
   m_TagString: Untagged
@@ -236,7 +236,7 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &2306705672528753955
+--- !u!114 &6553156194900140548
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -245,7 +245,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 8163781350629558943}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7a71204032933d649b7a5ead38f47bfd, type: 3}
+  m_Script: {fileID: 11500000, guid: e9a60969c5b08274bab49fe3ed4bf7d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   ingredientImg: {fileID: 4073013764632394053}

@@ -41,7 +41,7 @@ namespace Common._Editor
 
     public class CustomButtonMenu
     {
-        private static readonly string FontPath = "Assets/Application/Fonts/SDF/FontDefult.asset"; 
+        private static readonly string FontPath = "Assets/Application/Fonts/SDF/BlackShadow.asset"; 
 
         [MenuItem("GameObject/UI/Custom Button", false, 2000)]
         static void CreateCustomButton(MenuCommand menuCommand)

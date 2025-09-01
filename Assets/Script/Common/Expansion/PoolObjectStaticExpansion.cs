@@ -44,6 +44,24 @@ namespace Common.Support
         }
 
         /// <summary>
+        /// 返回物件池
+        /// </summary>
+        /// <param name="type"></param>
+        /// <param name="obj"></param>
+        public static void AllChildsReturnToPool(this Transform parent)
+        {
+            if (parent.childCount <= 0) return;
+
+            var list=parent.GetComponentsInChildren<PoolObject>();
+            for (int i=0;i<list.Length;i++) 
+            {
+                var obj = list[i];
+                obj.ReturnToPool();
+            }
+
+        }
+
+        /// <summary>
         /// 生成
         /// </summary>
         /// <param name="type"></param>
@@ -61,6 +79,7 @@ namespace Common.Support
                 return null;
             }
         }
+
 
 
 

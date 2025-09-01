@@ -9,7 +9,7 @@ using UnityEngine;
 namespace Common.Support
 {
 
-    public class PoolObject : MonoBehaviour, IPoolObject
+    public abstract class PoolObject : MonoBehaviour, IPoolObject
     {
         /// <summary>
         /// 設定結束後的狀態

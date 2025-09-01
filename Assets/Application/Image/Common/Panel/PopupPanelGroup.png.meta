@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 338d6562751ef7c40bd611766b5cb726
+guid: 312a950f19f8cb44ab529f652e78280c
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -139,19 +139,19 @@ TextureImporter:
       name: PopupPanelGroup_0
       rect:
         serializedVersion: 2
-        x: 5
-        y: 0
+        x: 0
+        y: 3215
         width: 1279
-        height: 1991
+        height: 1330
       alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 380, y: 200, z: 380, w: 240}
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 313, y: 174, z: 249, w: 270}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8f268ca557d40294cb114e0ef06070d4
-      internalID: 1258522430
+      spriteID: db832ee617f00464a80d4416cbe32126
+      internalID: -1606511258
       vertices: []
       indices: 
       edges: []
@@ -160,19 +160,19 @@ TextureImporter:
       name: PopupPanelGroup_1
       rect:
         serializedVersion: 2
-        x: 1545
-        y: 0
-        width: 1282
-        height: 1991
+        x: 1605
+        y: 3215
+        width: 1278
+        height: 1330
       alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 380, y: 200, z: 380, w: 240}
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 200, y: 169, z: 181, w: 270}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a262088b02341d448a3ae87273b4d5c2
-      internalID: -1897133251
+      spriteID: 1683686048c66584e99c91438cc30606
+      internalID: 1521336327
       vertices: []
       indices: 
       edges: []
@@ -181,19 +181,103 @@ TextureImporter:
       name: PopupPanelGroup_2
       rect:
         serializedVersion: 2
-        x: 3040
-        y: 0
+        x: 3091
+        y: 3215
         width: 1279
-        height: 1991
+        height: 1330
       alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 380, y: 200, z: 380, w: 240}
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 244, y: 216, z: 239, w: 259}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 44aabb538c5389f48b2d1cf97444b37a
-      internalID: -1306858525
+      spriteID: 96e7cf8b9d68df746a5fa3cee16f7c5b
+      internalID: -1237351188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PopupPanelGroup_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1568
+        width: 1279
+        height: 1334
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 218, y: 239, z: 254, w: 272}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d71b4b4a5622ef44af167ae23cd7672
+      internalID: -1529468899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PopupPanelGroup_4
+      rect:
+        serializedVersion: 2
+        x: 1595
+        y: 1568
+        width: 1282
+        height: 1334
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 226, y: 218, z: 196, w: 309}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c186dc42df87cc4c93ef965de5d4e2c
+      internalID: -556589758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PopupPanelGroup_5
+      rect:
+        serializedVersion: 2
+        x: 3088
+        y: 1581
+        width: 1282
+        height: 1334
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 231, y: 263, z: 286, w: 269}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7456cf652943eb409dfa06fdcae479f
+      internalID: 103795863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PopupPanelGroup_6
+      rect:
+        serializedVersion: 2
+        x: 1566
+        y: 0
+        width: 1339
+        height: 1361
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 165, y: 146, z: 224, w: 108}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15517fc7e77f5d6418b8a1768827d86b
+      internalID: -710019258
       vertices: []
       indices: 
       edges: []
@@ -209,9 +293,13 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      PopupPanelGroup_0: 1258522430
-      PopupPanelGroup_1: -1897133251
-      PopupPanelGroup_2: -1306858525
+      PopupPanelGroup_0: -1606511258
+      PopupPanelGroup_1: 1521336327
+      PopupPanelGroup_2: -1237351188
+      PopupPanelGroup_3: -1529468899
+      PopupPanelGroup_4: -556589758
+      PopupPanelGroup_5: 103795863
+      PopupPanelGroup_6: -710019258
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

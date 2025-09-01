@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71c1514a6bd24e1e882cebbe1904ce04, type: 3}
   m_Name: NameText
   m_EditorClassIdentifier: 
-  hashCode: -1942143195
+  hashCode: -1218564998
   material: {fileID: 1345087724314259026}
-  materialHashCode: -140496155
+  materialHashCode: -1083238758
   m_Version: 1.1.0
   m_SourceFontFileGUID: c4e4dc70e9f71c54c944a41bb735c57f
   m_SourceFontFile_EditorRef: {fileID: 12800000, guid: c4e4dc70e9f71c54c944a41bb735c57f, type: 3}
@@ -116411,8 +116411,8 @@ Material:
     - _Stencil: 0
     - _StencilComp: 8
     - _StencilOp: 0
-    - _StencilReadMask: 255
-    - _StencilWriteMask: 255
+    - _StencilReadMask: 1
+    - _StencilWriteMask: 0
     - _TextureHeight: 4096
     - _TextureWidth: 4096
     - _UnderlayDilate: 1

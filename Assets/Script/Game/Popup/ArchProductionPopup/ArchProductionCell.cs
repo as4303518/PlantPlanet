@@ -1,5 +1,7 @@
 using Common.Support;
 using Cysharp.Threading.Tasks;
+using Newtonsoft.Json;
+using PlantPlanet.Expansion;
 using PlantPlanet.Game;
 using System;
 using System.Collections;
@@ -88,21 +90,25 @@ public class ArchProductionCell : MonoBehaviour
     private async UniTask CreateCells() 
     {
         List<UniTask> list=new List<UniTask>();
-        for (int i = 0; i < mFunc.condition.productIngredient.Count; i++) 
+        if(mFunc.pac.productIngredient!=null)
+        for (int i = 0; i < mFunc.pac.productIngredient.Count; i++) 
         {
-            var curData = mFunc.condition.productIngredient[i];
-            var sp = this.Spawn(PoolObjectType.IngredientCellBackground150);
+                var curData = mFunc.pac.productIngredient[i];
+            var sp = this.Spawn(PoolObjectType.IngredientCellBackground120);
             sp.transform.SetParentAndInit(cellParent);
-           list.Add( sp.GetComponent<IngredientCellBackground>().Init(new IngredientCell.IngredientCellFunc(curData.kind, ArchitectureType.Production)));
-        
+            sp.gameObject.SetActive(true);
+           list.Add( sp.GetComponent<IngredientCellBackground>().Init(
+               new IngredientCell.IngredientCellFunc(curData.kind, ArchitectureType.Production,curData.count)));
         }
-        for (int i = 0; i < mFunc.condition.consumeExchange.Count; i++)
+        if (mFunc.pac.consumeExchange != null)
+            for (int i = 0; i < mFunc.pac.consumeExchange.Count; i++)
         {
-            var curData = mFunc.condition.consumeExchange[i];
-            var sp = this.Spawn(PoolObjectType.IngredientCellBackground150);
+            var curData = mFunc.pac.consumeExchange[i];
+            var sp = this.Spawn(PoolObjectType.IngredientCellBackground120);
             sp.transform.SetParentAndInit(cellParent);
-            list.Add(sp.GetComponent<IngredientCellBackground>().Init(new IngredientCell.IngredientCellFunc(curData.kind, ArchitectureType.Consume)));
-
+                sp.gameObject.SetActive(true);
+                list.Add(sp.GetComponent<IngredientCellBackground>().Init(
+                    new IngredientCell.IngredientCellFunc(curData.kind, ArchitectureType.Consume,curData.count)));
         }
         await UniTask.WhenAll(list); 
     }
@@ -111,7 +117,7 @@ public class ArchProductionCell : MonoBehaviour
     /// </summary>
     private void OnClickAddButton()
     {
-        mFunc.SetWorkerToJobPositions(mFunc.curNum);
+        mFunc.SetWorkerToJobPositions(mFunc.pac);
         UpdateEmpolyerText();
 
     }
@@ -120,7 +126,7 @@ public class ArchProductionCell : MonoBehaviour
     /// </summary>
     private void OnClickReduceButton() 
     {
-        mFunc.SetWorkerToIdle(mFunc.curNum);
+        mFunc.SetWorkerToIdle(mFunc.pac);
         UpdateEmpolyerText();
     }
     /// <summary>
@@ -128,7 +134,7 @@ public class ArchProductionCell : MonoBehaviour
     /// </summary>
     private void UpdateEmpolyerText() 
     {
-        empolyerText.text = "" + mFunc.taskPosArr.Where(v => v == mFunc.curNum).Count();
+        empolyerText.text = "" + mFunc.taskPosArr.StatisticsCountToSamePac(mFunc.pac);
     }
     /// <summary>
     /// 詳細資訊按鈕
@@ -170,17 +176,17 @@ public class ArchProductionCell : MonoBehaviour
         /// 普通生產紀錄哪些人在甚麼崗位 ex: {2 4 4 }兩個人在排序4的崗位
         /// 農莊與農場 紀錄正在生產幾號商品 ex: 田地{2 4 4} 假如一個2是小麥，4是番茄，那就是一個小麥跟兩個番茄
         /// </summary>
-        public List<byte> taskPosArr;
+        public List<Worker> taskPosArr;
 
         /// <summary>
         /// 設置工作者到對應的工作崗位 
         /// </summary>
-        public Action<byte> SetWorkerToJobPositions;
+        public Action< ProductionAndConsumption> SetWorkerToJobPositions;
 
         /// <summary>
         /// 設置工作者休息閒置
         /// </summary>
-        public Action<byte> SetWorkerToIdle;
+        public Action<ProductionAndConsumption> SetWorkerToIdle;
         /// <summary>
         /// 開啟資訊彈窗
         /// </summary>
@@ -189,7 +195,7 @@ public class ArchProductionCell : MonoBehaviour
         /// <summary>
         /// 生產與消耗的條件
         /// </summary>
-        public ProductionAndConsumption condition;
+        public ProductionAndConsumption pac;
     }
 
 

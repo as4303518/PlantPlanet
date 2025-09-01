@@ -48,6 +48,8 @@ namespace Common.Support {
         }
 
     }
+
+
     /// <summary>
     /// 按鈕代稱
     /// </summary>
@@ -55,11 +57,21 @@ namespace Common.Support {
     {
         #region 公用
         Destory,
+        Cancel,
         LevelUp,
+        Production,
+        Consume,
+        Info,
+
         #endregion
 
         #region 少數關鍵字
         ArchitectureProductionPopup,
+        ProductConditionPopup,
+        LevelUpPopup,
+        
+        ConsumeIngredients,
+        ConfirmLevelUp,
         DispatchPersonnel,
         ReserveProducts,
         #endregion

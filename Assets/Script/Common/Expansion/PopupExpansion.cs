@@ -16,6 +16,7 @@ namespace Common.Support
         /// <returns></returns>
         public static void CreateTipPopup(this GameObject obj,TipPopup.TipPopupFunc func)
         {
+            
              PopupManager.Instance.CreateTipPopup(obj.transform, func);
             
         }

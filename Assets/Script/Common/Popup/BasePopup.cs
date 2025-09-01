@@ -1,5 +1,6 @@
 using Common.Support;
 using Cysharp.Threading.Tasks;
+using PlantPlanet.Game;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -44,6 +45,15 @@ namespace PlantPlanet.Common
             Debug.Log("Not btn subject release");
 
         }
+
+        /// <summary>
+        /// 按鈕訂閱釋放
+        /// </summary>
+        protected virtual void OnClickCloseBtn()
+        { 
+            filterBtn.onClick.AddListener(()=>Destroy(this.gameObject));
+        }
+
 
         /* public virtual async UniTask TweenIn(Action cb)
          {

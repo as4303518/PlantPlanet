@@ -18,7 +18,7 @@ public static class MathAngle
         if (angleRemainder<0) { 
           angleRemainder+=360;
         }
-
+        
         return angleRemainder;
 
     }
@@ -55,8 +55,18 @@ public static class MathAngle
         return angleRemainder;
     }
 
-
-
+    /// <summary>
+    /// 計算兩者的差值
+    /// 因為最大的角度差距是180，所以超過180的都可以視作絕對值再減360再絕對值的角度差
+    /// </summary>
+    /// <param name="currentAngle"></param>
+    /// <param name="targetAngle"></param>
+    /// <returns></returns>
+    public static float GetAngleDifference(float currentAngle, float targetAngle)
+    {
+        float diff = Mathf.Abs(targetAngle - currentAngle) % 360f;
+        return diff > 180f ? 360f - diff : diff;
+    }
 
 
 

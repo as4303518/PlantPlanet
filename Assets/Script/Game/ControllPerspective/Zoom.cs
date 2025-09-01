@@ -12,9 +12,16 @@ public class Zoom : MonoBehaviour
     /// <summary>
     /// 滑鼠滾輪的值
     /// </summary>
-    private float zoomValue=1;
+    public float zoomValue=1;
     [SerializeField]
     private Camera cam = null;
+
+    /// <summary>
+    /// 相機初始高度
+    /// </summary>
+    [SerializeField]
+    private float cameraInitialVexYZoom = -2.5f;
+
     /// <summary>
     /// 最高增加上限
     /// </summary>
@@ -85,7 +92,7 @@ public class Zoom : MonoBehaviour
     /// </summary>
     private void SetCameraStateFromZoomValue(float zoom)
     {
-        cam.transform.localPosition = new Vector3(0, zoom*cameraVexYZoom, cam.transform.position.z);
+        cam.transform.localPosition = new Vector3(0, cameraInitialVexYZoom+zoom *cameraVexYZoom, cam.transform.position.z);
         cam.orthographicSize =2+ (1-zoom)*cameraOrthographicZoom;
 
     }

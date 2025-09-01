@@ -24,17 +24,23 @@ namespace PlantPlanet.Game
         /// 普通生產紀錄哪些人在甚麼崗位 ex: {2 4 4 }兩個人在排序4的崗位
         /// 農莊與農場 紀錄正在生產幾號商品 ex: 田地{2 4 4} 假如一個2是小麥，4是番茄，那就是一個小麥跟兩個番茄
         /// </summary>
-        private byte[] taskPosArr;
+        public List<Worker> workerList=new List<Worker>();
 
         /// <summary>
         /// 儲存材料到本地
         /// </summary>
-        private bool saveIngredient = false;
+        public bool saveIngredient = false;
+        /// <summary>
+        /// 撤回物品
+        /// 所有設置清理的工作者會撤回這棟建築的物品
+        /// 去火箭上做設置
+        /// </summary>
+        public bool withdrawIngredient = false;
         /// <summary>
         /// 儲存副產品
+        /// 可以指定副產品儲存，否則直接屠宰
         /// </summary>
         private bool[] saveProduct;
-
 
         /// <summary>
         /// 初始化
@@ -44,23 +50,18 @@ namespace PlantPlanet.Game
         public override async UniTask Init(ProductionArchFunc _func)
         {
             await base.Init(_func);
+            mFunc = _func;
+            SetButtonSetting();
         }
 
         private void SetButtonSetting() 
         {
             archBtn.onClick.AddListener(()=>mFunc.OpenArchProductionPopup(this).Forget());
-        
-        
-        
         }
 
-        public ConsumeCondition GetCondition() 
-        {
-            return ArchitectureFixedData.GetArchitectureConsumeInfo(MUser.curMode, mFunc.mKind, mFunc.level);
-        }
-        public ArchitectureKind GetKind() 
+        public void SetSaveIngredient(bool _switch) 
         { 
-            return mFunc.mKind;
+            saveIngredient = _switch;
         }
 
         public struct ProductionArchFunc:IArchitectureFunc
@@ -73,12 +74,17 @@ namespace PlantPlanet.Game
             /// <summary>
             /// 建築的類型
             /// </summary>
-            public ArchitectureKind mKind { get { return kind; } }
+            public ArchitectureKind Kind { get { return kind; } }
 
             /// <summary>
             /// 等級
             /// </summary>
             public byte level;
+
+            /// <summary>
+            /// 建築的類型
+            /// </summary>
+            public byte Level { get { return level; } }
 
             /// <summary>
             /// 對應的土地
@@ -87,7 +93,7 @@ namespace PlantPlanet.Game
             /// <summary>
             /// 顯示土地
             /// </summary>
-            public PieceLand mLand{ get { return pieceLand; } }
+            public PieceLand Land{ get { return pieceLand; } }
 
             /// <summary>
             /// 開啟生產建築彈窗

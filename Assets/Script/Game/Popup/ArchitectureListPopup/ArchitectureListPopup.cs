@@ -174,7 +174,7 @@ namespace PlantPlanet.Game
         private void SetButtonSetting()
         {
             
-            filterBtn.onClick.AddListener(OnClickCancelBtn);
+            filterBtn.onClick.AddListener(OnClickCloseBtn);
             confirmBtn.onClick.AddListener(OnClickComfirmBtn);
 
             for (int i=0;i<architectureTypeListBtn.Length;i++) 
@@ -243,12 +243,12 @@ namespace PlantPlanet.Game
                 string mDisplayStr = "";
                 kind.ToString().Translate(str => mDisplayStr = str);
                 var sp = Instantiate(introduceFunctionPrefab, functionListParent);
-                    tasks.Add(sp.GetComponent<IngredientCell>().Init(new IngredientCell.IngredientCellFunc()
+                    tasks.Add(sp.GetComponent<IngredientArchCell>().Init(new IngredientCell.IngredientCellFunc()
                     {
                         archType = ingred.Item1,
                         IngredKind = ingred.Item2,
                         againClickTime=1,
-                       cbKind= IngredientCell.IngredientCellFunc.IngredientCellCbKind.TipPopup
+                       cbKind=  IngredientCell.IngredientCellFunc.IngredientCellCbKind.TipPopup
                     }));
                 //####introduceInfoCb會顯示材料名稱的小視窗
             }
@@ -469,7 +469,7 @@ namespace PlantPlanet.Game
             for (int i=0;i<architectureParent.childCount;i++) 
             { 
                 var tarArch=architectureParent.GetChild(i).GetComponent<ArchitectureVisualCell>();
-                var archType = ArchitectureFixedData.GetArchitectureType(tarArch.GetCellArchitectureKind);
+                var archType = tarArch.GetCellArchitectureKind.GetArchitectureType();
                 switch (tabEnum) 
                 {
                     case TabName.AllTab:
@@ -551,7 +551,7 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 關閉按鈕
         /// </summary>
-        private void OnClickCancelBtn()
+        protected override void OnClickCloseBtn()
         {
             ButtonDispose();
             mFunc.closeBtnCB?.Invoke();

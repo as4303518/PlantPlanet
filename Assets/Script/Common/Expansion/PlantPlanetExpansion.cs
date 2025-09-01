@@ -49,6 +49,17 @@ namespace PlantPlanet.Expansion
                 Debug.LogError("dont happen event" + e);
             }
         }
+
+        /// <summary>
+        /// 根據建築的類型尋找對應的資訊
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <returns></returns>
+        public static ArchitectureType GetArchitectureType(this ArchitectureKind kind)
+        {
+            return ArchitectureFixedData.staticArchitectureDictionary[kind].type;
+        }
+
         /// <summary>
         /// 透過 kind 獲得對應的 functionIcon
         /// </summary>

@@ -1,0 +1,110 @@
+using PlantPlanet.Game;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+
+namespace PlantPlanet.Expansion
+{
+    /// <summary>
+    /// 工人方法擴充
+    /// </summary>
+    public static class WorkerExpansion
+    {
+
+        #region ProductionAndConsumptionExpansion
+        /// <summary>
+        /// 偵測相同的工作任務有幾個角色
+        /// </summary>
+        /// <param name="list"></param>
+        /// <param name="pac"></param>
+        /// <returns></returns>
+        public static byte StatisticsCountToSamePac(this List<Worker> list, ProductionAndConsumption pac)
+        {
+            byte count = 0;
+            for (int i = 0; i < list.Count; i++)
+            {
+                var worker = list[i];
+                if (worker.Propose == pac)
+                    count++;
+            }
+
+            return count;
+        }
+        /// <summary>
+        /// 根據工作任務返回對應的角色
+        /// 返回工作任務對應且進度最慢的角色
+        /// </summary>
+        /// <param name="list"></param>
+        /// <param name="pac"></param>
+        /// <returns></returns>
+        public static Worker AssignToChara(this List<Worker> list, ProductionAndConsumption pac)
+        {
+            Worker tarWorker = null;
+            for (int i = 0; i < list.Count; i++)
+            {
+                var worker = list[i];
+                if (worker.Propose == pac)
+                {
+                    if (tarWorker == null)
+                        tarWorker = worker;
+                    else if (worker.CurProgressRateBar < tarWorker.CurProgressRateBar)
+                        tarWorker = worker;
+                }
+            }
+
+            return tarWorker;
+        }
+
+        /// <summary>
+        /// 根據工作任務返回對應的角色
+        /// </summary>
+        /// <param name="list"></param>
+        /// <param name="pac"></param>
+        /// <returns></returns>
+        public static Worker GetAngleDifferenceWorker(this List<Worker> list, float tarAngle)
+        {
+            Worker tarWorker = null;
+            for (int i = 0; i < list.Count; i++)
+            {
+                var worker = list[i];                                  //離目標更遠                                                                                            離目標更近
+                if(tarWorker==null|| MathAngle.GetAngleDifference(tarWorker.move.selfAngle, tarAngle) > MathAngle.GetAngleDifference(worker.move.selfAngle, tarAngle))
+                    tarWorker = worker;
+
+            }
+
+            return tarWorker;
+        }
+        #endregion
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    }
+}

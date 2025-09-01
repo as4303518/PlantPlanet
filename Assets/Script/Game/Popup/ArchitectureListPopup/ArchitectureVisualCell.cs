@@ -81,7 +81,7 @@ namespace PlantPlanet.Game
             if (mFunc.ingredientArr.Length <= 0)
             {
                 var sp = Instantiate(ingredientCellPrefab, ingredientParent);
-                await sp.GetComponent<IngredientCell>().Init(
+                await sp.GetComponent<IngredientArchCell>().Init(
                     new IngredientCell.IngredientCellFunc()
                     {
                         IngredKind = IngredientKind.None,
@@ -96,7 +96,7 @@ namespace PlantPlanet.Game
                 {
                     //  Debug.Log("尋找路徑=>"+ string.Format(ResourcesPath.IngredientPath, ingred));
                     var sp = Instantiate(ingredientCellPrefab, ingredientParent);
-                    await sp.GetComponent<IngredientCell>().Init(
+                    await sp.GetComponent<IngredientArchCell>().Init(
                         new IngredientCell.IngredientCellFunc()
                         {
                             IngredKind = ingred,

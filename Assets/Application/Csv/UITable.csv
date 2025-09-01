@@ -1,6 +1,14 @@
 Name$TextTW$TextCN$TextEN$TextJP$TextKR
 Destory$摧毀$$Destory$$
+Cancel$取消$$Cancel$$
 LevelUp$升級$$LevelUp$$
+Production$生產$$Production$$
+Consume$消耗$$Consume$$
+Info$資訊$$Info$$
 ArchitectureProductionPopup$產品生產彈窗$$ArchitectureProductionPopup$$
+ProductConditionPopup$產品生產資訊$$ProductConditionPopup$$
+LevelUpPopup$升級資訊$$LevelUpPopup$$
+ConsumeIngredients$消耗素材$$ConsumeIngredients$$
+ConfirmLevelUp$確認升級$$ConfirmLevelUp$$
 DispatchPersonnel$聘用人數:$$DispatchPersonnel$$
 ReserveProducts$產品保留:$$ReserveProducts$$

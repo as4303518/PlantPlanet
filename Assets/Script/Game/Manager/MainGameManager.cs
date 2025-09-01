@@ -28,8 +28,10 @@ namespace PlantPlanet.Game
         /// </summary>
         [SerializeField]
         private MainGameUIManager UIManager = null;
-
-
+        /// <summary>
+        /// 工作者管理員
+        /// </summary>
+        public WorkerManager workerManager = new WorkerManager();
 
 
         public new  async UniTask Init() 
@@ -37,6 +39,10 @@ namespace PlantPlanet.Game
 
             FakeParamData();
             UIManager.Init();
+            workerManager.Init(new WorkerManager.WorkerManagerFunc()
+            {
+                workerCount = 3
+            });
             CreatePlant();
             await UniTask.Yield();
         } 
@@ -56,6 +62,7 @@ namespace PlantPlanet.Game
             }
             ).Forget();
         }
+
 
     }
 

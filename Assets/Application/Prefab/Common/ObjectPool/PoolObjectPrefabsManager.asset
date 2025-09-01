@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PlanetPrefab: {fileID: 4261316495755475673, guid: 4383cedaa11fdab4ca8dd89c59fbbecb, type: 3}
   NpcPrefab: {fileID: 0}
+  WorkerPrefab: {fileID: 7841099874679265325, guid: fc4b31e992a26584e83b5e15bdfa560d, type: 3}
   Piece_Prefab: {fileID: 1447297511988971228, guid: d519bde7e5c05094eb70498713e47d8d, type: 3}
   BuildingConstructionPrefab: {fileID: 4773578605437856732, guid: 7e3fe4464e6534847bd9a7945a67a1ba, type: 3}
   TipPopupPrefab: {fileID: 6152964731237601558, guid: 67fe77cf7c56e0e408141c321f3cff1a, type: 3}
@@ -23,4 +24,7 @@ MonoBehaviour:
   ConsumeArchPrefab: {fileID: 0}
   ImproveArchPrefab: {fileID: 0}
   StoreArchPrefab: {fileID: 0}
-  IngredientCellBackground150Prefab: {fileID: 3139606318688438583, guid: 9b02920f09a80f842aca57d10e535449, type: 3}
+  IngredientCell_50Prefab: {fileID: 6553156194900140548, guid: f8fef2b5cdf7ddb4fbf1041c26ac0ad1, type: 3}
+  IngredientCell_100Prefab: {fileID: 8630442254034033549, guid: d1af7345a2033cc4e9f10b7e61461b31, type: 3}
+  IngredientCellBackground60Prefab: {fileID: 345706125896661947, guid: d1a91bbd048e14f4cb5ff9163cb13763, type: 3}
+  IngredientCellBackground120Prefab: {fileID: 3139606318688438583, guid: 9b02920f09a80f842aca57d10e535449, type: 3}

@@ -29,16 +29,16 @@ namespace PlantPlanet._Editor
 
         public override  void OnInspectorGUI()
         {
-            //base.OnInspectorGUI();
+            base.OnInspectorGUI();
 
-            EditorGUI.BeginDisabledGroup(true);
+           /* EditorGUI.BeginDisabledGroup(true);
             EditorGUILayout.ObjectField("Script", MonoScript.FromMonoBehaviour(tar), typeof(Move), false);
             EditorGUI.EndDisabledGroup();
 
             EditorGUILayout.PropertyField(targetAngleProp);
             EditorGUILayout.PropertyField(speedProp);
             EditorGUILayout.PropertyField(moveTypeProp);
-            EditorGUILayout.PropertyField(underPieceProp);
+            EditorGUILayout.PropertyField(underPieceProp);*/
 
             if (GUILayout.Button("開始移動"))
             {

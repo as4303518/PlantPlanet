@@ -22,7 +22,13 @@ public class RotateObjFromUI : MonoBehaviour, IDisposable
     /// </summary>
     [SerializeField]
     private GameObject mRotateObj;
-
+    /// <summary>
+    /// 縮放
+    /// 可以測定當前的滑鼠位置是否是讓星球旋轉 反方向 
+    /// (因為zoom變化，讓絕對位置pos 下面越變越顯示越多)
+    /// </summary>
+    [SerializeField]
+    private Zoom zoom;
     /// <summary>
     /// 旋轉速度
     /// </summary>
@@ -37,9 +43,9 @@ public class RotateObjFromUI : MonoBehaviour, IDisposable
     /// </summary>
     public bool canMove = true;
 
-    #region �ưʬ����Ѽ�
+    #region 紀錄
     /// <summary>
-    /// �W���ưʦ�m
+    /// 第一次的點
     /// </summary>
     private Vector2 lastPosition;
     /// <summary>
@@ -47,11 +53,11 @@ public class RotateObjFromUI : MonoBehaviour, IDisposable
     /// </summary>
     private float lastTime;
     /// <summary>
-    /// �ưʲ��t
+    /// 加速度
     /// </summary>
     private Vector2 velocity;
     /// <summary>
-    /// �O�_Ĳ�I
+    /// 是否觸碰
     /// </summary>
     private bool isTouching = false;
     #endregion
@@ -146,6 +152,12 @@ public class RotateObjFromUI : MonoBehaviour, IDisposable
         }
     }
     /// <summary>
+    /// 反方向
+    /// 玩家觀感問題，因為星球旋轉會隨著縮放而有位置差異
+    /// </summary>
+    public bool Reverse=false;
+
+    /// <summary>
     /// 滑鼠向量
     /// </summary>
     public void TrackMouse()
@@ -153,7 +165,14 @@ public class RotateObjFromUI : MonoBehaviour, IDisposable
         if (Input.GetMouseButtonDown(0))
         {
             isTouching = true;
+
             lastPosition = Input.mousePosition;
+            //1440
+            if(lastPosition.y>1440*(1-zoom.zoomValue))
+                Reverse = true;
+            else
+                Reverse=false;
+
             lastTime = Time.unscaledTime;
             velocity = Vector2.zero;
         }
@@ -163,7 +182,15 @@ public class RotateObjFromUI : MonoBehaviour, IDisposable
             if (deltaTime > 0)
             {
                 Vector2 currentPosition = Input.mousePosition;
-                Vector2 deltaPos = currentPosition - lastPosition;
+
+                Vector2 deltaPos = Vector2.zero;
+
+                if(Reverse)
+                 deltaPos = currentPosition - lastPosition;
+                else
+                    deltaPos = lastPosition-currentPosition;
+
+
                 velocity = deltaPos / deltaTime;
 
                 lastPosition = currentPosition;
@@ -176,7 +203,7 @@ public class RotateObjFromUI : MonoBehaviour, IDisposable
         }
     }
     /// <summary>
-    ///是否獲得宜速(限制最大速度)
+    ///是否獲得移速(限制最大速度)
     /// </summary>
     public Vector2 GetReleasedVelocity()
     {

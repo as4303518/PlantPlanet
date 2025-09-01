@@ -88,15 +88,12 @@ namespace PlantPlanet.Game
         {
             CanMove = false;
 
-            switch (arch.GetKind())
+            switch (arch.mFunc.Kind)
             {
                 case ArchitectureKind.Farm:
                 case ArchitectureKind.Field:
                     Debug.Log("跑農場");
                     return;
-                default:
-                    Debug.Log("跑其他");
-                    break;
             }
 
 
@@ -107,12 +104,20 @@ namespace PlantPlanet.Game
             await spPopup.Init(
                 new ArchitectureProductionPopup.ArchitectureProductionPopupFunc() 
                 { 
-                    openLevelUpPopup=()=>OpenLevelPopup(arch.GetCondition()),
-                    openInfoPopup=OpenConsumeInfoPopup
-                    
+                     kind=arch.mFunc.Kind,
+                     level=arch.mFunc.level,
+                     reserveProductBool=arch.saveIngredient,
+                     workerList=arch.workerList,
+                    SetWorkerToJobPositions=pac=>MainGameManager.Instance.workerManager.SetWorkerToWorker(arch.mFunc.Land,pac),
+                     SetWorkerToIdle= MainGameManager.Instance.workerManager.SetWorkerToIdleState,
+                    openInfoPopup = OpenConsumeInfoPopup,
+                    destoryArchitecturePopup =arch.OnDestoryArchitecture,
+                    openLevelUpPopup = () => OpenLevelPopup(arch),
+                    reserveProductCb =arch.SetSaveIngredient,
+                    closeBtnCB = () => CanMove = true
                 });
             await PopupManager.Instance.OpenPopup(spPopup);
-
+            
 
 
         }
@@ -122,11 +127,12 @@ namespace PlantPlanet.Game
         /// </summary>
         /// <param name="condition"></param>
         /// <returns></returns>
-        public async UniTask OpenLevelPopup(ConsumeCondition condition)
+        public async UniTask OpenLevelPopup<T>(Architecture<T> arch) where T : IArchitectureFunc
         {
-            Debug.Log("開啟升級彈窗=>"+JsonConvert.SerializeObject(condition));
+            Debug.Log("開啟升級彈窗=>" + JsonConvert.SerializeObject(arch.GetLevelUpCondition()));
             await UniTask.Yield();
         }
+
         /// <summary>
         /// 開啟細項消耗與生產資訊
         /// </summary>

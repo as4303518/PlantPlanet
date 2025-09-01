@@ -503,7 +503,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Content: {fileID: 948936784690865956}
   m_Horizontal: 1
-  m_Vertical: 1
+  m_Vertical: 0
   m_MovementType: 1
   m_Elasticity: 0.1
   m_Inertia: 1
@@ -661,12 +661,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea3fd7c1080b5af4598190dd199d47ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  empolyerText: {fileID: 0}
-  infoBtn: {fileID: 0}
-  reduceBtn: {fileID: 0}
-  addBtn: {fileID: 0}
-  cellParent: {fileID: 0}
-  iconPrefab: {fileID: 0}
+  empolyerText: {fileID: 8495404281222185108}
+  infoBtn: {fileID: 4305816935500621903}
+  reduceBtn: {fileID: 8503953411232814407}
+  addBtn: {fileID: 1908874782870232123}
+  cellParent: {fileID: 948936784690865956}
 --- !u!1 &2768270557958288556
 GameObject:
   m_ObjectHideFlags: 0

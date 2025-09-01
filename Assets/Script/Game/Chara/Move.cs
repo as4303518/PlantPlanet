@@ -1,7 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEditor;
 using System;
 using Cysharp.Threading.Tasks;
 
@@ -20,9 +19,15 @@ namespace PlantPlanet.Game {
         /// <summary>
         /// 現在角度下的土地
         /// </summary>
-        public GameObject underPiece=null;
+        [SerializeField] private GameObject underPiece=null;
+        /// <summary>
+        /// 角色轉動z軸的物件
+        /// </summary>
+        [SerializeField] private Transform charaFoot = null;
 
         public float TargetAngle { get { return targetAngle; } set { targetAngle = value; } }
+
+        public float selfAngle { get { return charaFoot.eulerAngles.z; } }
 
         [SerializeField] protected float speed = 1;
         public MoveType moveType = MoveType.Idle;
@@ -46,7 +51,8 @@ namespace PlantPlanet.Game {
             //根據角度位置計算向左向右
             //之後根據自己位置計算加減一格的星球土地是否能通過
             var direction = JudgeMoveDirection(angle);
-            if (!PlanetDataCalc.MoveHinder(direction,transform.eulerAngles.z, angle)) 
+
+            if (!PlanetDataCalc.MoveHinder(direction, charaFoot.eulerAngles.z, angle)) 
             {
                 await NormalMoveToTargetAngle(angle);
             }
@@ -55,7 +61,7 @@ namespace PlantPlanet.Game {
                 switch (direction) {
 
                     case CharaDirection.Right:
-                        if (!PlanetDataCalc.MoveHinder(CharaDirection.Left,transform.eulerAngles.z,angle)) 
+                        if (!PlanetDataCalc.MoveHinder(CharaDirection.Left, charaFoot.eulerAngles.z,angle)) 
                         {
                             await ReverseMoveToTargetAngle(angle);
                         }
@@ -66,7 +72,7 @@ namespace PlantPlanet.Game {
                         break;
 
                     case CharaDirection.Left:
-                        if (!PlanetDataCalc.MoveHinder(CharaDirection.Right, transform.eulerAngles.z, angle))
+                        if (!PlanetDataCalc.MoveHinder(CharaDirection.Right, charaFoot.eulerAngles.z, angle))
                         {
                             await ReverseMoveToTargetAngle(angle);
                         }
@@ -88,7 +94,7 @@ namespace PlantPlanet.Game {
         /// <returns></returns>
         private CharaDirection JudgeMoveDirection(float angle)
         {
-            if (MathAngle.CalcAngleFor0To360(angle-transform.eulerAngles.z)<=180) {
+            if (MathAngle.CalcAngleFor0To360(angle-charaFoot.eulerAngles.z)<=180) {
                 return CharaDirection.Left;
             }
             else
@@ -105,7 +111,6 @@ namespace PlantPlanet.Game {
         {
             if (moveType == MoveType.Idle)
             {
-
                 moveType = MoveType.Move;
                 await MoveToAngle(_targetAngle);
                 moveType = MoveType.Idle;
@@ -134,12 +139,12 @@ namespace PlantPlanet.Game {
 
                     case CharaDirection.Left:
                         Debug.Log("左邊比較近 所以往右");
-                        resverseAngle = transform.eulerAngles.z - 179;
+                        resverseAngle = charaFoot.eulerAngles.z - 179;
                         break;
 
                     case CharaDirection.Right:
                         Debug.Log("右邊比較近 所以往左");
-                        resverseAngle = transform.eulerAngles.z + 179;
+                        resverseAngle = charaFoot.eulerAngles.z + 179;
                         break;
                 
                 }
@@ -162,20 +167,20 @@ namespace PlantPlanet.Game {
         {
             
 
-           // while (Mathf.Abs(Mathf.Abs(CalcAngle(transform.eulerAngles.z)) - Mathf.Abs(CalcAngle( _targetAngle % 360))) > 0.1f)
+           // while (Mathf.Abs(Mathf.Abs(CalcAngle(charaFoot.eulerAngles.z)) - Mathf.Abs(CalcAngle( _targetAngle % 360))) > 0.1f)
 
-            while (Mathf.Abs(MathAngle.CalcAngleForNegativeTo180(transform.eulerAngles.z) - MathAngle.CalcAngleForNegativeTo180(_targetAngle % 360)) > 0.1f
-                && Mathf.Abs(MathAngle.CalcAngleForNegativeTo180(transform.eulerAngles.z) - MathAngle.CalcAngleForNegativeTo180(_targetAngle % 360)) < 359f)
+            while (Mathf.Abs(MathAngle.CalcAngleForNegativeTo180(charaFoot.eulerAngles.z) - MathAngle.CalcAngleForNegativeTo180(_targetAngle % 360)) > 0.1f
+                && Mathf.Abs(MathAngle.CalcAngleForNegativeTo180(charaFoot.eulerAngles.z) - MathAngle.CalcAngleForNegativeTo180(_targetAngle % 360)) < 359f)
             {
-               // Debug.Log("自己的angle=>" + transform.eulerAngles.z + "絕對值=>" + Mathf.Abs(transform.eulerAngles.z));
+               // Debug.Log("自己的angle=>" + charaFoot.eulerAngles.z + "絕對值=>" + Mathf.Abs(charaFoot.eulerAngles.z));
                // Debug.Log("目標的angle=>" + _targetAngle + "絕對值=>" + Mathf.Abs(_targetAngle % 360));
                
-                var angleZ = Mathf.MoveTowardsAngle(transform.eulerAngles.z, _targetAngle, Time.deltaTime * speed * 10);
-                transform.eulerAngles = new Vector3(0, 0, angleZ);
+                var angleZ = Mathf.MoveTowardsAngle(charaFoot.eulerAngles.z, _targetAngle, Time.deltaTime * speed * 10);
+                charaFoot.eulerAngles = new Vector3(0, 0, angleZ);
                 await UniTask.Yield();
             }
             //Debug.Log("已到達位置");
-            transform.eulerAngles = new Vector3(0, 0, _targetAngle);
+            charaFoot.eulerAngles = new Vector3(0, 0, _targetAngle);
         }
 
 

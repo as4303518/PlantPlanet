@@ -137,66 +137,6 @@ namespace Common.Support
        
 
     }//------class
-    #region enum
-
-    /// <summary>
-    /// 池子分類(因為同樣的type也會有不同的material,所以打算用enum去區分比較快)
-    /// </summary>
-    public enum PoolObjectType
-    {
-        /// <summary>
-        /// 無
-        /// </summary>
-        None,
-        /// <summary>
-        /// 星球
-        /// </summary>
-        Planet,
-        /// <summary>
-        /// 任務人
-        /// </summary>
-        Npc,
-        /// <summary>
-        /// 土地
-        /// </summary>
-        Piece_,
-        /// <summary>
-        /// 建造中的模型特效
-        /// </summary>
-        BuildingConstruction,
-        /// <summary>
-        /// 提示文字
-        /// </summary>
-        TipPopup,
-        /// <summary>
-        /// 遮罩UI版本
-        /// </summary>
-        MaskUI,
-        /// <summary>
-        /// obj版本
-        /// </summary>
-        MaskObj,
-        /// <summary>
-        /// (生產，製造)建築
-        /// </summary>
-        ProductionArch,
-        /// <summary>
-        /// 消耗 建築
-        /// </summary>
-        ConsumeArch,
-        /// <summary>
-        /// 提升(士氣，速度，產能)建築
-        /// </summary>
-        ImproveArch,
-        /// <summary>
-        /// (增加人口,銷售,儲存,裝飾，其他特殊開面板)建築
-        /// </summary>
-        StoreArch,
-        /// <summary>
-        /// 材料cell
-        /// </summary>
-        IngredientCellBackground150
-    }
 
     /// <summary>
     /// 池子分類(因為同樣的type也會有不同的material,所以打算用enum去區分比較快)
@@ -208,6 +148,5 @@ namespace Common.Support
         /// </summary>
         Game
     }
-    #endregion
 
 }//----- namespace

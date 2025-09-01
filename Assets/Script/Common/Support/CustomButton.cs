@@ -29,14 +29,13 @@ public class CustomButton : Button
     //後面還有點擊的統一音效設置
 
 
-
-
     public override void OnPointerClick(PointerEventData eventData)
     {
         if (!IsInteractable())
             return;
-        if(againClickTime>0)interactable = false;
         base.OnPointerClick(eventData); // 執行原本的 onClick.Invoke()
+        // 這白癡程式碼interactable=false的時候不會觸發OnPointerClick
+        if (againClickTime > 0) interactable = false;
         WaitClickTime().Forget();
     }
 
@@ -52,7 +51,7 @@ public class CustomButton : Button
     {
         if (btnText == null) 
         {
-            btnText.GetComponentInChildren<TextMeshProUGUI>();
+            btnText=GetComponentInChildren<TextMeshProUGUI>();
         }
         //判斷有沒有getcomonment成功
         if (btnText != null) btnText.text = str;
@@ -64,7 +63,7 @@ public class CustomButton : Button
     {
         if (btnImg == null)
         {
-            btnImg.GetComponent<Image>();
+            btnImg=GetComponent<Image>();
         }
         //判斷有沒有getcomonment成功
         if (btnImg != null)

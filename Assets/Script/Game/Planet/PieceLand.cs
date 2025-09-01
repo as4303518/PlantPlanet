@@ -6,8 +6,7 @@ using Cysharp.Threading.Tasks;
 using PlantPlanet.Support;
 using Common.Support;
 using static PlantPlanet.Game.Planet.PlanetFunc;
-using PlantPlanet.Common;
-using static UnityEngine.InputManagerEntry;
+using PlantPlanet.Expansion;
 
 namespace PlantPlanet.Game
 {
@@ -34,10 +33,11 @@ namespace PlantPlanet.Game
 
 
         #region prefab & data
+
         /// <summary>
         /// 當前的建築物
         /// </summary>
-        private Architecture curArchitectureObj = null;
+        private Architecture curArchitectureObj = default;
         /// <summary>
         /// 土地種類(可改變
         /// </summary>
@@ -176,7 +176,6 @@ namespace PlantPlanet.Game
             sp.gameObject.SetActive(true);
             curArchitectureObj = sp.GetComponent<Architecture>();
             State = LandState.BuildingConstruction;
-
         }
         /// <summary>
         /// 生成建築
@@ -191,7 +190,8 @@ namespace PlantPlanet.Game
                 curArchitectureObj = null;
             }
 
-            var type = ArchitectureFixedData.GetArchitectureType(kind);
+            //var type = ArchitectureFixedData.GetArchitectureType(kind);
+            var type = kind.GetArchitectureType();
             switch (type)
             {
                 case ArchitectureType.Production:
@@ -228,22 +228,25 @@ namespace PlantPlanet.Game
                 Debug.LogWarning("Theoretically, it is impossible to have no buildings=>"+curArchitectureObj);
                 return;
             }
-            switch (ArchitectureFixedData.GetArchitectureType(curArchitectureObj.Kind)) 
+
+
+            Debug.Log("設置建築按鈕1");
+            switch (curArchitectureObj.Kind.GetArchitectureType()) 
             {
                 case ArchitectureType.Production:
                 case ArchitectureType.Fabrication:
                     mFunc.OpenCorrespondArchitecturePopup(curArchitectureObj.GetComponent<ProductionArch>());
                     break;
                 case ArchitectureType.Consume:
-                    curArchitectureObj = (Architecture)this.Spawn(PoolObjectType.ConsumeArch);
+
                     break;
                 case ArchitectureType.ImproveProduct:
                 case ArchitectureType.ImproveSpeed:
                 case ArchitectureType.ImproveMorale:
-                    curArchitectureObj = (Architecture)this.Spawn(PoolObjectType.ImproveArch);
+
                     break;
                 default:
-                    curArchitectureObj = (Architecture)this.Spawn(PoolObjectType.StoreArch);
+
                     break;
 
             }

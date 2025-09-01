@@ -41,6 +41,14 @@ namespace PlantPlanet.Game
 
 
         }
+        protected override void OnClickCloseBtn()
+        {
+
+
+
+
+        }
+
 
         protected override async UniTask UpdateUI()
         {

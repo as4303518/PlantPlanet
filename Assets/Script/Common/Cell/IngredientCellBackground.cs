@@ -1,6 +1,10 @@
 using Cysharp.Threading.Tasks;
+using Newtonsoft.Json;
+using PlantPlanet.Expansion;
+using PlantPlanet.Support;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -13,47 +17,58 @@ namespace PlantPlanet.Game
     /// </summary>
     public class IngredientCellBackground : IngredientCell
     {
+        public readonly string BlueCircle = "Assets/Application/Image/Common/Button/BlueCircle.png";
 
+        public readonly string RedCircle = "Assets/Application/Image/Common/Button/RedCircle.png";
 
-        /// <summary>
-        /// 藍色 加的顏色
-        /// </summary>
-        private readonly static Color BackgorundBlueColor = new Color(0, 0.7f, 1, 1);
-
-        /// <summary>
-        /// 紅色 減的顏色
-        /// </summary>
-        private readonly static Color BackgorundRedColor = new Color(1, 0, 0.3f, 1);
-
+        public readonly string OrangeCircle = "Assets/Application/Image/Common/Button/OrangeCircle.png";
         /// <summary>
         /// 背景圖像
         /// </summary>
         [SerializeField]
         private Image backgroundImg = null;
+        [SerializeField]
+        private TextMeshProUGUI countText=null;
 
         protected override async UniTask UpdateUI()
         {
-            await base.UpdateUI();
-            if (mFunc.IngredKind == IngredientKind.None)
+            if (mFunc.IngredKind == IngredientKind.None) Debug.LogWarning("丟失類型=>"+JsonConvert.SerializeObject(mFunc));
+            List<UniTask> list=new List<UniTask>();
+            functionIconImg.gameObject.SetActive(false);
+
+            if (mFunc.count > 0) 
             {
-                backgroundImg?.gameObject.SetActive(false);
+                countText.gameObject.SetActive(true);
+                countText.text = mFunc.count + "";
             }
             else
             {
-                backgroundImg?.gameObject.SetActive(true);
-
-                if (backgroundImg != null)
-                    if (mFunc.archType == ArchitectureType.Consume)
-                        backgroundImg.color = BackgorundRedColor;
-                    else
-                        backgroundImg.color = BackgorundBlueColor;
+                countText.gameObject.SetActive(false);
             }
+            list.Add(mFunc.IngredKind.GetIngredientSpr(res => { ingredientImg.sprite = res; }));
+            backgroundImg?.gameObject.SetActive(true);
+
+            string path="";
+
+            if (backgroundImg != null)
+                if (mFunc.archType == ArchitectureType.Consume)
+                    path = RedCircle;
+                else if (mFunc.archType == ArchitectureType.None)
+                {
+                    path = OrangeCircle;
+                }
+                else
+                    path = BlueCircle;
+
+
+
+            list.Add(LoadAssetManager.LoadAsset<Sprite>(path, res => { backgroundImg.sprite = res; }));
+
+
+            await UniTask.WhenAll(list);
+
+
         }
-
-
-
-
-
 
     }
 }

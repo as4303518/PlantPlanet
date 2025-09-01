@@ -10,6 +10,7 @@ using PlantPlanet.Game;
 using Common.Support;
 using Newtonsoft.Json;
 using System.Linq;
+using TMPro;
 
 
 
@@ -48,25 +49,53 @@ public class Test : MonoBehaviour
     public byte mlevel = 0;
 
     public List<int> ints= new List<int>();
+    [SerializeField]
+    private TextMeshProUGUI testText;
+
+    public int score = 100;
+    public string playerName = "Alex";
+    private CancellationTokenSource tokenSource=null;
+
+    private void Init()
+    {
+        if (tokenSource == null) tokenSource = new CancellationTokenSource();
+        Debug.Log("跑awake");
+        Zero().Forget();
+    }
+
     public void TestA()
     {
-        ints.Remove(mlevel);
+        string text = $"玩家 {ints.Count} 的分數是 {score}";
+
+        //  ints.Remove(mlevel);
         //Debug.Log("狀態=>"+arrA.SequenceEqual(arrb));
-     //   var data = ArchitectureFixedData.GetArchitectureProduceList(ArchitectureKind.Sawmill, mlevel);
+        //   var data = ArchitectureFixedData.GetArchitectureProduceList(ArchitectureKind.Sawmill, mlevel);
 
         //Debug.Log("等級是"+mlevel+"測試=>"+JsonConvert.SerializeObject(data));
-
+       // transform.DOMoveX(1, 1).ToUniTask().AttachExternalCancellation();
     }
 
-    public void Zero() 
+    public async UniTask Zero() 
     {
-
-
+        while (true)
+        {
+            await UniTask.WaitForSeconds(1,cancellationToken:tokenSource.Token);
+            string text = $"玩家 {ints.Count} 的分數是 {score}";
+            testText.text = text;
+            Debug.Log(text);
+        }
     }
 
-
-    public void OnDestroy()
+    public void OnEnable()
     {
+        Init();
+    }
+
+    public void OnDisable()
+    {
+        tokenSource?.Cancel();
+        tokenSource = null;
+        Debug.Log("跑disable");
     }
 
 

@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Common.Support;
 using Cysharp.Threading.Tasks;
+using Unity.VisualScripting;
 
 public class BuildingUnderConstruction : Architecture
 {
@@ -39,6 +40,8 @@ public class BuildingUnderConstruction : Architecture
     /// 當前存貨數量
     /// </summary>
     private List<VolumeAndCount> inventoryQuantity;
+
+    public override ArchitectureKind Kind { get { return  ArchitectureKind.None; } }
 
     /// <summary>
     /// Data
