@@ -41,7 +41,7 @@ public interface IArchitectureFunc
     /// <summary>
     /// 個別建築種類
     /// </summary>
-    public byte Level { get; }
+    public byte Level { get; set; }
 
 
 }

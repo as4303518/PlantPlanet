@@ -207,6 +207,23 @@ namespace Common.Support
         }
 
         /// <summary>
+        /// 遍歷 子物件
+        /// </summary>
+        /// <param name=""></param>
+        public static void EveryChild<T>(this Transform trans, Action<T> cb)
+        {
+            if (trans.childCount > 0)
+            {
+               var arr= trans.GetComponentsInChildren<T>();
+                for (int i=0;i<arr.Length;i++) 
+                {
+                    cb(arr[i]);
+                }
+            }
+
+        }
+
+        /// <summary>
         /// 關閉所有子物件的動態
         /// </summary>
         /// <param name=""></param>

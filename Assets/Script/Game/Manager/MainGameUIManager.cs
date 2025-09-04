@@ -35,12 +35,16 @@ namespace PlantPlanet.Game
         /// </summary>
         [SerializeField]
         private GameObject archProductionPopupPrefab = null;
-
+        /// <summary>
+        /// 生產資訊彈窗
+        /// </summary>
+        [SerializeField]
+        private GameObject productConditionInfoPopupPrefab = null; 
         /// <summary>
         /// 升級建築彈窗
         /// </summary>
         [SerializeField]
-        private GameObject LevelUpPopupPrefab = null;
+        private GameObject levelUpPopupPrefab = null;
 
         /// <summary>
         /// 進用互動式UI
@@ -57,8 +61,11 @@ namespace PlantPlanet.Game
         {
             rotatePlanetUI=GetComponent<RotateObjFromUI>();
             zoom=GetComponent<Zoom>();
+            EventSubscription();
             //zoom.Init();
         }
+
+        #region Popup
 
         /// <summary>
         /// 開啟建築列表彈窗
@@ -68,8 +75,9 @@ namespace PlantPlanet.Game
             CanMove = false;
             GameObject sp = PopupManager.Instance.FindPopupFromPopupParent(typeof(ArchitectureListPopup), architectureListPopupPrefab);
 
-            sp.SetUICanvasGroup(0);
             var spPopup = sp.GetComponent<ArchitectureListPopup>();
+            PopupManager.Instance.OpenPopup(spPopup);
+
             await spPopup.Init(
                 new ArchitectureListPopupFunc()
                 {
@@ -77,16 +85,14 @@ namespace PlantPlanet.Game
                     appearArchitectureList = MainGameManager.Instance.Param.canBuildingArchitecture.ToArray(),
                     gameMode = MUser.curMode,
                     land = _land,
-                    closeBtnCB =()=>  CanMove = true
                 });
-            await PopupManager.Instance.OpenPopup(spPopup);
+            await spPopup.TweenIn();
         }
         /// <summary>
         /// 開啟生產與製造功能建築彈窗
         /// </summary>
         public async UniTask OpenArchProductionPopup(ProductionArch arch)
         {
-            CanMove = false;
 
             switch (arch.mFunc.Kind)
             {
@@ -98,15 +104,16 @@ namespace PlantPlanet.Game
 
 
             GameObject sp = PopupManager.Instance.FindPopupFromPopupParent(typeof(ArchitectureProductionPopup), archProductionPopupPrefab);
-            sp.SetUICanvasGroup(0);
-
             var spPopup = sp.GetComponent<ArchitectureProductionPopup>();
+            PopupManager.Instance.OpenPopup(spPopup);
+
             await spPopup.Init(
                 new ArchitectureProductionPopup.ArchitectureProductionPopupFunc() 
                 { 
                      kind=arch.mFunc.Kind,
                      level=arch.mFunc.level,
-                     reserveProductBool=arch.saveIngredient,
+                     reserveProductBool=arch.saveIngredientBool,
+                     transportedProductBool=arch.transportedIngredientBool,
                      workerList=arch.workerList,
                     SetWorkerToJobPositions=pac=>MainGameManager.Instance.workerManager.SetWorkerToWorker(arch.mFunc.Land,pac),
                      SetWorkerToIdle= MainGameManager.Instance.workerManager.SetWorkerToIdleState,
@@ -114,12 +121,10 @@ namespace PlantPlanet.Game
                     destoryArchitecturePopup =arch.OnDestoryArchitecture,
                     openLevelUpPopup = () => OpenLevelPopup(arch),
                     reserveProductCb =arch.SetSaveIngredient,
-                    closeBtnCB = () => CanMove = true
+                    transportedProductCb=arch.SetTransportedIngredient
+                     
                 });
-            await PopupManager.Instance.OpenPopup(spPopup);
-            
-
-
+            await spPopup.TweenIn();
         }
 
         /// <summary>
@@ -129,8 +134,19 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         public async UniTask OpenLevelPopup<T>(Architecture<T> arch) where T : IArchitectureFunc
         {
-            Debug.Log("開啟升級彈窗=>" + JsonConvert.SerializeObject(arch.GetLevelUpCondition()));
-            await UniTask.Yield();
+            GameObject sp = PopupManager.Instance.FindPopupFromPopupParent(typeof(LevelUpPopup), levelUpPopupPrefab);
+            var spPopup = sp.GetComponent<LevelUpPopup>();
+
+            PopupManager.Instance.OpenPopup(spPopup);
+
+            await spPopup.Init(new LevelUpPopup.LevelUpPopupFunc()
+            {
+                curLevel = arch.mFunc.Level,
+                kind = arch.mFunc.Kind,
+                levelUpCb =  arch.LevelUp,
+                 InfoPopupCb= OpenConsumeInfoPopup
+            });
+            await spPopup.TweenIn();
         }
 
         /// <summary>
@@ -140,11 +156,61 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         public async UniTask OpenConsumeInfoPopup( ProductionAndConsumption pac) 
         {
-            Debug.Log("開啟細項彈窗=>" + JsonConvert.SerializeObject(pac));
-            await UniTask.Yield();
+
+            GameObject sp = PopupManager.Instance.FindPopupFromPopupParent(typeof(ProductConditionInfoPopup), productConditionInfoPopupPrefab);
+            var spPopup = sp.GetComponent<ProductConditionInfoPopup>();
+
+            PopupManager.Instance.OpenPopup(spPopup);
+            await spPopup.Init(pac);
+            await spPopup.TweenIn();
         }
 
+        #endregion
 
+
+
+        #region Event
+
+        /// <summary>
+        /// 事件訂閱
+        /// </summary>
+        private void EventSubscription()
+        {
+            PopupManager.Instance.OnPopupAllCloseCb += OpenCanMove;
+            PopupManager.Instance.OnOncePopupOpenCb += CloseCanMove;
+        }
+        /// <summary>
+        /// 事件取消訂閱
+        /// </summary>
+        private void EventCancelSubscription()
+        {
+            if (PopupManager.Instance == null) return;
+            PopupManager.Instance.OnPopupAllCloseCb -= OpenCanMove;
+            PopupManager.Instance.OnOncePopupOpenCb -= CloseCanMove;
+        }
+
+        /// <summary>
+        /// 可以執行遊戲內UI反應
+        /// 幫訂閱事件的命名
+        /// </summary>
+        private void OpenCanMove()
+        {
+            CanMove = true;
+        }
+        /// <summary>
+        /// 可以執行遊戲內UI反應
+        /// 幫訂閱事件的命名
+        /// </summary>
+        private void CloseCanMove()
+        {
+            CanMove = false;
+        }
+
+        public void OnDisable()
+        {
+            EventCancelSubscription();
+        }
+        #endregion
 
     }
 

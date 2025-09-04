@@ -159,8 +159,8 @@ public class ArchProductionCell : MonoBehaviour
     /// </summary>
     public void CellDispose()
     {
-        for (int i=0;i<cellParent.childCount;i++) 
-            cellParent.GetChild(i).GetComponent<PoolObject>().ReturnToPool();
+        Debug.Log("物件=>"+gameObject.name+"子物件數量=>"+ cellParent.childCount);
+        cellParent.AllChildsReturnToPool();
     }
 
 

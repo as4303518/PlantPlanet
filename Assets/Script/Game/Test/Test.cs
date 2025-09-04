@@ -11,6 +11,7 @@ using Common.Support;
 using Newtonsoft.Json;
 using System.Linq;
 using TMPro;
+using System.Runtime.CompilerServices;
 
 
 
@@ -46,26 +47,33 @@ public class Test : MonoBehaviour
          { 5,"a"}
     };
 
-    public byte mlevel = 0;
+    public GameObject num;
 
-    public List<int> ints= new List<int>();
+    public List<GameObject> ints= new List<GameObject>();
+
     [SerializeField]
     private TextMeshProUGUI testText;
 
-    public int score = 100;
-    public string playerName = "Alex";
+
+
     private CancellationTokenSource tokenSource=null;
 
     private void Init()
     {
-        if (tokenSource == null) tokenSource = new CancellationTokenSource();
-        Debug.Log("跑awake");
-        Zero().Forget();
+
     }
+    public enum abc 
+    { 
+    a,b,c, d, e, f
+    
+    }
+    public abc aa = abc.a|abc.f;
 
     public void TestA()
     {
-        string text = $"玩家 {ints.Count} 的分數是 {score}";
+        abc bb=abc.a|abc.b;
+
+            Debug.Log("enum的狀態=>" +(aa==bb));
 
         //  ints.Remove(mlevel);
         //Debug.Log("狀態=>"+arrA.SequenceEqual(arrb));
@@ -77,13 +85,7 @@ public class Test : MonoBehaviour
 
     public async UniTask Zero() 
     {
-        while (true)
-        {
-            await UniTask.WaitForSeconds(1,cancellationToken:tokenSource.Token);
-            string text = $"玩家 {ints.Count} 的分數是 {score}";
-            testText.text = text;
-            Debug.Log(text);
-        }
+
     }
 
     public void OnEnable()

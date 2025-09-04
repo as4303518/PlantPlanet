@@ -45,6 +45,18 @@ namespace PlantPlanet.Game
         /// </summary>
         [SerializeField]
         protected CustomButton reserveProductsBtn;
+
+        /// <summary>
+        /// 材料運回倉庫
+        /// </summary>
+        [SerializeField]
+        protected TextMeshProUGUI transportedProductsText;
+        /// <summary>
+        /// 保留生產物件按鈕
+        /// </summary>
+        [SerializeField]
+        protected CustomButton transportedProductsBtn;
+
         /// <summary>
         /// 關閉按鈕
         /// </summary>

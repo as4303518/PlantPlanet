@@ -1,5 +1,7 @@
 using Common.Support;
 using Cysharp.Threading.Tasks;
+using Newtonsoft.Json;
+using PlantPlanet.Common;
 using PlantPlanet.Expansion;
 using System;
 using System.Collections;
@@ -37,9 +39,11 @@ namespace PlantPlanet.Game
         {
             ButtonDispose();
             OnCLickReserveProductBtn(mFunc.reserveProductBool);
+            OnCLickTransportedProductBtn(mFunc.transportedProductBool);
             reserveProductsBtn.onClick.AddListener(() => OnCLickReserveProductBtn(!mFunc.reserveProductBool));
-            closeBtn.onClick.AddListener( OnClickCloseBtn);
-            filterBtn.onClick.AddListener( OnClickCloseBtn);
+            transportedProductsBtn.onClick.AddListener(() => OnCLickTransportedProductBtn(!mFunc.transportedProductBool));
+            closeBtn.onClick.AddListener(() => OnClickCloseBtn().Forget());
+            filterBtn.onClick.AddListener(() => OnClickCloseBtn().Forget());
             levelUpBtn.onClick.AddListener( OnClickLevelUpBtn);
             destoryBtn.onClick.AddListener( OnClickDestoryBtn);
         }
@@ -49,9 +53,9 @@ namespace PlantPlanet.Game
             List<UniTask> tasks = new List<UniTask>();
 
             tasks.Add(UICodeName.ArchitectureProductionPopup.eTranslate(str => titleText.text = str));
-            tasks.Add(mFunc.kind.ToString().eTranslate(str => archNameText.text = str));
+            tasks.Add(mFunc.kind.eTranslate(str => archNameText.text = str));
             tasks.Add(UICodeName.ReserveProducts.eTranslate(str => reserveProductsText.text = str));
-
+            tasks.Add(UICodeName.TransportedProducts.eTranslate(str => transportedProductsText.text = str));
             tasks.Add(UpdateDispatchPersonnelText());
 
             tasks.Add(UICodeName.LevelUp.eTranslate(str => levelUpBtn.SetChildBtnText(str)));
@@ -71,13 +75,17 @@ namespace PlantPlanet.Game
             var fixedData = ArchitectureFixedData.GetArchitectureProduceList(mFunc.kind, mFunc.level);
             for (byte i = 0; i < fixedData.Count; i++)
             {
+                var data=fixedData[i];
                 GameObject sp = null;
                 if (workerCellParent.childCount > i)
                     sp = workerCellParent.GetChild(i).gameObject;
                 else
                     sp = Instantiate(workerDispatchcellPrefab);
+
                 sp.transform.SetParentAndInit(workerCellParent);
                 sp.SetActive(true);
+
+                Debug.Log("檢查=>"+JsonConvert.SerializeObject(fixedData[i]));
 
                 await sp.GetComponent<ArchProductionCell>().Init(new ArchProductionCell.ArchPorductionCellFunc()
                 {
@@ -85,8 +93,8 @@ namespace PlantPlanet.Game
                     taskPosArr = mFunc.workerList,
                     SetWorkerToJobPositions = OnClickCellAddBtn,
                     SetWorkerToIdle = OnClickCellReduceBtn,
-                    openInfoPopup = () => OnClickInfoBtn(fixedData[i]),
-                    pac = fixedData[i]
+                    openInfoPopup = () => OnClickInfoBtn(data),
+                    pac = data
 
                 });
 
@@ -145,6 +153,16 @@ namespace PlantPlanet.Game
             mFunc.reserveProductCb(reserveBool);
         }
         /// <summary>
+        /// 點擊保留生產物件的按鈕
+        /// </summary>
+        private void OnCLickTransportedProductBtn(bool transportedBool)
+        {
+            mFunc.transportedProductBool = transportedBool;
+            string reserveBtnPath = mFunc.transportedProductBool ? "OnBtn" : "OffBtn";
+            transportedProductsBtn.SetBtnImg(reserveBtnPath);
+            mFunc.transportedProductCb(transportedBool);
+        }
+        /// <summary>
         /// 點擊升級按鈕(開啟升級確認彈窗)
         /// </summary>
         private void OnClickLevelUpBtn()
@@ -154,25 +172,21 @@ namespace PlantPlanet.Game
         }
 
         /// <summary>
-        /// 點擊摧毀按鈕，確認摧毀彈窗
+        /// 點擊摧毀按鈕，彈出確認摧毀建築的彈窗
         /// </summary>
         private void OnClickDestoryBtn()
         {
             mFunc.destoryArchitecturePopup();
         }
-        /// <summary>
-        /// 關閉
-        /// </summary>
-        protected override void OnClickCloseBtn()
+
+
+        protected override void Dispose()
         {
-            ButtonDispose();
             workerCellParent.EveryChild(c =>
             {
                 c.GetComponent<ArchProductionCell>().CellDispose();
                 c.gameObject.SetActive(false);
             });
-            mFunc.closeBtnCB();
-            gameObject.SetActive(false);
         }
 
         protected override void ButtonDispose()
@@ -210,6 +224,11 @@ namespace PlantPlanet.Game
             public bool reserveProductBool;
 
             /// <summary>
+            /// 產品運回倉庫
+            /// </summary>
+            public bool transportedProductBool;
+
+            /// <summary>
             /// 普通生產紀錄哪些人在甚麼崗位 ex: {2 4 4 }兩個人在排序4的崗位
             /// </summary>
             public List<Worker> workerList;
@@ -219,6 +238,11 @@ namespace PlantPlanet.Game
             /// 保留產品bool紀錄,第一時間回傳
             /// </summary>
             public Action<bool> reserveProductCb;
+
+            /// <summary>
+            /// 產品運回倉庫 回調
+            /// </summary>
+            public Action<bool> transportedProductCb;
 
             /// <summary>
             /// 開啟資訊彈窗
@@ -245,10 +269,6 @@ namespace PlantPlanet.Game
             /// 摧毀建築方法
             /// </summary>
             public Action destoryArchitecturePopup;
-            /// <summary>
-            /// 關閉按鈕
-            /// </summary>
-            public Action closeBtnCB;
         }
 
     }

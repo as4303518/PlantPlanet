@@ -13,7 +13,7 @@ namespace PlantPlanet.Common
     /// 生產 某材料 的條件與消耗
     /// 遊戲內與遊戲外的辭典建築物介紹會用到
     /// </summary>
-    public class ProductConditionPopup:BasePopup
+    public class ProductConditionInfoPopup:BasePopup
     {
         #region
         /// <summary>
@@ -104,6 +104,7 @@ namespace PlantPlanet.Common
                 {
                     var ingred = data.consumeExchange[i];
                     var sp = this.Spawn(PoolObjectType.IngredientCellBackground120);
+                    sp.transform.SetParentAndInit(consumeParent);
                     list.Add(sp.GetComponent<IngredientCellBackground>().Init(new IngredientCell.IngredientCellFunc()
                     {
                         archType = ArchitectureType.Consume,
@@ -120,11 +121,14 @@ namespace PlantPlanet.Common
                 consumeText.gameObject.SetActive(false);
             }
 
+          //  Debug.Log("測試=>"+);
+
             if (data.productIngredient != null && data.productIngredient.Count > 0)
                 for (int i=0;i<data.productIngredient.Count;i++) 
                 {
                     var ingred = data.productIngredient[i];
                     var sp = this.Spawn(PoolObjectType.IngredientCellBackground120);
+                    sp.transform.SetParentAndInit(productionParent);
                  list.Add(sp.GetComponent<IngredientCellBackground>().Init(new IngredientCell.IngredientCellFunc()
                  {
                   archType= ArchitectureType.Production,
@@ -137,7 +141,9 @@ namespace PlantPlanet.Common
                 }
 
             await UniTask.WhenAll(list);
-        
+            consumeParent.SetActiveChildObj(true);
+            productionParent.SetActiveChildObj(true);
+
         }
 
         /// <summary>
@@ -146,7 +152,7 @@ namespace PlantPlanet.Common
         private void SetButtonSetting() 
         {
             ButtonDispose();
-            filterBtn.onClick.AddListener(OnClickCloseBtn);
+            filterBtn.onClick.AddListener(()=>OnClickCloseBtn().Forget());
         }
 
         protected override void ButtonDispose() 
@@ -154,17 +160,12 @@ namespace PlantPlanet.Common
             filterBtn.onClick.RemoveAllListeners();
         }
 
-
-        /// <summary>
-        /// 關閉彈窗
-        /// </summary>
-        protected override void OnClickCloseBtn()
+        protected override void Dispose()
         {
+            Debug.Log("是否有執行!");
             productionParent.AllChildsReturnToPool();
             consumeParent.AllChildsReturnToPool();
-            gameObject.SetActive(false);
         }
-
 
 
     }

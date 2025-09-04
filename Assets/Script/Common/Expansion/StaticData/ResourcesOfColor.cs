@@ -33,6 +33,7 @@ namespace Common.StaticExpansion
 
         DToLGreenVer,
 
+        LToDPurpleVer,
         LToDBlueVer,
         LToDGreenVer,
         LToDGrayVer,

@@ -29,13 +29,13 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 儲存材料到本地
         /// </summary>
-        public bool saveIngredient = false;
+        public bool saveIngredientBool = false;
         /// <summary>
         /// 撤回物品
         /// 所有設置清理的工作者會撤回這棟建築的物品
         /// 去火箭上做設置
         /// </summary>
-        public bool withdrawIngredient = false;
+        public bool transportedIngredientBool = false;
         /// <summary>
         /// 儲存副產品
         /// 可以指定副產品儲存，否則直接屠宰
@@ -61,9 +61,12 @@ namespace PlantPlanet.Game
 
         public void SetSaveIngredient(bool _switch) 
         { 
-            saveIngredient = _switch;
+            saveIngredientBool = _switch;
         }
-
+        public void SetTransportedIngredient(bool _switch)
+        {
+            transportedIngredientBool = _switch;
+        }
         public struct ProductionArchFunc:IArchitectureFunc
         {
 
@@ -84,7 +87,7 @@ namespace PlantPlanet.Game
             /// <summary>
             /// 建築的類型
             /// </summary>
-            public byte Level { get { return level; } }
+            public byte Level { get { return level; }set { level = value; } }
 
             /// <summary>
             /// 對應的土地

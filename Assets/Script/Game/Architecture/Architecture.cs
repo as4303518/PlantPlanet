@@ -39,6 +39,14 @@ namespace PlantPlanet.Game
             btnImg.sprite = tarSpr;
            // btnImg.SetNativeSize();
         }
+
+        public virtual void LevelUp() 
+        {
+            mFunc.Level  =(byte)(mFunc.Level  +1);
+            Debug.Log("跑建築升級,升級到=>"+(mFunc.Level));
+            //跳出升級特效
+        }
+
         /// <summary>
         /// 查看升級條件
         /// </summary>

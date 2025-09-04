@@ -173,8 +173,8 @@ namespace PlantPlanet.Game
         /// </summary>
         private void SetButtonSetting()
         {
-            
-            filterBtn.onClick.AddListener(OnClickCloseBtn);
+            ButtonDispose();
+            filterBtn.onClick.AddListener(() => OnClickCloseBtn().Forget());
             confirmBtn.onClick.AddListener(OnClickComfirmBtn);
 
             for (int i=0;i<architectureTypeListBtn.Length;i++) 
@@ -213,8 +213,8 @@ namespace PlantPlanet.Game
             // TranslateOfCsv.GetSpecifyValueOfCsvFile(kind.ToString(), AssetTextType.NameTable, SettingLanguage.TW, str => { architectureNameText.text = str; });
             // TranslateOfCsv.GetSpecifyValueOfCsvFile(archInfo.type.ToString(), AssetTextType.NameTable, SettingLanguage.TW, str => { architectureTypeText.text = str; });
 
-            kind.ToString().Translate(str=> architectureNameText.text=str);
-            archInfo.type.ToString().Translate(str=> architectureTypeText.text=str);
+            kind.Translate(str=> architectureNameText.text=str);
+            archInfo.type.Translate(str=> architectureTypeText.text=str);
 
             await LoadArchitectureImg(kind);
             ClearParent();
@@ -241,7 +241,7 @@ namespace PlantPlanet.Game
             foreach (var ingred in ingreds) 
             {
                 string mDisplayStr = "";
-                kind.ToString().Translate(str => mDisplayStr = str);
+                kind.Translate(str => mDisplayStr = str);
                 var sp = Instantiate(introduceFunctionPrefab, functionListParent);
                     tasks.Add(sp.GetComponent<IngredientArchCell>().Init(new IngredientCell.IngredientCellFunc()
                     {
@@ -257,24 +257,6 @@ namespace PlantPlanet.Game
             tasks.Clear();
 
         }
-        /*
-        /// <summary>
-        /// 顯示材料名稱提示文字
-        /// </summary>
-        private TipPopup.TipPopupFunc DisplayIntroduceTextFunction(IngredientKind kind)
-        {
-            string mDisplayStr = "";
-            kind.ToString().Translate(str => mDisplayStr=str);
-            return new TipPopup.TipPopupFunc() 
-            { 
-             displayStr=mDisplayStr,
-             whetherToScale=true,
-             ease= Ease.OutElastic,
-             duration=1
-            };
-
-        }
-        */
         /// <summary>
         /// 顯示地形名稱提示文字
         /// </summary>
@@ -282,7 +264,7 @@ namespace PlantPlanet.Game
         {
 
             string mDisplayStr = "";
-            kind.ToString().Translate(str => mDisplayStr = str);
+            kind.Translate(str => mDisplayStr = str);
             var func=new TipPopup.TipPopupFunc()
             {
                  direction= TipPopup.Direction.Down,
@@ -542,21 +524,9 @@ namespace PlantPlanet.Game
         /// </summary>
         private void OnClickComfirmBtn()
         {
-            ButtonDispose();
             mFunc.land.CreateBuildingConstruction(curArchKind,1);
-            mFunc.closeBtnCB?.Invoke();
-            gameObject.SetActive(false);
-          //  Destroy(this.gameObject);
-        }
-        /// <summary>
-        /// 關閉按鈕
-        /// </summary>
-        protected override void OnClickCloseBtn()
-        {
-            ButtonDispose();
-            mFunc.closeBtnCB?.Invoke();
-            gameObject.SetActive(false);
-           // Destroy(this.gameObject);
+            OnClickCloseBtn().Forget();
+
         }
 
         protected override void ButtonDispose() 
@@ -608,10 +578,6 @@ namespace PlantPlanet.Game
         /// 生成的土地位置
         /// </summary>
         public PieceLand land;
-        /// <summary>
-        /// 關閉按鈕
-        /// </summary>
-        public Action closeBtnCB;
 
         #endregion
 

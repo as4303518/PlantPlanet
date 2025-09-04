@@ -43,7 +43,8 @@ namespace PlantPlanet.Game
                             },
                             productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
-                            new ProductionAndConsumption(){
+                            new ProductionAndConsumption()
+                            {
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Wood,1) },
                                 consumeTime=7f
                             }
@@ -1856,15 +1857,6 @@ namespace PlantPlanet.Game
             return staticArchitectureDictionary.Values.Where(dic => dic.type == type).ToList();
         }
         /// <summary>
-        /// 根據建築的類型與等級尋找對應的資訊
-        /// </summary>
-        /// <param name="kind"></param>
-        /// <returns></returns>
-        public static ConsumeCondition GetArchitectureInfoOfLevel(ArchitectureKind kind, byte level)
-        {
-            return staticArchitectureDictionary[kind].buildAndExchangeCondition[MUser.curMode][level];
-        }
-        /// <summary>
         /// 根據建築的類型尋找對應的資訊
         /// </summary>
         /// <param name="kind"></param>
@@ -1873,7 +1865,15 @@ namespace PlantPlanet.Game
         {
             return staticArchitectureDictionary[kind].buildAndExchangeCondition[MUser.curMode][level].buildTime;
         }
-
+        /// <summary>
+        /// 根據建築的類型與等級尋找對應的資訊
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <returns></returns>
+        public static ConsumeCondition GetArchitectureConsumeInfo(ArchitectureKind kind, byte level)
+        {
+            return staticArchitectureDictionary[kind].buildAndExchangeCondition[MUser.curMode][level];
+        }
         /// <summary>
         /// 根據建築的類型尋找對應的資訊
         /// </summary>
@@ -1905,7 +1905,7 @@ namespace PlantPlanet.Game
 
             for (byte i=1;i<=level;i++) 
             {
-                var fixedData = GetArchitectureInfoOfLevel(kind, i).productionAndConsumptionList;
+                var fixedData = GetArchitectureConsumeInfo(kind, i).productionAndConsumptionList;
                 if (i == 1)
                     list.AddRange(fixedData);
                 else 
@@ -2100,35 +2100,70 @@ namespace PlantPlanet.Game
         }
         public static bool operator ==(ProductionAndConsumption a, ProductionAndConsumption b)
         {
-            //  a.productIngredient[0].
-            //Debug.Log("a的狀況=>"+JsonConvert.SerializeObject(a));
-            //Debug.Log("b的狀況=>" + JsonConvert.SerializeObject(b));
+
             if(a.productIngredient==null||b.productIngredient==null)
                 return false;
-            var proArrA = a.productIngredient.Select(v => v.kind).ToArray();
-            var proArrB = b.productIngredient.Select(v => v.kind).ToArray();
 
-            IngredientKind[] conArrA = a.consumeExchange?.Select(v => v.kind).ToArray();
-            IngredientKind[] conArrB = b.consumeExchange?.Select(v => v.kind).ToArray();
-            if(conArrA==null)conArrA=new IngredientKind[0];
-            if(conArrB == null) conArrB = new IngredientKind[0];
+            var proArrA = a.productIngredient?.Select(v => v.kind).ToArray();
+            var proArrB = b.productIngredient?.Select(v => v.kind).ToArray();
+
+            /*  IngredientKind[] conArrA = a.consumeExchange?.Select(v => v.kind).ToArray();
+              IngredientKind[] conArrB = b.consumeExchange?.Select(v => v.kind).ToArray();
+              if(conArrA==null)conArrA=new IngredientKind[0];
+              if(conArrB == null) conArrB = new IngredientKind[0];*/
+
+            var conArrA = a.consumeExchange?.Select(v => v.kind).ToArray() ?? Array.Empty<IngredientKind>();
+            var conArrB = b.consumeExchange?.Select(v => v.kind).ToArray() ?? Array.Empty<IngredientKind>();
+
             return proArrA.SequenceEqual(proArrB) && conArrA.SequenceEqual(conArrB);
         }
 
         public static bool operator !=(ProductionAndConsumption a, ProductionAndConsumption b)
         {
-            var proArrA = a.productIngredient.Select(v => v.kind).ToArray();
-            var proArrB = b.productIngredient.Select(v => v.kind).ToArray();
+            if (a.productIngredient == null || b.productIngredient == null)
+                return false;
 
-            var conArrA = a.consumeExchange.Select(v => v.kind).ToArray();
-            var conArrB = b.consumeExchange.Select(v => v.kind).ToArray();
-            if (conArrA == null) conArrA = new IngredientKind[0];
-            if (conArrB == null) conArrB = new IngredientKind[0];
+            var proArrA = a.productIngredient?.Select(v => v.kind).ToArray();
+            var proArrB = b.productIngredient?.Select(v => v.kind).ToArray();
+
+            var conArrA = a.consumeExchange?.Select(v => v.kind).ToArray() ?? Array.Empty<IngredientKind>();
+            var conArrB = b.consumeExchange?.Select(v => v.kind).ToArray() ?? Array.Empty<IngredientKind>();
             return proArrA.SequenceEqual(proArrB) && conArrA.SequenceEqual(conArrB);
         }
 
+        public override bool Equals(object obj)
+        {
+            if (!(obj is ProductionAndConsumption other))
+                return false;
+
+            return this == other;
+        }
+
+        public override int GetHashCode()
+        {
+            // 注意：SequenceEqual 比較內容，但 GetHashCode 只取部分代表值
+            int hash = 17;
+
+            if (productIngredient != null)
+            {
+                foreach (var item in productIngredient)
+                    hash = hash * 31 + item.kind.GetHashCode();
+            }
+
+            if (consumeExchange != null)
+            {
+                foreach (var item in consumeExchange)
+                    hash = hash * 31 + item.kind.GetHashCode();
+            }
+
+            return hash;
+        }
 
     }
+
+  
+
+
     /// <summary>
     /// 記錄量價(為了方便json顯示)
     /// </summary>
@@ -2267,6 +2302,7 @@ namespace PlantPlanet.Game
         /// 無
         /// </summary>
         None,
+
         /// <summary>
         /// 生產
         /// </summary>
@@ -2275,14 +2311,17 @@ namespace PlantPlanet.Game
         /// 製造，合成
         /// </summary>
         Fabrication,
+
         /// <summary>
         /// 改造消耗型(改造地貌，研究室，研發室
         /// </summary>
         Consume,
+
         /// <summary>
-        /// 儲存
+        /// 儲存    增加人口?
         /// </summary>
         Store,
+
         /// <summary>
         /// 提升士氣(產能+速度)
         /// </summary>
@@ -2295,10 +2334,12 @@ namespace PlantPlanet.Game
         /// 提升速度
         /// </summary>
         ImproveSpeed,
+
         /// <summary>
         /// 裝飾
         /// </summary>
         Decorate,
+
         /// <summary>
         /// 銷售(市場)升級能增加更新時間跟打折
         /// </summary>

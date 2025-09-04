@@ -25,15 +25,25 @@ namespace PlantPlanet.Common
 
         // public virtual BasePopupParam Param;
 
+       /* /// <summary>
+        /// 一開始頁面要呈現的初始化樣子，
+        /// 避免位置跑掉 所以此方法是在設置母物件後執行
+        /// </summary>
+        public virtual void InitDisplay()
+        {
+
+        }*/
+
+
         public virtual async UniTask TweenIn(Action cb=null)
         {
-            Debug.Log("Not yet TweenIn");
+           // Debug.Log("Not yet TweenIn");
             cb?.Invoke();
             await gameObject.eSetUICanvasGroup(1);
         }
         public virtual async UniTask TweenOut(Action cb=null)
         {
-            Debug.Log("Not yet TweenOut");
+         //   Debug.Log("Not yet TweenOut");
             cb?.Invoke();
             await gameObject.eSetUICanvasGroup(0);
         }
@@ -45,30 +55,23 @@ namespace PlantPlanet.Common
             Debug.Log("Not btn subject release");
 
         }
-
         /// <summary>
         /// 按鈕訂閱釋放
         /// </summary>
-        protected virtual void OnClickCloseBtn()
-        { 
-            filterBtn.onClick.AddListener(()=>Destroy(this.gameObject));
+        protected virtual void Dispose()
+        {
+            Debug.Log("Not btn subject release");
+
         }
+        /// <summary>
+        /// 按鈕訂閱釋放
+        /// </summary>
+        public virtual async UniTask OnClickCloseBtn()
+        {
+            Dispose();
+            await PopupManager.Instance.ClosePopup(this);
 
-
-        /* public virtual async UniTask TweenIn(Action cb)
-         {
-             Debug.Log("Not yet TweenIn");
-             await UniTask.Yield();
-         }
-
-         public virtual async UniTask TweenOut(Action cb)
-         {
-             Debug.Log("Not yet TweenOut");
-             await UniTask.Yield();
-         }*/
-
-
-
+        }
 
     }
 }

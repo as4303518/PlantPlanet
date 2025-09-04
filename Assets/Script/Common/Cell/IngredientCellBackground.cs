@@ -32,11 +32,9 @@ namespace PlantPlanet.Game
 
         protected override async UniTask UpdateUI()
         {
-            if (mFunc.IngredKind == IngredientKind.None) Debug.LogWarning("丟失類型=>"+JsonConvert.SerializeObject(mFunc));
-            List<UniTask> list=new List<UniTask>();
+            List<UniTask> list = new List<UniTask>();
             functionIconImg.gameObject.SetActive(false);
-
-            if (mFunc.count > 0) 
+            if (mFunc.count > 0)
             {
                 countText.gameObject.SetActive(true);
                 countText.text = mFunc.count + "";
@@ -45,9 +43,20 @@ namespace PlantPlanet.Game
             {
                 countText.gameObject.SetActive(false);
             }
-            list.Add(mFunc.IngredKind.GetIngredientSpr(res => { ingredientImg.sprite = res; }));
-            backgroundImg?.gameObject.SetActive(true);
 
+            if (mFunc.IngredKind == IngredientKind.None)
+            { 
+                 if(mFunc.specifyDisplayImg==null)
+                    Debug.LogWarning("丟失類型=>" + JsonConvert.SerializeObject(mFunc));
+
+                ingredientImg.sprite=mFunc.specifyDisplayImg;
+            }
+            else
+            {
+                list.Add(mFunc.IngredKind.GetIngredientSpr(res => { ingredientImg.sprite = res; }));
+            }
+
+            backgroundImg?.gameObject.SetActive(true);
             string path="";
 
             if (backgroundImg != null)
@@ -60,13 +69,9 @@ namespace PlantPlanet.Game
                 else
                     path = BlueCircle;
 
-
-
             list.Add(LoadAssetManager.LoadAsset<Sprite>(path, res => { backgroundImg.sprite = res; }));
 
-
             await UniTask.WhenAll(list);
-
 
         }
 

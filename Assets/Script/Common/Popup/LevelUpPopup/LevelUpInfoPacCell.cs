@@ -1,50 +1,267 @@
+using Common.StaticExpansion;
+using Common.Support;
+using Cysharp.Threading.Tasks;
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
+using static PlantPlanet.Game.PacCell;
 
 namespace PlantPlanet.Game
 {
-
+    /// <summary>
+    /// 升級視窗的生產陣列介紹卡
+    /// </summary>
     public class LevelUpInfoPacCell : MonoBehaviour
     {
+        /// <summary>
+        /// 狀態文字
+        /// </summary>
+        [SerializeField]
+        private TextMeshProUGUI styleText;
+
+        /// <summary>
+        /// 顯示數值改變的母物件
+        /// </summary>
+        [SerializeField]
+        private RectTransform PacCellListBackgroundParent;
+
+        /// <summary>
+        /// 資訊按鈕
+        /// </summary>
+        [SerializeField]
+        private CustomButton infoBtn;
+
+        #region Tween
 
 
+        /// <summary>
+        /// 文字移動反光
+        /// </summary>
+        [SerializeField]
+        private RectTransform styleReflectiveTween;
+
+        #endregion
 
 
+        #region data
+        /// <summary>
+        /// 生產條件改變顯示UI
+        /// </summary>
+        [SerializeField]
+        private GameObject pacCell;
+
+        private LevelUpInfoPacCellFunc mFunc;
+
+        #endregion
+
+        public async UniTask Init(LevelUpInfoPacCellFunc _func)
+        {
+            mFunc = _func;
+            await UpdateUI();
+            SetButtonSetting();
+        }
+        private void SetButtonSetting()
+        {
+            ButtonDispose();
+            infoBtn.onClick.AddListener(() => mFunc.InfoPopupCb());
+        }
+
+        private async UniTask UpdateUI()
+        {
+
+            List<UniTask> list = new List<UniTask>();
+
+            list.Add(SetTitleStyleText());
+            list.Add(CreatePacCell());
+
+            await UniTask.WhenAll(list);
+        }
+        /// <summary>
+        /// 設定主行字的判斷
+        /// </summary>
+        /// <returns></returns>
+        private async UniTask SetTitleStyleText()
+        {
+
+            ProductionStyle style = ProductionStyle.None;
+
+            if (mFunc.mStyleList.Any(v => v.mStyle == ProductionStyle.NewProductionCondition))
+                style = ProductionStyle.NewProductionCondition;
+            else if (mFunc.mStyleList.Any(v => v.mStyle == ProductionStyle.AddEffecience))
+                style = ProductionStyle.AddEffecience;
+            else if (mFunc.mStyleList.Any(v => v.mStyle is ProductionStyle.ProductionConsumeReduce or ProductionStyle.ProductionAdd or ProductionStyle.ProductionReduceOfTime))
+                style = ProductionStyle.ProductionReduceOfTime;
+            else if (mFunc.mStyleList.Any(v => v.mStyle == ProductionStyle.AddField))
+                style = ProductionStyle.AddField;
+            else
+                style = ProductionStyle.Population;
+
+       /*     var priorityList = new[]
+{
+    new { Check = new Func<ProductionStyle, bool>(v => v == ProductionStyle.NewProductionCondition), Result = ProductionStyle.NewProductionCondition },
+    new { Check = new Func<ProductionStyle, bool>(v => v == ProductionStyle.AddEffecience), Result = ProductionStyle.AddEffecience },
+    new { Check = new Func<ProductionStyle, bool>(v =>
+        v == ProductionStyle.ProductionConsumeReduce ||
+        v == ProductionStyle.ProductionAdd ||
+        v == ProductionStyle.ProductionReduceOfTime), Result = ProductionStyle.ProductionReduceOfTime },
+    new { Check = new Func<ProductionStyle, bool>(v => v == ProductionStyle.AddField), Result = ProductionStyle.AddField },
+};
+
+            style = priorityList
+                .FirstOrDefault(p => mFunc.mStyleList.Any(x => p.Check(x.mStyle)))
+                ?.Result ?? ProductionStyle.Population;*/
 
 
+            switch (style)
+            {
+                case ProductionStyle.NewProductionCondition:
+                    await UICodeName.NewProductionCondition.eTranslate(
+                    str => styleText.text = str.SetColorGradientLabel(ColorGradient.LToDGreenVer));
+                    break;
+                case ProductionStyle.AddField:
+                    await UICodeName.IncreaseField.eTranslate(
+                     str => styleText.text = str.SetColorGradientLabel(ColorGradient.LToDRedVer));
+                    break;
+                case ProductionStyle.Population:
+                    await UICodeName.IncreasePopulation.eTranslate(
+                     str => styleText.text = str.SetColorGradientLabel(ColorGradient.LToDRedVer));
+                    break;
+                case ProductionStyle.AddEffecience:
+                    await UICodeName.ImprovedEffect.eTranslate(
+                      str => styleText.text = str.SetColorGradientLabel(ColorGradient.LToDPurpleVer));
+                    break;
+                case ProductionStyle.ProductionAdd:
+                case ProductionStyle.ProductionConsumeReduce:
+                case ProductionStyle.ProductionReduceOfTime:
+                    await UICodeName.ImprovedProductionCondition.eTranslate(
+                        str => styleText.text = str.SetColorGradientLabel(ColorGradient.LToDBlueVer));
+                    break;
+
+            }
+            //新增 改良    提升效果跟人口      
+        }
+
+        /// <summary>
+        /// 根據條件生成pacCell
+        /// </summary>
+        /// <returns></returns>
+        private async UniTask CreatePacCell()
+        {
+           // await UniTask.Yield(PlayerLoopTiming.LastEarlyUpdate);
+            List<UniTask> list = new List<UniTask>();
+            for (int i = 0; i < mFunc.mStyleList.Count; i++)
+            {
+                GameObject sp = null;
+                if (PacCellListBackgroundParent.childCount > i)
+                    sp = PacCellListBackgroundParent.GetChild(i).gameObject;
+                else
+                    sp = Instantiate(pacCell);
+
+                var data = mFunc.mStyleList[i];
+                sp.transform.SetParentAndInit(PacCellListBackgroundParent);
+                list.Add(sp.GetComponent<PacCell>().Init(data));
+            }
+            //LevelUpInfoPacCell
+            await UniTask.WhenAll(list);
 
 
+            PacCellListBackgroundParent.SetActiveChildObj(true);
 
 
-        private ProductionStyle mStyle= ProductionStyle.None;
+             Debug.Log("查看size1=>"+ PacCellListBackgroundParent.sizeDelta);
+
+            LayoutRebuilder.ForceRebuildLayoutImmediate(PacCellListBackgroundParent);
+
+            Debug.Log("查看size2=>" + PacCellListBackgroundParent.sizeDelta);
+
+            var rect = GetComponent<RectTransform>();
+            rect.sizeDelta = new Vector2(rect.sizeDelta.x, PacCellListBackgroundParent.sizeDelta.y);
+
+            mFunc.tidyContentRect();
+        }
 
 
+        /// <summary>
+        /// 清理
+        /// </summary>
+        public void OnDispose()
+        {
+            PacCellListBackgroundParent.EveryChild<PacCell>(c => c.OnDispose());
+            PacCellListBackgroundParent.ClearChildObj();
+            gameObject.SetActive(false);
+        }
+
+        /// <summary>
+        /// 清理
+        /// </summary>
+        public void ButtonDispose()
+        {
+            infoBtn.onClick.RemoveAllListeners();
+        }
 
 
-        private enum ProductionStyle
+        /// <summary>
+        /// 資料
+        /// </summary>
+        public struct LevelUpInfoPacCellFunc
+        {
+            /// <summary>
+            /// cell顯示樣式
+            /// </summary>
+            public List<PacCellFunc> mStyleList;
+
+            /// <summary>
+            /// 資訊彈窗調用
+            /// </summary>
+            public Action InfoPopupCb;
+            /// <summary>
+            /// 重新整理cell content 以符合該有的高度
+            /// </summary>
+            public Action tidyContentRect;
+
+        }
+        /// <summary>
+        /// 生產能力介紹
+        /// </summary>
+        public enum ProductionStyle
         {
             None,
+
             /// <summary>
             /// 人口增加
             /// </summary>
-            Popuplation,
+            Population,
+
             /// <summary>
-            /// 產能增加
+            /// 增加欄位
+            /// </summary>
+            AddField,
+
+
+            /// <summary>
+            /// 產出增加
             /// </summary>
             ProductionAdd,
             /// <summary>
-            /// 產能消耗
+            /// 產能消耗減少
             /// </summary>
             ProductionConsumeReduce,
             /// <summary>
             /// 產能時間減少
             /// </summary>
             ProductionReduceOfTime,
+
+
             /// <summary>
-            /// 新詞條
+            /// 新生產條件
             /// </summary>
-            NewCondition,
+            NewProductionCondition,
+
+
             /// <summary>
             /// 增加效果(是其，搬運，速度)
             /// </summary>

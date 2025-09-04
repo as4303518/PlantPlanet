@@ -61,7 +61,7 @@ public class LevelUpConsumeCell : MonoBehaviour
     private async UniTask CreateCell() 
     {
         ingredientCell = this.Spawn(PoolObjectType.IngredientCellBackground120);
-
+        ingredientCell.gameObject.SetActive(true);
         ingredientCell.transform.SetParentAndInit(ingredientCellParent);
 
         await ingredientCell.GetComponent<IngredientCellBackground>().Init(

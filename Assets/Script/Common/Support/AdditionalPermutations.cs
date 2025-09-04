@@ -25,6 +25,8 @@ namespace Common.Support
 
         public T Dequeue() => queue.Dequeue();
 
+        public void Clear()=>queue.Clear();
+
         public int Count => queue.Count;
 
         public T[] ToArray() => queue.ToArray();

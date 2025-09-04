@@ -73,9 +73,9 @@ namespace PlantPlanet.Game
             var mDisplayStr = "";
 
             if(mFunc.IngredKind== IngredientKind.None)
-                mFunc.archType.ToString().Translate(str => mDisplayStr = str);
+                mFunc.archType.Translate(str => mDisplayStr = str);
             else
-                mFunc.IngredKind.ToString().Translate(str => mDisplayStr = str);
+                mFunc.IngredKind.Translate(str => mDisplayStr = str);
 
             gameObject.CreateTipPopup(new TipPopup.TipPopupFunc()
             {
@@ -108,14 +108,23 @@ namespace PlantPlanet.Game
             /// 等待回傳時間
             /// </summary>
             public float againClickTime;
+            /// <summary>
+            /// 指定顯示的圖片
+            /// 少數特例會用到
+            /// </summary>
+            public Sprite specifyDisplayImg;
 
-            public IngredientCellFunc(IngredientKind _IngredKind, ArchitectureType _archType= ArchitectureType.None, int _count=0, IngredientCellCbKind _cbKind= IngredientCellCbKind.None, float _againClickTime=1)
+            public IngredientCellFunc(IngredientKind _IngredKind, ArchitectureType _archType= ArchitectureType.None,
+                int _count=0, IngredientCellCbKind _cbKind= IngredientCellCbKind.None, float _againClickTime=1,
+                Sprite _specifyDisplayImg = null
+                )
             {
                 IngredKind = _IngredKind;
                 archType = _archType;
                 cbKind = _cbKind;
                 againClickTime = _againClickTime;
                 count = _count;
+                specifyDisplayImg = _specifyDisplayImg;
             }
             /// <summary>
             /// 點擊按鈕後反應的種類
