@@ -67,7 +67,15 @@ namespace PlantPlanet.Game
         private void SetButtonSetting()
         {
             ButtonDispose();
-            infoBtn.onClick.AddListener(() => mFunc.InfoPopupCb());
+            if (mFunc.InfoPopupCb != null)
+            {
+                infoBtn.gameObject.SetActive(true);
+                infoBtn.onClick.AddListener(() => mFunc.InfoPopupCb());
+            }
+            else
+            {
+                infoBtn.gameObject.SetActive(false);
+            }
         }
 
         private async UniTask UpdateUI()
@@ -86,7 +94,7 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         private async UniTask SetTitleStyleText()
         {
-
+            //一個條件可能有多個不同的提升，以下是提升的重點順序
             ProductionStyle style = ProductionStyle.None;
 
             if (mFunc.mStyleList.Any(v => v.mStyle == ProductionStyle.NewProductionCondition))
@@ -100,7 +108,7 @@ namespace PlantPlanet.Game
             else
                 style = ProductionStyle.Population;
 
-       /*     var priorityList = new[]
+         /*   var priorityList = new[]
 {
     new { Check = new Func<ProductionStyle, bool>(v => v == ProductionStyle.NewProductionCondition), Result = ProductionStyle.NewProductionCondition },
     new { Check = new Func<ProductionStyle, bool>(v => v == ProductionStyle.AddEffecience), Result = ProductionStyle.AddEffecience },
@@ -124,11 +132,11 @@ namespace PlantPlanet.Game
                     break;
                 case ProductionStyle.AddField:
                     await UICodeName.IncreaseField.eTranslate(
-                     str => styleText.text = str.SetColorGradientLabel(ColorGradient.LToDRedVer));
+                     str => styleText.text = str.SetColorGradientLabel(ColorGradient.LToDGreenVer));
                     break;
                 case ProductionStyle.Population:
                     await UICodeName.IncreasePopulation.eTranslate(
-                     str => styleText.text = str.SetColorGradientLabel(ColorGradient.LToDRedVer));
+                     str => styleText.text = str.SetColorGradientLabel(ColorGradient.LToDGreenVer));
                     break;
                 case ProductionStyle.AddEffecience:
                     await UICodeName.ImprovedEffect.eTranslate(
@@ -171,7 +179,7 @@ namespace PlantPlanet.Game
 
             PacCellListBackgroundParent.SetActiveChildObj(true);
 
-
+            await UniTask.Yield();
              Debug.Log("查看size1=>"+ PacCellListBackgroundParent.sizeDelta);
 
             LayoutRebuilder.ForceRebuildLayoutImmediate(PacCellListBackgroundParent);

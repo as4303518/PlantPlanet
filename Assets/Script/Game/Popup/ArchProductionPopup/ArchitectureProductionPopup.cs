@@ -85,8 +85,6 @@ namespace PlantPlanet.Game
                 sp.transform.SetParentAndInit(workerCellParent);
                 sp.SetActive(true);
 
-                Debug.Log("檢查=>"+JsonConvert.SerializeObject(fixedData[i]));
-
                 await sp.GetComponent<ArchProductionCell>().Init(new ArchProductionCell.ArchPorductionCellFunc()
                 {
                     curNum = i,

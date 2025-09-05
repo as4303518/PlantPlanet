@@ -47,57 +47,44 @@ public class Test : MonoBehaviour
          { 5,"a"}
     };
 
-    public GameObject num;
-
-    public List<GameObject> ints= new List<GameObject>();
-
-    [SerializeField]
-    private TextMeshProUGUI testText;
+    public RectTransform arrowHole;
+    private CancellationTokenSource LevelArrowTweenToken = null;
 
 
-
-    private CancellationTokenSource tokenSource=null;
-
-    private void Init()
-    {
-
-    }
-    public enum abc 
-    { 
-    a,b,c, d, e, f
-    
-    }
-    public abc aa = abc.a|abc.f;
-
+    public GameObject tarObj = null;
     public void TestA()
     {
-        abc bb=abc.a|abc.b;
-
-            Debug.Log("enum的狀態=>" +(aa==bb));
+        LevelArrowTween();
 
         //  ints.Remove(mlevel);
         //Debug.Log("狀態=>"+arrA.SequenceEqual(arrb));
         //   var data = ArchitectureFixedData.GetArchitectureProduceList(ArchitectureKind.Sawmill, mlevel);
 
         //Debug.Log("等級是"+mlevel+"測試=>"+JsonConvert.SerializeObject(data));
-       // transform.DOMoveX(1, 1).ToUniTask().AttachExternalCancellation();
+        // transform.DOMoveX(1, 1).ToUniTask().AttachExternalCancellation();
     }
 
-    public async UniTask Zero() 
-    {
 
+    /// <summary>
+    /// 等級綠色箭頭的特效tween
+    /// </summary>
+    private void LevelArrowTween()
+    {
+        Zero();
+        Debug.Log("設定動畫");
+        arrowHole.anchoredPosition = new Vector2(-250, arrowHole.anchoredPosition.y);
+
+        arrowHole.DOAnchorPosX(250, 1).SetLoops(-1, LoopType.Restart).WithCancellation(LevelArrowTweenToken.Token).Forget();
+
+
+        //WithCancellation
     }
 
-    public void OnEnable()
+    public void Zero() 
     {
-        Init();
-    }
-
-    public void OnDisable()
-    {
-        tokenSource?.Cancel();
-        tokenSource = null;
-        Debug.Log("跑disable");
+        Debug.Log("歸零");
+        LevelArrowTweenToken?.Cancel();
+        LevelArrowTweenToken = new CancellationTokenSource();
     }
 
 
@@ -134,11 +121,11 @@ public class TestEditor : Editor
     public override void OnInspectorGUI()
     {
         base.OnInspectorGUI();
-        if (GUILayout.Button("開始"))
+        if (GUILayout.Button("TestA"))
         {
             tar.TestA();
         }
-        if (GUILayout.Button("執行"))
+        if (GUILayout.Button("歸零"))
         {
            // tar.ExeAni().Forget();
            tar.Zero();

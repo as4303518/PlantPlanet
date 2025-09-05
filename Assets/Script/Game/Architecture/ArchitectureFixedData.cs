@@ -6,6 +6,7 @@ using System.Linq;
 using PlantPlanet.User;
 using System.Numerics;
 using Newtonsoft.Json;
+using Unity.VisualScripting;
 
 
 
@@ -1946,6 +1947,55 @@ namespace PlantPlanet.Game
 
         }
 
+        public static ArchitectureKind[] SpecialProductionArchitecture =
+            new ArchitectureKind[] {
+            ArchitectureKind.Farm,
+            ArchitectureKind.Field,
+            ArchitectureKind.Orchard
+            };
+
+
+        /// <summary>
+        /// 透過建築種類跟等級獲得當下的人口
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <param name="level"></param>
+        /// <returns></returns>
+        public static byte GetArchitecturePopulationFormLevelOfKind(ArchitectureKind kind, byte level) 
+        {
+            byte population = 0;
+            var archType = GetArchitectureType(kind);
+
+            var isSpecial = SpecialProductionArchitecture.Contains(kind);
+
+            switch (archType)
+            {
+                case ArchitectureType.Production:
+                case ArchitectureType.Fabrication:
+
+                    if (isSpecial)
+                        population = level;
+                    else
+                        population = (byte)((Mathf.FloorToInt(level-1)/ 3) +1);
+
+
+                    break;
+
+            }
+
+            return population<=0?(byte)0:population;
+        }
+        /// <summary>
+        /// 是否已經是最大等級
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <param name="level"></param>
+        /// <returns></returns>
+        public static bool IsMaxLevel(ArchitectureKind kind ,byte level )
+        {
+
+            return staticArchitectureDictionary[kind].buildAndExchangeCondition[MUser.curMode].Count <= level;
+        }
 
     }
 
@@ -2222,6 +2272,10 @@ namespace PlantPlanet.Game
         /// 農場(生產)
         /// </summary>
         Farm,
+        /// <summary>
+        /// 果園(生產)
+        /// </summary>
+        Orchard,
         /// <summary>
         /// 採礦場(生產)
         /// </summary>

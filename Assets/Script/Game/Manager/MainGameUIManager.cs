@@ -134,6 +134,13 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         public async UniTask OpenLevelPopup<T>(Architecture<T> arch) where T : IArchitectureFunc
         {
+
+            if (ArchitectureFixedData.IsMaxLevel(arch.mFunc.Kind, arch.mFunc.Level)) 
+            { 
+                Debug.Log("已經是最大等級");
+                return;
+            }
+
             GameObject sp = PopupManager.Instance.FindPopupFromPopupParent(typeof(LevelUpPopup), levelUpPopupPrefab);
             var spPopup = sp.GetComponent<LevelUpPopup>();
 

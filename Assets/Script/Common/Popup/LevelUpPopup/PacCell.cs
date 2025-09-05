@@ -163,7 +163,10 @@ namespace PlantPlanet.Game
                 arrowUIGroup.gameObject.SetActive(true);
                 ArrowHaloTween();
                 curValueText.text = mFunc.curCount + "";
-                finalValueText.text = mFunc.newCount + "";
+                if (mFunc.curCount > mFunc.newCount)
+                    finalValueText.text = mFunc.newCount.ToString().SetColorGradientLabel( ColorGradient.LToDRedVer);
+                else
+                    finalValueText.text = mFunc.newCount.ToString().SetColorGradientLabel(ColorGradient.LToDGreenVer);
             }
 
             if (tarSprite != null)
@@ -245,7 +248,7 @@ namespace PlantPlanet.Game
             arrowAniToken = new CancellationTokenSource();
             arrowHaloTween.anchoredPosition = new Vector2(-250, arrowHaloTween.anchoredPosition.y);
             arrowHaloTween.DOAnchorPosX(250, 0.4f).SetLoops(-1, LoopType.Restart)
-            .ToUniTask().AttachExternalCancellation(arrowAniToken.Token).Forget();
+            .WithCancellation(arrowAniToken.Token).Forget();
         }
         /// <summary>
         /// 釋放物件
