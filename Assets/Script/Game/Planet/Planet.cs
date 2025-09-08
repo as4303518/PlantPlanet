@@ -51,7 +51,6 @@ namespace PlantPlanet.Game
             size = (int)mFunc.size;
             var radian = 360 / size;
 
-
             for (int i=0;i<size;i++) 
             { 
                int mAngle=radian * i;
@@ -89,7 +88,7 @@ namespace PlantPlanet.Game
             /// <summary>
             /// 點選土地(有建築時)
             /// </summary>
-            public Func<ProductionArch, UniTask> OpenCorrespondArchitecturePopup;
+            public Func<Architecture, UniTask> OpenCorrespondArchitecturePopup;
 
             public PlanetSize size;
 

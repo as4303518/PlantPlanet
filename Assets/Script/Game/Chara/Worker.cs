@@ -22,6 +22,13 @@ namespace PlantPlanet.Game
         /// </summary>
         public ProductionAndConsumption Propose { get { return propose; }}
         /// <summary>
+        /// 工作地點
+        /// 會根據不同的建築會有不同的應對(農場類的到達地點就會結束)
+        /// </summary>
+        public PieceLand workPlace;
+
+
+        /// <summary>
         /// 角色士氣值
         /// </summary>
         private float moraleValue=100;

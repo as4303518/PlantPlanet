@@ -42,7 +42,6 @@ namespace PlantPlanet.Game
             OnCLickTransportedProductBtn(mFunc.transportedProductBool);
             reserveProductsBtn.onClick.AddListener(() => OnCLickReserveProductBtn(!mFunc.reserveProductBool));
             transportedProductsBtn.onClick.AddListener(() => OnCLickTransportedProductBtn(!mFunc.transportedProductBool));
-            closeBtn.onClick.AddListener(() => OnClickCloseBtn().Forget());
             filterBtn.onClick.AddListener(() => OnClickCloseBtn().Forget());
             levelUpBtn.onClick.AddListener( OnClickLevelUpBtn);
             destoryBtn.onClick.AddListener( OnClickDestoryBtn);
@@ -72,7 +71,7 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         private async UniTask UpdateCell()
         {
-            var fixedData = ArchitectureFixedData.GetArchitectureProduceList(mFunc.kind, mFunc.level);
+            var fixedData = mFunc.kind.GetArchitectureProduceList(mFunc.level);
             for (byte i = 0; i < fixedData.Count; i++)
             {
                 var data=fixedData[i];
@@ -190,7 +189,7 @@ namespace PlantPlanet.Game
         protected override void ButtonDispose()
         {
             reserveProductsBtn.onClick.RemoveAllListeners();
-            closeBtn.onClick.RemoveAllListeners();
+            transportedProductsBtn.onClick.RemoveAllListeners();
             filterBtn.onClick.RemoveAllListeners();
             levelUpBtn.onClick.RemoveAllListeners();
             destoryBtn.onClick.RemoveAllListeners();
@@ -227,7 +226,7 @@ namespace PlantPlanet.Game
             public bool transportedProductBool;
 
             /// <summary>
-            /// 普通生產紀錄哪些人在甚麼崗位 ex: {2 4 4 }兩個人在排序4的崗位
+            /// 普通生產紀錄哪些人在甚麼崗位 
             /// </summary>
             public List<Worker> workerList;
 

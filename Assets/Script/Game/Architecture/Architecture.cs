@@ -55,7 +55,7 @@ namespace PlantPlanet.Game
         {
             byte level = mFunc.Level < (byte)10 ?  (byte)(mFunc.Level+1): (byte)10 ;
 
-            return ArchitectureFixedData.GetArchitectureConsumeInfo(MUser.curMode, mFunc.Kind, level);
+            return mFunc.Kind.GetArchitectureConsumeInfo(level);
         }
 
     }

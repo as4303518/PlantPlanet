@@ -15,10 +15,6 @@ namespace PlantPlanet.Game
         /// 除了自己生產自己放以外,都必須放回倉庫)
         /// </summary>
         private List<VolumeAndCount> InventoryQuantity;
-        /// <summary>
-        /// 目前建築被派遣人口
-        /// </summary>
-        private uint curPopulation = 0;
 
         /// <summary>
         /// 普通生產紀錄哪些人在甚麼崗位 ex: {2 4 4 }兩個人在排序4的崗位
@@ -36,11 +32,6 @@ namespace PlantPlanet.Game
         /// 去火箭上做設置
         /// </summary>
         public bool transportedIngredientBool = false;
-        /// <summary>
-        /// 儲存副產品
-        /// 可以指定副產品儲存，否則直接屠宰
-        /// </summary>
-        private bool[] saveProduct;
 
         /// <summary>
         /// 初始化
@@ -65,6 +56,7 @@ namespace PlantPlanet.Game
         }
         public void SetTransportedIngredient(bool _switch)
         {
+            
             transportedIngredientBool = _switch;
         }
         public struct ProductionArchFunc:IArchitectureFunc

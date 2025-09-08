@@ -210,7 +210,7 @@ namespace PlantPlanet.Game
         {
             List<UniTask> list=new List<UniTask>();
 
-            var condition = ArchitectureFixedData.GetArchitectureConsumeInfo(mFunc.kind,mFunc.curLevel);
+            var condition = mFunc.kind.GetArchitectureConsumeInfo(mFunc.curLevel);
 
             for (int i=0;i<condition.levelUpConsume.Count;i++) 
             {
@@ -234,7 +234,7 @@ namespace PlantPlanet.Game
         /// </summary>
         private async UniTask SetInfoPage()
         {
-            switch (ArchitectureFixedData.GetArchitectureType(mFunc.kind))
+            switch (mFunc.kind.GetArchitectureType())
             {
                 case ArchitectureType.Production:
                 case ArchitectureType.Fabrication:
@@ -279,7 +279,7 @@ namespace PlantPlanet.Game
             }
 
 
-            var levelUpProduction = ArchitectureFixedData.GetArchitectureConsumeInfo(mFunc.kind, (byte)(mFunc.curLevel+1));
+            var levelUpProduction = mFunc.kind.GetArchitectureConsumeInfo((byte)(mFunc.curLevel + 1));
 
             for (int i = 0; i < levelUpProduction.productionAndConsumptionList.Count; i++)
             {
@@ -317,7 +317,7 @@ namespace PlantPlanet.Game
         private List<PacCellFunc> GetProductionStyle(ProductionAndConsumption pac)
         {
             List<PacCellFunc> pacStyle = new List<PacCellFunc>();
-            var accumulateCondition = ArchitectureFixedData.GetArchitectureProduceList(mFunc.kind, mFunc.curLevel);
+            var accumulateCondition = mFunc.kind.GetArchitectureProduceList( mFunc.curLevel);
 
             if (!accumulateCondition.Contains(pac))
             {
@@ -336,12 +336,12 @@ namespace PlantPlanet.Game
 
                 if (pac.consumeTime < condition.consumeTime)
                 {
-                    IngredientKind mKind = IngredientKind.None;
+                    IngredientKind mKind = pac.GetMainProduct();
 
-                    if (pac.consumeExchange != null && pac.consumeExchange.Count > 0)
+                   /* if (pac.consumeExchange != null && pac.consumeExchange.Count > 0)
                         mKind = pac.productIngredient?.Count <= pac.consumeExchange?.Count ? pac.productIngredient[0].kind : pac.consumeExchange[0].kind;
                     else
-                        mKind = pac.productIngredient[0].kind;
+                        mKind = pac.productIngredient[0].kind;*/
 
                     pacStyle.Add(new PacCellFunc()
                     {
@@ -397,10 +397,10 @@ namespace PlantPlanet.Game
         private List<PacCellFunc> GetPopulationAndEffectStyle()
         {
             List<PacCellFunc> pacStyle = new List<PacCellFunc>();
-            var accumulateCondition = ArchitectureFixedData.GetArchitectureProduceList(mFunc.kind, mFunc.curLevel);
+            var accumulateCondition = mFunc.kind.GetArchitectureProduceList( mFunc.curLevel);
 
-            var originePop = ArchitectureFixedData.GetArchitecturePopulationFormLevelOfKind(mFunc.kind, mFunc.curLevel);
-            var newPop = ArchitectureFixedData.GetArchitecturePopulationFormLevelOfKind(mFunc.kind, (byte)(mFunc.curLevel + 1));
+            var originePop = mFunc.kind.GetArchitecturePopulationFormLevelOfKind(mFunc.curLevel);
+            var newPop = mFunc.kind.GetArchitecturePopulationFormLevelOfKind( (byte)(mFunc.curLevel + 1));
 
             if (originePop < newPop)
             {
@@ -420,8 +420,8 @@ namespace PlantPlanet.Game
                     });
             }
 
-            var consumeInfo = ArchitectureFixedData.GetArchitectureConsumeInfo(mFunc.kind, mFunc.curLevel);
-            var newInfo = ArchitectureFixedData.GetArchitectureConsumeInfo(mFunc.kind, (byte)(mFunc.curLevel + 1));
+            var consumeInfo = mFunc.kind.GetArchitectureConsumeInfo(mFunc.curLevel);
+            var newInfo = mFunc.kind.GetArchitectureConsumeInfo((byte)(mFunc.curLevel + 1));
             if (consumeInfo.effecience < newInfo.effecience)
                 pacStyle.Add(new PacCellFunc()
                 {
@@ -513,7 +513,6 @@ namespace PlantPlanet.Game
         {
             LevelArrowTweenToken?.Cancel();
             LevelArrowTweenToken = new CancellationTokenSource();
-            Debug.Log("設定動畫");
             arrowHole.anchoredPosition = new Vector2(-250, arrowHole.anchoredPosition.y);
             arrowHole.DOAnchorPosX(250,1).SetLoops(-1, LoopType.Restart)
             .WithCancellation(LevelArrowTweenToken.Token).Forget();

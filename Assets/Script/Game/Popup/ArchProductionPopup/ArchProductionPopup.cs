@@ -58,11 +58,6 @@ namespace PlantPlanet.Game
         protected CustomButton transportedProductsBtn;
 
         /// <summary>
-        /// 關閉按鈕
-        /// </summary>
-        [SerializeField]
-        protected CustomButton closeBtn;
-        /// <summary>
         /// 升級按鈕
         /// </summary>
         [SerializeField]

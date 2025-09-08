@@ -30,15 +30,37 @@ namespace Common.Support
         /// 最大值
         /// </summary>
         private float maxValue;
+        /// <summary>
+        /// 顯示進度的事件
+        /// </summary>
+        public event Action<string, float> OnDisplayProgress;
 
+        /// <summary>
+        /// 完成計時後的事件
+        /// </summary>
+        public event Action OnComplete=null;
+
+        /// <summary>
+        /// 計時token
+        /// </summary>
         private CancellationTokenSource token;
 
-        public CalculateTime(float _maxValue, float _curValue, float _recudeValue = 0)
+        public CalculateTime(float _maxValue, float _recudeValue=0 ,float _curValue=-1)
         {
-            curValue = _curValue;
+            
+            curValue = _curValue<0?_maxValue:_curValue;
             recudeValue = _recudeValue;
             maxValue = _maxValue;
             token = null;
+        }
+
+        /// <summary>
+        ///    重新開始開始時間(返回當前時間字串)
+        /// </summary>
+        public async UniTask ReStartCalc(Action<string, float> keepCb, Action complete = null)
+        {
+            curValue =maxValue;
+            await StartCalc(keepCb, complete);
         }
 
         /// <summary>
@@ -49,6 +71,7 @@ namespace Common.Support
             token?.Cancel();
             token = new CancellationTokenSource();
             await CountDown(keepCb);
+            OnComplete?.Invoke();
             complete?.Invoke();
         }
         /// <summary>
@@ -84,7 +107,7 @@ namespace Common.Support
         /// 顯示當前秒數
         /// </summary>
         /// <returns></returns>
-        private string GetDisplayTime()
+        public string GetDisplayTime()
         {
             //如果沒有減少計時正在暫停
             if (recudeValue <= 0) return Mathf.FloorToInt( GetLoadingPercent()) + "%";
@@ -103,6 +126,7 @@ namespace Common.Support
             {
                 await UniTask.WaitForSeconds(Time.deltaTime, cancellationToken: token.Token);
                 curValue -= recudeValue*Time.deltaTime;
+                OnDisplayProgress(GetDisplayTime(), GetLoadingPercent());
                 cb(GetDisplayTime(), GetLoadingPercent());
             }
         }

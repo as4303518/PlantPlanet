@@ -28,6 +28,10 @@ namespace PlantPlanet.User
         /// </summary>
         public Dictionary<uint,bool> questNum;
 
+
+
+
+
         /// <summary>
         /// 獲得材料數量
         /// </summary>
@@ -42,16 +46,121 @@ namespace PlantPlanet.User
         }
 
         /// <summary>
-        /// 獲得材料
+        /// 確認材料是否足夠
         /// </summary>
         /// <param name="kind"></param>
         /// <returns></returns>
-        public void GetIngredient(IngredientKind kind,uint count)
+        public bool ConfirmIngredientCountSufficient(VolumeAndCount vac)
+        {
+            return ConfirmIngredientCountSufficient(vac.kind, vac.count);
+        }
+
+        /// <summary>
+        /// 確認材料是否足夠
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <returns></returns>
+        public bool ConfirmIngredientCountSufficient(IngredientKind kind,int count)
+        {
+            if (depositary[MUser.curMode].ContainsKey(kind))
+                return depositary[MUser.curMode][kind]>=count;
+            else
+                return false;
+        }
+
+        /// <summary>
+        /// 生產pac的條件
+        /// </summary>
+        /// <returns></returns>
+        public bool ProductPacCondition(ProductionAndConsumption pac)
+        {
+            if (pac.consumeExchange != null && pac.consumeExchange.Count > 0)
+            {
+                for (int i = 0; i < pac.consumeExchange.Count; i++)
+                {
+                    var consume = pac.consumeExchange[i];
+                    if (!ConfirmIngredientCountSufficient(consume))
+                    {
+                        Debug.Log("材料不足=>" + consume.kind);
+                        return false;
+                    }
+                }
+                //到這裡代表材料充足
+                TakeOutIngredient(pac);
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// 存入材料入材料庫
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <returns></returns>
+        public void DepositIngredient(ProductionAndConsumption pac)
+        {
+            for (int i = 0; i < pac.productIngredient.Count; i++)
+            {
+                var vac = pac.productIngredient[i];
+                DepositIngredient(vac.kind, (uint)vac.count);
+            }
+        }
+
+        /// <summary>
+        /// 存入材料入材料庫
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <returns></returns>
+        public void DepositIngredient(VolumeAndCount vac)
+        {
+            DepositIngredient(vac.kind,(uint)vac.count);
+        }
+
+        /// <summary>
+        /// 存入材料入材料庫
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <returns></returns>
+        public void DepositIngredient(IngredientKind kind,uint count)
         {
             if (depositary[MUser.curMode].ContainsKey(kind))
                  depositary[MUser.curMode][kind]+=count;
             else
                 depositary[MUser.curMode].Add(kind,count);
+        }
+
+        /// <summary>
+        /// 取出材料
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <returns></returns>
+        private void TakeOutIngredient(ProductionAndConsumption pac)
+        {
+            for (int i=0;i<pac.consumeExchange.Count;i++)
+            {
+                var vac = pac.consumeExchange[i];
+                TakeOutIngredient(vac.kind, (uint)vac.count);
+            }
+        }
+        /// <summary>
+        /// 取出材料
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <returns></returns>
+        private void TakeOutIngredient(VolumeAndCount vac)
+        {
+             TakeOutIngredient(vac.kind, (uint)vac.count);
+        }
+        /// <summary>
+        /// 取出材料
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <returns></returns>
+        private void TakeOutIngredient(IngredientKind kind, uint count)
+        {
+            if (depositary[MUser.curMode].ContainsKey(kind))
+                depositary[MUser.curMode][kind] += count;
+            else
+                depositary[MUser.curMode].Add(kind, count);
         }
 
         //玩家設定的資料

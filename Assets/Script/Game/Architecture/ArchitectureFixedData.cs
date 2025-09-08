@@ -7,19 +7,24 @@ using PlantPlanet.User;
 using System.Numerics;
 using Newtonsoft.Json;
 using Unity.VisualScripting;
+using UnityEngine.SocialPlatforms;
+using static UnityEngine.InputManagerEntry;
 
 
 
 namespace PlantPlanet.Game
 {
-    public class ArchitectureFixedData
+    public static class ArchitectureFixedData
     {
         /// <summary>
         /// 特殊功能的建築
         /// </summary>
-        private ArchitectureKind[] specialArchitecture = new ArchitectureKind[]
-        {
-        };
+        public static ArchitectureKind[] SpecialProductionArchitecture =
+            new ArchitectureKind[] {
+            ArchitectureKind.Farm,
+            ArchitectureKind.Field,
+            ArchitectureKind.Orchard
+      };
         // Start is called before the first frame update
         /// <summary>
         /// (暫定靜態資料)建築的詳細資訊
@@ -1257,6 +1262,108 @@ namespace PlantPlanet.Game
             }
             },//-------ArchitectureKind.Kitchen 廚房 製作
 
+            { ArchitectureKind.Laboratory,
+                new ArchitectureInfo( )
+            {
+            type= ArchitectureType.Fabrication,
+            canBuildTerrain= new List<TerrainKind>(){  TerrainKind.Grass },
+            becomeTerrain= TerrainKind.Forest,
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<byte, ConsumeCondition>>()
+            {
+                { GameMode.Task,new Dictionary<byte, ConsumeCondition>(){
+                        {1,new ConsumeCondition()
+                        {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ kind= IngredientKind.CopperStrip, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.Copperwire, count=5 }
+                            },
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
+                            {
+                               new ProductionAndConsumption()
+                               {
+                                frequency= ProductionAndConsumption.FabricateFrequency.Collaborative,
+                                 consumeExchange=new List<VolumeAndCount>()
+                                 {
+                                     new VolumeAndCount(){  kind= IngredientKind.Copperwire,count=10},
+                                     new VolumeAndCount(){  kind= IngredientKind.Opticallenses,count=5},
+                                 },
+                                  productIngredient=new List<VolumeAndCount>()
+                                  {
+                                     new VolumeAndCount(){  kind= IngredientKind.DetectionMachine,count=1},
+                                  }
+                               }
+                            }
+                        }
+                        }
+                }
+                },//------task mode
+                {GameMode.HomeLand,new Dictionary<byte, ConsumeCondition>(){
+                            {1,new ConsumeCondition()
+                            {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ kind= IngredientKind.LaminateBoard, count=10 }
+                            }
+                        }
+                        }
+                }
+                }//------GameMode.HomeLand
+            }
+            }
+            },//-------ArchitectureKind.Laboratory  研究室 (製作)
+
+              { ArchitectureKind.RDCenter,
+                new ArchitectureInfo( )
+            {
+            type= ArchitectureType.Fabrication,
+            canBuildTerrain= new List<TerrainKind>(){  TerrainKind.Grass },
+            becomeTerrain= TerrainKind.Forest,
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<byte, ConsumeCondition>>()
+            {
+                { GameMode.Task,new Dictionary<byte, ConsumeCondition>(){
+                        {1,new ConsumeCondition()
+                        {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ kind= IngredientKind.CopperStrip, count=5 },
+                                new VolumeAndCount(){ kind= IngredientKind.Copperwire, count=5 }
+                            },
+                            productionAndConsumptionList=new List<ProductionAndConsumption>()
+                            {
+                               new ProductionAndConsumption()
+                               {
+                                frequency= ProductionAndConsumption.FabricateFrequency.Once,
+                                 consumeExchange=new List<VolumeAndCount>()
+                                 {
+                                     new VolumeAndCount(){  kind= IngredientKind.Copperwire,count=10},
+                                     new VolumeAndCount(){  kind= IngredientKind.Opticallenses,count=5},
+                                 },
+                                  productIngredient=new List<VolumeAndCount>()
+                                  {
+                                     new VolumeAndCount(){  kind= IngredientKind.Mango,count=1},
+                                  }
+                               }
+                            }
+                        }
+                        }
+                }
+                },//------task mode
+                {GameMode.HomeLand,new Dictionary<byte, ConsumeCondition>(){
+                            {1,new ConsumeCondition()
+                            {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ kind= IngredientKind.LaminateBoard, count=10 }
+                            }
+                        }
+                        }
+                }
+                }//------GameMode.HomeLand
+            }
+            }
+            },//-------ArchitectureKind.RDCenter  研究中心 (製作)
+
             { ArchitectureKind.Market,
                 new ArchitectureInfo( )
             {
@@ -1328,108 +1435,6 @@ namespace PlantPlanet.Game
             }
             }
             },//-------ArchitectureKind.Market 市場 銷售
-
-            { ArchitectureKind.Laboratory,
-                new ArchitectureInfo( )
-            {
-            type= ArchitectureType.Consume,
-            canBuildTerrain= new List<TerrainKind>(){  TerrainKind.Grass },
-            becomeTerrain= TerrainKind.Forest,
-            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<byte, ConsumeCondition>>()
-            {
-                { GameMode.Task,new Dictionary<byte, ConsumeCondition>(){
-                        {1,new ConsumeCondition()
-                        {
-                            levelUpConsume=new List<VolumeAndCount>()
-                            {
-                                new VolumeAndCount(){ kind= IngredientKind.CopperStrip, count=5 },
-                                new VolumeAndCount(){ kind= IngredientKind.Copperwire, count=5 }
-                            },
-                            productionAndConsumptionList=new List<ProductionAndConsumption>()
-                            {
-                               new ProductionAndConsumption()
-                               {
-                                frequency= ProductionAndConsumption.FabricateFrequency.Collaborative,
-                                 consumeExchange=new List<VolumeAndCount>()
-                                 {
-                                     new VolumeAndCount(){  kind= IngredientKind.Copperwire,count=10},
-                                     new VolumeAndCount(){  kind= IngredientKind.Opticallenses,count=5},
-                                 },
-                                  productIngredient=new List<VolumeAndCount>()
-                                  {
-                                     new VolumeAndCount(){  kind= IngredientKind.DetectionMachine,count=1},
-                                  }
-                               }
-                            }
-                        }
-                        }
-                }
-                },//------task mode
-                {GameMode.HomeLand,new Dictionary<byte, ConsumeCondition>(){
-                            {1,new ConsumeCondition()
-                            {
-                            levelUpConsume=new List<VolumeAndCount>()
-                            {
-                                new VolumeAndCount(){ kind= IngredientKind.LaminateBoard, count=10 }
-                            }
-                        }
-                        }
-                }
-                }//------GameMode.HomeLand
-            }
-            }
-            },//-------ArchitectureKind.Laboratory  研究室 (消耗)
-
-              { ArchitectureKind.RDCenter,
-                new ArchitectureInfo( )
-            {
-            type= ArchitectureType.Consume,
-            canBuildTerrain= new List<TerrainKind>(){  TerrainKind.Grass },
-            becomeTerrain= TerrainKind.Forest,
-            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<byte, ConsumeCondition>>()
-            {
-                { GameMode.Task,new Dictionary<byte, ConsumeCondition>(){
-                        {1,new ConsumeCondition()
-                        {
-                            levelUpConsume=new List<VolumeAndCount>()
-                            {
-                                new VolumeAndCount(){ kind= IngredientKind.CopperStrip, count=5 },
-                                new VolumeAndCount(){ kind= IngredientKind.Copperwire, count=5 }
-                            },
-                            productionAndConsumptionList=new List<ProductionAndConsumption>()
-                            {
-                               new ProductionAndConsumption()
-                               {
-                                frequency= ProductionAndConsumption.FabricateFrequency.Once,
-                                 consumeExchange=new List<VolumeAndCount>()
-                                 {
-                                     new VolumeAndCount(){  kind= IngredientKind.Copperwire,count=10},
-                                     new VolumeAndCount(){  kind= IngredientKind.Opticallenses,count=5},
-                                 },
-                                  productIngredient=new List<VolumeAndCount>()
-                                  {
-                                     new VolumeAndCount(){  kind= IngredientKind.Mango,count=1},
-                                  }
-                               }
-                            }
-                        }
-                        }
-                }
-                },//------task mode
-                {GameMode.HomeLand,new Dictionary<byte, ConsumeCondition>(){
-                            {1,new ConsumeCondition()
-                            {
-                            levelUpConsume=new List<VolumeAndCount>()
-                            {
-                                new VolumeAndCount(){ kind= IngredientKind.LaminateBoard, count=10 }
-                            }
-                        }
-                        }
-                }
-                }//------GameMode.HomeLand
-            }
-            }
-            },//-------ArchitectureKind.RDCenter  研究中心 (消耗)
 
             { ArchitectureKind.TreePlantFarm,
                 new ArchitectureInfo( )
@@ -1841,10 +1846,6 @@ namespace PlantPlanet.Game
 
         };
 
-        /// <summary>
-        /// (未來json匯入時的資料庫)建築的詳細資訊
-        /// </summary>
-        public Dictionary<ArchitectureKind, ArchitectureInfo> ArchitectureDictionary = new Dictionary<ArchitectureKind, ArchitectureInfo>();
 
 
 
@@ -1862,7 +1863,7 @@ namespace PlantPlanet.Game
         /// </summary>
         /// <param name="kind"></param>
         /// <returns></returns>
-        public static float GetArchitectureBuildTime(ArchitectureKind kind, byte level)
+        public static float GetArchitectureBuildTime(this ArchitectureKind kind, byte level)
         {
             return staticArchitectureDictionary[kind].buildAndExchangeCondition[MUser.curMode][level].buildTime;
         }
@@ -1871,11 +1872,11 @@ namespace PlantPlanet.Game
         /// </summary>
         /// <param name="kind"></param>
         /// <returns></returns>
-        public static ConsumeCondition GetArchitectureConsumeInfo(ArchitectureKind kind, byte level)
+        public static ConsumeCondition GetArchitectureConsumeInfo(this ArchitectureKind kind, byte level)
         {
             return staticArchitectureDictionary[kind].buildAndExchangeCondition[MUser.curMode][level];
         }
-        /// <summary>
+      /*  /// <summary>
         /// 根據建築的類型尋找對應的資訊
         /// </summary>
         /// <param name="kind"></param>
@@ -1883,14 +1884,14 @@ namespace PlantPlanet.Game
         public static ConsumeCondition GetArchitectureConsumeInfo(GameMode mode, ArchitectureKind kind, byte level)
         {
             return staticArchitectureDictionary[kind].buildAndExchangeCondition[mode][level];
-        }
+        }*/
 
         /// <summary>
         /// 根據建築的類型尋找對應的資訊
         /// </summary>
         /// <param name="kind"></param>
         /// <returns></returns>
-        public static ArchitectureType GetArchitectureType(ArchitectureKind kind)
+        public static ArchitectureType GetArchitectureType(this ArchitectureKind kind)
         {
             return staticArchitectureDictionary[kind].type;
         }
@@ -1900,13 +1901,13 @@ namespace PlantPlanet.Game
         /// 按照等級，壘加升級的效果
         /// </summary>
         /// <returns></returns>
-        public static List<ProductionAndConsumption> GetArchitectureProduceList(ArchitectureKind kind,byte level)
+        public static List<ProductionAndConsumption> GetArchitectureProduceList(this ArchitectureKind kind,byte level)
         {
             List<ProductionAndConsumption> list=new List<ProductionAndConsumption>();
 
             for (byte i=1;i<=level;i++) 
             {
-                var fixedData = GetArchitectureConsumeInfo(kind, i).productionAndConsumptionList;
+                var fixedData = kind.GetArchitectureConsumeInfo(i).productionAndConsumptionList;
                 if (i == 1)
                     list.AddRange(fixedData);
                 else 
@@ -1935,24 +1936,11 @@ namespace PlantPlanet.Game
                         {
                             list.Add(fpac);
                         }
-
                     }
-
                 }
-
             }
-            
-
             return list;
-
         }
-
-        public static ArchitectureKind[] SpecialProductionArchitecture =
-            new ArchitectureKind[] {
-            ArchitectureKind.Farm,
-            ArchitectureKind.Field,
-            ArchitectureKind.Orchard
-            };
 
 
         /// <summary>
@@ -1961,10 +1949,10 @@ namespace PlantPlanet.Game
         /// <param name="kind"></param>
         /// <param name="level"></param>
         /// <returns></returns>
-        public static byte GetArchitecturePopulationFormLevelOfKind(ArchitectureKind kind, byte level) 
+        public static byte GetArchitecturePopulationFormLevelOfKind(this ArchitectureKind kind, byte level) 
         {
             byte population = 0;
-            var archType = GetArchitectureType(kind);
+            var archType = kind.GetArchitectureType();
 
             var isSpecial = SpecialProductionArchitecture.Contains(kind);
 
@@ -1991,9 +1979,9 @@ namespace PlantPlanet.Game
         /// <param name="kind"></param>
         /// <param name="level"></param>
         /// <returns></returns>
-        public static bool IsMaxLevel(ArchitectureKind kind ,byte level )
+        public static bool IsMaxLevel(this ArchitectureKind kind ,byte level )
         {
-
+            
             return staticArchitectureDictionary[kind].buildAndExchangeCondition[MUser.curMode].Count <= level;
         }
 
@@ -2113,6 +2101,7 @@ namespace PlantPlanet.Game
         /// 對應生產
         /// </summary>
         public List<VolumeAndCount> productIngredient;
+
         /// <summary>
         /// 對應消耗
         /// </summary>
@@ -2122,10 +2111,38 @@ namespace PlantPlanet.Game
         /// 消耗時間
         /// </summary>
         public float consumeTime;
+
         /// <summary>
         /// 製造與消耗統計
         /// </summary>
         public FabricateFrequency frequency;
+
+        /// <summary>
+        /// 以主要生產產品為主
+        /// </summary>
+        /// <returns></returns>
+        public IngredientKind GetMainProductionProduct()
+        {
+            IngredientKind kind = IngredientKind.None;
+            if (productIngredient == null || productIngredient.Count <= 0)
+            {
+                Debug.LogWarning("找不到生產主力產品=>"+JsonConvert.SerializeObject(this));
+                return kind;
+            }
+            else
+                kind = productIngredient[0].kind;
+            return kind;
+        }
+
+        public IngredientKind GetMainProduct() 
+        {
+            IngredientKind kind = IngredientKind.None;
+            if (consumeExchange != null && consumeExchange.Count > 0)
+                kind = productIngredient?.Count <= consumeExchange?.Count ? productIngredient[0].kind : consumeExchange[0].kind;
+            else
+                kind = productIngredient[0].kind;
+            return kind;
+        }
 
         /// <summary>
         /// 可以製造的次數

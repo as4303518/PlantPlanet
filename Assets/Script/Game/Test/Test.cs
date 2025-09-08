@@ -47,14 +47,25 @@ public class Test : MonoBehaviour
          { 5,"a"}
     };
 
-    public RectTransform arrowHole;
     private CancellationTokenSource LevelArrowTweenToken = null;
 
 
-    public GameObject tarObj = null;
-    public void TestA()
+    public TextMeshProUGUI tarText= null;
+
+    public Transform tar;
+
+    public async UniTask TestA()
     {
-        LevelArrowTween();
+
+        Debug.Log("有幾個子物件=>"+tar.childCount);
+        await UniTask.Yield();
+        //  tarText.TextWaveEffect(gameObject,4,20).Forget();
+      /*  string name = "";
+        await IngredientKind.Chicken.GetByProduction().eTranslate(str => name = str);
+
+        Debug.Log("拿到的獎品=>"+name);*/
+        //LevelArrowTween();
+        //CountDown().Forget();
 
         //  ints.Remove(mlevel);
         //Debug.Log("狀態=>"+arrA.SequenceEqual(arrb));
@@ -64,21 +75,20 @@ public class Test : MonoBehaviour
         // transform.DOMoveX(1, 1).ToUniTask().AttachExternalCancellation();
     }
 
-
-    /// <summary>
-    /// 等級綠色箭頭的特效tween
-    /// </summary>
-    private void LevelArrowTween()
+    private async UniTask CountDown() 
     {
-        Zero();
-        Debug.Log("設定動畫");
-        arrowHole.anchoredPosition = new Vector2(-250, arrowHole.anchoredPosition.y);
-
-        arrowHole.DOAnchorPosX(250, 1).SetLoops(-1, LoopType.Restart).WithCancellation(LevelArrowTweenToken.Token).Forget();
-
-
-        //WithCancellation
+        uint num = 0;
+        while (true) 
+        {
+           // if (gameObject == null) return;
+            Debug.Log("記數=>"+num);
+            await UniTask.WaitForSeconds(1);
+            num++;
+        }
+    
+    
     }
+
 
     public void Zero() 
     {
@@ -123,7 +133,7 @@ public class TestEditor : Editor
         base.OnInspectorGUI();
         if (GUILayout.Button("TestA"))
         {
-            tar.TestA();
+            tar.TestA().Forget();
         }
         if (GUILayout.Button("歸零"))
         {

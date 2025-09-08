@@ -9,40 +9,81 @@ namespace PlantPlanet.Game
     /// <summary>
     /// 成分,材料總資料腳本
     /// </summary>
-    public  static class Ingredient
+    public static class Ingredient
     {
-        public static IngredientFixedData[] IngredientDictionary = new IngredientFixedData[]
+        public static Dictionary<IngredientKind, IngredientFixedData> IngredientDictionary = new Dictionary<IngredientKind, IngredientFixedData>()
         {
 
-        new IngredientFixedData( IngredientKind.Wood,1,""),
-        new IngredientFixedData( IngredientKind.Board,1,""),
-        new IngredientFixedData( IngredientKind.LaminateBoard,1, ""),
-        new IngredientFixedData( IngredientKind.Soil,1, ""),
-        new IngredientFixedData( IngredientKind.Wheat,1, ""),
-        new IngredientFixedData( IngredientKind.Tomato,1, ""),
-        new IngredientFixedData( IngredientKind.Rice,1, ""),
-        new IngredientFixedData( IngredientKind.Milk,1, ""),
-        new IngredientFixedData( IngredientKind.CottonTree,1, ""),
-        new IngredientFixedData( IngredientKind.Stone,1, ""),
-        new IngredientFixedData( IngredientKind.Slate,1, ""),
-        new IngredientFixedData( IngredientKind.Copper,1, ""),
-        new IngredientFixedData( IngredientKind.Mango,1, ""),
-        new IngredientFixedData( IngredientKind.Pear,1, ""),
-        new IngredientFixedData( IngredientKind.Egg,1, ""),
-        new IngredientFixedData( IngredientKind.Iron,1, ""),
-        new IngredientFixedData( IngredientKind.IronStrip,1, ""),
-        new IngredientFixedData( IngredientKind.Diamond,1, ""),
-        new IngredientFixedData( IngredientKind.IronPlate,1, ""),
-        new IngredientFixedData( IngredientKind.Pig,1, ""),
-        new IngredientFixedData( IngredientKind.Cow,1, ""),
-        new IngredientFixedData( IngredientKind.Apple,1, ""),
-        new IngredientFixedData( IngredientKind.StoneStrip,1, ""),
-        new IngredientFixedData( IngredientKind.CopperStrip,1, ""),
-        new IngredientFixedData( IngredientKind.Opticallenses,1,    ""),
-        new IngredientFixedData( IngredientKind.Copperwire,1,""),
-        new IngredientFixedData( IngredientKind.Sheep,1, ""),
-        new IngredientFixedData( IngredientKind.Chicken,1, ""),
-        new IngredientFixedData( IngredientKind.Duck,1, ""),
+         { IngredientKind.Apple, new IngredientFixedData(IngredientKind.Apple, 1, "") },
+        { IngredientKind.Board, new IngredientFixedData(IngredientKind.Board, 1, "") },
+        { IngredientKind.Chicken, new IngredientFixedData(IngredientKind.Chicken, 1, "",
+            new ByProductIngredientFixedData()
+            {
+             time=2,
+              kinds=new ByProductIngredientFixedData.ByProductRate[]
+              {
+
+              new ByProductIngredientFixedData.ByProductRate
+              {
+                   kind= IngredientKind.Egg,
+                   rate=75
+              },
+
+              new ByProductIngredientFixedData.ByProductRate
+              {
+                   kind= IngredientKind.RottenEggs,
+                   rate=10
+              },
+
+              new ByProductIngredientFixedData.ByProductRate
+              {
+                   kind= IngredientKind.CopperEgg,
+                   rate=7
+              },
+
+              new ByProductIngredientFixedData.ByProductRate
+              {
+                   kind= IngredientKind.SilverEgg,
+                   rate=5
+              },
+
+              new ByProductIngredientFixedData.ByProductRate
+              {
+                   kind= IngredientKind.GoldEgg,
+                   rate=3
+              },
+              }
+            })},
+        { IngredientKind.Copper, new IngredientFixedData(IngredientKind.Copper, 1, "") },
+        { IngredientKind.CottonTree, new IngredientFixedData(IngredientKind.CottonTree, 1, "") },
+        { IngredientKind.Cow, new IngredientFixedData(IngredientKind.Cow, 1, "") },
+        { IngredientKind.Copperwire, new IngredientFixedData(IngredientKind.Copperwire, 1, "") },
+        { IngredientKind.CopperStrip, new IngredientFixedData(IngredientKind.CopperStrip, 1, "") },
+        { IngredientKind.Diamond, new IngredientFixedData(IngredientKind.Diamond, 1, "") },
+        { IngredientKind.Duck, new IngredientFixedData(IngredientKind.Duck, 1, "") },
+        { IngredientKind.Egg, new IngredientFixedData(IngredientKind.Egg, 1, "") },
+        { IngredientKind.Pear, new IngredientFixedData(IngredientKind.Pear, 1, "") },
+        { IngredientKind.Iron, new IngredientFixedData(IngredientKind.Iron, 1, "") },
+        { IngredientKind.IronStrip, new IngredientFixedData(IngredientKind.IronStrip, 1, "") },
+        { IngredientKind.IronPlate, new IngredientFixedData(IngredientKind.IronPlate, 1, "") },
+         { IngredientKind.LaminateBoard, new IngredientFixedData(IngredientKind.LaminateBoard, 1, "") },
+         { IngredientKind.Milk, new IngredientFixedData(IngredientKind.Milk, 1, "") },
+         { IngredientKind.Mango, new IngredientFixedData(IngredientKind.Mango, 1, "") },
+         { IngredientKind.Opticallenses, new IngredientFixedData(IngredientKind.Opticallenses, 1, "") },
+        { IngredientKind.Pig, new IngredientFixedData(IngredientKind.Pig, 1, "") },
+         { IngredientKind.Rice, new IngredientFixedData(IngredientKind.Rice, 1, "") },
+         { IngredientKind.Soil, new IngredientFixedData(IngredientKind.Soil, 1, "") },
+         { IngredientKind.Stone, new IngredientFixedData(IngredientKind.Stone, 1, "") },
+        { IngredientKind.Slate, new IngredientFixedData(IngredientKind.Slate, 1, "") },
+        { IngredientKind.StoneStrip, new IngredientFixedData(IngredientKind.StoneStrip, 1, "") },
+        { IngredientKind.Sheep, new IngredientFixedData(IngredientKind.Sheep, 1, "") },
+        { IngredientKind.Tomato, new IngredientFixedData(IngredientKind.Tomato, 1, "") },
+        { IngredientKind.Wheat, new IngredientFixedData(IngredientKind.Wheat, 1, "") },
+        {  IngredientKind.Wood,new IngredientFixedData( IngredientKind.Wood,1,"") },
+
+
+
+
         };
         #region Public Func
         /// <summary>
@@ -50,18 +91,76 @@ namespace PlantPlanet.Game
         /// </summary>
         /// <param name="kind"></param>
         /// <returns></returns>
-        public static IngredientFixedData GetDcitionaryData(IngredientKind kind)
+        public static IngredientFixedData GetDcitionaryData(this IngredientKind kind)
         {
             try
             {
-                return IngredientDictionary.FirstOrDefault(res=>kind==res.kind);
-            } 
+                return IngredientDictionary[kind];
+            }
             catch
             {
                 Debug.Log("Not Register Ingredient=>" + kind.ToString());
                 return default;
             }
         }
+
+        /// <summary>
+        /// 檢查該產品副產品的資訊
+        /// 沒有則在kind 回傳none
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <returns></returns>
+        public static bool CheckIngredientIsHaveByProduction(this IngredientKind kind)
+        {
+            return IngredientDictionary[kind].byProduction.kinds!=null;
+        }
+        /// <summary>
+        /// 檢查該產品副產品的資訊
+        /// 沒有則在kind 回傳none
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <returns></returns>
+        public static ByProductIngredientFixedData GetIngredientByProductionInfo(this IngredientKind kind)
+        {
+            return IngredientDictionary[kind].byProduction;
+        }
+
+        /// <summary>
+        /// 獲得副產品
+        /// 自動根據該產品來決定生成的副產品
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <returns></returns>
+        public static IngredientKind GetByProduction(this IngredientKind kind)
+        {
+            if (kind.CheckIngredientIsHaveByProduction()) 
+            {
+                IngredientKind tarIngred = IngredientKind.None;
+                var info = kind.GetIngredientByProductionInfo();
+                var rangeNum=UnityEngine.Random.Range(0f, 100f);
+               // Debug.Log("抽重的數字=>"+rangeNum);
+                //累加的數字
+                float accNum = 0;
+                for (int i=0;i<info.kinds.Length;i++) 
+                { 
+                    var tarInfo=info.kinds[i];
+                    //根據機率一直加，加到比較大就是中了
+                    accNum+= tarInfo.rate;
+                    accNum = accNum > 100 ? 100 : accNum;
+
+                    if (accNum >= rangeNum) 
+                    {
+                        tarIngred = tarInfo.kind;
+                        break;
+                    }
+                }
+                return tarIngred;
+            }
+            else return IngredientKind.None;
+
+
+        }
+
 
         #endregion
 
@@ -70,21 +169,89 @@ namespace PlantPlanet.Game
     /// <summary>
     /// 材料的固定資料樣式
     /// </summary>
-    public struct  IngredientFixedData
+    public struct IngredientFixedData
     {
         public IngredientKind kind;
+        /// <summary>
+        /// 材料等級
+        /// 日後作隨機任務時可以應用
+        /// </summary>
         public uint level;
+        /// <summary>
+        /// 描述
+        /// </summary>
         public string description;
+        /// <summary>
+        /// 副產品
+        /// 如果沒有副產品(則會在kinds 顯示null
+        /// </summary>
+        public ByProductIngredientFixedData byProduction;
 
-        public IngredientFixedData(IngredientKind _kind,uint _level ,string _description="")
+        public IngredientFixedData(IngredientKind _kind, uint _level, string _description = "", ByProductIngredientFixedData byPro = default)
         {
+            
             kind = _kind;
             level = _level;
             description = _description;
+            byProduction = byPro;
         }
 
     }
 
+    /// <summary>
+    /// 副產品資料
+    /// </summary>
+    public struct ByProductIngredientFixedData
+    {
+        /// <summary>
+        /// 主產品
+        /// 雞肉
+        /// </summary>
+        public IngredientKind mainIngredient;
+        /// <summary>
+        /// 副產品總類
+        /// 雞蛋，銀蛋，金蛋
+        /// </summary>
+        public ByProductRate[] kinds;
+        /// <summary>
+        /// 副產品生產消耗的時間
+        /// 每個副產品的對應趴數
+        /// </summary>
+        public float time;
+
+        public ByProductIngredientFixedData(IngredientKind _kind= IngredientKind.None,ByProductRate[] _kinds = null,  float _time = 0)
+        {
+            mainIngredient = _kind;
+            kinds = _kinds;
+            time = _time;
+        }
+        /// <summary>
+        /// 副產品機率
+        /// </summary>
+        public struct ByProductRate
+        {
+            /// <summary>
+            /// 副產品總類
+            /// </summary>
+            public IngredientKind kind;
+            /// <summary>
+            /// 副產品機率
+            /// (目前為雞蛋而生的機制
+            /// 金雞蛋，銀雞蛋
+            /// </summary>
+            public float rate;
+
+            public ByProductRate(IngredientKind _kind= IngredientKind.None,float _rate=0) 
+            { 
+                kind= _kind;
+                rate= _rate;
+            }
+
+        }
+
+
+
+    }
 
     #region Ingredient Enum 
     /// <summary>
@@ -105,7 +272,7 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 強化木板
         /// </summary>
-        LaminateBoard, 
+        LaminateBoard,
         /// <summary>
         /// 土壤
         /// </summary>
@@ -206,6 +373,22 @@ namespace PlantPlanet.Game
         /// 蛋
         /// </summary>
         Egg,
+        /// <summary>
+        /// 臭蛋
+        /// </summary>
+        RottenEggs,
+        /// <summary>
+        /// 銅蛋
+        /// </summary>
+        CopperEgg,
+        /// <summary>
+        /// 銀蛋
+        /// </summary>
+        SilverEgg,
+        /// <summary>
+        /// 金蛋
+        /// </summary>
+        GoldEgg,
         /// <summary>
         /// 牛奶
         /// </summary>

@@ -163,14 +163,15 @@ namespace PlantPlanet.Game
         /// </summary>
         public void CreateBuildingConstruction(ArchitectureKind kind,byte level)
         {
+            
             // var sp = Instantiate(buildingConstructionPrefab,transform);
             var sp = this.Spawn( PoolObjectType.BuildingConstruction);
             sp.transform.SetParentAndInit(architecturePoint);
-            var maxValue = ArchitectureFixedData.GetArchitectureBuildTime(kind, level);
+            var maxValue = kind.GetArchitectureBuildTime(level);
             sp.GetComponent<BuildingUnderConstruction>()
                 .Init(new BuildingUnderConstruction.BuildingUnderConstructionFunc() 
                 {
-                    calcDateTime = new CalculateTime(maxValue,maxValue),
+                    calcDateTime = new CalculateTime(maxValue),
                      buildingComplete=()=>CreateArchitecture(kind,level).Forget()
                 });
             sp.gameObject.SetActive(true);
@@ -228,10 +229,9 @@ namespace PlantPlanet.Game
                 Debug.LogWarning("Theoretically, it is impossible to have no buildings=>"+curArchitectureObj);
                 return;
             }
+            mFunc.OpenCorrespondArchitecturePopup(curArchitectureObj);
 
-
-            Debug.Log("設置建築按鈕1");
-            switch (curArchitectureObj.Kind.GetArchitectureType()) 
+          /*  switch (curArchitectureObj.Kind.GetArchitectureType()) 
             {
                 case ArchitectureType.Production:
                 case ArchitectureType.Fabrication:
@@ -249,7 +249,7 @@ namespace PlantPlanet.Game
 
                     break;
 
-            }
+            }*/
         
         }
         /// <summary>
@@ -297,13 +297,13 @@ namespace PlantPlanet.Game
             /// <summary>
             /// 開啟對應的建築功能彈窗
             /// </summary>
-            public Func<ProductionArch, UniTask> OpenCorrespondArchitecturePopup;
+            public Func<Architecture, UniTask> OpenCorrespondArchitecturePopup;
 
 
             public PieceLandFunc(
                 int _landType, IngredientData _naturalSource, float _angle,
                 PlanetSize _radian, Func<PieceLand, UniTask> _OpenCreateArchitectureListPopup,
-                Func<ProductionArch, UniTask> _OpenCorrespondArchitecturePopup
+                Func<Architecture, UniTask> _OpenCorrespondArchitecturePopup
                 )
             {
                 landType = _landType;

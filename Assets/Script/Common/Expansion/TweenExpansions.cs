@@ -1,7 +1,9 @@
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using System;
+using System.Globalization;
 using System.Threading;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,6 +13,16 @@ namespace Common.Support
 {
     public static class TweenExpansions
     {
+        /// <summary>
+        /// 用來停止動畫的臨時 token
+        /// </summary>
+        private static CancellationTokenSource tempTokenSource = new CancellationTokenSource();
+
+        public static void StopAni()
+        {
+                tempTokenSource.Cancel();
+        }
+
         /// <summary>
         /// 反白漸漸淡出(白色淡出)
         /// ui版本
@@ -69,6 +81,51 @@ namespace Common.Support
                 await t.AsyncWaitForCompletion();
             cb?.Invoke();
         }
+
+        public static async UniTask TextWaveEffect(this TMP_Text tmpText,GameObject callObj, float waveSpeed = 2f, float waveHeight = 5f,CancellationTokenSource tokenSource =null) 
+        {
+            tempTokenSource = new CancellationTokenSource();
+            while (true)
+            {
+                tmpText.ForceMeshUpdate();
+                var textInfo = tmpText.textInfo;
+                for (int i = 0; i < textInfo.characterCount; i++)
+                {
+                    var charInfo = textInfo.characterInfo[i];
+                    if (!charInfo.isVisible) continue;
+
+                    int vertexIndex = charInfo.vertexIndex;
+                    int meshIndex = charInfo.materialReferenceIndex;
+
+                    Vector3[] vertices = textInfo.meshInfo[meshIndex].vertices;
+                    float offset = Mathf.Sin(Time.time * waveSpeed + i) * waveHeight;
+
+                    // 修改這個字的四個頂點位置
+                    for (int j = 0; j < 4; j++)
+                    {
+                        vertices[vertexIndex + j].y += offset;
+                    }
+                }
+
+                // 應用修改
+                for (int i = 0; i < textInfo.meshInfo.Length; i++)
+                {
+                    textInfo.meshInfo[i].mesh.vertices = textInfo.meshInfo[i].vertices;
+                    tmpText.UpdateGeometry(textInfo.meshInfo[i].mesh, i);
+                }
+
+                if(tokenSource!=null)
+                await UniTask.Yield(tokenSource.Token);
+                else
+                await UniTask.Yield(tempTokenSource.Token);
+
+                if (callObj == null) 
+                StopAni();
+                
+            }
+
+        }
+
 
 
         /* /// <summary>

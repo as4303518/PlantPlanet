@@ -58,7 +58,7 @@ namespace PlantPlanet.Game
             {
                 size= Planet.PlanetFunc.PlanetSize.PieceOf8,
                 OpenCreateArchitectureListPopup=UIManager.OpenArchitectureListPopup ,
-                OpenCorrespondArchitecturePopup=UIManager.OpenArchProductionPopup
+                OpenCorrespondArchitecturePopup=UIManager.OpenCorrespondArchitecturePopup
             }
             ).Forget();
         }

@@ -34,7 +34,7 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         public string GetDescript()
         {
-            return Ingredient.GetDcitionaryData(kind).description;
+            return kind.GetDcitionaryData().description;
         }
 
     }//--------IngredientData 
