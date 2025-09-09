@@ -111,7 +111,7 @@ namespace PlantPlanet.Game
                     }
                     else
                     {
-                        Debug.Log("農場型建築");
+                        await OpenFarmProductionPopup(arch.GetComponent<FarmProductionArch>());
                     }
                     break;
                 case ArchitectureType.Consume:
@@ -190,15 +190,15 @@ namespace PlantPlanet.Game
                     level = arch.mFunc.level,
                     reserveProductBool = arch.saveIngredientBool,
                     transportedProductBool = arch.transportedIngredientBool,
-                    aDatas=arch.farmProductionArchDatas,
+                    dataList=arch.farmProductionArchDatas,
                     workerList = arch.workerList,
-                    SetWorkerToJobPositions = pac => MainGameManager.Instance.workerManager.SetWorkerToWorker(arch.mFunc.Land, pac),
+                    SetWorkerToJobPositions = state => MainGameManager.Instance.workerManager.SetWorkerToWorker(arch.mFunc.Land, state),
                     SetWorkerToIdle = MainGameManager.Instance.workerManager.SetWorkerToIdleState,
                     openInfoPopup = OpenConsumeInfoPopup,
                     destoryArchitecturePopup = arch.OnDestoryArchitecture,
                     openLevelUpPopup = () => OpenLevelPopup(arch),
                     reserveProductCb = arch.SetSaveIngredient,
-                    transportedProductCb = arch.SetTransportedIngredient
+                    transportedProductCb = arch.SetTransportedIngredient,
                 });
             await spPopup.TweenIn();
         }

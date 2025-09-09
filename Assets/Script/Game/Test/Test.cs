@@ -54,11 +54,18 @@ public class Test : MonoBehaviour
 
     public Transform tar;
 
+    public float waveValue = 1.0f;
+
+    public float waveHeight, Speed;
+
+
     public async UniTask TestA()
     {
+        LevelArrowTweenToken?.Cancel();
+        //await UniTask.Yield();
+        LevelArrowTweenToken = new CancellationTokenSource();
+        await tarText.TextWaveCountEffect(1,Speed,waveHeight,LevelArrowTweenToken);
 
-        Debug.Log("有幾個子物件=>"+tar.childCount);
-        await UniTask.Yield();
         //  tarText.TextWaveEffect(gameObject,4,20).Forget();
       /*  string name = "";
         await IngredientKind.Chicken.GetByProduction().eTranslate(str => name = str);

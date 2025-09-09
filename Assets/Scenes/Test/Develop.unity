@@ -230,6 +230,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   tarText: {fileID: 1901334978}
   tar: {fileID: 1030132493}
+  waveValue: 0
+  waveHeight: 15
+  Speed: 2
 --- !u!4 &702071567
 Transform:
   m_ObjectHideFlags: 0

@@ -50,6 +50,7 @@ namespace PlantPlanet.Game
         /// </summary>
         protected void SetButtonSetting()
         {
+            introduceInfoBtn.onClick.RemoveAllListeners();
             //introduceBtn.againClickTime = mFunc.againClickTime;
             introduceInfoBtn.onClick.AddListener(OnClickIntroduceBtn);
         }
@@ -63,6 +64,9 @@ namespace PlantPlanet.Game
             {
                 case IngredientCellFunc.IngredientCellCbKind.TipPopup:
                     DisplayTipPopup();
+                    break;
+                case IngredientCellFunc.IngredientCellCbKind.Custom:
+                    mFunc.onClickCb?.Invoke();
                     break;
             }
 
@@ -113,10 +117,14 @@ namespace PlantPlanet.Game
             /// 少數特例會用到
             /// </summary>
             public Sprite specifyDisplayImg;
+            /// <summary>
+            /// 自訂點擊後的回調
+            /// </summary>
+            public Action onClickCb;
 
             public IngredientCellFunc(IngredientKind _IngredKind, ArchitectureType _archType= ArchitectureType.None,
                 int _count=0, IngredientCellCbKind _cbKind= IngredientCellCbKind.None, float _againClickTime=1,
-                Sprite _specifyDisplayImg = null
+                Sprite _specifyDisplayImg = null,Action _onClickCb=null
                 )
             {
                 IngredKind = _IngredKind;
@@ -125,6 +133,7 @@ namespace PlantPlanet.Game
                 againClickTime = _againClickTime;
                 count = _count;
                 specifyDisplayImg = _specifyDisplayImg;
+                onClickCb = _onClickCb;
             }
             /// <summary>
             /// 點擊按鈕後反應的種類
@@ -140,6 +149,10 @@ namespace PlantPlanet.Game
                 /// 開啟字典
                 /// </summary>
                 CallDictionary,
+                /// <summary>
+                /// 自訂點擊後反應
+                /// </summary>
+                Custom,
                 //顯示數量?
             }
 

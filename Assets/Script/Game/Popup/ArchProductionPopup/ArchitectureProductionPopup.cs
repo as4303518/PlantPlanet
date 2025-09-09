@@ -1,12 +1,8 @@
 using Common.Support;
 using Cysharp.Threading.Tasks;
-using Newtonsoft.Json;
-using PlantPlanet.Common;
 using PlantPlanet.Expansion;
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using static PlantPlanet.Game.ArchitectureProductionPopup;
 namespace PlantPlanet.Game
@@ -106,7 +102,7 @@ namespace PlantPlanet.Game
             await UICodeName.DispatchPersonnel.eTranslate(
                     str => dispatchPersonnelText.text = str + WorkerMaxCount() +
                     "/" + mFunc.workerList.Count +
-                    "(" + MainGameManager.Instance.workerManager.GetWorkerStateCount(Worker.WorkerState.Idle)+ ")");
+                    "(" + MainGameManager.Instance.workerManager.GetWorkerStateCount(WorkerState.Idle)+ ")");
         }
 
         /// <summary>
@@ -116,7 +112,7 @@ namespace PlantPlanet.Game
         {
             //已達到可工作的最大人數或閒置人數少於等於0
             if (WorkerMaxCount() <= mFunc.workerList.Count||
-                MainGameManager.Instance.workerManager.GetWorkerStateCount( Worker.WorkerState.Idle)<=0) return;
+                MainGameManager.Instance.workerManager.GetWorkerStateCount( WorkerState.Idle)<=0) return;
             mFunc.workerList.Add(mFunc.SetWorkerToJobPositions(pac));
             UpdateDispatchPersonnelText().Forget();
         }

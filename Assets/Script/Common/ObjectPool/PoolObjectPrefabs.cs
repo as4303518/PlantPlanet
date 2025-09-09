@@ -28,6 +28,7 @@ namespace Common.Support
         public PoolObject MaskUIPrefab;
         public PoolObject MaskObjPrefab;
         public PoolObject ProductionArchPrefab;
+        public PoolObject FarmProductionArchPrefab;
         public PoolObject ConsumeArchPrefab;
         public PoolObject ImproveArchPrefab;
         public PoolObject StoreArchPrefab;
@@ -35,6 +36,7 @@ namespace Common.Support
         public PoolObject IngredientCell_100Prefab;
         public PoolObject IngredientCellBackground60Prefab;
         public PoolObject IngredientCellBackground120Prefab;
+        public PoolObject IngredientCellBackground240Prefab;
     }
 
     /// <summary>
@@ -83,6 +85,10 @@ namespace Common.Support
         /// </summary>
         ProductionArch,
         /// <summary>
+        /// (農場，地田)建築
+        /// </summary>
+        FarmProductionArch,
+        /// <summary>
         /// 消耗 建築
         /// </summary>
         ConsumeArch,
@@ -102,6 +108,11 @@ namespace Common.Support
         /// 材料cell 
         /// </summary>
         IngredientCell_50,
+ 
+        /// <summary>
+        /// 材料cell(有背景 數量)
+        /// </summary>
+        IngredientCellBackground60,
         /// <summary>
         /// 材料cell (有背景 數量)
         /// </summary>
@@ -109,7 +120,7 @@ namespace Common.Support
         /// <summary>
         /// 材料cell(有背景 數量)
         /// </summary>
-        IngredientCellBackground60,
+        IngredientCellBackground240,
     }
 
 

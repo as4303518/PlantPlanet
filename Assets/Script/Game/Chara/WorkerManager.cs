@@ -64,14 +64,27 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         public Worker SetWorkerToWorker(PieceLand land,ProductionAndConsumption pac)
         {
-            var works=workerList.Where(v => v.CurState == Chara.WorkerState.Idle).ToList();
+            var works=workerList.Where(v => v.CurState == WorkerState.Idle).ToList();
             var work = works.GetAngleDifferenceWorker(land.anglePosition);
             
             work.SetProposeToWorker(pac);//獲得工作
             //給工人工作=>
             return work;
         }
+        /// <summary>
+        /// 安排閒置的工作者工作
+        /// 設置離地點最近的工作者去工作
+        /// </summary>
+        /// <returns></returns>
+        public Worker SetWorkerToWorker(PieceLand land, WorkerState workerState= WorkerState.GoToDestination)
+        {
+            var works = workerList.Where(v => v.CurState == WorkerState.Idle).ToList();
+            var work = works.GetAngleDifferenceWorker(land.anglePosition);
 
+            work.SetProposeToWorker(workerState);//獲得工作
+            //給工人工作=>
+            return work;
+        }
         /// <summary>
         /// 安排工作者休息
         /// 設置離工作進度最慢的工作者休息
@@ -80,14 +93,14 @@ namespace PlantPlanet.Game
         public async UniTask SetWorkerToIdleState(Worker worker)
         {
             //讓工作者進入休息
-            worker.CurState = Chara.WorkerState.Idle;
+            worker.CurState = WorkerState.Idle;
             await UniTask.Yield();
         }
         /// <summary>
         /// 獲得工作者對應狀態的數量
         /// </summary>
         /// <returns></returns>
-        public byte GetWorkerStateCount(Chara.WorkerState state) 
+        public byte GetWorkerStateCount(WorkerState state) 
         {
             return (byte)workerList.Where(v => v.CurState == state).Count();
         }

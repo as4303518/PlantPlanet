@@ -21,6 +21,7 @@ MonoBehaviour:
   MaskUIPrefab: {fileID: 932450446959744092, guid: 6751d7ff368b27240be218259792e166, type: 3}
   MaskObjPrefab: {fileID: 1265169265613327419, guid: a6ed7d1bbba190340ad90cfc5cd64b9d, type: 3}
   ProductionArchPrefab: {fileID: 4918131097541394727, guid: 60ca735efdc39d441b30dd456cc9580e, type: 3}
+  FarmProductionArchPrefab: {fileID: 2970872916219627679, guid: f7d887b11d74a5147883d8e1457e1548, type: 3}
   ConsumeArchPrefab: {fileID: 0}
   ImproveArchPrefab: {fileID: 0}
   StoreArchPrefab: {fileID: 0}
@@ -28,3 +29,4 @@ MonoBehaviour:
   IngredientCell_100Prefab: {fileID: 8630442254034033549, guid: d1af7345a2033cc4e9f10b7e61461b31, type: 3}
   IngredientCellBackground60Prefab: {fileID: 345706125896661947, guid: d1a91bbd048e14f4cb5ff9163cb13763, type: 3}
   IngredientCellBackground120Prefab: {fileID: 3139606318688438583, guid: 9b02920f09a80f842aca57d10e535449, type: 3}
+  IngredientCellBackground240Prefab: {fileID: 7243210412989183671, guid: 99bce7ce54077e646a5fd9da9f007480, type: 3}

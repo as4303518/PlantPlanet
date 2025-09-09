@@ -24,6 +24,14 @@ namespace PlantPlanet.Game
 
         }
 
+        public void RemoveFarmProductionData(FarmProductionArchData data) 
+        { 
+            data.Dispose();
+            farmProductionArchDatas.Remove(data);
+        
+        }
+
+
         /// <summary>
         /// 實時更新產品生成的減少值
         /// </summary>

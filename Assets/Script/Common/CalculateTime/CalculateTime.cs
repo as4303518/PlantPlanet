@@ -33,7 +33,7 @@ namespace Common.Support
         /// <summary>
         /// 顯示進度的事件
         /// </summary>
-        public event Action<string, float> OnDisplayProgress;
+        public event Action<string, float> OnDisplayProgress=null;
 
         /// <summary>
         /// 完成計時後的事件
@@ -126,7 +126,7 @@ namespace Common.Support
             {
                 await UniTask.WaitForSeconds(Time.deltaTime, cancellationToken: token.Token);
                 curValue -= recudeValue*Time.deltaTime;
-                OnDisplayProgress(GetDisplayTime(), GetLoadingPercent());
+                OnDisplayProgress?.Invoke(GetDisplayTime(), GetLoadingPercent());
                 cb(GetDisplayTime(), GetLoadingPercent());
             }
         }

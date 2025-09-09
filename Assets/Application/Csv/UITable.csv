@@ -34,3 +34,6 @@ ImprovedProductionCondition$改良生產條件$$ImprovedProductionCondition$$
 ImprovedEffect$提升效果$$ImprovedEffect$$
 IncreasePopulation$增加人口$$IncreasePopulation$$
 IncreaseField$增加欄位$$IncreaseField$$
+PleaseSelectProduction$請選擇生產的材料$$PleaseSelectProduction$$
+RemainingAvailableField$剩餘可用欄位:$$RemainingAvailableField$$
+RemainingFieldFull$剩餘欄位已滿$$RemainingFieldFull$$

@@ -1,9 +1,11 @@
+using Common.StaticExpansion;
 using Common.Support;
 using Cysharp.Threading.Tasks;
-using PlantPlanet.Game;
+using DG.Tweening;
 using System;
-using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
 using TMPro;
 using UnityEngine;
 using static PlantPlanet.Game.FarmProductionArch;
@@ -18,6 +20,8 @@ namespace PlantPlanet.Game
     /// </summary>
     public class FarmProductionPopup : ArchProductionPopup<FarmProductionPopupFunc>
     {
+
+        [Header("ToggleGroup")]
         /// <summary>
         /// 開關選擇群組
         /// (是否儲存在本地，材料運回倉庫
@@ -30,16 +34,24 @@ namespace PlantPlanet.Game
         [SerializeField]
         private CustomButton toggleGroupFilterBtn;
         /// <summary>
-        /// 控制顯示與否，控制大小
+        /// 切換建築狀態的群組 控制 active
+        /// </summary>
+        [SerializeField]
+        private RectTransform toggleRectGroup;
+
+        /// <summary>
+        /// 切換建築狀態的背景圖
         /// </summary>
         [SerializeField]
         private RectTransform toggleRectBackground;
 
+
+        [Header("Field Change")]
         /// <summary>
         /// 增加剩餘欄位的按鈕
         /// </summary>
         [SerializeField]
-        private CustomButton remainFieldBtn;
+        private CustomButton addFieldBtn;
 
         /// <summary>
         /// 顯示還可增加的剩餘欄位
@@ -48,94 +60,406 @@ namespace PlantPlanet.Game
         [SerializeField]
         private TextMeshProUGUI remainFieldText;
 
+        /// <summary>
+        /// cell母物件
+        /// </summary>
         [SerializeField]
         private RectTransform farmPorductionCellParent;
 
         /// <summary>
+        /// 選擇生產的材料類型視窗
+        /// </summary>
+        [SerializeField]
+        private GameObject chooseProductKindWindow;
+        [Header("AddGroup")]
+        /// <summary>
+        /// 加人數按鈕
+        /// </summary>
+        [SerializeField]
+        private CustomButton addBtn;
+        /// <summary>
+        /// 減人數按鈕
+        /// </summary>
+        [SerializeField]
+        private CustomButton reduceBtn;
+        /// <summary>
+        /// 顯示工作人數按鈕
+        /// </summary>
+        [SerializeField]
+        private TextMeshProUGUI displayPopulationText;
+
+        /// <summary>
         /// 重新整理按鈕
-        /// 將農場的cell同個生產的排一起
-        /// 再來按照有沒有生產副產品去排
         /// </summary>
         [SerializeField]
         private CustomButton RefreshBtn;
 
-
+        #region prefab and data
         /// <summary>
         /// 生成的cell
         /// </summary>
         [SerializeField]
         private GameObject farmPorductionCellPrefab;
 
+        /// <summary>
+        /// 剩餘欄位字體波浪動畫 token
+        /// </summary>
+        private CancellationTokenSource remainFieldWaveTextToken;
 
+
+
+        #endregion
 
         public override async UniTask Init(FarmProductionPopupFunc _func)
         {
             await base.Init(_func);
-            
+
 
 
         }
         protected override void SetButtonSetting()
         {
 
-
-
+            ButtonDispose();
+            OnCLickReserveProductBtn(mFunc.reserveProductBool);
+            OnCLickTransportedProductBtn(mFunc.transportedProductBool);
+            toggleGroupBtn.onClick.AddListener(() => SwitchMenuBtn().Forget());
+            toggleGroupFilterBtn.onClick.AddListener(() => SwitchMenuBtn().Forget());
+            reserveProductsBtn.onClick.AddListener(() => OnCLickReserveProductBtn(!mFunc.reserveProductBool));
+            transportedProductsBtn.onClick.AddListener(() => OnCLickTransportedProductBtn(!mFunc.transportedProductBool));
+            filterBtn.onClick.AddListener(() => OnClickCloseBtn().Forget());
+            levelUpBtn.onClick.AddListener(OnClickLevelUpBtn);
+            destoryBtn.onClick.AddListener(OnClickDestoryBtn);
+            addFieldBtn.onClick.AddListener(() => OnClickChooseProductWindow().Forget());
+            addBtn.onClick.AddListener(OnClickAddBtn);
+            reduceBtn.onClick.AddListener(OnClickReduceBtn);
+            RefreshBtn.onClick.AddListener(OnClickRefresh);
+            
 
         }
 
 
         protected override async UniTask UpdateUI()
         {
-            await UniTask.Yield();
+            List<UniTask> tasks = new List<UniTask>();
+
+            tasks.Add(UICodeName.ArchitectureProductionPopup.eTranslate(str => titleText.text = str));
+            tasks.Add(mFunc.kind.eTranslate(str => archNameText.text = str));
+            tasks.Add(UICodeName.ReserveProducts.eTranslate(str => reserveProductsText.text = str));
+            tasks.Add(UICodeName.TransportedProducts.eTranslate(str => transportedProductsText.text = str));
+            tasks.Add(UpdateDispatchPersonnelText());
+            tasks.Add(UpdateRemainFieldText());
+            tasks.Add(UICodeName.LevelUp.eTranslate(str => levelUpBtn.SetChildBtnText(str)));
+            tasks.Add(UICodeName.Destory.eTranslate(str => destoryBtn.SetChildBtnText(str)));
+            tasks.Add(UpdateCell());
+            levelText.text = "LV: " + mFunc.level;
+            //設置中間的cell
+            await UniTask.WhenAll(tasks);
         }
 
-        private async UniTask CreateAllCells() 
-        { 
-            List<UniTask> list = new List<UniTask>();
-            for (int i=0;i<mFunc.aDatas.Count;i++) 
+        /// <summary>
+        /// 顯示雇傭狀態
+        /// </summary>
+        /// <returns></returns>
+        private async UniTask UpdateDispatchPersonnelText()
+        {
+            displayPopulationText.text = mFunc.workerList.Count+"";
+            await UICodeName.DispatchPersonnel.eTranslate(
+                    str => dispatchPersonnelText.text = str + WorkerMaxCount() +
+                    "/" + mFunc.workerList.Count +
+                    "(" + MainGameManager.Instance.workerManager.GetWorkerStateCount( WorkerState.Idle) + ")");
+        }
+        /// <summary>
+        /// 更新剩餘欄位數量
+        /// </summary>
+        /// <returns></returns>
+        private async UniTask UpdateRemainFieldText()
+        {
+            //剩餘欄位
+            var diffValue = FieldMaxCount() - mFunc.dataList.Count;
+            //已達滿員
+            if (diffValue<=0)
             {
-                var data=mFunc.aDatas[i];
+
+                await UICodeName.RemainingFieldFull.eTranslate(
+                     str =>
+                     {
+                         remainFieldText.text = str.SetColorGradientLabel(ColorGradient.LToDGreenVer);
+                         remainFieldWaveTextToken?.Cancel();
+                         remainFieldWaveTextToken = new CancellationTokenSource();
+                         remainFieldText.TextWaveCountEffect(tokenSource: remainFieldWaveTextToken).Forget();
+                         //需要跳一次波浪就好
+                     }
+                     );
+
+            }
+            else
+            {
+                remainFieldWaveTextToken?.Cancel();
+                await UICodeName.RemainingAvailableField.eTranslate(
+                str =>
+              {
+                  remainFieldText.text = str+ diffValue;
+                  //需要跳一次波浪就好
+              });
+
+            }
+
+        }
+
+        /// <summary>
+        /// 生成現有的cell
+        /// </summary>
+        /// <returns></returns>
+        private async UniTask UpdateCell()
+        {
+            List<UniTask> list = new List<UniTask>();
+            for (int i = 0; i < mFunc.dataList.Count; i++)
+            {
+                var data = mFunc.dataList[i];
                 GameObject sp = null;
 
-                if(farmPorductionCellParent.childCount>i)
-                 sp= farmPorductionCellParent.GetChild(i).gameObject;
+                if (farmPorductionCellParent.childCount > i)
+                    sp = farmPorductionCellParent.GetChild(i).gameObject;
                 else
-                 sp=Instantiate(farmPorductionCellPrefab);
+                    sp = Instantiate(farmPorductionCellPrefab);
 
-                sp.SetActive(true);
-                sp.transform.SetParentAndInit(farmPorductionCellParent);
-                list.Add(CreateCell(data,sp));
-            
-            
+                list.Add(CreateCell(data, sp));
+
+
             }
             await UniTask.WhenAll(list);
-        
+
         }
 
-        private async UniTask CreateCell(FarmProductionArchData data, GameObject cell)
-        {
-           await cell.GetComponent<FarmProductionCell>().Init(
-                    new FarmProductionCell.FarmPorductionCellfunc()
-                    {
-                        data = data,
-                        byProductCb = () => { data.IsProductionByProductBool = !data.IsProductionByProductBool; },
-                        infoCb = () => mFunc.openInfoPopup(data.pac).Forget(),
-                        removeCb = () =>
-                        {
-                            mFunc.removeFarmDataCb(data);
-                            cell.SetActive(false);
-                        }
-                    });
-        }
-
-        private async UniTask AddCell(ProductionAndConsumption _pac) 
+        /// <summary>
+        /// 新增farmCell 的數據
+        /// </summary>
+        /// <param name="_pac"></param>
+        /// <returns></returns>
+        private async UniTask AddCell(ProductionAndConsumption _pac)
         {
             var data = new FarmProductionArchData(_pac);
-        
-        
-        
+            GameObject sp = null;
+            mFunc.dataList.Add(data);
+
+            for (int i = 0; i < farmPorductionCellParent.childCount; i++)
+            {
+                var child = farmPorductionCellParent.GetChild(i);
+                if (!child.gameObject.activeSelf)
+                {
+                    sp = child.gameObject;
+                    break;
+                }
+            }
+
+            sp = sp != null ? sp : Instantiate(farmPorductionCellPrefab);
+
+            await CreateCell(data, sp);
+            UpdateRemainFieldText().Forget() ;
+            SetAddFieldBtnState();
+        }
+        /// <summary>
+        /// 生成cell
+        /// </summary>
+        /// <param name="data"></param>
+        /// <param name="cell"></param>
+        /// <returns></returns>
+        private async UniTask CreateCell(FarmProductionArchData data, GameObject cell)
+        {
+            cell.SetActive(true);
+            cell.transform.SetParentAndInit(farmPorductionCellParent);
+            await cell.GetComponent<FarmProductionCell>().Init(
+                     new FarmProductionCell.FarmPorductionCellfunc()
+                     {
+                         data = data,
+                         byProductCb = () => { data.IsProductionByProductBool = !data.IsProductionByProductBool; },
+                         infoCb = () => mFunc.openInfoPopup(data.pac).Forget(),
+                         removeCb = () =>
+                         {
+                             mFunc.removeFarmDataCb(data);
+                             cell.SetActive(false);
+                         }
+                     });
+        }
+        /// <summary>
+        /// 設置新增欄位按鈕的狀態
+        /// </summary>
+        private void SetAddFieldBtnState()
+        {
+            addFieldBtn.transform.SetAsLastSibling();
+            if (mFunc.workerList.Count * 2 <= mFunc.dataList.Count)
+                addFieldBtn.gameObject.SetActive(false);
+            else
+                addFieldBtn.gameObject.SetActive(true);
         }
 
+        /// <summary>
+        /// 開啟建築設定菜單按鈕
+        /// </summary>
+        /// <returns></returns>
+        private async UniTask SwitchMenuBtn()
+        {
+            if (toggleRectGroup.gameObject.activeSelf)
+            {
+                Debug.Log("關閉");
+                toggleGroupFilterBtn.gameObject.SetActive(false);
+                toggleRectGroup.gameObject.SetActive(false);
+            }
+            else
+            {
+                Debug.Log("開啟");
+                toggleRectGroup.gameObject.SetActive(true);
+                await ToggleGroupTweenIn();
+            }
+
+        }
+        /// <summary>
+        /// 按下加按鈕
+        /// </summary>
+        private void OnClickAddBtn() 
+        {
+            if (WorkerMaxCount() <= mFunc.workerList.Count ||
+            MainGameManager.Instance.workerManager.GetWorkerStateCount(WorkerState.Idle) <= 0) return;
+            mFunc.workerList.Add( mFunc.SetWorkerToJobPositions(WorkerState.GoToDestination));
+            UpdateDispatchPersonnelText().Forget();
+            UpdateRemainFieldText().Forget();
+        }
+        /// <summary>
+        /// 按下減按鈕
+        /// </summary>
+        private void OnClickReduceBtn()
+        {
+            if (mFunc.workerList.Count <= 0) 
+            {
+                Debug.Log("並無人員在該建築崗位上工作");
+                return;
+            }
+            if (mFunc.dataList.Count>=mFunc.workerList.Count*2-1)
+            {
+                Debug.Log("需要先將工作項目消除到想對應工作人員的數量");
+                return;
+            }
+
+            var worker = mFunc.workerList[0];
+            mFunc.SetWorkerToIdle(worker).Forget();
+            mFunc.workerList.Remove(worker);
+
+            UpdateDispatchPersonnelText().Forget();
+            UpdateRemainFieldText().Forget();
+        }
+
+
+        /// <summary>
+        /// 選擇生產產品視窗
+        /// 選擇要生哪一種材料
+        /// </summary>
+        /// <returns></returns>
+        private async UniTask OnClickChooseProductWindow()
+        {
+            var pacList = mFunc.kind.GetArchitectureProduceList(mFunc.level);
+            chooseProductKindWindow.SetActive(true);
+            await chooseProductKindWindow.GetComponent<ChooseProductKindWindow>().Init(
+                new ChooseProductKindWindow.ChooseProductKindWindowFunc()
+                {
+                    pacList = pacList,
+                    onClickCell = AddCell
+                });
+        }
+
+        /// <summary>
+        /// 點擊保留生產物件的按鈕
+        /// </summary>
+        private void OnCLickReserveProductBtn(bool reserveBool)
+        {
+            mFunc.reserveProductBool = reserveBool;
+            string reserveBtnPath = mFunc.reserveProductBool ? "OnBtn" : "OffBtn";
+            reserveProductsBtn.SetBtnImg(reserveBtnPath);
+            mFunc.reserveProductCb(reserveBool);
+        }
+        /// <summary>
+        /// 點擊保留生產物件的按鈕
+        /// </summary>
+        private void OnCLickTransportedProductBtn(bool transportedBool)
+        {
+            mFunc.transportedProductBool = transportedBool;
+            string reserveBtnPath = mFunc.transportedProductBool ? "OnBtn" : "OffBtn";
+            transportedProductsBtn.SetBtnImg(reserveBtnPath);
+            mFunc.transportedProductCb(transportedBool);
+        }
+        /// <summary>
+        /// 點擊升級按鈕(開啟升級確認彈窗)
+        /// </summary>
+        private void OnClickLevelUpBtn()
+        {
+            mFunc.openLevelUpPopup().Forget();
+
+        }
+
+        /// <summary>
+        /// 點擊摧毀按鈕，彈出確認摧毀建築的彈窗
+        /// </summary>
+        private void OnClickDestoryBtn()
+        {
+            mFunc.destoryArchitecturePopup();
+        }
+        /// <summary>
+        /// 按下重新整理按鈕
+        /// </summary>
+        private void OnClickRefresh() 
+        {
+            /// 將農場的cell同個生產的排一起
+            /// 再來按照有沒有生產副產品去排
+            var cellList=farmPorductionCellParent.GetComponentsInChildren<FarmProductionCell>();
+          //  mFunc.dataList
+            Debug.Log("重新整理");
+        }
+
+        #region Mathf
+        /// <summary>
+        /// 工作最大人數
+        /// </summary>
+        /// <returns></returns>
+        protected byte WorkerMaxCount()
+        {
+            return (byte)(1 + Mathf.FloorToInt((mFunc.level - 1) / 2));
+        }
+
+        /// <summary>
+        /// 欄位最大人數
+        /// </summary>
+        /// <returns></returns>
+        protected byte FieldMaxCount()
+        {
+            return (byte)(mFunc.workerList.Count * 2);
+        }
+        #endregion
+
+        #region
+
+        protected override void ButtonDispose()
+        {
+            toggleGroupFilterBtn.onClick.RemoveAllListeners();
+            toggleGroupBtn.onClick.RemoveAllListeners();
+            reserveProductsBtn.onClick.RemoveAllListeners();
+            transportedProductsBtn.onClick.RemoveAllListeners();
+            filterBtn.onClick.RemoveAllListeners();
+            levelUpBtn.onClick.RemoveAllListeners();
+            destoryBtn.onClick.RemoveAllListeners();
+            addBtn.onClick.RemoveAllListeners();
+            reduceBtn.onClick.RemoveAllListeners();
+        }
+
+
+        private async UniTask ToggleGroupTweenIn()
+        {
+            toggleRectBackground.localScale = new Vector3(0.7f, 0.7f, 0.7f);
+            await toggleRectBackground.DOScale(1, 0.3f);
+            toggleGroupFilterBtn.gameObject.SetActive(true);
+        }
+
+
+        #endregion
         /// <summary>
         /// data
         /// </summary>
@@ -166,7 +490,7 @@ namespace PlantPlanet.Game
             /// <summary>
             /// 生產序列數據
             /// </summary>
-            public List<FarmProductionArchData> aDatas;
+            public List<FarmProductionArchData> dataList;
 
             /// <summary>
             /// 回傳工作崗位
@@ -196,7 +520,7 @@ namespace PlantPlanet.Game
             /// <summary>
             /// 設置工作者到對應的工作崗位 
             /// </summary>
-            public Func<ProductionAndConsumption, Worker> SetWorkerToJobPositions;
+            public Func<WorkerState, Worker> SetWorkerToJobPositions;
 
             /// <summary>
             /// 設置工作者休息閒置

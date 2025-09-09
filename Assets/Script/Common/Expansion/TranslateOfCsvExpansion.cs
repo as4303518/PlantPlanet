@@ -166,7 +166,10 @@ namespace Common.Support
         ConfirmLevelUp,
         DispatchPersonnel,
         ReserveProducts,
-        TransportedProducts
+        TransportedProducts,
+        PleaseSelectProduction,
+        RemainingAvailableField,
+        RemainingFieldFull
         #endregion
     }
 

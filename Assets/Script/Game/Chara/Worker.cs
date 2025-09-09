@@ -27,21 +27,19 @@ namespace PlantPlanet.Game
         /// </summary>
         public PieceLand workPlace;
 
-
         /// <summary>
-        /// 角色士氣值
+        /// 角色當前狀態
         /// </summary>
-        private float moraleValue=100;
-        /// <summary>
-        /// 當前製作的執行時間
-        /// </summary>
-        private float curExecuteTime = 0;
+        protected WorkerState curState = WorkerState.None;
 
         /// <summary>
         /// 角色當前狀態
         /// </summary>
-        public override WorkerState CurState { set {
-                switch (value) 
+        public  WorkerState CurState
+        {
+            set
+            {
+                switch (value)
                 {
                     case WorkerState.None:
                         break;
@@ -58,10 +56,23 @@ namespace PlantPlanet.Game
                         break;
                     case WorkerState.Break:
                         break;
+                    case WorkerState.GoToDestination:
+                        break;
                 }
-                curState = value; 
-            } 
+                curState = value;
+            }
+            get { return curState; }
         }
+
+        /// <summary>
+        /// 角色士氣值
+        /// </summary>
+        private float moraleValue=100;
+        /// <summary>
+        /// 當前製作的執行時間
+        /// </summary>
+        private float curExecuteTime = 0;
+
 
         /// <summary>
         /// 當前 工作 進度0~1
@@ -83,11 +94,56 @@ namespace PlantPlanet.Game
             propose = _propose;
             CurState = WorkerState.Working;
         }
-
-
-
-
-
+        /// <summary>
+        /// 設置工作給角色
+        /// </summary>
+        /// <param name="_propose"></param>
+        public void SetProposeToWorker(WorkerState state= WorkerState.GoToDestination)
+        {
+            propose = default;
+            CurState = state;
+        }
 
     }//------------class
+
+    /// <summary>
+    /// 角色工作狀態
+    /// </summary>
+    public enum WorkerState
+    {
+        /// <summary>
+        /// 無 (初始化用)
+        /// </summary>
+        None,
+        /// <summary>
+        /// 閒置
+        /// </summary>
+        Idle,
+        /// <summary>
+        /// 跑去取材料
+        /// </summary>
+        RunToGetThing,
+        /// <summary>
+        /// 工作
+        /// </summary>
+        Working,
+        /// <summary>
+        /// 跑去放材料
+        /// </summary>
+        PlaceToThing,
+        /// <summary>
+        /// 休息
+        /// </summary>
+        Break,
+        /// <summary>
+        /// 撤回物品
+        /// </summary>
+        WithdrawIngredient,
+        /// <summary>
+        /// 前往目的
+        /// </summary>
+        GoToDestination
+
+    }
+
 }//-----namespace

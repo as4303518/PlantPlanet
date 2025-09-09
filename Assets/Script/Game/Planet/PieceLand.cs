@@ -7,6 +7,7 @@ using PlantPlanet.Support;
 using Common.Support;
 using static PlantPlanet.Game.Planet.PlanetFunc;
 using PlantPlanet.Expansion;
+using System.Linq;
 
 namespace PlantPlanet.Game
 {
@@ -197,9 +198,15 @@ namespace PlantPlanet.Game
             {
                 case ArchitectureType.Production:
                 case ArchitectureType.Fabrication:
-                    curArchitectureObj=(Architecture)this.Spawn(PoolObjectType.ProductionArch);
+
+                    if (ArchitectureFixedData.SpecialProductionArchitecture.Contains(kind))
+                    curArchitectureObj = (Architecture)this.Spawn(PoolObjectType.FarmProductionArch);
+                    else
+                    curArchitectureObj =(Architecture)this.Spawn(PoolObjectType.ProductionArch);
+
                     curArchitectureObj.transform.SetParentAndInit(architecturePoint);
-                    await curArchitectureObj.GetComponent<ProductionArch>().Init(
+                    await curArchitectureObj.GetComponent<ProductionArch>()
+                        .Init(
                         new ProductionArch.ProductionArchFunc(this,kind,level,mFunc.OpenCorrespondArchitecturePopup)
                         );
                     break;
