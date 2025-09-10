@@ -76,7 +76,8 @@ namespace PlantPlanet.Game
                       { 
                           mFunc.onClickCell(data); 
                           OnClickCloseBtn();
-                      }
+                      },
+                       againClickTime=0
                    }));
             }
             await UniTask.WhenAll(list);

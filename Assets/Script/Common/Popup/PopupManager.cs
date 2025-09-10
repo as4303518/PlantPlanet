@@ -45,6 +45,7 @@ namespace PlantPlanet.Common
             popup.gameObject.SetUICanvasGroup(0);
             popup.name= popup.GetType().Name;
             popup.transform.SetParentAndInit(popupParent);
+            popup.transform.SetAsLastSibling();
             var rect = popup.GetComponent<RectTransform>();
             rect.anchoredPosition=new Vector2(0, 0);
             rect.offsetMax=new Vector2(0, 0);

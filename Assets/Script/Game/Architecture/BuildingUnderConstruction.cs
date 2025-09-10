@@ -88,7 +88,7 @@ public class BuildingUnderConstruction : Architecture
     public void OnDestroy()
     {
         //建造失敗後的人口與材料返回
-        mfunc.calcDateTime.StopCalc();
+        mfunc.calcDateTime?.StopCalc();
     }
 
 }

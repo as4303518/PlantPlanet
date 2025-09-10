@@ -210,8 +210,9 @@ namespace PlantPlanet.Game
         {
             List<UniTask> list=new List<UniTask>();
 
-            var condition = mFunc.kind.GetArchitectureConsumeInfo(mFunc.curLevel);
+            var condition = mFunc.kind.GetArchitectureConsumeInfo((byte)(mFunc.curLevel+1));
 
+            if(condition.levelUpConsume!=null)
             for (int i=0;i<condition.levelUpConsume.Count;i++) 
             {
                 GameObject cell = null;
@@ -224,6 +225,7 @@ namespace PlantPlanet.Game
               list.Add(  cell.GetComponent<LevelUpConsumeCell>().Init(condition.levelUpConsume[i]));
 
             }
+
             LevelArrowTween();
             await UniTask.WhenAll(list);
             levelUpConsumeCellParent.SetActiveChildObj(true);

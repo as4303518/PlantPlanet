@@ -3,6 +3,7 @@ using Cysharp.Threading.Tasks;
 using PlantPlanet.Game;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -32,25 +33,47 @@ namespace PlantPlanet.Common
         [SerializeField]
         private TextMeshProUGUI clockText;
         /// <summary>
-        /// 消耗文字
+        /// 時間文字
         /// </summary>
         [SerializeField]
-        private TextMeshProUGUI consumeText;
+        private TextMeshProUGUI byProductionClockText;
         /// <summary>
         /// 生產文字
         /// </summary>
         [SerializeField]
         private TextMeshProUGUI productionText;
         /// <summary>
-        /// 消耗母物件
+        /// 消耗文字
         /// </summary>
         [SerializeField]
-        private Transform consumeParent;
+        private TextMeshProUGUI consumeText;
+        /// <summary>
+        /// 副產品生產文字
+        /// </summary>
+        [SerializeField]
+        private TextMeshProUGUI byProductionText;
+
+        /// <summary>
+        /// 時間文字
+        /// </summary>
+        [SerializeField]
+        private GameObject byProductionGroup;
         /// <summary>
         /// 生產母物件
         /// </summary>
         [SerializeField]
         private Transform productionParent;
+
+        /// <summary>
+        /// 消耗母物件
+        /// </summary>
+        [SerializeField]
+        private Transform consumeParent;
+        /// <summary>
+        /// 副產品生產母物件
+        /// </summary>
+        [SerializeField]
+        private Transform byProductionParent;
 
         #endregion
 
@@ -87,15 +110,64 @@ namespace PlantPlanet.Common
             list.Add( UICodeName.ProductConditionPopup.eTranslate(str => titleText.text = str));
             list.Add(UICodeName.Production.eTranslate(str => productionText.text = str));
             list.Add(UICodeName.Consume.eTranslate(str => consumeText.text = str));
+            list.Add(UICodeName.ByProduction.eTranslate(str => byProductionText.text = str));
+            list.Add(CreateProduction());
+            list.Add(CreateConsumeProduction());
+            list.Add(CreateByProduction());
+          //  Debug.Log("測試=>"+);
 
-            if (data.consumeTime <= 0) 
+
+            await UniTask.WhenAll(list);
+            byProductionParent.SetActiveChildObj(true);
+            consumeParent.SetActiveChildObj(true);
+            productionParent.SetActiveChildObj(true);
+
+        }
+
+        /// <summary>
+        /// 產品生產
+        /// </summary>
+        /// <returns></returns>
+        private async UniTask CreateProduction() 
+        {
+            if (data.consumeTime <= 0)
                 clockObj.SetActive(false);
             else
-            { 
+            {
                 clockObj.SetActive(true);
-                clockText.text=data.consumeTime.ToString();
+                clockText.text = data.consumeTime.ToString();
             }
+            List<UniTask> list = new List<UniTask>() { };
+            if (data.productIngredient != null && data.productIngredient.Count > 0)
+                for (int i = 0; i < data.productIngredient.Count; i++)
+                {
+                    var ingred = data.productIngredient[i];
 
+                    if (ingred.kind.CheckIngredientIsHaveByProduction()) 
+                        ingred.kind = ingred.kind.GetIngredientByProductionInfo().mainIngredient;
+
+                    var sp = this.Spawn(PoolObjectType.IngredientCellBackground120);
+                    sp.transform.SetParentAndInit(productionParent);
+                    list.Add(sp.GetComponent<IngredientCellBackground>().Init(new IngredientCell.IngredientCellFunc()
+                    {
+                        archType = ArchitectureType.Production,
+                        IngredKind = ingred.kind,
+                        count = ingred.count,
+                        againClickTime = 1,
+                        cbKind = IngredientCell.IngredientCellFunc.IngredientCellCbKind.TipPopup
+                    }));
+
+                }
+
+            await UniTask.WhenAll(list);
+        }
+        /// <summary>
+        /// 消耗產品 生產
+        /// </summary>
+        /// <returns></returns>
+        private async UniTask CreateConsumeProduction()
+        {
+            List<UniTask> list = new List<UniTask>() { };
             if (data.consumeExchange != null && data.consumeExchange.Count > 0)
             {
                 consumeParent.gameObject.SetActive(true);
@@ -121,31 +193,44 @@ namespace PlantPlanet.Common
                 consumeText.gameObject.SetActive(false);
             }
 
-          //  Debug.Log("測試=>"+);
+            await UniTask.WhenAll(list);
+        }
+        /// <summary>
+        /// 副產品生產
+        /// </summary>
+        /// <returns></returns>
+        private async UniTask CreateByProduction()
+        {
+            var mainIngredient = data.GetMainProductionProduct();
+            List<UniTask> list = new List<UniTask>() { };
+            if (mainIngredient.CheckIngredientIsHaveByProduction())
+            {
+                byProductionGroup.SetActive(true);
+                byProductionParent.gameObject.SetActive(true);
 
-            if (data.productIngredient != null && data.productIngredient.Count > 0)
-                for (int i=0;i<data.productIngredient.Count;i++) 
+                var byPinfoList = mainIngredient.GetIngredientByProductionInfo();
+                byProductionClockText.text = byPinfoList.time + "";
+
+                for (int i = 0; i < byPinfoList.kinds.Length; i++)
                 {
-                    var ingred = data.productIngredient[i];
+                    var byData = byPinfoList.kinds[i];
                     var sp = this.Spawn(PoolObjectType.IngredientCellBackground120);
-                    sp.transform.SetParentAndInit(productionParent);
-                 list.Add(sp.GetComponent<IngredientCellBackground>().Init(new IngredientCell.IngredientCellFunc()
-                 {
-                  archType= ArchitectureType.Production,
-                   IngredKind=ingred.kind,
-                   count=ingred .count,
-                   againClickTime=1,
-                   cbKind= IngredientCell.IngredientCellFunc.IngredientCellCbKind.TipPopup
-                 }));
-
+                    sp.transform.SetParentAndInit(byProductionParent);
+                    list.Add(sp.GetComponent<IngredientCellBackground>().Init(new IngredientCell.IngredientCellFunc()
+                    {
+                        IngredKind = byData.kind,
+                        count = 1,
+                    }));
                 }
+            }
+            else
+            {
+                byProductionGroup.SetActive(false);
+                byProductionParent.gameObject.SetActive(false);
+            }
 
             await UniTask.WhenAll(list);
-            consumeParent.SetActiveChildObj(true);
-            productionParent.SetActiveChildObj(true);
-
         }
-
         /// <summary>
         /// 設定按鈕設定
         /// </summary>
@@ -162,9 +247,9 @@ namespace PlantPlanet.Common
 
         protected override void Dispose()
         {
-            Debug.Log("是否有執行!");
             productionParent.AllChildsReturnToPool();
             consumeParent.AllChildsReturnToPool();
+            byProductionParent.AllChildsReturnToPool();
         }
 
 

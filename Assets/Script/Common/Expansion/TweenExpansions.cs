@@ -3,6 +3,7 @@ using DG.Tweening;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Threading;
 using TMPro;
 using Unity.VisualScripting;
@@ -84,6 +85,8 @@ namespace Common.Support
         }
         #region  textWaveEffect
 
+
+
         public static async UniTask TextWaveEffect(this TMP_Text tmpText,GameObject callObj, float waveSpeed = 2f, float waveHeight = 5f,CancellationTokenSource tokenSource =null) 
         {
             tempTokenSource = new CancellationTokenSource();
@@ -128,156 +131,175 @@ namespace Common.Support
 
         }
 
-        public static async UniTask TextWaveCountEffect(this TMP_Text tmpText, byte waveCount = 1, float waveSpeed = 20f, float waveHeight = 15f, CancellationTokenSource tokenSource = null)
-        {
-            if (tmpText == null || waveCount == 0) return;
-            CancellationToken ct = tokenSource?.Token ?? CancellationToken.None;
+        /// <summary>
+        /// 文字波浪移動(限制次數)
+        /// 先不運用在會改變文字字體的text上
+        /// </summary>
+        /// <param name="tmpText"></param>
+        /// <param name="waveCount"></param>
+        /// <param name="waveSpeed"></param>
+        /// <param name="waveHeight"></param>
+        /// <param name="tokenSource"></param>
+        /// <returns></returns>
+          public static async UniTask TextWaveCountEffect(this TMP_Text tmpText, byte waveCount = 1, float waveSpeed = 20f, float waveHeight = 15f, CancellationTokenSource tokenSource = null)
+          {
+              if (tmpText == null || waveCount == 0) return;
+              CancellationToken ct = tokenSource?.Token ?? CancellationToken.None;
 
-            // 一次性取得文字信息並儲存原始頂點
-            tmpText.ForceMeshUpdate();
-            var textInfo = tmpText.textInfo;
-            int totalChars = textInfo.characterCount;
+              // 立即固定呼叫時的文字（用來偵測外部變動）
+              string initialText = tmpText.text;
+            Debug.Log("這時的文字=>"+initialText);
 
-            var visibleCharIndices = new List<int>(totalChars);
-            for (int i = 0; i < totalChars; i++)
-                if (textInfo.characterInfo[i].isVisible)
-                    visibleCharIndices.Add(i);
+              // 強制更新一次，拿到最新的 textInfo
+              tmpText.ForceMeshUpdate(true, true);
+              var textInfo = tmpText.textInfo;
+              int totalChars = textInfo.characterCount;
 
-            if (visibleCharIndices.Count == 0) return;
+              var visibleCharIndices = new List<int>(totalChars);
+              for (int i = 0; i < totalChars; i++)
+                  if (textInfo.characterInfo[i].isVisible)
+                      visibleCharIndices.Add(i);
 
-            int meshCount = textInfo.meshInfo.Length;
-            Vector3[][] originalVerts = new Vector3[meshCount][];
+              if (visibleCharIndices.Count == 0) return;
 
-            for (int m = 0; m < meshCount; m++)
-                originalVerts[m] = (Vector3[])textInfo.meshInfo[m].vertices.Clone();
+              int meshCount = textInfo.meshInfo.Length;
+              Vector3[][] originalVerts = new Vector3[meshCount][];
 
-            // 每字當前偏移量（Y），以及完成旗標
-            float[] offsets = new float[totalChars];
-            bool[] finished = new bool[totalChars];
-            int finishedCount = 0;
+              for (int m = 0; m < meshCount; m++)
+                  originalVerts[m] = (Vector3[])textInfo.meshInfo[m].vertices.Clone();
 
-            // 轉換為每一波的時間週期（秒）與 stagger（字與字之間的延遲）
-            float eps = 1e-5f;
-            float period = (2f * Mathf.PI) / Mathf.Max(eps, waveSpeed); // seconds per cycle
-            float stagger = period / Math.Max(1, visibleCharIndices.Count); // 讓波在一個週期內傳遍所有字
+              float[] offsets = new float[totalChars];
+              bool[] finished = new bool[totalChars];
+              int finishedCount = 0;
 
-            float globalStart = Time.time;
+              float eps = 1e-5f;
+              float period = (2f * Mathf.PI) / Mathf.Max(eps, waveSpeed);
+              float stagger = period / Math.Max(1, visibleCharIndices.Count);
+              float globalStart = Time.time;
 
-            // local async function：每個字的動畫控制（在 main thread）
-            async UniTask AnimateChar(int charIndex, int order)
-            {
-                try
-                {
-                    for (int w = 0; w < waveCount; w++)
-                    {
-                        // 計算這一波這個字的開始時間（絕對）
-                        float targetStart = globalStart + w * period + order * stagger;
+              // local animate per char
+              async UniTask AnimateChar(int charIndex, int order)
+              {
+                  try
+                  {
+                      for (int w = 0; w < waveCount; w++)
+                      {
+                          float targetStart = globalStart + w * period + order * stagger;
+                          while (Time.time < targetStart)
+                          {
+                              ct.ThrowIfCancellationRequested();
+                              await UniTask.Yield(ct);
+                          }
 
-                        // 等到該字的開始時間
-                        while (Time.time < targetStart)
-                        {
-                            ct.ThrowIfCancellationRequested();
-                            await UniTask.Yield(ct);
-                        }
+                          float t0 = Time.time;
+                          while (Time.time - t0 < period)
+                          {
+                              ct.ThrowIfCancellationRequested();
+                              float elapsed = Time.time - t0;
+                              float angle = (elapsed / period) * 2f * Mathf.PI;
+                              offsets[charIndex] = Mathf.Sin(angle) * waveHeight;
+                              await UniTask.Yield(ct);
+                          }
 
-                        // 從 0 到 period 的動畫（用 sin）
-                        float t0 = Time.time;
-                        while (Time.time - t0 < period)
-                        {
-                            ct.ThrowIfCancellationRequested();
-                            float elapsed = Time.time - t0;
-                            float angle = (elapsed / period) * 2f * Mathf.PI;
-                            offsets[charIndex] = Mathf.Sin(angle) * waveHeight;
-                            await UniTask.Yield(ct);
-                        }
+                          offsets[charIndex] = 0f;
+                      }
+                  }
+                  catch (OperationCanceledException)
+                  {
+                      offsets[charIndex] = 0f;
+                  }
+                  finally
+                  {
+                      if (!finished[charIndex])
+                      {
+                          finished[charIndex] = true;
+                          System.Threading.Interlocked.Increment(ref finishedCount);
+                      }
+                  }
+              }
 
-                        // 確保歸 0（避免微小誤差）
-                        offsets[charIndex] = 0f;
-                    }
-                }
-                catch (OperationCanceledException)
-                {
-                    offsets[charIndex] = 0f;
-                }
-                finally
-                {
-                    // 標記完成（單次設定）
-                    if (!finished[charIndex])
-                    {
-                        finished[charIndex] = true;
-                        System.Threading.Interlocked.Increment(ref finishedCount);
-                    }
-                }
-            }
+              var tasks = new List<UniTask>(visibleCharIndices.Count);
+              for (int order = 0; order < visibleCharIndices.Count; order++)
+              {
+                  int ci = visibleCharIndices[order];
+                  tasks.Add(AnimateChar(ci, order));
+              }
 
-            // 啟動每個可見字的動畫任務（不 await 立即）
-            var tasks = new List<UniTask>(visibleCharIndices.Count);
-            for (int order = 0; order < visibleCharIndices.Count; order++)
-            {
-                int ci = visibleCharIndices[order];
-                tasks.Add(AnimateChar(ci, order));
-            }
+              try
+              {
+                  while (finishedCount < visibleCharIndices.Count)
+                  {
+                      ct.ThrowIfCancellationRequested();
 
-            // 中央渲染迴圈：每 frame 把 offsets 合併回 mesh 並 update
-            try
-            {
-                while (finishedCount < visibleCharIndices.Count)
-                {
-                    ct.ThrowIfCancellationRequested();
+                      // **重要檢查：如果文字被外部改變 (長度/內容) 或 mesh 結構變了 -> 中止動畫**
+                      if (!string.Equals(tmpText.text, initialText))
+                      {
+                          // 外部已經改文字（可能變短），別再繼續改 mesh，還原並退出。
+                          break;
+                      }
 
-                    // 先把每個 mesh 的頂點復原到原始狀態
-                    for (int m = 0; m < meshCount; m++)
-                    {
-                        var verts = textInfo.meshInfo[m].vertices;
-                        for (int v = 0; v < verts.Length; v++)
-                            verts[v] = originalVerts[m][v];
-                    }
+                      // 若 mesh 數量改變也退出
+                      var currentTextInfo = tmpText.textInfo;
+                      if (currentTextInfo.meshInfo.Length != meshCount || currentTextInfo.characterCount != totalChars)
+                      {
+                          break;
+                      }
 
-                    // 再把每個字的 offset 加回去（只改該字的四個頂點）
-                    foreach (int ci in visibleCharIndices)
-                    {
-                        float off = offsets[ci];
-                        if (Mathf.Approximately(off, 0f)) continue;
+                      // restore original verts
+                      for (int m = 0; m < meshCount; m++)
+                      {
+                          var verts = currentTextInfo.meshInfo[m].vertices;
+                          for (int v = 0; v < verts.Length; v++)
+                              verts[v] = originalVerts[m][v];
+                      }
 
-                        int meshIdx = textInfo.characterInfo[ci].materialReferenceIndex;
-                        int vIdx = textInfo.characterInfo[ci].vertexIndex;
-                        var verts = textInfo.meshInfo[meshIdx].vertices;
+                      // apply offsets
+                      foreach (int ci in visibleCharIndices)
+                      {
+                          float off = offsets[ci];
+                          if (Mathf.Approximately(off, 0f)) continue;
 
-                        // 原位置 + offset
-                        for (int j = 0; j < 4; j++)
-                            verts[vIdx + j] = originalVerts[meshIdx][vIdx + j] + new Vector3(0f, off, 0f);
-                    }
+                          int meshIdx = currentTextInfo.characterInfo[ci].materialReferenceIndex;
+                          int vIdx = currentTextInfo.characterInfo[ci].vertexIndex;
+                          // 安全檢查（防止 index out of range）
+                          if (meshIdx < 0 || meshIdx >= currentTextInfo.meshInfo.Length) continue;
+                          var verts = currentTextInfo.meshInfo[meshIdx].vertices;
 
-                    // 寫回各 mesh
-                    for (int m = 0; m < meshCount; m++)
-                    {
-                        textInfo.meshInfo[m].mesh.vertices = textInfo.meshInfo[m].vertices;
-                        tmpText.UpdateGeometry(textInfo.meshInfo[m].mesh, m);
-                    }
+                          if (vIdx < 0 || vIdx + 3 >= verts.Length) continue;
+                          for (int j = 0; j < 4; j++)
+                              verts[vIdx + j] = originalVerts[meshIdx][vIdx + j] + new Vector3(0f, off, 0f);
+                      }
 
-                    await UniTask.Yield(ct);
-                }
-            }
-            catch (OperationCanceledException) { /* 中斷時會跳到 finally 做還原 */ }
-            finally
-            {
-                // 確保把頂點還原到原始狀態
-                for (int m = 0; m < meshCount; m++)
-                {
-                    var verts = textInfo.meshInfo[m].vertices;
-                    for (int v = 0; v < verts.Length; v++)
-                        verts[v] = originalVerts[m][v];
+                      // write back meshes
+                      for (int m = 0; m < meshCount; m++)
+                      {
+                          currentTextInfo.meshInfo[m].mesh.vertices = currentTextInfo.meshInfo[m].vertices;
+                          tmpText.UpdateGeometry(currentTextInfo.meshInfo[m].mesh, m);
+                      }
 
-                    textInfo.meshInfo[m].mesh.vertices = textInfo.meshInfo[m].vertices;
-                    tmpText.UpdateGeometry(textInfo.meshInfo[m].mesh, m);
-                }
-            }
+                      await UniTask.Yield(ct);
+                  }
+              }
+              catch (OperationCanceledException) { }
+              finally
+              {
+                  // restore original verts safely (如果 text 已變更，ForceMeshUpdate 會重建正確的 mesh)
+                  try
+                  {
+                      tmpText.ForceMeshUpdate(true, true);
+                  }
+                  catch { }
+              }
 
-            // 若你想要在呼叫端等待所有 per-char 任務也完成（通常已經完成），可以：
-            await UniTask.WhenAll(tasks);
-        }
+              // 等待 per-char tasks 結束並釋放資源
+              try
+              {
+                  await UniTask.WhenAll(tasks);
+              }
+              catch { }
+          }
 
-#endregion
+        #endregion
 
 
     }

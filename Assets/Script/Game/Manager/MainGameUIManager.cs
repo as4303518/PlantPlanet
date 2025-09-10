@@ -199,6 +199,7 @@ namespace PlantPlanet.Game
                     openLevelUpPopup = () => OpenLevelPopup(arch),
                     reserveProductCb = arch.SetSaveIngredient,
                     transportedProductCb = arch.SetTransportedIngredient,
+                     removeFarmDataCb=arch.RemoveFarmProductionData
                 });
             await spPopup.TweenIn();
         }

@@ -26,8 +26,9 @@ namespace PlantPlanet.Game
 
         public void RemoveFarmProductionData(FarmProductionArchData data) 
         { 
-            data.Dispose();
+            data.StopOperation();
             farmProductionArchDatas.Remove(data);
+
         
         }
 
@@ -61,7 +62,7 @@ namespace PlantPlanet.Game
             /// 檢查是否有副產品
             /// 控制開啟副產品按鈕是否出現
             /// </summary>
-            private bool haveProductionByProductBool=> pac.GetMainProductionProduct().CheckIngredientIsHaveByProduction();
+            public bool haveProductionByProductBool=> pac.GetMainProductionProduct().CheckIngredientIsHaveByProduction();
 
              
 
@@ -75,16 +76,20 @@ namespace PlantPlanet.Game
                 get { return isProductionByProductBool; }
                 set 
                 {
-                    if (value)
+                    if (!value)
                     {
                         isProductionByProductBool = value;
+                        if (Productcalc.GetLoadingPercent() >= 1)
+                        {
+                            TerminationProductByProduction();
+                        }
                     }
                     else
                     {
-                        if(Productcalc.GetLoadingPercent()>=1)
-                        ProductionByProduct();
-
+                        isProductionByProductBool = value;
                     }
+
+                    
 
                 } }
 
@@ -104,7 +109,9 @@ namespace PlantPlanet.Game
                 pac= _pac;
                 
                 Productcalc = new CalculateTime(pac.consumeTime);
+
                 var ingKind = pac.GetMainProductionProduct();
+
                 if (ingKind.CheckIngredientIsHaveByProduction())
                 byProductCalc = new CalculateTime(ingKind.GetIngredientByProductionInfo().time);
             }
@@ -119,11 +126,20 @@ namespace PlantPlanet.Game
             {
                 if (pac.productIngredient == null || pac.productIngredient.Count <= 0) return;
 
-                if (MUser.mUserData.ConfirmIngredientCountSufficient(pac.productIngredient[0])) 
-                {
                      Productcalc.StartCalc(null,ProductionByProduct).Forget();
-                }
+
             }
+
+            /// <summary>
+            /// 終止生產副產品
+            /// </summary>
+            private void TerminationProductByProduction() 
+            { 
+                byProductCalc?.ResetToZero();
+                ProductionByProduct();
+            }
+
+
 
             /// <summary>
             /// 生產副產品
@@ -143,6 +159,20 @@ namespace PlantPlanet.Game
                     }).Forget();
                 }
             }
+            /// <summary>
+            /// 暫停運作
+            /// </summary>
+            public void StopOperation() 
+            {
+                //如果主產品已經生好 獲得獎勵
+                if (Productcalc.GetLoadingPercent()>1) 
+                {
+                    MUser.mUserData.DepositIngredient(pac);
+                }
+                Dispose();
+
+
+            }
 
 
             public void SettingCalcReduceValue(float reduce) 
@@ -156,8 +186,8 @@ namespace PlantPlanet.Game
 
             public void Dispose() 
             {
-                Productcalc.StopCalc();
-                byProductCalc.StopCalc();
+                Productcalc?.ResetToZero();
+                byProductCalc?.ResetToZero();
             }
         }
 

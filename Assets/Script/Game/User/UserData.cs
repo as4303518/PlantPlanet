@@ -101,7 +101,7 @@ namespace PlantPlanet.User
             for (int i = 0; i < pac.productIngredient.Count; i++)
             {
                 var vac = pac.productIngredient[i];
-                DepositIngredient(vac.kind, (uint)vac.count);
+                DepositIngredient(vac);
             }
         }
 
@@ -112,6 +112,8 @@ namespace PlantPlanet.User
         /// <returns></returns>
         public void DepositIngredient(VolumeAndCount vac)
         {
+
+
             DepositIngredient(vac.kind,(uint)vac.count);
         }
 
@@ -122,10 +124,18 @@ namespace PlantPlanet.User
         /// <returns></returns>
         public void DepositIngredient(IngredientKind kind,uint count)
         {
-            if (depositary[MUser.curMode].ContainsKey(kind))
-                 depositary[MUser.curMode][kind]+=count;
+            IngredientKind saveKind = kind;
+            if (kind.CheckIngredientIsHaveByProduction()) 
+            {
+                saveKind= kind.GetIngredientByProductionInfo().mainIngredient;
+            }
+
+            Debug.Log("存入材料=>"+ saveKind + "數量=>" +count);
+
+            if (depositary[MUser.curMode].ContainsKey(saveKind))
+                 depositary[MUser.curMode][saveKind] += count;
             else
-                depositary[MUser.curMode].Add(kind,count);
+                depositary[MUser.curMode].Add(saveKind, count);
         }
 
         /// <summary>
@@ -155,12 +165,18 @@ namespace PlantPlanet.User
         /// </summary>
         /// <param name="kind"></param>
         /// <returns></returns>
-        private void TakeOutIngredient(IngredientKind kind, uint count)
+        private bool TakeOutIngredient(IngredientKind kind, uint count)
         {
-            if (depositary[MUser.curMode].ContainsKey(kind))
-                depositary[MUser.curMode][kind] += count;
-            else
-                depositary[MUser.curMode].Add(kind, count);
+            if (depositary[MUser.curMode].ContainsKey(kind) && depositary[MUser.curMode][kind] >= count)
+            {
+                depositary[MUser.curMode][kind] -= count;
+                return true;
+            }
+            else 
+            {
+                Debug.Log("材料不足");
+                return false;
+            }
         }
 
         //玩家設定的資料

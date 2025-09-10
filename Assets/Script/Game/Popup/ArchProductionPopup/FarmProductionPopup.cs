@@ -6,10 +6,13 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
+using System.Xml;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 using static PlantPlanet.Game.FarmProductionArch;
 using static PlantPlanet.Game.FarmProductionPopup;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace PlantPlanet.Game
 {
@@ -64,14 +67,14 @@ namespace PlantPlanet.Game
         /// cell母物件
         /// </summary>
         [SerializeField]
-        private RectTransform farmPorductionCellParent;
+        private RectTransform farmProductionCellParent;
 
         /// <summary>
         /// 選擇生產的材料類型視窗
         /// </summary>
         [SerializeField]
         private GameObject chooseProductKindWindow;
-        [Header("AddGroup")]
+        [Header("CountGroup")]
         /// <summary>
         /// 加人數按鈕
         /// </summary>
@@ -87,7 +90,7 @@ namespace PlantPlanet.Game
         /// </summary>
         [SerializeField]
         private TextMeshProUGUI displayPopulationText;
-
+        [Header("Common")]
         /// <summary>
         /// 重新整理按鈕
         /// </summary>
@@ -142,17 +145,17 @@ namespace PlantPlanet.Game
         protected override async UniTask UpdateUI()
         {
             List<UniTask> tasks = new List<UniTask>();
-
+            chooseProductKindWindow.SetActive(false);
             tasks.Add(UICodeName.ArchitectureProductionPopup.eTranslate(str => titleText.text = str));
             tasks.Add(mFunc.kind.eTranslate(str => archNameText.text = str));
             tasks.Add(UICodeName.ReserveProducts.eTranslate(str => reserveProductsText.text = str));
             tasks.Add(UICodeName.TransportedProducts.eTranslate(str => transportedProductsText.text = str));
-            tasks.Add(UpdateDispatchPersonnelText());
-            tasks.Add(UpdateRemainFieldText());
             tasks.Add(UICodeName.LevelUp.eTranslate(str => levelUpBtn.SetChildBtnText(str)));
             tasks.Add(UICodeName.Destory.eTranslate(str => destoryBtn.SetChildBtnText(str)));
             tasks.Add(UpdateCell());
             levelText.text = "LV: " + mFunc.level;
+            tasks.Add(UpdateDispatchPersonnelText());
+            tasks.Add(UpdateRemainFieldText());
             //設置中間的cell
             await UniTask.WhenAll(tasks);
         }
@@ -177,24 +180,25 @@ namespace PlantPlanet.Game
         {
             //剩餘欄位
             var diffValue = FieldMaxCount() - mFunc.dataList.Count;
+
             //已達滿員
             if (diffValue<=0)
             {
-
+               // remainFieldText.text = "";
+             //   await UniTask.WaitForSeconds(0.1f);
                 await UICodeName.RemainingFieldFull.eTranslate(
                      str =>
                      {
                          remainFieldText.text = str.SetColorGradientLabel(ColorGradient.LToDGreenVer);
                          remainFieldWaveTextToken?.Cancel();
                          remainFieldWaveTextToken = new CancellationTokenSource();
-                         remainFieldText.TextWaveCountEffect(tokenSource: remainFieldWaveTextToken).Forget();
+                       //  remainFieldText.TextWaveCountEffect(1, 25, 10, remainFieldWaveTextToken).Forget();
                          //需要跳一次波浪就好
-                     }
-                     );
-
+                     });
             }
             else
             {
+                
                 remainFieldWaveTextToken?.Cancel();
                 await UICodeName.RemainingAvailableField.eTranslate(
                 str =>
@@ -205,7 +209,10 @@ namespace PlantPlanet.Game
 
             }
 
+
+            SetAddFieldBtnState();
         }
+
 
         /// <summary>
         /// 生成現有的cell
@@ -214,13 +221,16 @@ namespace PlantPlanet.Game
         private async UniTask UpdateCell()
         {
             List<UniTask> list = new List<UniTask>();
+            var childs = farmProductionCellParent.GetComponentsInChildren<FarmProductionCell>(true);
+
             for (int i = 0; i < mFunc.dataList.Count; i++)
             {
                 var data = mFunc.dataList[i];
+                
                 GameObject sp = null;
 
-                if (farmPorductionCellParent.childCount > i)
-                    sp = farmPorductionCellParent.GetChild(i).gameObject;
+                if (childs.Length > i)
+                    sp = childs[i].gameObject;
                 else
                     sp = Instantiate(farmPorductionCellPrefab);
 
@@ -242,22 +252,12 @@ namespace PlantPlanet.Game
             var data = new FarmProductionArchData(_pac);
             GameObject sp = null;
             mFunc.dataList.Add(data);
-
-            for (int i = 0; i < farmPorductionCellParent.childCount; i++)
-            {
-                var child = farmPorductionCellParent.GetChild(i);
-                if (!child.gameObject.activeSelf)
-                {
-                    sp = child.gameObject;
-                    break;
-                }
-            }
-
+            sp = farmProductionCellParent.GetComponentsInChildren<FarmProductionCell>(true)?.FirstOrDefault(v=>!v.gameObject.activeInHierarchy)?.gameObject??null;
+            
             sp = sp != null ? sp : Instantiate(farmPorductionCellPrefab);
-
+            sp.name = "FarmProductionCell";
             await CreateCell(data, sp);
             UpdateRemainFieldText().Forget() ;
-            SetAddFieldBtnState();
         }
         /// <summary>
         /// 生成cell
@@ -268,17 +268,24 @@ namespace PlantPlanet.Game
         private async UniTask CreateCell(FarmProductionArchData data, GameObject cell)
         {
             cell.SetActive(true);
-            cell.transform.SetParentAndInit(farmPorductionCellParent);
+            cell.transform.SetParentAndInit(farmProductionCellParent);
+            cell.transform.SetAsLastSibling();
+            Debug.Log("cell移到最後1=>"+data);
+            Debug.Log("cell移到最後2=>" + cell);
             await cell.GetComponent<FarmProductionCell>().Init(
                      new FarmProductionCell.FarmPorductionCellfunc()
                      {
                          data = data,
-                         byProductCb = () => { data.IsProductionByProductBool = !data.IsProductionByProductBool; },
+                         byProductCb = _bool => {
+                             Debug.Log("設置布林值=>"+_bool);
+                             data.IsProductionByProductBool = _bool; 
+                         },
                          infoCb = () => mFunc.openInfoPopup(data.pac).Forget(),
                          removeCb = () =>
                          {
                              mFunc.removeFarmDataCb(data);
                              cell.SetActive(false);
+                             UpdateRemainFieldText().Forget();
                          }
                      });
         }
@@ -287,6 +294,7 @@ namespace PlantPlanet.Game
         /// </summary>
         private void SetAddFieldBtnState()
         {
+            Debug.Log("addfield移到最後");
             addFieldBtn.transform.SetAsLastSibling();
             if (mFunc.workerList.Count * 2 <= mFunc.dataList.Count)
                 addFieldBtn.gameObject.SetActive(false);
@@ -303,7 +311,7 @@ namespace PlantPlanet.Game
             if (toggleRectGroup.gameObject.activeSelf)
             {
                 Debug.Log("關閉");
-                toggleGroupFilterBtn.gameObject.SetActive(false);
+               // toggleGroupFilterBtn.gameObject.SetActive(false);
                 toggleRectGroup.gameObject.SetActive(false);
             }
             else
@@ -344,7 +352,6 @@ namespace PlantPlanet.Game
             var worker = mFunc.workerList[0];
             mFunc.SetWorkerToIdle(worker).Forget();
             mFunc.workerList.Remove(worker);
-
             UpdateDispatchPersonnelText().Forget();
             UpdateRemainFieldText().Forget();
         }
@@ -410,7 +417,7 @@ namespace PlantPlanet.Game
         {
             /// 將農場的cell同個生產的排一起
             /// 再來按照有沒有生產副產品去排
-            var cellList=farmPorductionCellParent.GetComponentsInChildren<FarmProductionCell>();
+            var cellList=farmProductionCellParent.GetComponentsInChildren<FarmProductionCell>();
           //  mFunc.dataList
             Debug.Log("重新整理");
         }
@@ -448,6 +455,7 @@ namespace PlantPlanet.Game
             destoryBtn.onClick.RemoveAllListeners();
             addBtn.onClick.RemoveAllListeners();
             reduceBtn.onClick.RemoveAllListeners();
+            addFieldBtn.onClick.RemoveAllListeners();
         }
 
 
@@ -455,7 +463,7 @@ namespace PlantPlanet.Game
         {
             toggleRectBackground.localScale = new Vector3(0.7f, 0.7f, 0.7f);
             await toggleRectBackground.DOScale(1, 0.3f);
-            toggleGroupFilterBtn.gameObject.SetActive(true);
+            //toggleGroupFilterBtn.gameObject.SetActive(true);
         }
 
 

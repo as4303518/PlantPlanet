@@ -19,19 +19,21 @@ namespace PlantPlanet.Game
         { IngredientKind.Chicken, new IngredientFixedData(IngredientKind.Chicken, 1, "",
             new ByProductIngredientFixedData()
             {
+             mainIngredient=IngredientKind.ChickenMeat,
              time=2,
               kinds=new ByProductIngredientFixedData.ByProductRate[]
               {
 
               new ByProductIngredientFixedData.ByProductRate
               {
+                   
                    kind= IngredientKind.Egg,
                    rate=75
               },
 
               new ByProductIngredientFixedData.ByProductRate
               {
-                   kind= IngredientKind.RottenEggs,
+                   kind= IngredientKind.RottenEgg,
                    rate=10
               },
 
@@ -62,6 +64,10 @@ namespace PlantPlanet.Game
         { IngredientKind.Diamond, new IngredientFixedData(IngredientKind.Diamond, 1, "") },
         { IngredientKind.Duck, new IngredientFixedData(IngredientKind.Duck, 1, "") },
         { IngredientKind.Egg, new IngredientFixedData(IngredientKind.Egg, 1, "") },
+         { IngredientKind.CopperEgg, new IngredientFixedData(IngredientKind.Egg, 1, "") },
+         { IngredientKind.SilverEgg, new IngredientFixedData(IngredientKind.Egg, 1, "") },
+          { IngredientKind.GoldEgg, new IngredientFixedData(IngredientKind.Egg, 1, "") },
+          { IngredientKind.RottenEgg, new IngredientFixedData(IngredientKind.Egg, 1, "") },
         { IngredientKind.Pear, new IngredientFixedData(IngredientKind.Pear, 1, "") },
         { IngredientKind.Iron, new IngredientFixedData(IngredientKind.Iron, 1, "") },
         { IngredientKind.IronStrip, new IngredientFixedData(IngredientKind.IronStrip, 1, "") },
@@ -106,13 +112,14 @@ namespace PlantPlanet.Game
 
         /// <summary>
         /// 檢查該產品副產品的資訊
-        /// 沒有則在kind 回傳none
         /// </summary>
         /// <param name="kind"></param>
         /// <returns></returns>
         public static bool CheckIngredientIsHaveByProduction(this IngredientKind kind)
         {
+            if(IngredientDictionary.ContainsKey(kind))
             return IngredientDictionary[kind].byProduction.kinds!=null;
+            else return false;
         }
         /// <summary>
         /// 檢查該產品副產品的資訊
@@ -376,7 +383,7 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 臭蛋
         /// </summary>
-        RottenEggs,
+        RottenEgg,
         /// <summary>
         /// 銅蛋
         /// </summary>

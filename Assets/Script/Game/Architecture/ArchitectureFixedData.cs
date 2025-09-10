@@ -393,13 +393,21 @@ namespace PlantPlanet.Game
                                 productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Apple,1) },
                                 consumeTime=20f
                             },
-
+                            new ProductionAndConsumption(){
+                                productIngredient =new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Chicken,1) },
+                                consumeTime=20f
+                            },
                             }
                         }
                         },//-----1
                         {2,
                             new ConsumeCondition()
                             {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ kind= IngredientKind.Board, count=8 },
+                                new VolumeAndCount(){ kind= IngredientKind.Stone, count=7 }
+                            },
                             productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption()

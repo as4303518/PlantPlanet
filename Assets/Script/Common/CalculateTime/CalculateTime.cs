@@ -80,7 +80,16 @@ namespace Common.Support
         public void StopCalc()
         {
             token?.Cancel();
-            token?.Dispose();
+            //token?.Dispose();
+        }
+
+        /// <summary>
+        /// 暫停重製歸零
+        /// </summary>
+        public void ResetToZero()
+        {
+            StopCalc();
+            curValue = maxValue;
         }
 
         /// <summary>
@@ -120,14 +129,14 @@ namespace Common.Support
         /// 倒數計時
         /// </summary>
         /// <returns></returns>
-        private async UniTask CountDown(Action<string,float> cb)
+        private async UniTask CountDown(Action<string,float> cb=null)
         {
             while (curValue >= 0)
             {
                 await UniTask.WaitForSeconds(Time.deltaTime, cancellationToken: token.Token);
                 curValue -= recudeValue*Time.deltaTime;
                 OnDisplayProgress?.Invoke(GetDisplayTime(), GetLoadingPercent());
-                cb(GetDisplayTime(), GetLoadingPercent());
+                cb?.Invoke(GetDisplayTime(), GetLoadingPercent());
             }
         }
 

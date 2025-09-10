@@ -50,6 +50,7 @@ namespace PlantPlanet.Game
         /// </summary>
         protected void SetButtonSetting()
         {
+            introduceInfoBtn.againClickTime = mFunc.againClickTime;
             introduceInfoBtn.onClick.RemoveAllListeners();
             //introduceBtn.againClickTime = mFunc.againClickTime;
             introduceInfoBtn.onClick.AddListener(OnClickIntroduceBtn);

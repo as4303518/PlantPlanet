@@ -102,7 +102,7 @@ public class LevelUpConsumeCell : MonoBehaviour
     /// </summary>
    public void OnDispose()
     {
-        ingredientCell.ReturnToPool();
+        ingredientCell?.ReturnToPool();
         ingredientCell = null;
         updateCountTextToken?.Cancel();
         updateCountTextToken = null;

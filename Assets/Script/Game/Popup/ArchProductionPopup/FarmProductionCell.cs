@@ -1,4 +1,5 @@
 using Cysharp.Threading.Tasks;
+using Newtonsoft.Json;
 using PlantPlanet.Expansion;
 using System;
 using System.Collections;
@@ -50,23 +51,31 @@ namespace PlantPlanet.Game
         private FarmPorductionCellfunc mFunc;
 
         public async UniTask Init(FarmPorductionCellfunc  _func) 
-        { 
+        {
+            Debug.Log("測試=>");
             mFunc = _func;
             await UpdateUI();
             SetButtonSetting();
+            _func.data.StartWork();
         }
 
         private void SetButtonSetting() 
         {
+
             DisposeButton();
             removeBtn.onClick.AddListener(()=>mFunc.removeCb());
             infoBtn.onClick.AddListener(()=>mFunc.infoCb());
-            byProductBtn.onClick.AddListener(()=>mFunc.byProductCb());
+
+            byProductBtn.onClick.AddListener(()=> {
+                Debug.Log("實際狀況=>"+mFunc.data.IsProductionByProductBool);
+                OnClickByProductionBtn(!mFunc.data.IsProductionByProductBool);
+            });
 
         }
 
         private async UniTask UpdateUI() 
         {
+            OnClickByProductionBtn(mFunc.data.IsProductionByProductBool);
             var kind = mFunc.data.pac.GetMainProductionProduct();
             byProductBtn.gameObject.SetActive(kind.CheckIngredientIsHaveByProduction());
             await kind.GetIngredientSpr(spr => ingredientImg.sprite = spr);
@@ -76,10 +85,26 @@ namespace PlantPlanet.Game
 
         public void Update()
         {
-            ingredientProgress.fillAmount = mFunc.data.Productcalc.GetLoadingPercent();
-            byProductProgress.fillAmount=mFunc.data.byProductCalc.GetLoadingPercent();
-        }
+            if (mFunc.data != null && mFunc.data.Productcalc != null)
+            {
+                ingredientProgress.fillAmount = mFunc.data.Productcalc.GetLoadingPercent();
+                //  Debug.Log("進度狀態=>"+ mFunc.data.Productcalc.GetLoadingPercent());
 
+                if (mFunc.data.haveProductionByProductBool)
+                    byProductProgress.fillAmount = mFunc.data.byProductCalc.GetLoadingPercent();
+            }
+        }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="_switch"></param>
+        private void OnClickByProductionBtn(bool _switch)
+        {
+            Debug.Log("設置bool=>"+_switch);
+            var btnImgPath = _switch ? "GreenSquare" : "PinkSquare";
+            byProductBtn.SetBtnImg(btnImgPath);
+            mFunc.byProductCb(_switch);
+        }
 
         //private 
 
@@ -109,7 +134,7 @@ namespace PlantPlanet.Game
             /// <summary>
             ///  生產副產品開關按鈕
             /// </summary>
-            public Action byProductCb;
+            public Action<bool> byProductCb;
 
         }
 
