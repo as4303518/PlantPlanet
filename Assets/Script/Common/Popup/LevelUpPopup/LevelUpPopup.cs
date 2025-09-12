@@ -148,7 +148,7 @@ namespace PlantPlanet.Game
         [Header("prefab")]
 
         /// <summary>
-        /// 能力資訊cell
+        /// 消耗細項cell
         /// </summary>
         [SerializeField]
         private GameObject levelUpConsumeCellPrefab;
@@ -209,7 +209,7 @@ namespace PlantPlanet.Game
         private async UniTask SetConsumePage() 
         {
             List<UniTask> list=new List<UniTask>();
-
+            List<GameObject> activeList=new List<GameObject>();
             var condition = mFunc.kind.GetArchitectureConsumeInfo((byte)(mFunc.curLevel+1));
 
             if(condition.levelUpConsume!=null)
@@ -221,6 +221,7 @@ namespace PlantPlanet.Game
                 else
                     cell = Instantiate(levelUpConsumeCellPrefab);
 
+                activeList.Add(cell);
                 cell.transform.SetParentAndInit(levelUpConsumeCellParent);
               list.Add(  cell.GetComponent<LevelUpConsumeCell>().Init(condition.levelUpConsume[i]));
 
@@ -228,7 +229,8 @@ namespace PlantPlanet.Game
 
             LevelArrowTween();
             await UniTask.WhenAll(list);
-            levelUpConsumeCellParent.SetActiveChildObj(true);
+            for (int i = 0; i < activeList.Count; i++) activeList[i].SetActive(true);
+           // levelUpConsumeCellParent.SetActiveChildObj(true);
         }
 
         /// <summary>

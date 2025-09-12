@@ -8,6 +8,7 @@ using System.Linq;
 using System.Threading;
 using System.Xml;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 using static PlantPlanet.Game.FarmProductionArch;
@@ -222,7 +223,6 @@ namespace PlantPlanet.Game
         {
             List<UniTask> list = new List<UniTask>();
             var childs = farmProductionCellParent.GetComponentsInChildren<FarmProductionCell>(true);
-
             for (int i = 0; i < mFunc.dataList.Count; i++)
             {
                 var data = mFunc.dataList[i];
@@ -270,21 +270,18 @@ namespace PlantPlanet.Game
             cell.SetActive(true);
             cell.transform.SetParentAndInit(farmProductionCellParent);
             cell.transform.SetAsLastSibling();
-            Debug.Log("cell移到最後1=>"+data);
-            Debug.Log("cell移到最後2=>" + cell);
             await cell.GetComponent<FarmProductionCell>().Init(
                      new FarmProductionCell.FarmPorductionCellfunc()
                      {
                          data = data,
-                         byProductCb = _bool => {
-                             Debug.Log("設置布林值=>"+_bool);
+                         byProductCb = _bool =>
+                         {
                              data.IsProductionByProductBool = _bool; 
                          },
                          infoCb = () => mFunc.openInfoPopup(data.pac).Forget(),
                          removeCb = () =>
                          {
                              mFunc.removeFarmDataCb(data);
-                             cell.SetActive(false);
                              UpdateRemainFieldText().Forget();
                          }
                      });
@@ -294,7 +291,6 @@ namespace PlantPlanet.Game
         /// </summary>
         private void SetAddFieldBtnState()
         {
-            Debug.Log("addfield移到最後");
             addFieldBtn.transform.SetAsLastSibling();
             if (mFunc.workerList.Count * 2 <= mFunc.dataList.Count)
                 addFieldBtn.gameObject.SetActive(false);
@@ -310,13 +306,11 @@ namespace PlantPlanet.Game
         {
             if (toggleRectGroup.gameObject.activeSelf)
             {
-                Debug.Log("關閉");
                // toggleGroupFilterBtn.gameObject.SetActive(false);
                 toggleRectGroup.gameObject.SetActive(false);
             }
             else
             {
-                Debug.Log("開啟");
                 toggleRectGroup.gameObject.SetActive(true);
                 await ToggleGroupTweenIn();
             }
@@ -350,7 +344,7 @@ namespace PlantPlanet.Game
             }
 
             var worker = mFunc.workerList[0];
-            mFunc.SetWorkerToIdle(worker).Forget();
+            mFunc.SetWorkerToIdle(worker);
             mFunc.workerList.Remove(worker);
             UpdateDispatchPersonnelText().Forget();
             UpdateRemainFieldText().Forget();
@@ -417,7 +411,17 @@ namespace PlantPlanet.Game
         {
             /// 將農場的cell同個生產的排一起
             /// 再來按照有沒有生產副產品去排
-            var cellList=farmProductionCellParent.GetComponentsInChildren<FarmProductionCell>();
+            var cellArr=farmProductionCellParent.GetComponentsInChildren<FarmProductionCell>();
+            cellArr = cellArr.OrderBy(v => !v.GetData.IsProductionByProductBool).OrderBy(v => v.GetData.pac).ToArray();
+            //mFunc.dataList=mFunc.dataList.OrderBy(v => v.pac).ToList();
+            mFunc.dataList.Clear();
+            for (int i=0;i<cellArr.Length;i++)
+            {
+                var cell=cellArr[i];
+                mFunc.dataList.Add(cell.GetData);
+                cell.transform.SetSiblingIndex(i);
+            }
+
           //  mFunc.dataList
             Debug.Log("重新整理");
         }
@@ -458,6 +462,10 @@ namespace PlantPlanet.Game
             addFieldBtn.onClick.RemoveAllListeners();
         }
 
+        protected override void Dispose()
+        {
+            farmProductionCellParent.EveryChild<FarmProductionCell>(c =>c.Dispose());
+        }
 
         private async UniTask ToggleGroupTweenIn()
         {
@@ -533,7 +541,7 @@ namespace PlantPlanet.Game
             /// <summary>
             /// 設置工作者休息閒置
             /// </summary>
-            public Func<Worker, UniTask> SetWorkerToIdle;
+            public Action<Worker>SetWorkerToIdle;
 
             /// <summary>
             /// 摧毀建築方法

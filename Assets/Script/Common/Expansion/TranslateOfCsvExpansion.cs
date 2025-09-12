@@ -115,7 +115,18 @@ namespace Common.Support
         {
             await TranslateOfCsv.eGetSpecifyValueOfCsvFile(str.ToString(), AssetTextType.UITable, MUser.MyLanguage, cb);
         }
-
+        public static void Translate(this IllustrateTableName str, Action<string> cb)
+        {
+            TranslateOfCsv.GetSpecifyValueOfCsvFile(str.ToString(), AssetTextType.IllustrateTable, MUser.MyLanguage, cb);
+        }
+        /// <summary>
+        /// 翻譯文字
+        /// </summary>
+        /// <param name="str"></param>
+        public static async UniTask eTranslate(this IllustrateTableName str, Action<string> cb)
+        {
+            await TranslateOfCsv.eGetSpecifyValueOfCsvFile(str.ToString(), AssetTextType.IllustrateTable, MUser.MyLanguage, cb);
+        }
     }
     #endregion
 
@@ -157,6 +168,7 @@ namespace Common.Support
         ArchitectureProductionPopup,
         ProductConditionPopup,
         LevelUpPopup,
+        DestoryArchitecturePopup,
 
         NewProductionCondition,
         ImprovedProductionCondition,
@@ -173,7 +185,14 @@ namespace Common.Support
         RemainingFieldFull
         #endregion
     }
+    /// <summary>
+    /// 說明文 csv enum
+    /// </summary>
+    public enum IllustrateTableName 
+    { 
+        CanYouConfirmDestoryArchitecture,
+        CanYouConfirmDestoryArchitectureBeforeStoredIngredient,
 
-
+    }
 
 }

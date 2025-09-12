@@ -180,12 +180,7 @@ namespace PlantPlanet.Game
             PacCellListBackgroundParent.SetActiveChildObj(true);
 
             await UniTask.Yield();
-             Debug.Log("查看size1=>"+ PacCellListBackgroundParent.sizeDelta);
-
             LayoutRebuilder.ForceRebuildLayoutImmediate(PacCellListBackgroundParent);
-
-            Debug.Log("查看size2=>" + PacCellListBackgroundParent.sizeDelta);
-
             var rect = GetComponent<RectTransform>();
             rect.sizeDelta = new Vector2(rect.sizeDelta.x, PacCellListBackgroundParent.sizeDelta.y);
 

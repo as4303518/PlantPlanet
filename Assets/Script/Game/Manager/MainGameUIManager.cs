@@ -15,13 +15,18 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 旋轉星球的UI
         /// </summary>
-        public RotateObjFromUI rotatePlanetUI=null;
+        public RotateObjFromUI rotatePlanetUI = null;
         /// <summary>
         /// 放大縮小UI
         /// </summary>
         private Zoom zoom = null;
         [SerializeField]
         private Transform popupParent;
+        /// <summary>
+        /// 提示
+        /// </summary>
+        [SerializeField]
+        private Transform tipParent;
 
         [Header("PopupPrefab")]
         #region 彈窗Popup
@@ -45,7 +50,7 @@ namespace PlantPlanet.Game
         /// 生產資訊彈窗
         /// </summary>
         [SerializeField]
-        private GameObject productConditionInfoPopupPrefab = null; 
+        private GameObject productConditionInfoPopupPrefab = null;
         /// <summary>
         /// 升級建築彈窗
         /// </summary>
@@ -56,17 +61,21 @@ namespace PlantPlanet.Game
         /// 進用互動式UI
         /// (ex: 放大縮小， 旋轉視角)
         /// </summary>
-        public bool CanMove { set {
+        public bool CanMove
+        {
+            set
+            {
                 rotatePlanetUI.canMove = value;
                 zoom.canMove = value;
-            } }
+            }
+        }
 
         #endregion
 
         public void Init()
         {
-            rotatePlanetUI=GetComponent<RotateObjFromUI>();
-            zoom=GetComponent<Zoom>();
+            rotatePlanetUI = GetComponent<RotateObjFromUI>();
+            zoom = GetComponent<Zoom>();
             EventSubscription();
             //zoom.Init();
         }
@@ -78,28 +87,32 @@ namespace PlantPlanet.Game
         /// </summary>
         public async UniTask OpenArchitectureListPopup(PieceLand _land)
         {
-            CanMove = false;
-            GameObject sp = PopupManager.Instance.FindPopupFromPopupParent(typeof(ArchitectureListPopup), architectureListPopupPrefab);
+            var spPopup = PopupManager.Instance.FindPopupFromPopupParent<ArchitectureListPopup>(architectureListPopupPrefab);
 
-            var spPopup = sp.GetComponent<ArchitectureListPopup>();
-            PopupManager.Instance.OpenPopup(spPopup);
-
-            await spPopup.Init(
-                new ArchitectureListPopupFunc()
-                {
-                    unlockArchitectureList = MUser.mUserData.researchRoomUnlockArchitectureKind,
-                    appearArchitectureList = MainGameManager.Instance.Param.canBuildingArchitecture.ToArray(),
-                    gameMode = MUser.curMode,
-                    land = _land,
-                });
-            await spPopup.TweenIn();
+            await PopupManager.Instance.OpenPopup(
+                spPopup,
+                async () =>
+            {
+                await spPopup.Init(
+               new ArchitectureListPopupFunc()
+               {
+                   unlockArchitectureList = MUser.mUserData.researchRoomUnlockArchitectureKind,
+                   appearArchitectureList = MainGameManager.Instance.Param.canBuildingArchitecture.ToArray(),
+                   gameMode = MUser.curMode,
+                   land = _land,
+               });
+            }
+            );
         }
+
+        #region OpenArchitectureFuncPopup 建築功能相關彈窗
+
         /// <summary>
         /// 根據建築開啟對應的彈窗
         /// </summary>
         /// <param name="arch"></param>
         /// <returns></returns>
-        public async UniTask OpenCorrespondArchitecturePopup(Architecture arch) 
+        public async UniTask OpenCorrespondArchitecturePopup(Architecture arch)
         {
             switch (arch.Kind.GetArchitectureType())
             {
@@ -136,11 +149,7 @@ namespace PlantPlanet.Game
                     break;
 
             }
-
-
         }
-
-
 
         /// <summary>
         /// 開啟生產與製造功能建築彈窗
@@ -149,28 +158,29 @@ namespace PlantPlanet.Game
         {
             //檢查是否不是特殊建築
 
-                GameObject sp = PopupManager.Instance.FindPopupFromPopupParent(typeof(ArchitectureProductionPopup), archProductionPopupPrefab);
-                var spPopup = sp.GetComponent<ArchitectureProductionPopup>();
-                PopupManager.Instance.OpenPopup(spPopup);
+            var spPopup = PopupManager.Instance.FindPopupFromPopupParent<ArchitectureProductionPopup>(archProductionPopupPrefab);
 
-                await spPopup.Init(
-                    new ArchitectureProductionPopup.ArchitectureProductionPopupFunc()
-                    {
-                        kind = arch.mFunc.Kind,
-                        level = arch.mFunc.level,
-                        reserveProductBool = arch.saveIngredientBool,
-                        transportedProductBool = arch.transportedIngredientBool,
-                        workerList = arch.workerList,
-                        SetWorkerToJobPositions = pac => MainGameManager.Instance.workerManager.SetWorkerToWorker(arch.mFunc.Land, pac),
-                        SetWorkerToIdle = MainGameManager.Instance.workerManager.SetWorkerToIdleState,
-                        openInfoPopup = OpenConsumeInfoPopup,
-                        destoryArchitecturePopup = arch.OnDestoryArchitecture,
-                        openLevelUpPopup = () => OpenLevelPopup(arch),
-                        reserveProductCb = arch.SetSaveIngredient,
-                        transportedProductCb = arch.SetTransportedIngredient
+            await PopupManager.Instance.OpenPopup(spPopup,
+                async () =>
+                {
+                    await spPopup.Init(
+            new ArchitectureProductionPopup.ArchitectureProductionPopupFunc()
+            {
+                kind = arch.mFunc.Kind,
+                level = arch.mFunc.level,
+                reserveProductBool = arch.saveIngredientBool,
+                transportedProductBool = arch.transportedIngredientBool,
+                workerList = arch.workerList,
+                SetWorkerToJobPositions = pac => MainGameManager.Instance.workerManager.SetWorkerToWorker(arch.mFunc.Land, pac),
+                SetWorkerToIdle = worker => worker.SetIdleToWorker(),
+                openInfoPopup = PopupManager.Instance.OpenConsumeInfoPopup,
+                destoryArchitecturePopup = arch.OnDestoryArchitecture,
+                openLevelUpPopup = () => OpenLevelPopup(arch),
+                reserveProductCb = arch.SetSaveIngredient,
+                transportedProductCb = arch.SetTransportedIngredient
 
-                    });
-                await spPopup.TweenIn();
+            });
+                });
         }
         /// <summary>
         /// 開啟農場生產相關彈窗
@@ -179,29 +189,29 @@ namespace PlantPlanet.Game
         {
             //檢查是否不是特殊建築
 
-            GameObject sp = PopupManager.Instance.FindPopupFromPopupParent(typeof(FarmProductionPopup), farmProductionPopupPrefab);
-            var spPopup = sp.GetComponent<FarmProductionPopup>();
-            PopupManager.Instance.OpenPopup(spPopup);
-
-            await spPopup.Init(
-                new FarmProductionPopup.FarmProductionPopupFunc()
+            var spPopup = PopupManager.Instance.FindPopupFromPopupParent<FarmProductionPopup>( farmProductionPopupPrefab);
+            await PopupManager.Instance.OpenPopup(spPopup,
+                async () =>
                 {
-                    kind = arch.mFunc.Kind,
-                    level = arch.mFunc.level,
-                    reserveProductBool = arch.saveIngredientBool,
-                    transportedProductBool = arch.transportedIngredientBool,
-                    dataList=arch.farmProductionArchDatas,
-                    workerList = arch.workerList,
-                    SetWorkerToJobPositions = state => MainGameManager.Instance.workerManager.SetWorkerToWorker(arch.mFunc.Land, state),
-                    SetWorkerToIdle = MainGameManager.Instance.workerManager.SetWorkerToIdleState,
-                    openInfoPopup = OpenConsumeInfoPopup,
-                    destoryArchitecturePopup = arch.OnDestoryArchitecture,
-                    openLevelUpPopup = () => OpenLevelPopup(arch),
-                    reserveProductCb = arch.SetSaveIngredient,
-                    transportedProductCb = arch.SetTransportedIngredient,
-                     removeFarmDataCb=arch.RemoveFarmProductionData
-                });
-            await spPopup.TweenIn();
+                    await spPopup.Init(
+                    new FarmProductionPopup.FarmProductionPopupFunc()
+                    {
+                        kind = arch.mFunc.Kind,
+                        level = arch.mFunc.level,
+                        reserveProductBool = arch.saveIngredientBool,
+                        transportedProductBool = arch.transportedIngredientBool,
+                        dataList = arch.farmProductionArchDatas,
+                        workerList = arch.workerList,
+                        SetWorkerToJobPositions = state => MainGameManager.Instance.workerManager.SetWorkerToWorker(arch.mFunc.Land, state),
+                        SetWorkerToIdle = worker => worker.SetIdleToWorker(),
+                        openInfoPopup = PopupManager.Instance.OpenConsumeInfoPopup,
+                        destoryArchitecturePopup = arch.OnDestoryArchitecture,
+                        openLevelUpPopup = () => OpenLevelPopup(arch),
+                        reserveProductCb = arch.SetSaveIngredient,
+                        transportedProductCb = arch.SetTransportedIngredient,
+                        removeFarmDataCb = arch.RemoveFarmProductionData
+                    });});
+
         }
         /// <summary>
         /// 開啟建築等級升級彈窗
@@ -211,42 +221,28 @@ namespace PlantPlanet.Game
         public async UniTask OpenLevelPopup<T>(Architecture<T> arch) where T : IArchitectureFunc
         {
 
-            if (arch.mFunc.Kind.IsMaxLevel( arch.mFunc.Level)) 
-            { 
+            if (arch.mFunc.Kind.IsMaxLevel(arch.mFunc.Level))
+            {
                 Debug.Log("已經是最大等級");
                 return;
             }
 
-            GameObject sp = PopupManager.Instance.FindPopupFromPopupParent(typeof(LevelUpPopup), levelUpPopupPrefab);
-            var spPopup = sp.GetComponent<LevelUpPopup>();
+           var spPopup = PopupManager.Instance.FindPopupFromPopupParent<LevelUpPopup>(levelUpPopupPrefab);
 
-            PopupManager.Instance.OpenPopup(spPopup);
-
-            await spPopup.Init(new LevelUpPopup.LevelUpPopupFunc()
+            await PopupManager.Instance.OpenPopup(spPopup, async () => 
             {
-                curLevel = arch.mFunc.Level,
-                kind = arch.mFunc.Kind,
-                levelUpCb =  arch.LevelUp,
-                 InfoPopupCb= OpenConsumeInfoPopup
+                await spPopup.Init(new LevelUpPopup.LevelUpPopupFunc()
+                {
+                    curLevel = arch.mFunc.Level,
+                    kind = arch.mFunc.Kind,
+                    levelUpCb = arch.LevelUp,
+                    InfoPopupCb = PopupManager.Instance.OpenConsumeInfoPopup
+                });
             });
-            await spPopup.TweenIn();
+
         }
 
-        /// <summary>
-        /// 開啟細項消耗與生產資訊
-        /// </summary>
-        /// <param name="pac"></param>
-        /// <returns></returns>
-        public async UniTask OpenConsumeInfoPopup( ProductionAndConsumption pac) 
-        {
-
-            GameObject sp = PopupManager.Instance.FindPopupFromPopupParent(typeof(ProductConditionInfoPopup), productConditionInfoPopupPrefab);
-            var spPopup = sp.GetComponent<ProductConditionInfoPopup>();
-
-            PopupManager.Instance.OpenPopup(spPopup);
-            await spPopup.Init(pac);
-            await spPopup.TweenIn();
-        }
+        #endregion
 
         #endregion
 

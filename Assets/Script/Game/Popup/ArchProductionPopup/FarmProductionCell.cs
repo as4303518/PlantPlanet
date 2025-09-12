@@ -48,11 +48,12 @@ namespace PlantPlanet.Game
         [SerializeField]
         private Image byProductProgress;
 
+        public FarmProductionArch.FarmProductionArchData GetData { get { return mFunc.data; } } 
+
         private FarmPorductionCellfunc mFunc;
 
         public async UniTask Init(FarmPorductionCellfunc  _func) 
         {
-            Debug.Log("測試=>");
             mFunc = _func;
             await UpdateUI();
             SetButtonSetting();
@@ -63,11 +64,10 @@ namespace PlantPlanet.Game
         {
 
             DisposeButton();
-            removeBtn.onClick.AddListener(()=>mFunc.removeCb());
+            removeBtn.onClick.AddListener(OnClickRemoveBtn);
             infoBtn.onClick.AddListener(()=>mFunc.infoCb());
 
             byProductBtn.onClick.AddListener(()=> {
-                Debug.Log("實際狀況=>"+mFunc.data.IsProductionByProductBool);
                 OnClickByProductionBtn(!mFunc.data.IsProductionByProductBool);
             });
 
@@ -75,6 +75,8 @@ namespace PlantPlanet.Game
 
         private async UniTask UpdateUI() 
         {
+            ingredientProgress.fillAmount = 0;
+            byProductProgress.fillAmount = 0;
             OnClickByProductionBtn(mFunc.data.IsProductionByProductBool);
             var kind = mFunc.data.pac.GetMainProductionProduct();
             byProductBtn.gameObject.SetActive(kind.CheckIngredientIsHaveByProduction());
@@ -95,18 +97,29 @@ namespace PlantPlanet.Game
             }
         }
         /// <summary>
-        /// 
+        /// 設置副產品選項
         /// </summary>
         /// <param name="_switch"></param>
         private void OnClickByProductionBtn(bool _switch)
         {
-            Debug.Log("設置bool=>"+_switch);
             var btnImgPath = _switch ? "GreenSquare" : "PinkSquare";
             byProductBtn.SetBtnImg(btnImgPath);
             mFunc.byProductCb(_switch);
         }
-
-        //private 
+        /// <summary>
+        /// 設置副產品選項
+        /// </summary>
+        /// <param name="_switch"></param>
+        private void OnClickRemoveBtn()
+        {
+            mFunc.removeCb();
+            Dispose();
+        }
+        public void Dispose() 
+        {
+            mFunc = default;
+             gameObject.SetActive(false);
+        } 
 
 
         private void DisposeButton() 

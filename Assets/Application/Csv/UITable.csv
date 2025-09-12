@@ -25,6 +25,7 @@ ByProduction$副產品$$ByProduction$$
 ArchitectureProductionPopup$產品生產彈窗$$ArchitectureProductionPopup$$
 ProductConditionPopup$產品生產資訊$$ProductConditionPopup$$
 LevelUpPopup$升級資訊$$LevelUpPopup$$
+DestoryArchitecturePopup$刪除建築$$DestoryArchitecturePopup$$
 ConsumeIngredients$消耗素材$$ConsumeIngredients$$
 ConfirmLevelUp$確認升級$$ConfirmLevelUp$$
 DispatchPersonnel$聘用人數:$$DispatchPersonnel$$

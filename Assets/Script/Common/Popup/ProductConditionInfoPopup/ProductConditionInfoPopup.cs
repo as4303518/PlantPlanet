@@ -80,6 +80,12 @@ namespace PlantPlanet.Common
 
         #region data prefab
         /// <summary>
+        /// 生成顯示資訊的cell
+        /// </summary>
+        [SerializeField]
+        private GameObject productConditionCellPrefab;
+
+        /// <summary>
         /// 資料
         /// </summary>
         ProductionAndConsumption data = default;
@@ -141,21 +147,21 @@ namespace PlantPlanet.Common
             if (data.productIngredient != null && data.productIngredient.Count > 0)
                 for (int i = 0; i < data.productIngredient.Count; i++)
                 {
-                    var ingred = data.productIngredient[i];
+                    var vac = data.productIngredient[i];
 
-                    if (ingred.kind.CheckIngredientIsHaveByProduction()) 
-                        ingred.kind = ingred.kind.GetIngredientByProductionInfo().mainIngredient;
+                    if (vac.kind.CheckIngredientIsHaveByProduction()) 
+                        vac.kind = vac.kind.GetIngredientByProductionInfo().mainIngredient;
 
-                    var sp = this.Spawn(PoolObjectType.IngredientCellBackground120);
+                    GameObject sp = null;
+
+                    if (productionParent.childCount > i)
+                        sp = productionParent.GetChild(i).gameObject;
+                    else
+                        sp = Instantiate(productConditionCellPrefab);
+
                     sp.transform.SetParentAndInit(productionParent);
-                    list.Add(sp.GetComponent<IngredientCellBackground>().Init(new IngredientCell.IngredientCellFunc()
-                    {
-                        archType = ArchitectureType.Production,
-                        IngredKind = ingred.kind,
-                        count = ingred.count,
-                        againClickTime = 1,
-                        cbKind = IngredientCell.IngredientCellFunc.IngredientCellCbKind.TipPopup
-                    }));
+                    sp.SetActive(true);
+                    list.Add(sp.GetComponent<ProductConditionCell>().Init(vac));
 
                 }
 
@@ -174,17 +180,18 @@ namespace PlantPlanet.Common
                 consumeText.gameObject.SetActive(true);
                 for (int i = 0; i < data.consumeExchange.Count; i++)
                 {
-                    var ingred = data.consumeExchange[i];
-                    var sp = this.Spawn(PoolObjectType.IngredientCellBackground120);
+                    var vac = data.consumeExchange[i];
+
+                    GameObject sp = null;
+             
+                    if (consumeParent.childCount>i)
+                        sp= consumeParent.GetChild(i).gameObject;
+                    else
+                        sp = Instantiate(productConditionCellPrefab);
+
                     sp.transform.SetParentAndInit(consumeParent);
-                    list.Add(sp.GetComponent<IngredientCellBackground>().Init(new IngredientCell.IngredientCellFunc()
-                    {
-                        archType = ArchitectureType.Consume,
-                        IngredKind = ingred.kind,
-                        count = ingred.count,
-                        againClickTime = 1,
-                        cbKind = IngredientCell.IngredientCellFunc.IngredientCellCbKind.TipPopup
-                    }));
+                    sp.SetActive(true);
+                    list.Add(sp.GetComponent<ProductConditionCell>().Init(vac));
                 }
             }
             else
@@ -214,12 +221,22 @@ namespace PlantPlanet.Common
                 for (int i = 0; i < byPinfoList.kinds.Length; i++)
                 {
                     var byData = byPinfoList.kinds[i];
-                    var sp = this.Spawn(PoolObjectType.IngredientCellBackground120);
+
+                    GameObject sp = null;
+
+                    if (byProductionParent.childCount > i)
+                        sp = byProductionParent.GetChild(i).gameObject;
+                    else
+                        sp = Instantiate(productConditionCellPrefab);
+
+
+                    sp.SetActive(true);
                     sp.transform.SetParentAndInit(byProductionParent);
-                    list.Add(sp.GetComponent<IngredientCellBackground>().Init(new IngredientCell.IngredientCellFunc()
+
+                    list.Add(sp.GetComponent<ProductConditionCell>().Init(new VolumeAndCount() 
                     {
-                        IngredKind = byData.kind,
-                        count = 1,
+                         kind= byData.kind,
+                         count=1
                     }));
                 }
             }
@@ -247,9 +264,11 @@ namespace PlantPlanet.Common
 
         protected override void Dispose()
         {
-            productionParent.AllChildsReturnToPool();
-            consumeParent.AllChildsReturnToPool();
-            byProductionParent.AllChildsReturnToPool();
+
+            productionParent.EveryChild<ProductConditionCell>(c => c.Dispose());
+            consumeParent.EveryChild<ProductConditionCell>(c => c.Dispose());
+            byProductionParent.EveryChild<ProductConditionCell>(c => c.Dispose());
+
         }
 
 

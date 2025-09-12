@@ -19,34 +19,43 @@ namespace PlantPlanet.Game
         private void Update()
         {
             SettingDataCalcReduceValue();
-
-
-
         }
-
-        public void RemoveFarmProductionData(FarmProductionArchData data) 
-        { 
-            data.StopOperation();
-            farmProductionArchDatas.Remove(data);
-
-        
-        }
-
 
         /// <summary>
         /// 實時更新產品生成的減少值
         /// </summary>
-        private void SettingDataCalcReduceValue() 
+        private void SettingDataCalcReduceValue()
         {
-            for (int i=0;i<farmProductionArchDatas.Count;i++) 
+            for (int i = 0; i < farmProductionArchDatas.Count; i++)
             {
-                var data=farmProductionArchDatas[i];
+                var data = farmProductionArchDatas[i];
                 data.SettingCalcReduceValue(MainGameManager.Instance.aData.product);
                 //farmProductionArchDatas[i]
             }
-        
+        }
+        /// <summary>
+        /// 刪除生產資料
+        /// </summary>
+        /// <param name="data"></param>
+        public void RemoveFarmProductionData(FarmProductionArchData data) 
+        { 
+            data.StopOperation();
+            farmProductionArchDatas.Remove(data);
+        }
+        /// <summary>
+        /// 移除所有資料
+        /// </summary>
+        private void RemoveFarmProductionDataAtAll() 
+        { 
+            for(int i=0;i<farmProductionArchDatas.Count;i++) RemoveFarmProductionData(farmProductionArchDatas[i]);
+            farmProductionArchDatas.Clear();
         }
 
+        protected override void Dispose()
+        {
+            RemoveFarmProductionDataAtAll();
+            base.Dispose();
+        }
 
         /// <summary>
         /// 農場加載情況

@@ -15,7 +15,7 @@ namespace PlantPlanet.Common
     /// 紀錄與輔助性質的popupManager
     /// 可能會需要彈窗歷史紀錄，上一個最後彈窗的開啟樣式，轉場運鏡等
     /// </summary>
-    public class PopupManager : SingletonMonoBehaviour<PopupManager>
+    public partial class PopupManager : SingletonMonoBehaviour<PopupManager>
     {
         /// <summary>
         /// 彈窗母物件
@@ -27,12 +27,14 @@ namespace PlantPlanet.Common
         /// <summary>
         /// 彈窗在關閉全部時的引用
         /// 目的是要執行沒彈窗時的方法
+        /// 例如 CanMove
         /// </summary>
         public event Action OnPopupAllCloseCb=null;
 
         /// <summary>
         /// 只要有彈窗開啟時調用的方法
         ///目的是要執行有彈窗時的方法
+        ///例如 CanMove
         /// </summary>
         public event Action OnOncePopupOpenCb = null;
         /// <summary>
@@ -40,9 +42,16 @@ namespace PlantPlanet.Common
         /// </summary>
         /// <param name="popup"></param>
         /// <returns></returns>
-        public void OpenPopup(BasePopup popup)
+
+        public void SetPopupInit() 
+        {
+        
+        }
+
+        public async UniTask OpenPopup(BasePopup popup,Func<UniTask> initCb=null)
         {
             popup.gameObject.SetUICanvasGroup(0);
+            popup.gameObject.SetActive(true);
             popup.name= popup.GetType().Name;
             popup.transform.SetParentAndInit(popupParent);
             popup.transform.SetAsLastSibling();
@@ -50,10 +59,13 @@ namespace PlantPlanet.Common
             rect.anchoredPosition=new Vector2(0, 0);
             rect.offsetMax=new Vector2(0, 0);
             rect.offsetMin=new Vector2(0, 0);
-            popup.gameObject.SetActive(true);
-            PopupParams.Enqueue(popup.Param);
             EventExecute();
+            if (initCb!=null) await initCb.Invoke();
+            PopupParams.Enqueue(popup.Param);
+            await popup.TweenIn();
         }
+
+
 
         public  async UniTask ClosePopup( BasePopup popup=null) 
         {
@@ -102,32 +114,6 @@ namespace PlantPlanet.Common
         }
 
         /// <summary>
-        /// 因為會出現在不同的parent上 有時會在PieceCanvas或popup上
-        /// </summary>
-        /// <param name="parent"></param>
-        /// <param name="func"></param>
-        /// <returns></returns>
-        public void CreateTipPopup(Transform parent,TipPopup.TipPopupFunc func)
-        {
-            var sp = this.Spawn(PoolObjectType.TipPopup);
-            sp.transform.SetParent(parent);
-            sp.transform.localEulerAngles = Vector3.zero;
-            sp.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, 0);
-            sp.transform.localScale = Vector3.one;
-            sp.GetComponent<TipPopup>().Init(func);
-        }
-
-        /// <summary>
-        /// 生成告示(告知玩家訊息)
-        /// </summary>
-        /// <param name="parent"></param>
-        /// <param name="func"></param>
-        /// <returns></returns>
-        public void CreateNotice(string content)
-        {
-            Debug.Log("create=>" + content);
-        }
-        /// <summary>
         /// 尋找彈窗是否開啟過
         /// 優化方案，不需重新生成彈窗
         /// </summary>
@@ -135,19 +121,21 @@ namespace PlantPlanet.Common
         /// <returns></returns>
         public GameObject FindPopupFromPopupParent(Type type,GameObject sparePrefab) 
         {
-            /*  var typeArr=popupParent.GetComponentsInChildren(type);
-
-              if (typeArr.Length >0)
-              {
-                  for (int i=1;i<typeArr.Length-1;i++) Destroy(typeArr[i].gameObject);
-                  return typeArr[1].gameObject;
-              }
-
-              else  return null;*/
-
             var tarPopup = popupParent.Find(type.Name);
              if (tarPopup == null) return Instantiate(sparePrefab);
             return tarPopup.gameObject;
+        }
+        /// <summary>
+        /// 尋找彈窗是否開啟過
+        /// 優化方案，不需重新生成彈窗
+        /// </summary>
+        /// <param name="type"></param>
+        /// <returns></returns>
+        public T FindPopupFromPopupParent<T>(GameObject sparePrefab) where T:BasePopup
+        {
+            var tarPopup = popupParent.Find(typeof(T).Name);
+            if (tarPopup == null) return Instantiate(sparePrefab).GetComponent<T>();
+            return tarPopup.GetComponent<T>();
         }
         /// <summary>
         /// 清除事件

@@ -256,7 +256,7 @@ namespace PlantPlanet.Game
             /// <summary>
             /// 設置工作者休息閒置
             /// </summary>
-            public Func<Worker,UniTask> SetWorkerToIdle;
+            public Action<Worker> SetWorkerToIdle;
 
             /// <summary>
             /// 摧毀建築方法

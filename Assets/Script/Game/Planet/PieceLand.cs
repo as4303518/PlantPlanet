@@ -79,7 +79,7 @@ namespace PlantPlanet.Game
                         pieceUI.SetPieceBtn(() => mFunc.OpenCreateArchitectureListPopup(this).Forget());
                         break;
                     case LandState.BuildingConstruction:
-                        //正在建造建築時的資訊視窗(分配工人)
+                        //正在建造建築時的資訊視窗(分配工人，增加建造速度)
                         pieceUI.SetPieceBtn();
                         break;
                     case LandState.HaveArchitecture:
@@ -187,10 +187,7 @@ namespace PlantPlanet.Game
         {
             //根據類型生成建築prefab
             //調整星球大小調整建築大小
-            if (curArchitectureObj!=null) {
-                curArchitectureObj.ReturnToPool();
-                curArchitectureObj = null;
-            }
+            if (curArchitectureObj != null) RecycleArchitecture();
 
             //var type = ArchitectureFixedData.GetArchitectureType(kind);
             var type = kind.GetArchitectureType();
@@ -237,36 +234,16 @@ namespace PlantPlanet.Game
                 return;
             }
             mFunc.OpenCorrespondArchitecturePopup(curArchitectureObj);
-
-          /*  switch (curArchitectureObj.Kind.GetArchitectureType()) 
-            {
-                case ArchitectureType.Production:
-                case ArchitectureType.Fabrication:
-                    mFunc.OpenCorrespondArchitecturePopup(curArchitectureObj.GetComponent<ProductionArch>());
-                    break;
-                case ArchitectureType.Consume:
-
-                    break;
-                case ArchitectureType.ImproveProduct:
-                case ArchitectureType.ImproveSpeed:
-                case ArchitectureType.ImproveMorale:
-
-                    break;
-                default:
-
-                    break;
-
-            }*/
         
         }
         /// <summary>
         /// 回收建築
         /// </summary>
-        private void RecycleArchitecture() 
+        public void RecycleArchitecture() 
         {
             curArchitectureObj.ReturnToPool();
             curArchitectureObj = null;
-
+            State = LandState.None;
         }
 
 

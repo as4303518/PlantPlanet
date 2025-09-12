@@ -1,8 +1,11 @@
+using Common.Support;
 using Cysharp.Threading.Tasks;
+using PlantPlanet.Common;
 using PlantPlanet.User;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace PlantPlanet.Game
@@ -14,7 +17,7 @@ namespace PlantPlanet.Game
         /// (留存的資源，合成用，否則材料成功採集或合成的話，一定得放回倉庫，所有生產，
         /// 除了自己生產自己放以外,都必須放回倉庫)
         /// </summary>
-        private List<VolumeAndCount> InventoryQuantity;
+        private List<VolumeAndCount> InventoryQuantity=new List<VolumeAndCount>();
 
         /// <summary>
         /// 普通生產紀錄哪些人在甚麼崗位 ex: {2 4 4 }兩個人在排序4的崗位
@@ -40,6 +43,7 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         public override async UniTask Init(ProductionArchFunc _func)
         {
+            Debug.Log("執行?");
             await base.Init(_func);
             mFunc = _func;
             SetButtonSetting();
@@ -59,6 +63,49 @@ namespace PlantPlanet.Game
             
             transportedIngredientBool = _switch;
         }
+
+        /// <summary>
+        /// 刪除建築
+        /// </summary>
+        public override void OnDestoryArchitecture()
+        {
+            IllustrateTableName content ;
+            if (InventoryQuantity!=null&&InventoryQuantity.Any(v => v.count > 0)) 
+            {
+                content =  IllustrateTableName.CanYouConfirmDestoryArchitectureBeforeStoredIngredient;
+                
+            }
+            else
+            {
+                content = IllustrateTableName.CanYouConfirmDestoryArchitecture;
+            }
+            PopupManager.Instance.OpenConfirmPopup(
+                new ConfirmPopup.ConfirmPopupFunc() 
+                { 
+                 title= UICodeName.DestoryArchitecturePopup,
+                 content= content,
+                 confirmCb=DestoryArchitecture
+                },true).Forget();
+
+        }
+
+        protected override void Dispose()
+        {
+            InventoryQuantity.Clear();
+
+            if(workerList!=null)
+                for (int i = 0; i < workerList.Count; i++) 
+                    workerList[i].SetIdleToWorker();
+
+            workerList.Clear();
+            saveIngredientBool = false;
+            transportedIngredientBool= false;
+            //workerList. MainGameManager.Instance.workerManager.SetWorkerToIdleState
+
+        }
+
+
+
         public struct ProductionArchFunc:IArchitectureFunc
         {
 

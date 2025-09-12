@@ -103,7 +103,31 @@ namespace PlantPlanet.Game
             propose = default;
             CurState = state;
         }
-
+        /// <summary>
+        /// 讓腳色進入休息狀態
+        /// 角色在不同狀態下設置偷懶會有不同的處理事件
+        /// </summary>
+        /// <param name="_propose"></param>
+        public void SetIdleToWorker(WorkerState state = WorkerState.Idle)
+        {
+            switch (curState) 
+            {
+                case WorkerState.WithdrawIngredient:
+                    Debug.Log("瞬間把角色手上的材料歸還回取物的建築");
+                    CurState = state;
+                    break;
+                case WorkerState.Break:
+                    Debug.Log("休息完再回到閒置，記得偵測propose或工作地是否還有");
+                    break;
+                case WorkerState.Working:
+                    Debug.Log("丟下做到一半的工作");
+                    CurState = state;
+                    break;
+            }
+            propose = default;
+            workPlace = null;
+            curExecuteTime = 0;
+        }
     }//------------class
 
     /// <summary>

@@ -10,6 +10,7 @@ using UnityEngine.UI;
 using PlantPlanet.User;
 using Unity.VisualScripting;
 using static UnityEngine.InputManagerEntry;
+using PlantPlanet.Common;
 
 namespace PlantPlanet.Game
 {
@@ -58,6 +59,16 @@ namespace PlantPlanet.Game
             return mFunc.Kind.GetArchitectureConsumeInfo(level);
         }
 
+        /// <summary>
+        /// 刪除建築
+        /// </summary>
+        protected virtual void DestoryArchitecture() 
+        {
+            Dispose();
+            mFunc.Land.RecycleArchitecture();
+            PopupManager.Instance.CloseAllPopup().Forget();
+        }
+
     }
 
     public abstract class Architecture : PoolObject, IArchitecture
@@ -86,6 +97,8 @@ namespace PlantPlanet.Game
         public abstract ArchitectureKind Kind { get; }
 
 
+        protected abstract void Dispose();
+
         public virtual void OnDestoryArchitecture()
         {
             //必須把材料搬空才行，有材料的話會連材料一起銷毀
@@ -106,7 +119,7 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         public virtual async UniTask OnBuildArchitectureTween()
         {
-            Debug.Log("進入建築tween");
+            gameObject.SetActive(true);
             tweenToken = new CancellationTokenSource();
             transform.tScale(Vector3.one).Forget();
             await mainSprRender.tSpriteForWhiteFade(token:tweenToken);
@@ -118,7 +131,6 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         public virtual async UniTask OnDestoryArchitectureTween()
         {
-            Debug.Log("進入建築tween out");
             tweenToken = new CancellationTokenSource();
             transform.tScale(Vector3.zero).Forget();
             await mainSprRender.tSpriteForWhiteFade(token:tweenToken);

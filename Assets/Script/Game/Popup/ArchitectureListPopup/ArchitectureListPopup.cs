@@ -156,6 +156,7 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         private async UniTask UpdateUI()
         {
+            architectureScrollRect.horizontalNormalizedPosition = 0;
             switch (mFunc.gameMode) 
             {
             case GameMode.Task:

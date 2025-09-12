@@ -71,7 +71,14 @@ public class BuildingUnderConstruction : Architecture
         mfunc.buildingComplete
         );
     }
-    
+
+    protected override void Dispose()
+    {
+        mfunc.calcDateTime?.StopCalc();
+    }
+
+
+
     public struct BuildingUnderConstructionFunc
     {
         /// <summary>

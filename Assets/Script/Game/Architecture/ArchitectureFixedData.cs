@@ -1970,7 +1970,7 @@ namespace PlantPlanet.Game
                 case ArchitectureType.Fabrication:
 
                     if (isSpecial)
-                        population = level;
+                        population = (byte)((Mathf.FloorToInt(level - 1) / 2) + 1);
                     else
                         population = (byte)((Mathf.FloorToInt(level-1)/ 3) +1);
 
@@ -2103,7 +2103,7 @@ namespace PlantPlanet.Game
     /// <summary>
     /// 對應生產與消耗
     /// </summary>
-    public struct ProductionAndConsumption
+    public struct ProductionAndConsumption:IComparer<ProductionAndConsumption>, IComparable<ProductionAndConsumption>
     {
         /// <summary>
         /// 對應生產
@@ -2232,6 +2232,24 @@ namespace PlantPlanet.Game
             }
 
             return hash;
+        }
+        public int CompareTo(ProductionAndConsumption other)
+        {
+
+            if (this==other) return 0;
+            if (this.GetMainProductionProduct() > other.GetMainProductionProduct())
+                return 1;
+            else
+                return -1;
+        }
+        public int Compare(ProductionAndConsumption a, ProductionAndConsumption b)
+        {
+
+            if (a == b) return 0;
+            if (a.GetMainProductionProduct() > b.GetMainProductionProduct())
+                return 1;
+            else
+                return -1;
         }
 
     }

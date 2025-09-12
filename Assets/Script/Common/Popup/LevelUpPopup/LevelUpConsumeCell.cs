@@ -27,12 +27,22 @@ public class LevelUpConsumeCell : MonoBehaviour
     [SerializeField]
     private TextMeshProUGUI countText;
     /// <summary>
+    /// 消耗數量
+    /// </summary>
+    [SerializeField]
+    private TextMeshProUGUI consumeCountText;
+    /// <summary>
     /// 關閉顯示當前儲量是否符合的text
     /// </summary>
-    private CancellationTokenSource updateCountTextToken = new CancellationTokenSource();
+   // private CancellationTokenSource updateCountTextToken = new CancellationTokenSource();
 
     private VolumeAndCount data;
 
+
+    public void Update()
+    {
+        UpdateCountText();
+    }
 
     /// <summary>
     /// 初始化
@@ -42,9 +52,8 @@ public class LevelUpConsumeCell : MonoBehaviour
     public async UniTask Init(VolumeAndCount _data) 
     { 
         data = _data;
-        if(updateCountTextToken==null) updateCountTextToken=new CancellationTokenSource();
+       // if(updateCountTextToken==null) updateCountTextToken=new CancellationTokenSource();
         await UpdateUI();
-        UpdateCountText().Forget();
     }
     /// <summary>
     /// 更新UI
@@ -74,9 +83,25 @@ public class LevelUpConsumeCell : MonoBehaviour
 
     }
 
-    
-
     /// <summary>
+    /// 更新數量顯示
+    /// </summary>
+    private void UpdateCountText()
+    {
+
+            string gradientColor = "";
+            var possessCount = MUser.mUserData.GetIngredientCount(data.kind);
+
+            if (possessCount >= data.count)
+                gradientColor = possessCount.ToString().SetColorGradientLabel(ColorGradient.LToDGreenVer);
+            else
+                gradientColor = possessCount.ToString().SetColorGradientLabel(ColorGradient.LToDRedVer);
+
+            countText.text = data.count+"" ;
+            consumeCountText.text=gradientColor;
+    }
+
+  /*  /// <summary>
     /// 更新數量顯示
     /// </summary>
     private async UniTask UpdateCountText() 
@@ -94,7 +119,7 @@ public class LevelUpConsumeCell : MonoBehaviour
             countText.text = data.count + " / " + gradientColor;
             await UniTask.Yield(updateCountTextToken.Token);
         }
-    }
+    }*/
 
 
     /// <summary>
@@ -104,11 +129,17 @@ public class LevelUpConsumeCell : MonoBehaviour
     {
         ingredientCell?.ReturnToPool();
         ingredientCell = null;
-        updateCountTextToken?.Cancel();
-        updateCountTextToken = null;
+        //updateCountTextToken?.Cancel();
+       // updateCountTextToken = null;
         gameObject.SetActive(false);
     }
 
+    public async UniTask ConsumeTextTween() 
+    { 
+        
+    
+    
+    }
 
 
 }

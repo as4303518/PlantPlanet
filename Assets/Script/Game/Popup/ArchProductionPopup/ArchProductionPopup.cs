@@ -90,6 +90,9 @@ namespace PlantPlanet.Game
 
         }
 
+
+
+
         /// <summary>
         /// 設定按鈕
         /// </summary>
@@ -99,8 +102,6 @@ namespace PlantPlanet.Game
         /// </summary>
         /// <returns></returns>
         protected abstract UniTask UpdateUI();
-
-
 
     }//---------class
 }//--- namespace
