@@ -190,6 +190,7 @@ namespace PlantPlanet.User
                 ArchitectureKind.Sawmill,
                 ArchitectureKind.Quarry,
                 ArchitectureKind.StoreHouse,
+                ArchitectureKind.TreePlantFarm,
                 ArchitectureKind.Field,
                 ArchitectureKind.DanceHall,
                 ArchitectureKind.AmusementPark,
@@ -200,6 +201,8 @@ namespace PlantPlanet.User
                 { GameMode.Task,new Dictionary<IngredientKind, uint>(){ } },
                 { GameMode.HomeLand,new Dictionary<IngredientKind, uint>(){ } }
             };
+
+            DepositIngredient(IngredientKind.Board, 20);
         }
 
 

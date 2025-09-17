@@ -39,3 +39,9 @@ IncreaseField$增加欄位$$IncreaseField$$
 PleaseSelectProduction$請選擇生產的材料$$PleaseSelectProduction$$
 RemainingAvailableField$剩餘可用欄位:$$RemainingAvailableField$$
 RemainingFieldFull$剩餘欄位已滿$$RemainingFieldFull$$
+CurrentPlanet$當前星球$$CurrentPlanet$$
+CurrentPlanetLand$當前星球的每片特定土地$$CurrentPlanetLand$$
+CurrentPlanetArchType$當前星球的每棟特定類型建築$$CurrentPlanetArchType$$
+Global$全域$$Global$$
+GlobalLand$全域的每片特定土地$$GlobalLand$$
+GlobalArchType$全域的每棟特定類型建築$$GlobalArchType$$

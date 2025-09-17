@@ -18,53 +18,19 @@ using System.Runtime.CompilerServices;
 //[ExecuteInEditMode]
 public class Test : MonoBehaviour
 {
-    // [Serializable]
-
-    public struct Asd
-    {
-        public List<string> strList;
-        public int [] numList;
-        public bool boolPro;
-        public string str;
-
-    }
-
-    public Asd asd = new Asd();
-
-    public static class aData
-    {
-        public static string name = "不知道2";
-        public static ArchitectureKind architecture= ArchitectureKind.TreePlantFarm;
-        
-
-    }
-
-    public Dictionary<uint ,string >dict= new Dictionary<uint, string>() 
-    {
-         { 1,"g"},
-         { 2,"t"},
-         { 3,"w"},
-         { 5,"a"}
-    };
-
-    private CancellationTokenSource LevelArrowTweenToken = null;
 
 
-    public TextMeshProUGUI tarText= null;
-
-    public Transform tar;
-
-    public float waveValue = 1.0f;
-
-    public float waveHeight, Speed;
-
+    public List<string> asdArr;
 
     public async UniTask TestA()
     {
-        LevelArrowTweenToken?.Cancel();
-        //await UniTask.Yield();
-        LevelArrowTweenToken = new CancellationTokenSource();
-        await tarText.TextWaveCountEffect(1,Speed,waveHeight,LevelArrowTweenToken);
+        asdArr.Add("123");
+        asdArr[1] = "zxc";
+        asdArr[2] = "hjk";
+        asdArr[0] = "fff";
+        asdArr.Add("uio");
+        await UniTask.Yield();
+
 
         //  tarText.TextWaveEffect(gameObject,4,20).Forget();
       /*  string name = "";
@@ -100,8 +66,7 @@ public class Test : MonoBehaviour
     public void Zero() 
     {
         Debug.Log("歸零");
-        LevelArrowTweenToken?.Cancel();
-        LevelArrowTweenToken = new CancellationTokenSource();
+
     }
 
 

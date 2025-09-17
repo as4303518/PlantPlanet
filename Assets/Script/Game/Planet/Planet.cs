@@ -58,7 +58,7 @@ namespace PlantPlanet.Game
                 PoolObject sp = this.Spawn(PoolObjectType.Piece_);
                 sp.transform.SetParentAndInit(transform);
                 PieceLand pl = sp.GetComponent<PieceLand>();
-                var colorRange = UnityEngine.Random.Range(1, 6);
+                var colorRange = UnityEngine.Random.Range(2, 7);
 
                 await pl.Init
                     (

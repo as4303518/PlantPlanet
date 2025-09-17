@@ -11,7 +11,7 @@ public interface IArchitecture
     /// <summary>
     /// 清除建築
     /// </summary>
-    public void OnDestoryArchitecture();
+    public void OnClickDestoryArchitecture();
 
     /// <summary>
     /// 點擊建築

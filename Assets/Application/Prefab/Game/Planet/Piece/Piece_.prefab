@@ -285,7 +285,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   architecturePoint: {fileID: 2495049354626018331}
   mRenderer: {fileID: 8712093875137340793}
-  landType: 0
   pieceUI: {fileID: 300888086964298036}
 --- !u!212 &8712093875137340793
 SpriteRenderer:

@@ -321,21 +321,18 @@ namespace PlantPlanet.Game
                 { GameMode.Task,new Dictionary<byte, ConsumeCondition>(){
                         {1,new ConsumeCondition()
                             {
-                            effecience=1,
                             levelUpConsume= new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Stone, 20), new VolumeAndCount(IngredientKind.Wood, 20)},
                             }
                         },//-----1
 
                         {2,new ConsumeCondition()
                             {
-                            effecience=1,
                             levelUpConsume= new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.Slate, 20), new VolumeAndCount(IngredientKind.Board, 20)},
                             }
                         },//-----2
                          
                         {3, new ConsumeCondition()
                             {
-                            effecience=1,
                             levelUpConsume= new List<VolumeAndCount>(){new VolumeAndCount(IngredientKind.LaminateBoard, 40)},
                         }
                         },//-----3
@@ -542,7 +539,6 @@ namespace PlantPlanet.Game
                         {2,
                             new ConsumeCondition()
                             {
-                            effecience=1,
                             productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption()
@@ -1298,7 +1294,7 @@ namespace PlantPlanet.Game
                                  },
                                   productIngredient=new List<VolumeAndCount>()
                                   {
-                                     new VolumeAndCount(){  kind= IngredientKind.DetectionMachine,count=1},
+                                     new VolumeAndCount(){  kind= IngredientKind.Rice,count=1},
                                   }
                                }
                             }
@@ -1448,7 +1444,7 @@ namespace PlantPlanet.Game
                 new ArchitectureInfo( )
             {
             type= ArchitectureType.Consume,
-            canBuildTerrain= new List<TerrainKind>(){  TerrainKind.Grass },
+            canBuildTerrain= new List<TerrainKind>(){  TerrainKind.Grass, TerrainKind.Wild, TerrainKind.RockyGround },
             becomeTerrain= TerrainKind.Forest,
             buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<byte, ConsumeCondition>>()
             {
@@ -1554,12 +1550,34 @@ namespace PlantPlanet.Game
             {
             type= ArchitectureType.ImproveMorale,
             canBuildTerrain= new List<TerrainKind>(){  TerrainKind.Wild },
+             extraAdditions=new ExtraAddition[]
+             {
+              new ExtraAddition()//效果範圍 當前星球
+              { 
+                addStyle= ExtraAddition.additionStyle.CurrentPlanet,
+                initEffectValue=0.3f,
+                effectValue=0.2f,
+                 addType= ArchitectureType.ImproveMorale,
+              },
+              new ExtraAddition()// 獎勵範圍 所有星球 ,條件左右都是產能跟製造建築 全球一律 1 4 7 10會加成
+              {
+                addStyle= ExtraAddition.additionStyle.Global,
+                initEffectValue=0.3f,
+                effectValue=0.2f,
+                 addType= ArchitectureType.ImproveMorale,
+                  condition= ExtraAddition.additionCondition.BothSides,
+                  conditionArchTypeArr=new ArchitectureType[]
+                   { 
+                        ArchitectureType.Production,
+                        ArchitectureType.Fabrication
+                   }
+              }
+             },
             buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<byte, ConsumeCondition>>()
             {
                 { GameMode.Task,new Dictionary<byte, ConsumeCondition>(){
                         {1,new ConsumeCondition()
                         {
-                            effecience=0.7f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
                                 new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
@@ -1569,7 +1587,6 @@ namespace PlantPlanet.Game
                         },
                         {2,new ConsumeCondition()
                         {
-                            effecience=1.0f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
                                 new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
@@ -1579,7 +1596,6 @@ namespace PlantPlanet.Game
                         },
                         {3,new ConsumeCondition()
                         {
-                            effecience=1.3f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
                                 new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
@@ -1600,7 +1616,6 @@ namespace PlantPlanet.Game
                         },
                             {2,new ConsumeCondition()
                         {
-                            effecience=1.0f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
                                 new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
@@ -1610,7 +1625,6 @@ namespace PlantPlanet.Game
                         },
                             {3,new ConsumeCondition()
                         {
-                            effecience=1.3f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
                                 new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
@@ -1629,12 +1643,33 @@ namespace PlantPlanet.Game
             {
             type= ArchitectureType.ImproveSpeed,
             canBuildTerrain= new List<TerrainKind>(){  TerrainKind.Wild },
+             extraAdditions=new ExtraAddition[]
+             {
+              new ExtraAddition()//效果範圍 當前星球
+              {
+                addStyle= ExtraAddition.additionStyle.CurrentPlanet,
+                initEffectValue=0.3f,
+                effectValue=0.2f,
+                 addType= ArchitectureType.ImproveSpeed,
+              },
+              new ExtraAddition()// 獎勵範圍 當前星球 ,條件這個星球的所有草地
+              {
+                addStyle= ExtraAddition.additionStyle.CurrentPlanetLand,
+                initEffectValue=0.3f,
+                effectValue=0.2f,
+                 addType= ArchitectureType.ImproveMorale,
+                  condition= ExtraAddition.additionCondition.CurrentPlanet,
+                  conditionTerrainKindArr=new TerrainKind[]
+                  {
+                       TerrainKind.Grass
+                  }
+              }
+             },
             buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<byte, ConsumeCondition>>()
             {
                 { GameMode.Task,new Dictionary<byte, ConsumeCondition>(){
                         {1,new ConsumeCondition()
                         {
-                            effecience=0.7f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
                                 new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
@@ -1644,7 +1679,6 @@ namespace PlantPlanet.Game
                         },
                         {2,new ConsumeCondition()
                         {
-                            effecience=1.0f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
                                 new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
@@ -1654,7 +1688,6 @@ namespace PlantPlanet.Game
                         },
                         {3,new ConsumeCondition()
                         {
-                            effecience=1.3f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
                                 new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
@@ -1667,7 +1700,6 @@ namespace PlantPlanet.Game
                 {GameMode.HomeLand,new Dictionary<byte, ConsumeCondition>(){
                             {1,new ConsumeCondition()
                             {
-                            effecience=0.7f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
                                 new VolumeAndCount(){ kind= IngredientKind.LaminateBoard, count=10 }
@@ -1676,7 +1708,6 @@ namespace PlantPlanet.Game
                         },
                             {2,new ConsumeCondition()
                         {
-                            effecience=1.0f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
                                 new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
@@ -1686,7 +1717,6 @@ namespace PlantPlanet.Game
                         },
                             {3,new ConsumeCondition()
                         {
-                            effecience=1.3f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
                                 new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
@@ -1710,7 +1740,6 @@ namespace PlantPlanet.Game
                 { GameMode.Task,new Dictionary<byte, ConsumeCondition>(){
                         {1,new ConsumeCondition()
                         {
-                            effecience=0.7f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
                                 new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
@@ -1720,7 +1749,6 @@ namespace PlantPlanet.Game
                         },
                         {2,new ConsumeCondition()
                         {
-                            effecience=1.0f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
                                 new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
@@ -1730,7 +1758,6 @@ namespace PlantPlanet.Game
                         },
                         {3,new ConsumeCondition()
                         {
-                            effecience=1.3f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
                                 new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
@@ -1743,7 +1770,6 @@ namespace PlantPlanet.Game
                 {GameMode.HomeLand,new Dictionary<byte, ConsumeCondition>(){
                             {1,new ConsumeCondition()
                             {
-                            effecience=0.7f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
                                 new VolumeAndCount(){ kind= IngredientKind.LaminateBoard, count=10 }
@@ -1752,7 +1778,6 @@ namespace PlantPlanet.Game
                         },
                             {2,new ConsumeCondition()
                         {
-                            effecience=1.0f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
                                 new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
@@ -1762,7 +1787,6 @@ namespace PlantPlanet.Game
                         },
                             {3,new ConsumeCondition()
                         {
-                            effecience=1.3f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
                                 new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
@@ -1786,7 +1810,6 @@ namespace PlantPlanet.Game
                 { GameMode.Task,new Dictionary<byte, ConsumeCondition>(){
                         {1,new ConsumeCondition()
                         {
-                            effecience=0.7f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
                                 new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
@@ -1796,7 +1819,6 @@ namespace PlantPlanet.Game
                         },
                         {2,new ConsumeCondition()
                         {
-                            effecience=1.0f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
                                 new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
@@ -1806,7 +1828,6 @@ namespace PlantPlanet.Game
                         },
                         {3,new ConsumeCondition()
                         {
-                            effecience=1.3f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
                                 new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
@@ -1819,7 +1840,6 @@ namespace PlantPlanet.Game
                 {GameMode.HomeLand,new Dictionary<byte, ConsumeCondition>(){
                             {1,new ConsumeCondition()
                             {
-                            effecience=0.7f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
                                 new VolumeAndCount(){ kind= IngredientKind.LaminateBoard, count=10 }
@@ -1828,7 +1848,6 @@ namespace PlantPlanet.Game
                         },
                             {2,new ConsumeCondition()
                         {
-                            effecience=1.0f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
                                 new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
@@ -1838,7 +1857,6 @@ namespace PlantPlanet.Game
                         },
                             {3,new ConsumeCondition()
                         {
-                            effecience=1.3f,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
                                 new VolumeAndCount(){ kind= IngredientKind.Board, count=5 },
@@ -1854,8 +1872,18 @@ namespace PlantPlanet.Game
 
         };
 
-
-
+        #region fixed function
+        public static ArchitectureInfo GetInfo(this ArchitectureKind kind)
+        {
+            if (staticArchitectureDictionary.ContainsKey(kind))
+                return staticArchitectureDictionary[kind];
+            else 
+            {
+                Debug.LogWarning("未找到建築=>" + kind);
+                return default;
+            }
+        
+        }
 
         /// <summary>
         /// 根據建築的類型尋找對應的資訊
@@ -1864,6 +1892,7 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         public static List<ArchitectureInfo> GetArchitectureInfoList(ArchitectureType type)
         {
+            
             return staticArchitectureDictionary.Values.Where(dic => dic.type == type).ToList();
         }
         /// <summary>
@@ -1959,6 +1988,10 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         public static byte GetArchitecturePopulationFormLevelOfKind(this ArchitectureKind kind, byte level) 
         {
+            if (kind.GetArchitectureType() != ArchitectureType.Production
+                && kind.GetArchitectureType() != ArchitectureType.Fabrication)
+                return 0;
+
             byte population = 0;
             var archType = kind.GetArchitectureType();
 
@@ -1976,11 +2009,44 @@ namespace PlantPlanet.Game
 
 
                     break;
-
             }
-
             return population<=0?(byte)0:population;
         }
+
+        /// <summary>
+        /// 透過建築種類跟等級獲得當下的效率加總
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <param name="level"></param>
+        /// <returns></returns>
+        public static List<float> GetArchitectureEffectTotalFormLevelOfKind(this ArchitectureKind kind, byte level)
+        {
+            if (kind.GetArchitectureType() != ArchitectureType.ImproveMorale
+                && kind.GetArchitectureType() != ArchitectureType.ImproveProduct
+                && kind.GetArchitectureType() != ArchitectureType.ImproveSpeed)
+                return null;
+            var extraList = kind.GetInfo().extraAdditions;
+            List<float> totals = new List<float>();
+
+            for (int i = 0; i < extraList.Length; i++) 
+            {
+                var extra=extraList[i];
+                var value = extra.addStyle switch
+                {
+                    ExtraAddition.additionStyle.Global => extra.initEffectValue+extra.effectValue*(level-1),
+                    ExtraAddition.additionStyle.GlobalArchType => extra.initEffectValue+ extra.effectValue *Mathf.FloorToInt( (level-1)/3),
+                    ExtraAddition.additionStyle.GlobalLand => extra.initEffectValue + extra.effectValue * Mathf.FloorToInt((level - 1) / 3),
+                    ExtraAddition.additionStyle.CurrentPlanet => extra.initEffectValue + extra.effectValue * (level-1),
+                    ExtraAddition.additionStyle.CurrentPlanetArchType => extra.initEffectValue + extra.effectValue * Mathf.FloorToInt((level - 1) / 3),
+                    ExtraAddition.additionStyle.CurrentPlanetLand => extra.initEffectValue + extra.effectValue * Mathf.FloorToInt((level - 1) / 3),
+                    _ => 0
+                };
+            totals.Add(value);
+            }
+            return totals;
+        }
+
+
         /// <summary>
         /// 是否已經是最大等級
         /// </summary>
@@ -2020,6 +2086,13 @@ namespace PlantPlanet.Game
         /// </summary>
         public Dictionary<GameMode, Dictionary<byte, ConsumeCondition>> buildAndExchangeCondition;
         /// <summary>
+        /// 提升效果建築的加成計算
+        /// 等級提升條件(每個加成建築的第一個都是根據等級提升
+        /// 剩下的都是關鍵等級
+        /// </summary>
+        public ExtraAddition[] extraAdditions;
+
+        /// <summary>
         /// 對於建築的說明
         /// </summary>
         public string description;
@@ -2049,7 +2122,7 @@ namespace PlantPlanet.Game
         //圖檔路徑?
         //解鎖的條件 等級?材料?任務進度?
         //建築等級
-
+        #endregion
 
     }
 
@@ -2080,10 +2153,6 @@ namespace PlantPlanet.Game
     public struct ConsumeCondition
     {
         /// <summary>
-        /// 效率
-        /// </summary>
-        public float effecience;
-        /// <summary>
         /// 建造時間
         /// </summary>
         public float buildTime;
@@ -2097,6 +2166,13 @@ namespace PlantPlanet.Game
         /// 對應的生產與消耗，附加時間
         /// </summary>
         public List<ProductionAndConsumption> productionAndConsumptionList;
+
+        /// <summary>
+        /// 是否可以升等
+        /// 可以返回true
+        /// </summary>
+        public bool CanLevelUp=> !levelUpConsume.Any(v => v.count > MUser.mUserData.GetIngredientCount(v.kind));
+
 
     }
 
@@ -2254,9 +2330,6 @@ namespace PlantPlanet.Game
 
     }
 
-  
-
-
     /// <summary>
     /// 記錄量價(為了方便json顯示)
     /// </summary>
@@ -2278,6 +2351,117 @@ namespace PlantPlanet.Game
             count = _count;
         }
 
+    }
+
+    /// <summary>
+    /// 提升類建築額外加成
+    /// </summary>
+    public struct ExtraAddition 
+    {
+        /// <summary>
+        /// 加成類型
+        /// </summary>
+        public additionStyle addStyle;
+
+        /// <summary>
+        /// 加成類型
+        /// </summary>
+        public ArchitectureType addType;
+
+        /// <summary>
+        /// 初始加成值
+        /// </summary>
+        public float initEffectValue;
+        /// <summary>
+        /// 每次升級加成值
+        /// </summary>
+        public float effectValue;
+
+        /// <summary>
+        /// 加成條件
+        /// </summary>
+        public additionCondition condition;
+
+        /// <summary>
+        /// 條件地形  (也是根據數量*上數值的條件
+        /// </summary>
+        public TerrainKind[] conditionTerrainKindArr;
+        /// <summary>
+        /// 條件建築類型 (也是根據數量*上數值的條件
+        /// </summary>
+        public ArchitectureType[] conditionArchTypeArr;
+
+        /// <summary>
+        /// 加成形式
+        /// </summary>
+        public enum additionStyle
+        {
+            /// <summary>
+            /// 無 偵錯用
+            /// </summary>
+            None,
+            /// <summary>
+            /// 全域
+            /// </summary>
+            Global,
+            /// <summary>
+            /// 當前星球(通常是這個)
+            /// </summary>
+            CurrentPlanet,
+            /// <summary>
+            /// 全球每個建築類型的加成
+            /// ex:條件是產能建築 那就每個星球的產能星球*效果
+            /// </summary>
+            GlobalArchType,
+            /// <summary>
+            /// 當前每個建築類型的加成
+            /// </summary>
+            CurrentPlanetArchType,
+            /// <summary>
+            /// 全球每個地形類型的加成
+            /// ex:條件是地形類型 那就每個星球的地形類型效果
+            /// </summary>
+            GlobalLand,
+            /// <summary>
+            /// 當前每個地形類型的加成
+            /// </summary>
+            CurrentPlanetLand,
+
+        }
+        /// <summary>
+        /// 加成判斷
+        /// </summary>
+        public enum additionCondition 
+        { 
+            /// <summary>
+            /// 無條件 建造直接算加成
+            /// </summary>
+            None,
+            /// <summary>
+            /// 全域
+            /// </summary>
+            Global,
+            /// <summary>
+            /// 當前星球
+            /// </summary>
+            CurrentPlanet,
+            /// <summary>
+            /// 腳下
+            /// </summary>
+            Present,
+            /// <summary>
+            /// 左
+            /// </summary>
+            Left,
+            /// <summary>
+            /// 右
+            /// </summary>
+            Right,
+            /// <summary>
+            /// 兩邊
+            /// </summary>
+            BothSides,
+        }
     }
 
 
@@ -2343,6 +2527,18 @@ namespace PlantPlanet.Game
         /// 市場(儲存功能， 交易用)(儲存)
         /// </summary>
         Market,
+        /// <summary>
+        /// 星軌巴士(帶居民逃生到其他星球)(消耗)
+        /// </summary>
+        StarTrackBus,
+        /// <summary>
+        /// 星軌飛船(讓居民可直接脫離危險)(消耗)
+        /// </summary>
+        StarTrackSpaceShip,
+        /// <summary>
+        /// 探測機(找到新的星球)(消耗)
+        /// </summary>
+        DetectionMachine,
         /// <summary>
         /// 植樹場(變樹林)(消耗)
         /// </summary>
@@ -2420,15 +2616,15 @@ namespace PlantPlanet.Game
         Store,
 
         /// <summary>
-        /// 提升士氣(產能+速度)
+        /// 提升士氣(角色偷懶,怠惰減緩)
         /// </summary>
         ImproveMorale,
         /// <summary>
-        /// 提升產能
+        /// 提升產能(生產速度)
         /// </summary>
         ImproveProduct,
         /// <summary>
-        /// 提升速度
+        /// 提升速度(走路速度,建造速度)
         /// </summary>
         ImproveSpeed,
 

@@ -30,7 +30,7 @@ namespace Common.Support
         /// ui版本
         /// </summary>
         /// <returns></returns>
-        public static async UniTask tSpriteForWhiteFade(this Image img, float dur=1,bool fadeOut=true,bool switchRaycast = true,Action cb=null)
+        public static async UniTask tSpriteMaterialEffect(this Image img, float dur=1,bool fadeOut=true,bool switchRaycast = true,Action cb=null)
         {
             var sp=ObjectPoolManager.Instance.Spawn(PoolObjectType.MaskUI);
             sp.GetComponent<MaskUI>().Init(new MaskUI.MaskUIFunc(img,dur,fadeOut,switchRaycast));
@@ -60,13 +60,18 @@ namespace Common.Support
         /// 物件版本
         /// </summary>
         /// <returns></returns>
-        public static async UniTask tSpriteForWhiteFade(this SpriteRenderer render, float dur = 1, bool fadeOut = true, Action cb = null, CancellationTokenSource token = null)
+        public static async UniTask tSpriteMaterialEffect(
+            this SpriteRenderer render,
+            MaskObj.MaskObjStyle style= MaskObj.MaskObjStyle.WhiteHighlight 
+            ,float dur = 1, bool fadeOut = true, Action cb = null, CancellationTokenSource token = null)
         {
             var sp = ObjectPoolManager.Instance.Spawn(PoolObjectType.MaskObj);
-            sp.GetComponent<MaskObj>().Init(new MaskObj.MaskObjFunc(render,dur,fadeOut));
-            await UniTask.WaitForSeconds(dur,cancellationToken:token.Token);
+            await sp.GetComponent<MaskObj>().Init(new MaskObj.MaskObjFunc(render,style,dur,fadeOut));
+           // await UniTask.WaitForSeconds(dur,cancellationToken:token.Token);
             cb?.Invoke();
         }
+
+
 
         /// <summary>
         /// 反白漸漸淡出(白色淡出)

@@ -24,6 +24,7 @@ namespace Common.Support
         public PoolObject WorkerPrefab;
         public PoolObject Piece_Prefab;
         public PoolObject BuildingConstructionPrefab;
+        public PoolObject TipTextPrefab;
         public PoolObject TipPopupPrefab;
         public PoolObject MaskUIPrefab;
         public PoolObject MaskObjPrefab;
@@ -68,6 +69,10 @@ namespace Common.Support
         /// 建造中的模型特效
         /// </summary>
         BuildingConstruction,
+        /// <summary>
+        /// 提示文字
+        /// </summary>
+        TipText,
         /// <summary>
         /// 提示文字
         /// </summary>

@@ -99,7 +99,10 @@ namespace PlantPlanet.Game
 
         protected abstract void Dispose();
 
-        public virtual void OnDestoryArchitecture()
+        /// <summary>
+        /// 銷毀建築，需要開啟彈窗詢問
+        /// </summary>
+        public virtual void OnClickDestoryArchitecture()
         {
             //必須把材料搬空才行，有材料的話會連材料一起銷毀
             Debug.Log("Not Destory Function");
@@ -122,7 +125,7 @@ namespace PlantPlanet.Game
             gameObject.SetActive(true);
             tweenToken = new CancellationTokenSource();
             transform.tScale(Vector3.one).Forget();
-            await mainSprRender.tSpriteForWhiteFade(token:tweenToken);
+            await mainSprRender.tSpriteMaterialEffect(token:tweenToken);
         }
         /// <summary>
         /// 摧毀建築時的tween
@@ -133,7 +136,7 @@ namespace PlantPlanet.Game
         {
             tweenToken = new CancellationTokenSource();
             transform.tScale(Vector3.zero).Forget();
-            await mainSprRender.tSpriteForWhiteFade(token:tweenToken);
+            await mainSprRender.tSpriteMaterialEffect(token:tweenToken);
         }
 
     }

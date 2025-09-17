@@ -174,7 +174,7 @@ namespace PlantPlanet.Game
                 SetWorkerToJobPositions = pac => MainGameManager.Instance.workerManager.SetWorkerToWorker(arch.mFunc.Land, pac),
                 SetWorkerToIdle = worker => worker.SetIdleToWorker(),
                 openInfoPopup = PopupManager.Instance.OpenConsumeInfoPopup,
-                destoryArchitecturePopup = arch.OnDestoryArchitecture,
+                destoryArchitecturePopup = arch.OnClickDestoryArchitecture,
                 openLevelUpPopup = () => OpenLevelPopup(arch),
                 reserveProductCb = arch.SetSaveIngredient,
                 transportedProductCb = arch.SetTransportedIngredient
@@ -205,7 +205,7 @@ namespace PlantPlanet.Game
                         SetWorkerToJobPositions = state => MainGameManager.Instance.workerManager.SetWorkerToWorker(arch.mFunc.Land, state),
                         SetWorkerToIdle = worker => worker.SetIdleToWorker(),
                         openInfoPopup = PopupManager.Instance.OpenConsumeInfoPopup,
-                        destoryArchitecturePopup = arch.OnDestoryArchitecture,
+                        destoryArchitecturePopup = arch.OnClickDestoryArchitecture,
                         openLevelUpPopup = () => OpenLevelPopup(arch),
                         reserveProductCb = arch.SetSaveIngredient,
                         transportedProductCb = arch.SetTransportedIngredient,

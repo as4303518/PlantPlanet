@@ -82,10 +82,10 @@ namespace PlantPlanet.Game
             else
                 mFunc.IngredKind.Translate(str => mDisplayStr = str);
 
-            gameObject.CreateTipPopup(new TipPopup.TipPopupFunc()
+            gameObject.CreateTipPopup(new TipText.TipTextFunc()
             {
                 displayStr=mDisplayStr,
-                tipStyle = TipPopup.TipStyle.StyleClass
+                tipStyle = TipText.TipStyle.StyleClass
             });
 
         }

@@ -11,6 +11,7 @@ using System.Threading;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using static PlantPlanet.Game.ExtraAddition;
 
 
 namespace PlantPlanet.Game
@@ -100,6 +101,7 @@ namespace PlantPlanet.Game
             Sprite tarSprite=null;
             StringBuilder content = new StringBuilder();
             bool displayCountChange = true;
+            bool displayReduction = false;
 
             switch (mFunc.mStyle) 
             {
@@ -140,6 +142,7 @@ namespace PlantPlanet.Game
                     list.Add(mFunc.kind.eTranslate(str => strNum.Add(1, str.SetColorGradientLabel(ColorGradient.YellowToOrangeVer))));
                     list.Add(UICodeName.Production.eTranslate(str => strNum.Add(2, str)));
                     list.Add(UICodeName.Time.eTranslate(str => strNum.Add(3, str)));
+                    displayReduction = true;
                     break;
                 case LevelUpInfoPacCell.ProductionStyle.AddEffecience:
                     list.Add(mFunc.typeName.eTranslate(str => content.Append(str.SetColorGradientLabel(ColorGradient.LToDPurpleVer))));
@@ -156,17 +159,31 @@ namespace PlantPlanet.Game
                     content.Append(tarStr);
                 }
             }
+
             contentText.text = content.ToString();
 
             if (displayCountChange)
             {
                 arrowUIGroup.gameObject.SetActive(true);
                 ArrowHaloTween();
-                curValueText.text = mFunc.curCount + "";
-                if (mFunc.curCount > mFunc.newCount)
-                    finalValueText.text = mFunc.newCount.ToString().SetColorGradientLabel( ColorGradient.LToDRedVer);
+                if (displayReduction) 
+                {
+                    curValueText.text = mFunc.curCount + "(" + mFunc.curCount / MainGameManager.Instance.aData.product + ")";
+
+                    if (mFunc.curCount > mFunc.newCount)
+                        finalValueText.text = (mFunc.newCount + "(" + mFunc.newCount / MainGameManager.Instance.aData.product + ")").ToString().SetColorGradientLabel(ColorGradient.LToDRedVer);
+                    else
+                        finalValueText.text = (mFunc.newCount + "(" + mFunc.newCount / MainGameManager.Instance.aData.product + ")").ToString().SetColorGradientLabel(ColorGradient.LToDGreenVer);
+
+                }
                 else
-                    finalValueText.text = mFunc.newCount.ToString().SetColorGradientLabel(ColorGradient.LToDGreenVer);
+                {
+                    curValueText.text = mFunc.curCount + "";
+                    if (mFunc.curCount > mFunc.newCount)
+                        finalValueText.text = mFunc.newCount.ToString().SetColorGradientLabel(ColorGradient.LToDRedVer);
+                    else
+                        finalValueText.text = mFunc.newCount.ToString().SetColorGradientLabel(ColorGradient.LToDGreenVer);
+                }
             }
 
             if (tarSprite != null)
@@ -283,6 +300,11 @@ namespace PlantPlanet.Game
             /// 特別給提升類型的建築用的參數
             /// </summary>
             public ArchitectureType typeName;
+
+            /// <summary>
+            /// 加成類型
+            /// </summary>
+            public additionStyle addStyle;
 
             /// <summary>
             /// 原本數量(人口，農田，效率)

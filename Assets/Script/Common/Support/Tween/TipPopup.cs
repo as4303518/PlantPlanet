@@ -1,8 +1,13 @@
 using Common.Support;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
+using System;
+using System.Collections.Generic;
+using System.Threading;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 
 
 namespace PlantPlanet.Common
@@ -11,178 +16,167 @@ namespace PlantPlanet.Common
     /// <summary>
     /// 提示視窗
     /// </summary>
-    public class TipPopup : PoolObject
+    public class TipPopup :BasePopup
     {
+        /// <summary>
+        /// 整個物件的群組
+        /// </summary>
+        [SerializeField]
+        private RectTransform root;
+
         /// <summary>
         /// 顯示文字
         /// </summary>
         [SerializeField]
         private TextMeshProUGUI displayText;
+        /// <summary>
+        /// 右箭頭
+        /// </summary>
+        [SerializeField]
+        private RectTransform rightArrowRect;
+        /// <summary>
+        /// 左箭頭
+        /// </summary>
+        [SerializeField]
+        private RectTransform leftArrowRect;
+        /// <summary>
+        /// 背景
+        /// </summary>
+        [SerializeField]
+        private RectTransform backgroundRect;
+        /// <summary>
+        /// 邊框的圖片遮罩
+        /// </summary>
+        [SerializeField]
+        private Image frameFill;
 
         private TipPopupFunc mFunc;
-        public  void  Init(TipPopupFunc _func) 
+        public async UniTask Init(TipPopupFunc _func)
         {
-            Format();
-             mFunc = _func;
-              UpdateUI();
-             gameObject.SetActive(true);
+            Dispose();
+            mFunc = _func;
+             await UpdateUI();
         }
 
-        private void  UpdateUI() 
+        private async UniTask UpdateUI()
         {
+
             displayText.text = mFunc.displayStr;
-            //if(mFunc.tipStyle!= TipStyle.None)Invoke(mFunc.tipStyle.ToString(),0);
-            if (mFunc.tipStyle != TipStyle.None) SetStyle();
-            if(mFunc.distance>0) TweenMoveUI().Forget();
-            if(mFunc.whetherToScale)  TweenScaleUI().Forget();
-            this.WaitSecond(mFunc.duration>1? mFunc.duration : 1, () => { this.ReturnToPool(); }).Forget();
+            SettingInitPosition();
+            gameObject.SetActive(true);
+            await UniTask.Yield();
+
         }
         /// <summary>
-        /// 設定設定style
+        /// 設定初始化位置
         /// </summary>
-        private void SetStyle()
+        private void SettingInitPosition()
         {
-            switch (mFunc.tipStyle) 
-            {
-                case TipStyle.StyleClass:
-                    StyleClass();
-                    break;
-            }
-        }
-        /// <summary>
-        /// 動畫執行關鍵
-        /// </summary>
-        private Tween moveToken = null;
-        private async UniTask TweenMoveUI()
-        {
-            Debug.Log("有執行位移?");
-            Vector3 vec3 = new Vector3(0,0,0);
             switch (mFunc.direction)
             {
-                case Direction.Left:
-                    vec3.x = -mFunc.distance;
+                case Direction.Top:
+                    root.anchoredPosition = new Vector2(0f, 700f);
                     break;
-                case Direction.Right:
-                    vec3.x = mFunc.distance;
-                    break;
-                case Direction.Up:
-                    vec3.y = mFunc.distance;
-                    break;
-                case Direction.Down:
-                    vec3.y = -mFunc.distance;
+                case Direction.Mid:
+                    root.anchoredPosition = new Vector2(0f, 0f);
                     break;
             }
-            moveToken?.Kill();
-            moveToken = displayText.GetComponent<RectTransform>()
-            .DOLocalMove(vec3, mFunc.duration).SetEase(mFunc.ease);
-            await moveToken.AsyncWaitForCompletion();
 
-           // await displayText.GetComponent<RectTransform>().DOMove(vec3, mFunc.duration).AsyncWaitForCompletion();
-        }
-        /// <summary>
-        /// 動畫執行關鍵
-        /// </summary>
-        private Tween scaleToken = null;
-        /// <summary>
-        /// 執行縮放
-        /// </summary>
-        /// <returns></returns>
-        private async UniTask TweenScaleUI()
-        {
-            displayText.transform.localScale = Vector3.zero;
-            scaleToken?.Kill();
-            scaleToken = displayText.transform.DOScale(Vector3.one, 0.5f).SetEase(mFunc.ease);
-            await scaleToken.AsyncWaitForCompletion();
+
+            rightArrowRect.anchoredPosition = new Vector2(-1300, -90);
+            leftArrowRect.anchoredPosition = new Vector2(1300, 75);
+            backgroundRect.anchoredPosition = new Vector2(0, -200);
+            frameFill.fillAmount = 0;
+            displayText.gameObject.SetUICanvasGroup(0);
+            backgroundRect.gameObject.SetUICanvasGroup(0);
+            root.gameObject.SetUICanvasGroup(1);
+            gameObject.SetUICanvasGroup(1);
+
         }
 
         /// <summary>
-        /// 經典的特效效果 原地縮放
+        /// 提示tween動畫執行
         /// </summary>
-        private void StyleClass()
+        private CancellationTokenSource aniToken = null;
+
+        public async override UniTask TweenIn(Action cb = null)
         {
-            mFunc.whetherToScale = true;
-            mFunc.ease = Ease.OutElastic;
-            mFunc.duration = 1;
+            aniToken = new CancellationTokenSource();
+            List<UniTask> list = new List<UniTask>();
+            list.Add(DOTween.Sequence()
+                .Append(rightArrowRect.DOAnchorPosX(0, 0.3f))
+                .Append(rightArrowRect.DOAnchorPosX(360, mFunc.duration))
+                .Append(rightArrowRect.DOAnchorPosX(1000, 0.3f))
+                .WithCancellation(aniToken.Token));
+            list.Add(DOTween.Sequence()
+                .Append(leftArrowRect.DOAnchorPosX(0, 0.3f))
+                .Append(leftArrowRect.DOAnchorPosX(-360, mFunc.duration))
+                .Append(leftArrowRect.DOAnchorPosX(-1000, 0.3f))
+                .WithCancellation(aniToken.Token));
+
+            list.Add(backgroundRect.DOAnchorPosY(0, 0.3f).WithCancellation(aniToken.Token));
+            list.Add(backgroundRect.gameObject.eSetUICanvasGroup(1,token:aniToken.Token));
+            list.Add(displayText.gameObject.eSetUICanvasGroup(1, delay: 0.3f, token: aniToken.Token));
+
+            list.Add(frameFill.DOFillAmount(1, 0.3f).WithCancellation(aniToken.Token));
+
+            list.Add(root.gameObject.eSetUICanvasGroup(0, delay: mFunc.duration + 0.3f, duration: 0.4f, token: aniToken.Token));
+
+            await UniTask.WhenAll(list);
+            await OnClickCloseBtn();
+        }
+        public async override UniTask TweenOut(Action cb = null) 
+        {
+            await UniTask.Yield();
         }
 
-        /// <summary>
-        /// 設定結束後的狀態
-        /// </summary>
-        public override void EndState()
-        {
-            gameObject.SetActive(false);
-        }
+
+
         /// <summary>
         /// 格式化
         /// </summary>
-        public void Format()
+        protected override void Dispose()
         {
-            moveToken?.Kill();
-            moveToken = null;
-            scaleToken?.Kill();
-            scaleToken = null;
+            aniToken?.Cancel();
+            aniToken = null;
             displayText.transform.localScale = Vector3.one;
             displayText.transform.localPosition = Vector3.zero;
-        }
-
-        /// <summary>
-        /// 釋放
-        /// </summary>
-        /// <returns></returns>
-        public override async UniTask Release()
-        {
-            Destroy(gameObject);
-            await UniTask.Yield();
+            gameObject.SetActive(false);
         }
 
         public void OnDestroy()
         {
-            Format();
+            Dispose();
         }
 
-        public struct TipPopupFunc 
+        public struct TipPopupFunc
         {
             /// <summary>
             ///  顯示文字
             /// </summary>
-            public string displayStr ;
+            public string displayStr;
             /// <summary>
             ///  顯示方向
             /// </summary>
-            public Direction direction ;
+            public Direction direction;
             /// <summary>
             /// 持續時間
             /// </summary>
             public float duration;
             /// <summary>
-            /// 持續距離
-            /// </summary>
-            public float distance;
-            /// <summary>
-            /// 是否縮放
-            /// </summary>
-            public bool whetherToScale;
-            /// <summary>
             /// doTween風格
             /// </summary>
             public Ease ease;
-            /// <summary>
-            /// 預設樣式
-            /// </summary>
-            public TipStyle tipStyle;
+
 
             public TipPopupFunc(
-                string _displayStr, float _duration=0.25f, float _distance=0, 
-                bool _whetherToScale=false, Direction _direction= Direction.Center, 
-                Ease _ease= Ease.Linear,TipStyle _tipStyle= TipStyle.None)
+                string _displayStr, float _duration = 0.25f, Direction _direction = Direction.None,
+                Ease _ease = Ease.Linear)
             {
                 displayStr = _displayStr;
                 direction = _direction;
                 duration = _duration;
-                distance = _distance;
-                whetherToScale = _whetherToScale;
                 ease = _ease;
-                tipStyle = _tipStyle;
             }
 
         }
@@ -191,24 +185,16 @@ namespace PlantPlanet.Common
         /// </summary>
         public enum Direction
         {
-            Up, 
-            Down, 
-            Left, 
-            Right,
-            Center
-        }
-
-        public enum TipStyle 
-        {
-            /// <summary>
-            /// 無 
-            /// </summary>
             None,
             /// <summary>
-            /// 無位移只有原地縮放
+            ///  root y700
             /// </summary>
-            StyleClass,
-            
+            Top,
+            /// <summary>
+            /// root y 0
+            /// </summary>
+            Mid,
+            Bottom
         }
 
 

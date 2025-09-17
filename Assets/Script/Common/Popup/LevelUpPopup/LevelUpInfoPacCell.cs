@@ -139,8 +139,21 @@ namespace PlantPlanet.Game
                      str => styleText.text = str.SetColorGradientLabel(ColorGradient.LToDGreenVer));
                     break;
                 case ProductionStyle.AddEffecience:
-                    await UICodeName.ImprovedEffect.eTranslate(
-                      str => styleText.text = str.SetColorGradientLabel(ColorGradient.LToDPurpleVer));
+
+                    var effect=mFunc.mStyleList[0];
+
+                    await ((UICodeName)Enum.Parse(typeof(UICodeName), effect.addStyle.ToString()))
+                        .eTranslate(str => styleText.text = str);
+
+                    /*        var  valName =effect.typeName switch //增加的值的名稱
+                            { 
+                              ArchitectureType.ImproveMorale=>UICodeName.ImproveMorale,
+                              ArchitectureType.ImproveProduct=>UICodeName.ImproveProduct,
+                               ArchitectureType.ImproveSpeed =>UICodeName.ImproveSpeed,
+                               _=>UICodeName.Decorate
+                            } ;*/
+
+                  // await valName.eTranslate(str => styleText.text += str.SetColorGradientLabel(ColorGradient.LToDPurpleVer));
                     break;
                 case ProductionStyle.ProductionAdd:
                 case ProductionStyle.ProductionConsumeReduce:

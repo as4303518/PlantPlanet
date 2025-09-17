@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6313880923337670366}
   - component: {fileID: 7652663230751291987}
   - component: {fileID: 208828242389334114}
-  - component: {fileID: 3063923164952855978}
+  - component: {fileID: 7186852388395771033}
   m_Layer: 5
   m_Name: StoreTab
   m_TagString: Untagged
@@ -76,7 +76,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &3063923164952855978
+--- !u!114 &7186852388395771033
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -85,7 +85,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 65293857286434635}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: a957b43a2fa5c8042aef58b0d9ac5ac3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -120,6 +120,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  againClickTime: 0
+  btnText: {fileID: 0}
+  btnImg: {fileID: 0}
 --- !u!1 &479696970980721518
 GameObject:
   m_ObjectHideFlags: 0
@@ -131,7 +134,7 @@ GameObject:
   - component: {fileID: 8560874156068635959}
   - component: {fileID: 4101255258553571821}
   - component: {fileID: 2859366877374404729}
-  - component: {fileID: 3167030121390562203}
+  - component: {fileID: 4540312391938917302}
   m_Layer: 5
   m_Name: FabricationTab
   m_TagString: Untagged
@@ -196,7 +199,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &3167030121390562203
+--- !u!114 &4540312391938917302
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -205,7 +208,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 479696970980721518}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: a957b43a2fa5c8042aef58b0d9ac5ac3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -240,6 +243,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  againClickTime: 0
+  btnText: {fileID: 0}
+  btnImg: {fileID: 0}
 --- !u!1 &758112790520865439
 GameObject:
   m_ObjectHideFlags: 0
@@ -288,7 +294,7 @@ GameObject:
   - component: {fileID: 8661126579153828069}
   - component: {fileID: 972747920671369129}
   - component: {fileID: 1680522025674581038}
-  - component: {fileID: 4562212849477442582}
+  - component: {fileID: 8574115160286452667}
   m_Layer: 5
   m_Name: Confirm
   m_TagString: Untagged
@@ -354,7 +360,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 2
---- !u!114 &4562212849477442582
+--- !u!114 &8574115160286452667
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -363,7 +369,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 834618191987436814}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: a957b43a2fa5c8042aef58b0d9ac5ac3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -398,6 +404,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  againClickTime: 0
+  btnText: {fileID: 0}
+  btnImg: {fileID: 0}
 --- !u!1 &848641326910500572
 GameObject:
   m_ObjectHideFlags: 0
@@ -459,16 +468,16 @@ MonoBehaviour:
   architectureParent: {fileID: 73295311944602854}
   architectureScrollRect: {fileID: 2255652877808046176}
   tabsSwitchBlockColors: {fileID: 6093866607863720225}
-  architectureImgBtn: {fileID: 8271316102707260297}
+  architectureImgBtn: {fileID: 4804429241794440540}
   architectureTypeListBtn:
-  - {fileID: 1205457115193393955}
-  - {fileID: 4086848962393954368}
-  - {fileID: 3167030121390562203}
-  - {fileID: 2413212622266155055}
-  - {fileID: 3063923164952855978}
-  - {fileID: 5768125157150778835}
-  - {fileID: 8482056865206686}
-  confirmBtn: {fileID: 4562212849477442582}
+  - {fileID: 7919802287903278857}
+  - {fileID: 3228369244195446688}
+  - {fileID: 4540312391938917302}
+  - {fileID: 6709634356088033593}
+  - {fileID: 7186852388395771033}
+  - {fileID: 6454630041105275457}
+  - {fileID: 89380889728019552}
+  confirmBtn: {fileID: 8574115160286452667}
   terrainPrefab: {fileID: 2706338957243059450, guid: e84096080962cd74eb2f26e460eb6415, type: 3}
   architectureBuildConsumePrefab: {fileID: 8229291326917230308, guid: 60f6cbece52a8f844be7538d98e19512, type: 3}
   introduceFunctionPrefab: {fileID: 3446294188964984956, guid: d1af7345a2033cc4e9f10b7e61461b31, type: 3}
@@ -864,7 +873,7 @@ GameObject:
   - component: {fileID: 6945651248659752827}
   - component: {fileID: 313311369032576161}
   - component: {fileID: 5193750650734897652}
-  - component: {fileID: 5768125157150778835}
+  - component: {fileID: 6454630041105275457}
   m_Layer: 5
   m_Name: ImproveTab
   m_TagString: Untagged
@@ -929,7 +938,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &5768125157150778835
+--- !u!114 &6454630041105275457
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -938,7 +947,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 2285899287549715127}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: a957b43a2fa5c8042aef58b0d9ac5ac3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -973,6 +982,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  againClickTime: 0
+  btnText: {fileID: 0}
+  btnImg: {fileID: 0}
 --- !u!1 &2334555853370160969
 GameObject:
   m_ObjectHideFlags: 0
@@ -1213,7 +1225,7 @@ GameObject:
   - component: {fileID: 4756322707588292433}
   - component: {fileID: 8491700116456240725}
   - component: {fileID: 1257242364730732078}
-  - component: {fileID: 8271316102707260297}
+  - component: {fileID: 4804429241794440540}
   m_Layer: 5
   m_Name: MainVisualizationArchitecture-Button
   m_TagString: Untagged
@@ -1279,7 +1291,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &8271316102707260297
+--- !u!114 &4804429241794440540
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1288,7 +1300,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 3031308682635447087}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: a957b43a2fa5c8042aef58b0d9ac5ac3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -1304,7 +1316,7 @@ MonoBehaviour:
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 1, g: 0, b: 0, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
@@ -1323,6 +1335,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  againClickTime: 0
+  btnText: {fileID: 0}
+  btnImg: {fileID: 0}
 --- !u!1 &3195841866795051302
 GameObject:
   m_ObjectHideFlags: 0
@@ -2404,7 +2419,7 @@ GameObject:
   - component: {fileID: 8324038815596889513}
   - component: {fileID: 591846014359115307}
   - component: {fileID: 2531727359409558366}
-  - component: {fileID: 2413212622266155055}
+  - component: {fileID: 6709634356088033593}
   m_Layer: 5
   m_Name: ConsumeTab
   m_TagString: Untagged
@@ -2469,7 +2484,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &2413212622266155055
+--- !u!114 &6709634356088033593
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2478,7 +2493,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5966388937185226128}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: a957b43a2fa5c8042aef58b0d9ac5ac3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -2513,6 +2528,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  againClickTime: 0
+  btnText: {fileID: 0}
+  btnImg: {fileID: 0}
 --- !u!1 &6159865136364369464
 GameObject:
   m_ObjectHideFlags: 0
@@ -2562,7 +2580,7 @@ GameObject:
   - component: {fileID: 8113317422162114736}
   - component: {fileID: 6541158699733737605}
   - component: {fileID: 9216277924513615045}
-  - component: {fileID: 4086848962393954368}
+  - component: {fileID: 3228369244195446688}
   m_Layer: 5
   m_Name: ProductTab
   m_TagString: Untagged
@@ -2627,7 +2645,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &4086848962393954368
+--- !u!114 &3228369244195446688
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2636,7 +2654,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 6216013601024834049}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: a957b43a2fa5c8042aef58b0d9ac5ac3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -2671,6 +2689,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  againClickTime: 0
+  btnText: {fileID: 0}
+  btnImg: {fileID: 0}
 --- !u!1 &6472739803325994846
 GameObject:
   m_ObjectHideFlags: 0
@@ -3180,7 +3201,7 @@ GameObject:
   - component: {fileID: 8804222266531881979}
   - component: {fileID: 5801018509134645101}
   - component: {fileID: 6467176247505276464}
-  - component: {fileID: 1205457115193393955}
+  - component: {fileID: 7919802287903278857}
   m_Layer: 5
   m_Name: AllTab
   m_TagString: Untagged
@@ -3245,7 +3266,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &1205457115193393955
+--- !u!114 &7919802287903278857
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3254,7 +3275,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 7354598973502041096}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: a957b43a2fa5c8042aef58b0d9ac5ac3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -3289,6 +3310,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  againClickTime: 0
+  btnText: {fileID: 0}
+  btnImg: {fileID: 0}
 --- !u!1 &7383060070441647078
 GameObject:
   m_ObjectHideFlags: 0
@@ -3336,7 +3360,7 @@ GameObject:
   - component: {fileID: 5323623804417258736}
   - component: {fileID: 1690848381131412270}
   - component: {fileID: 2719677373986546010}
-  - component: {fileID: 8482056865206686}
+  - component: {fileID: 89380889728019552}
   m_Layer: 5
   m_Name: DecorateTab
   m_TagString: Untagged
@@ -3401,7 +3425,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &8482056865206686
+--- !u!114 &89380889728019552
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3410,7 +3434,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 7557442501936510795}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: a957b43a2fa5c8042aef58b0d9ac5ac3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -3445,6 +3469,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  againClickTime: 0
+  btnText: {fileID: 0}
+  btnImg: {fileID: 0}
 --- !u!1 &7721334291595286200
 GameObject:
   m_ObjectHideFlags: 0

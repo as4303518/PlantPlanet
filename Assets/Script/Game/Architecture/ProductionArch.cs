@@ -43,9 +43,7 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         public override async UniTask Init(ProductionArchFunc _func)
         {
-            Debug.Log("執行?");
             await base.Init(_func);
-            mFunc = _func;
             SetButtonSetting();
         }
 
@@ -67,7 +65,7 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 刪除建築
         /// </summary>
-        public override void OnDestoryArchitecture()
+        public override void OnClickDestoryArchitecture()
         {
             IllustrateTableName content ;
             if (InventoryQuantity!=null&&InventoryQuantity.Any(v => v.count > 0)) 

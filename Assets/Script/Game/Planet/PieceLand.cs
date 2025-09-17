@@ -8,6 +8,8 @@ using Common.Support;
 using static PlantPlanet.Game.Planet.PlanetFunc;
 using PlantPlanet.Expansion;
 using System.Linq;
+using DG.Tweening;
+using System.Threading;
 
 namespace PlantPlanet.Game
 {
@@ -39,16 +41,13 @@ namespace PlantPlanet.Game
         /// 當前的建築物
         /// </summary>
         private Architecture curArchitectureObj = default;
-        /// <summary>
-        /// 土地種類(可改變
-        /// </summary>
-        public TerrainKind landType;
 
         /// <summary>
         /// 自然資源(會被挖光 會以建築的形式做分類
         /// </summary>
         private IngredientData naturalSource;//到時候應該會是包含這個資料的建築
 
+        public TerrainKind landType=>mFunc.landType;
 
         /// <summary>
         /// 土地位於的角度
@@ -67,6 +66,8 @@ namespace PlantPlanet.Game
         /// </summary>
         [SerializeField]
         private PieceUIDisplay pieceUI = null;
+
+
 
         private LandState State
         {
@@ -91,6 +92,10 @@ namespace PlantPlanet.Game
 
             }
         }
+
+        private CancellationTokenSource tweenToken= new CancellationTokenSource();
+
+
         private PieceLandFunc mFunc;
 
         #endregion
@@ -116,8 +121,8 @@ namespace PlantPlanet.Game
         /// </summary>
         private void UpdateData()
         {
-            var modification = mFunc.landType ;
-            landType = (TerrainKind)Enum.Parse(typeof(TerrainKind), Enum.GetNames(typeof(TerrainKind))[modification]);
+            //var modification = mFunc.landType ;
+           //  landType = (TerrainKind)Enum.Parse(typeof(TerrainKind), Enum.GetNames(typeof(TerrainKind))[modification]);
         }
         /// <summary>
         /// UI更新
@@ -135,30 +140,43 @@ namespace PlantPlanet.Game
                 ResourcesPath.ImagePath + string.Format("Piece/Mask/Radian{0}.png",(360f/(uint)mFunc.radian)), 
                 res => radianSpr = res
                 );
+            mRenderer.sprite = radianSpr;
 
-            var modification = mFunc.landType ;
-
-            switch (modification)
+            await SetPieceTerrain(mFunc.landType);
+        }
+        public async UniTask SetPieceTerrain(TerrainKind kind,MaskObj.MaskObjStyle style= MaskObj.MaskObjStyle.None) 
+        {
+            if(tweenToken!=null)tweenToken.Cancel();
+            tweenToken = new CancellationTokenSource();
+            Color pieceCol = Color.white;
+            switch (kind)
             {
-                case (int)TerrainKind.Wild:
+                case TerrainKind.Wild:
                     pieceCol = Color.yellow;
                     break;
-                case (int)TerrainKind.Grass:
+                case TerrainKind.Grass:
                     pieceCol = Color.green;
                     break;
-                case (int)TerrainKind.Forest:
-                    pieceCol = new Color(0,0.55f,0,1);
+                case TerrainKind.Forest:
+                    pieceCol = new Color(0, 0.55f, 0, 1);
                     break;
-                case (int)TerrainKind.RockyGround:
+                case TerrainKind.RockyGround:
                     obstacle = true;
                     pieceCol = Color.gray;
                     break;
             }
 
-            mRenderer.sprite = radianSpr;
-            mRenderer.color = pieceCol;
+            if (style!= MaskObj.MaskObjStyle.None)
+            {
+                mRenderer.tSpriteMaterialEffect(style,token:tweenToken,dur:1.6f).Forget();
+                mRenderer.color = pieceCol;
+                await UniTask.WaitForSeconds(1);
+            }
+            else
+            {
+                mRenderer.color = pieceCol;
+            }
         }
-
         /// <summary>
         ///  ///生成建造建築中
         /// </summary>
@@ -209,6 +227,8 @@ namespace PlantPlanet.Game
                     break;
                 case ArchitectureType.Consume:
                     curArchitectureObj = (Architecture)this.Spawn(PoolObjectType.ConsumeArch);
+                    curArchitectureObj.transform.SetParentAndInit(architecturePoint);
+                    curArchitectureObj.GetComponent<ConsumeArch>().Init(new ConsumeArch.ConsumeArchFunc(this, kind, level)).Forget();
                     break;
                 case ArchitectureType.ImproveProduct:
                 case ArchitectureType.ImproveSpeed:
@@ -261,7 +281,7 @@ namespace PlantPlanet.Game
             /// <summary>
             /// 土地種類(含顏色跟enum
             /// </summary>
-            public int landType;
+            public TerrainKind landType;
             /// <summary>
             /// 材料種類
             /// </summary>
@@ -290,7 +310,7 @@ namespace PlantPlanet.Game
                 Func<Architecture, UniTask> _OpenCorrespondArchitecturePopup
                 )
             {
-                landType = _landType;
+                landType = (TerrainKind)Enum.ToObject(typeof(TerrainKind), _landType);
                 naturalSource = _naturalSource;
                 angleToZ = _angle;
                 radian = _radian;
@@ -307,6 +327,7 @@ namespace PlantPlanet.Game
     /// </summary>
     public enum TerrainKind
     {
+        None,
         /// <summary>
         /// 全部都適合
         /// </summary>

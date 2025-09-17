@@ -182,14 +182,24 @@ namespace Common.Support
         TransportedProducts,
         PleaseSelectProduction,
         RemainingAvailableField,
-        RemainingFieldFull
+        RemainingFieldFull,
+        CurrentPlanet,
+        CurrentPlanetLand,
+        CurrentPlanetArchType,
+        Global,
+        GlobalLand,
+        GlobalArchType,
+
+
+
+
         #endregion
     }
     /// <summary>
     /// 說明文 csv enum
     /// </summary>
-    public enum IllustrateTableName 
-    { 
+    public enum IllustrateTableName
+    {
         CanYouConfirmDestoryArchitecture,
         CanYouConfirmDestoryArchitectureBeforeStoredIngredient,
 

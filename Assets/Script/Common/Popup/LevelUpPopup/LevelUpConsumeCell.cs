@@ -1,6 +1,7 @@
 using Common.StaticExpansion;
 using Common.Support;
 using Cysharp.Threading.Tasks;
+using DG.Tweening;
 using PlantPlanet.Game;
 using PlantPlanet.User;
 using System.Collections;
@@ -32,9 +33,15 @@ public class LevelUpConsumeCell : MonoBehaviour
     [SerializeField]
     private TextMeshProUGUI consumeCountText;
     /// <summary>
-    /// 關閉顯示當前儲量是否符合的text
+    /// 消耗字樣動畫
     /// </summary>
-   // private CancellationTokenSource updateCountTextToken = new CancellationTokenSource();
+    private CancellationTokenSource consumeTextToken=new CancellationTokenSource();
+
+    /// <summary>
+    /// 偵測數量是否足夠
+    /// (不足返回true)
+    /// </summary>
+    public bool isCountInsufficient => data.count > MUser.mUserData.GetIngredientCount(data.kind);
 
     private VolumeAndCount data;
 
@@ -129,14 +136,25 @@ public class LevelUpConsumeCell : MonoBehaviour
     {
         ingredientCell?.ReturnToPool();
         ingredientCell = null;
-        //updateCountTextToken?.Cancel();
-       // updateCountTextToken = null;
+        consumeTextToken?.Cancel();
+        consumeTextToken = null;
         gameObject.SetActive(false);
     }
-
+    /// <summary>
+    /// 消耗字樣動畫
+    /// </summary>
+    /// <returns></returns>
     public async UniTask ConsumeTextTween() 
-    { 
-        
+    {
+        consumeTextToken?.Cancel();
+        consumeTextToken = new CancellationTokenSource();
+        List<UniTask>list = new List<UniTask>();
+        consumeCountText.transform.localScale = Vector3.one;
+        var sq = DOTween.Sequence();
+        list.Add( sq.Append(consumeCountText.transform.DOScale(new Vector3(1.6f, 1.6f, 1.6f), 0.3f)).
+            Append(consumeCountText.transform.DOScale(Vector3.one, 0.3f)).WithCancellation(consumeTextToken.Token));
+        list.Add(consumeCountText.transform.DOShakeRotation(0.6f).WithCancellation(consumeTextToken.Token));
+        await UniTask.WhenAll(list);
     
     
     }

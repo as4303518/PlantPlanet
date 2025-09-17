@@ -37,7 +37,7 @@ namespace PlantPlanet.Game
             aData = new GameData()
             { 
              architectureBuildingPercent=0,
-              morale=5f,
+              morale=1f,
               product=1,
               speed=1
             };
@@ -50,6 +50,7 @@ namespace PlantPlanet.Game
            ArchitectureKind.Quarry,
            ArchitectureKind.StoreHouse,
            ArchitectureKind.Field,
+            ArchitectureKind.TreePlantFarm,
            ArchitectureKind.SynthesisTable,
            ArchitectureKind.DanceHall,
            ArchitectureKind.Kitchen,

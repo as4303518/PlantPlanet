@@ -526,20 +526,6 @@ namespace PlantPlanet.Game
         StrawberryIce,
 
         #endregion
-        #region 特殊功能道具
-        /// <summary>
-        /// 星軌巴士(帶居民逃生到其他星球)(消耗)
-        /// </summary>
-        StarTrackBus,
-        /// <summary>
-        /// 星軌飛船(讓居民可直接脫離危險)(消耗)
-        /// </summary>
-        StarTrackSpaceShip,
-        /// <summary>
-        /// 探測機(找到新的星球)(消耗)
-        /// </summary>
-        DetectionMachine
-        #endregion
     }
 
 

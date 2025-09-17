@@ -17,12 +17,13 @@ MonoBehaviour:
   WorkerPrefab: {fileID: 7841099874679265325, guid: fc4b31e992a26584e83b5e15bdfa560d, type: 3}
   Piece_Prefab: {fileID: 1447297511988971228, guid: d519bde7e5c05094eb70498713e47d8d, type: 3}
   BuildingConstructionPrefab: {fileID: 4773578605437856732, guid: 7e3fe4464e6534847bd9a7945a67a1ba, type: 3}
-  TipPopupPrefab: {fileID: 6152964731237601558, guid: 67fe77cf7c56e0e408141c321f3cff1a, type: 3}
+  TipTextPrefab: {fileID: 6152964731237601558, guid: 67fe77cf7c56e0e408141c321f3cff1a, type: 3}
+  TipPopupPrefab: {fileID: 1311130019656325944, guid: 75822620177060d4eb361f07adb11fbb, type: 3}
   MaskUIPrefab: {fileID: 932450446959744092, guid: 6751d7ff368b27240be218259792e166, type: 3}
   MaskObjPrefab: {fileID: 1265169265613327419, guid: a6ed7d1bbba190340ad90cfc5cd64b9d, type: 3}
   ProductionArchPrefab: {fileID: 4918131097541394727, guid: 60ca735efdc39d441b30dd456cc9580e, type: 3}
   FarmProductionArchPrefab: {fileID: 2970872916219627679, guid: f7d887b11d74a5147883d8e1457e1548, type: 3}
-  ConsumeArchPrefab: {fileID: 0}
+  ConsumeArchPrefab: {fileID: 1901035057129314155, guid: 42d222c0f4a5ac3418196399569e329c, type: 3}
   ImproveArchPrefab: {fileID: 0}
   StoreArchPrefab: {fileID: 0}
   IngredientCell_50Prefab: {fileID: 6553156194900140548, guid: f8fef2b5cdf7ddb4fbf1041c26ac0ad1, type: 3}

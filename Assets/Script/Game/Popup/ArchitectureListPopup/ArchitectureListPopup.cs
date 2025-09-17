@@ -12,6 +12,7 @@ using System;
 using DG.Tweening;
 using Unity.VisualScripting;
 using Common.Support;
+using TMPro.Examples;
 
 
 namespace PlantPlanet.Game
@@ -87,20 +88,20 @@ namespace PlantPlanet.Game
         /// 主建築圖示按鈕(點擊開啟字典視窗)
         /// </summary>
         [SerializeField]
-        private Button architectureImgBtn;
+        private CustomButton architectureImgBtn;
 
 
         /// <summary>
         /// 建築類型按鈕陣列(方便找建築)
         /// </summary>
         [SerializeField]
-        private Button[] architectureTypeListBtn;
+        private CustomButton[] architectureTypeListBtn;
 
         /// <summary>
         /// 確認按鈕(建造建築)
         /// </summary>
         [SerializeField]
-        private Button confirmBtn;
+        private CustomButton confirmBtn;
 
 
         #endregion
@@ -168,6 +169,9 @@ namespace PlantPlanet.Game
                     Debug.LogError("not setting mode=>"+mFunc.gameMode);
                     break;
             }
+
+            OnClickArchitectureTypeTab(architectureTypeListBtn[0].gameObject,false);
+
         }
         /// <summary>
         /// 設定按鈕功能
@@ -266,9 +270,9 @@ namespace PlantPlanet.Game
 
             string mDisplayStr = "";
             kind.Translate(str => mDisplayStr = str);
-            var func=new TipPopup.TipPopupFunc()
+            var func=new TipText.TipTextFunc()
             {
-                 direction= TipPopup.Direction.Down,
+                 direction= TipText.Direction.Down,
                 distance=50,
                 displayStr = mDisplayStr,
                 whetherToScale = true,
@@ -442,7 +446,7 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 按下建築類型分類標籤
         /// </summary>
-        private void OnClickArchitectureTypeTab(GameObject tab)
+        private void OnClickArchitectureTypeTab(GameObject tab, bool tween = true)
         {
             //token.ThrowIfCancellationRequested();
             string tabName=tab.name;
@@ -497,7 +501,7 @@ namespace PlantPlanet.Game
                 }
             }
             architectureScrollRect.horizontalNormalizedPosition = 0;
-            OnClickSwitchBlockColor(tab.GetComponent<RectTransform>()).Forget();
+            OnClickSwitchBlockColor(tab.GetComponent<RectTransform>(),tween).Forget();
         }
 
         /// <summary>
@@ -508,12 +512,19 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 移動背景色塊
         /// </summary>
-        private async UniTask OnClickSwitchBlockColor(RectTransform tarTransform)
+        private async UniTask OnClickSwitchBlockColor(RectTransform tarTransform,bool tween=true)
         {
-
-            switchMoveToken?.Kill();
-            switchMoveToken = tabsSwitchBlockColors.DOMove(tarTransform.position, 0.2f);
-            await switchMoveToken.AsyncWaitForCompletion();
+            if (tween)
+            {
+                switchMoveToken?.Kill();
+                switchMoveToken = tabsSwitchBlockColors.DOMove(tarTransform.position, 0.2f);
+                await switchMoveToken.AsyncWaitForCompletion();
+            }
+            else
+            {
+                switchMoveToken?.Kill();
+                tabsSwitchBlockColors.position=tarTransform.position;
+            }
             /*await tabsSwitchBlockColors
             .DOMoveX(tarTransform.position.x, 1f)
             .OnUpdate(() => { Debug.Log("測試看看dotween" + qq); })
@@ -525,8 +536,16 @@ namespace PlantPlanet.Game
         /// </summary>
         private void OnClickComfirmBtn()
         {
-            mFunc.land.CreateBuildingConstruction(curArchKind,1);
-            OnClickCloseBtn().Forget();
+            var fixedData = curArchKind.GetInfo();
+            if (fixedData.canBuildTerrain.Contains(mFunc.land.landType))
+            {
+                mFunc.land.CreateBuildingConstruction(curArchKind, 1);
+                OnClickCloseBtn().Forget();
+            }
+            else
+            {
+                TipManager.Instance.Release("非可建造的土地");
+            }
 
         }
 

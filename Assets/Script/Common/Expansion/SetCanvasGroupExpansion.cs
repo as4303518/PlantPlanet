@@ -8,6 +8,7 @@ using PlantPlanet.Game;
 using PlantPlanet.Support;
 using Unity.VisualScripting;
 using Newtonsoft.Json;
+using System.Threading;
 
 namespace Common.Support
 {
@@ -92,7 +93,7 @@ namespace Common.Support
         /// <param name="delay"></param>
         /// <param name="duration"></param>
         /// <returns></returns>
-        public static async UniTask eSetUICanvasGroup(this GameObject obj, float value, Action cb = null, float delay = 0, float duration = 0.2f)
+        public static async UniTask eSetUICanvasGroup(this GameObject obj, float value, Action cb = null, float delay = 0, float duration = 0.2f,CancellationToken token=default)
         {
             //Debug.Log("進入淡出入=>"+duration);
             CanvasGroup canvasGroup = null;
@@ -101,11 +102,10 @@ namespace Common.Support
             {
                 canvasGroup = obj.AddComponent<CanvasGroup>();
             }
-            await UniTask.WaitForSeconds(delay);
+            await UniTask.WaitForSeconds(delay,cancellationToken:token);
             canvasGroup.DOKill();
             await canvasGroup.DOFade(value, duration)
-            .OnComplete(() => { cb(); })
-            .AsyncWaitForCompletion();
+            .OnComplete(() => { cb(); }).WithCancellation(token);
         }
 
         /// <summary>
@@ -117,19 +117,15 @@ namespace Common.Support
         /// <param name="delay"></param>
         /// <param name="duration"></param>
         /// <returns></returns>
-        public static async UniTask eSetSpriteGroupRendererTransparency(this GameObject obj, float value, Action cb = null, float delay = 0, float duration = 0.2f)
+        public static async UniTask eSetSpriteGroupRendererTransparency(this GameObject obj, float value, Action cb = null, float delay = 0, float duration = 0.2f, CancellationToken token = default)
         {
+            List<UniTask>list=new List<UniTask>();
             var childs=obj.GetComponentsInChildren<SpriteRenderer>();
 
             for (int i = 0; i < childs.Length; i++) 
-                childs[i].DOColor(new Color(childs[i].color.r, childs[i].color.g, childs[i].color.b, value),duration);
+                list.Add(childs[i].DOColor(new Color(childs[i].color.r, childs[i].color.g, childs[i].color.b, value),duration).WithCancellation(token));
             
-
-
-            await UniTask.WaitForSeconds(duration);
-
-
-
+            await UniTask.WhenAll(list);
         }
 
 

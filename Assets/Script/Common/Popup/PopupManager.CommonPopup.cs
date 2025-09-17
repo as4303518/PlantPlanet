@@ -60,11 +60,11 @@ namespace PlantPlanet.Common
         /// <param name="parent"></param>
         /// <param name="func"></param>
         /// <returns></returns>
-        public void CreateTipPopup(Transform parent, TipPopup.TipPopupFunc func)
+        public void CreateTipPopup(Transform parent, TipText.TipTextFunc func)
         {
-            var sp = this.Spawn(PoolObjectType.TipPopup);
+            var sp = this.Spawn(PoolObjectType.TipText);
             sp.transform.SetParentAndInit(parent);
-            sp.GetComponent<TipPopup>().Init(func);
+            sp.GetComponent<TipText>().Init(func);
         }
 
         /// <summary>

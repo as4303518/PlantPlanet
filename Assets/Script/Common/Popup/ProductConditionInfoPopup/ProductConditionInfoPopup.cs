@@ -112,8 +112,8 @@ namespace PlantPlanet.Common
         /// <returns></returns>
         private async UniTask UpdateUI()
         {
-            List<UniTask> list=new List<UniTask>() {};
-            list.Add( UICodeName.ProductConditionPopup.eTranslate(str => titleText.text = str));
+            List<UniTask> list=new List<UniTask>();
+            list.Add(UICodeName.ProductConditionPopup.eTranslate(str => titleText.text = str));
             list.Add(UICodeName.Production.eTranslate(str => productionText.text = str));
             list.Add(UICodeName.Consume.eTranslate(str => consumeText.text = str));
             list.Add(UICodeName.ByProduction.eTranslate(str => byProductionText.text = str));

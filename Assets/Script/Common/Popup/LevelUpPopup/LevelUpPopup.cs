@@ -244,10 +244,20 @@ namespace PlantPlanet.Game
                 case ArchitectureType.Fabrication:
                     await ProductionArchInfo();
                     break;
+                case ArchitectureType.ImproveMorale:
+                case ArchitectureType.ImproveProduct:
+                case ArchitectureType.ImproveSpeed:
+
+                    break;
             
             }
         }
-
+        #region 生產類型的資訊卡
+        /// <summary>
+        /// 占用的子物件
+        /// 計算cell用(優化用
+        /// </summary>
+        private int isGetChild = 0;
         /// <summary>
         /// 生產條件建築資訊
         /// </summary>
@@ -257,34 +267,54 @@ namespace PlantPlanet.Game
             //必須開啟 LayoutRebuilder.ForceRebuildLayoutImmediate(PacCellListBackgroundParent)才會有作用;
             infoPage.gameObject.SetActive(true); 
             List<UniTask> list = new List<UniTask>();
+             isGetChild = 0;
 
-            int isGetChild = 0;
-            var otherStyle = GetPopulationAndEffectStyle();
-            if (otherStyle.Count > 0) 
+            list.Add(CreatePopuplationCellInfo());
+            list.Add(CreateProductionCellInfo());
+
+          //  levelUpPacCellParent.SetActiveChildObj(true);
+            await UniTask.WhenAll(list);
+            infoPage.gameObject.SetActive(false);
+
+        }
+        /// <summary>
+        /// 生產人口與欄位增加的資訊cell
+        /// </summary>
+        /// <returns></returns>
+        private async UniTask CreatePopuplationCellInfo() 
+        {
+            var otherStyle = GetPopulationStyle();
+            if (otherStyle.Count > 0)
             {
-                
+
                 GameObject sp = null;
                 if (levelUpPacCellParent.childCount > 0)
                     sp = levelUpPacCellParent.GetChild(0).gameObject;
                 else
                     sp = Instantiate(infoPacCellPrefab);
-                
+
                 isGetChild += 1;
 
                 sp.transform.SetParentAndInit(levelUpPacCellParent);
                 sp.SetActive(true);
-                list.Add(sp.GetComponent<LevelUpInfoPacCell>().Init(new LevelUpInfoPacCell.LevelUpInfoPacCellFunc()
+                await sp.GetComponent<LevelUpInfoPacCell>().Init(new LevelUpInfoPacCell.LevelUpInfoPacCellFunc()
                 {
                     mStyleList = otherStyle,
-                    InfoPopupCb =  null,
+                    InfoPopupCb = null,
                     tidyContentRect = TidyContentRect
 
-                }));
-            }
+                });
+            }}
 
+        /// <summary>
+        /// 生產欄位的資訊cell
+        /// </summary>
+        /// <returns></returns>
+        private async UniTask CreateProductionCellInfo()
+        {
+            List<UniTask> list = new List<UniTask>();
 
             var levelUpProduction = mFunc.kind.GetArchitectureConsumeInfo((byte)(mFunc.curLevel + 1));
-
             for (int i = 0; i < levelUpProduction.productionAndConsumptionList.Count; i++)
             {
                 var pac = levelUpProduction.productionAndConsumptionList[i];
@@ -294,25 +324,54 @@ namespace PlantPlanet.Game
                     sp = levelUpPacCellParent.GetChild((i + isGetChild)).gameObject;
                 else
                     sp = Instantiate(infoPacCellPrefab);
-                
+
                 sp.transform.SetParentAndInit(levelUpPacCellParent);
                 sp.SetActive(true);
 
                 list.Add(sp.GetComponent<LevelUpInfoPacCell>().Init(new LevelUpInfoPacCell.LevelUpInfoPacCellFunc()
                 {
                     mStyleList = GetProductionStyle(pac),
-                     InfoPopupCb=()=> mFunc.InfoPopupCb(pac).Forget(),
-                      tidyContentRect=TidyContentRect
-
+                    InfoPopupCb = () => mFunc.InfoPopupCb(pac).Forget(),
+                    tidyContentRect = TidyContentRect
                 }));
             }
-
-          //  levelUpPacCellParent.SetActiveChildObj(true);
             await UniTask.WhenAll(list);
-            infoPage.gameObject.SetActive(false);
-
         }
 
+        /// <summary>
+        /// 檢查是否有人口與欄位或者特效變化
+        /// </summary>
+        /// <param name="pac"></param>
+        /// <returns></returns>
+        private List<PacCellFunc> GetPopulationStyle()
+        {
+            List<PacCellFunc> pacCellList = new List<PacCellFunc>();
+
+            var originePop = mFunc.kind.GetArchitecturePopulationFormLevelOfKind(mFunc.curLevel);
+            var newPop = mFunc.kind.GetArchitecturePopulationFormLevelOfKind((byte)(mFunc.curLevel + 1));
+
+            if (originePop < newPop)
+            {
+                if (ArchitectureFixedData.SpecialProductionArchitecture.Contains(mFunc.kind))
+                    pacCellList.Add(new PacCellFunc()
+                    {
+                        mStyle = LevelUpInfoPacCell.ProductionStyle.AddField,
+                        curCount = originePop,
+                        newCount = newPop
+                    });
+                else
+                    pacCellList.Add(new PacCellFunc()
+                    {
+                        mStyle = LevelUpInfoPacCell.ProductionStyle.Population,
+                        curCount = originePop,
+                        newCount = newPop
+                    });
+            }
+
+            var archInfo = mFunc.kind.GetInfo();
+
+            return pacCellList;
+        }
         /// <summary>
         /// 獲得產能建築的生產條件變化
         /// </summary>
@@ -320,14 +379,12 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         private List<PacCellFunc> GetProductionStyle(ProductionAndConsumption pac)
         {
-            List<PacCellFunc> pacStyle = new List<PacCellFunc>();
-            var accumulateCondition = mFunc.kind.GetArchitectureProduceList( mFunc.curLevel);
+            List<PacCellFunc> pacCellList = new List<PacCellFunc>();
+            var accumulateCondition = mFunc.kind.GetArchitectureProduceList(mFunc.curLevel);
 
             if (!accumulateCondition.Contains(pac))
             {
-                //Debug.Log("累加的條件=>" + JsonConvert.SerializeObject(accumulateCondition));
-                //Debug.Log("新的條件=>" + JsonConvert.SerializeObject(pac));
-                pacStyle.Add(new PacCellFunc()
+                pacCellList.Add(new PacCellFunc()
                 {
                     mStyle = LevelUpInfoPacCell.ProductionStyle.NewProductionCondition,
                     newPac = pac
@@ -335,19 +392,14 @@ namespace PlantPlanet.Game
             }
             else
             {
-                //Debug.Log("原有條件=>"+ JsonConvert.SerializeObject(pac));
                 var condition = accumulateCondition.First(c => c == pac);
 
                 if (pac.consumeTime < condition.consumeTime)
                 {
                     IngredientKind mKind = pac.GetMainProduct();
 
-                   /* if (pac.consumeExchange != null && pac.consumeExchange.Count > 0)
-                        mKind = pac.productIngredient?.Count <= pac.consumeExchange?.Count ? pac.productIngredient[0].kind : pac.consumeExchange[0].kind;
-                    else
-                        mKind = pac.productIngredient[0].kind;*/
 
-                    pacStyle.Add(new PacCellFunc()
+                    pacCellList.Add(new PacCellFunc()
                     {
                         mStyle = LevelUpInfoPacCell.ProductionStyle.ProductionReduceOfTime,
                         kind = mKind,
@@ -362,7 +414,7 @@ namespace PlantPlanet.Game
                         var vac = pac.productIngredient[i];
                         var conditionKind = condition.productIngredient.First(c => vac.kind == c.kind);
                         if (conditionKind.count < vac.count)
-                            pacStyle.Add(new PacCellFunc()
+                            pacCellList.Add(new PacCellFunc()
                             {
                                 mStyle = LevelUpInfoPacCell.ProductionStyle.ProductionAdd,
                                 kind = vac.kind,
@@ -376,7 +428,7 @@ namespace PlantPlanet.Game
                         var vac = pac.consumeExchange[i];
                         var conditionKind = condition.consumeExchange.First(c => vac.kind == c.kind);
                         if (conditionKind.count > vac.count)
-                            pacStyle.Add(new PacCellFunc()
+                            pacCellList.Add(new PacCellFunc()
                             {
                                 mStyle = LevelUpInfoPacCell.ProductionStyle.ProductionConsumeReduce,
                                 kind = vac.kind,
@@ -387,60 +439,78 @@ namespace PlantPlanet.Game
 
             }
             
-           // if(condition==null)Debug.LogWarning("找不到")
 
-            return pacStyle;
+            return pacCellList;
 
         }
 
-        /// <summary>
-        /// 檢查是否有
-        /// </summary>
-        /// <param name="pac"></param>
-        /// <returns></returns>
-        private List<PacCellFunc> GetPopulationAndEffectStyle()
+
+        #endregion
+
+        #region 效果類型的資訊卡
+
+        private async UniTask CreateEffectCellInfo()
         {
-            List<PacCellFunc> pacStyle = new List<PacCellFunc>();
-            var accumulateCondition = mFunc.kind.GetArchitectureProduceList( mFunc.curLevel);
-
-            var originePop = mFunc.kind.GetArchitecturePopulationFormLevelOfKind(mFunc.curLevel);
-            var newPop = mFunc.kind.GetArchitecturePopulationFormLevelOfKind( (byte)(mFunc.curLevel + 1));
-
-            if (originePop < newPop)
+            List<UniTask> list = new List<UniTask>();
+            var effcetCellList = GetEffectStyle();
+            for (int i = 0; i < effcetCellList.Count; i++)
             {
-                if (ArchitectureFixedData.SpecialProductionArchitecture.Contains(mFunc.kind))
-                    pacStyle.Add(new PacCellFunc()
-                    {
-                        mStyle = LevelUpInfoPacCell.ProductionStyle.AddField,
-                        curCount = originePop,
-                        newCount = newPop
-                    });
+                var cellData = effcetCellList[i];
+                GameObject sp = null;
+                if (levelUpPacCellParent.childCount > (i + isGetChild))
+                    sp = levelUpPacCellParent.GetChild((i + isGetChild)).gameObject;
                 else
-                    pacStyle.Add(new PacCellFunc()
-                    {
-                        mStyle = LevelUpInfoPacCell.ProductionStyle.Population,
-                        curCount = originePop,
-                        newCount = newPop
-                    });
+                    sp = Instantiate(infoPacCellPrefab);
+
+                sp.transform.SetParentAndInit(levelUpPacCellParent);
+                sp.SetActive(true);
+
+                list.Add(sp.GetComponent<LevelUpInfoPacCell>().Init(new LevelUpInfoPacCell.LevelUpInfoPacCellFunc()
+                {
+                    mStyleList = new List<PacCellFunc>() { cellData},
+                    InfoPopupCb = null,
+                    tidyContentRect = TidyContentRect
+                }));
+
+                await UniTask.WhenAll(list);
+            }
+        }
+
+
+        private List<PacCellFunc> GetEffectStyle()
+        {
+            List<PacCellFunc> pacCellList = new List<PacCellFunc>();
+            var extraDataList = mFunc.kind.GetInfo().extraAdditions;
+            if (extraDataList == null) return pacCellList;
+
+            var origineValueList = mFunc.kind.GetArchitectureEffectTotalFormLevelOfKind(mFunc.curLevel);
+            var newValueList = mFunc.kind.GetArchitectureEffectTotalFormLevelOfKind((byte)(mFunc.curLevel+1));
+
+            for (int i=0;i<extraDataList.Length;i++)
+            {
+                var newVal = newValueList[i];
+                var curVal=origineValueList[i];
+                if (curVal>= newVal) continue;
+
+                var extraData=extraDataList[i];
+                pacCellList.Add(new PacCellFunc() 
+                {
+                 mStyle= LevelUpInfoPacCell.ProductionStyle.AddEffecience,
+                  addStyle= extraData.addStyle,
+                  typeName= extraData.addType,
+                  newCount=newVal,
+                  curCount=curVal,
+                });
             }
 
-            var consumeInfo = mFunc.kind.GetArchitectureConsumeInfo(mFunc.curLevel);
-            var newInfo = mFunc.kind.GetArchitectureConsumeInfo((byte)(mFunc.curLevel + 1));
-            if (consumeInfo.effecience < newInfo.effecience)
-                pacStyle.Add(new PacCellFunc()
-                {
-                    mStyle = LevelUpInfoPacCell.ProductionStyle.AddEffecience,
-                    curCount = consumeInfo.effecience,
-                    newCount = newInfo.effecience
-                });
-            return pacStyle;
+            return pacCellList;
         }
 
-
-            /// <summary>
-            /// 點擊消耗tab
-            /// </summary>
-            private void OnClickConsumeTab()
+        #endregion
+        /// <summary>
+        /// 點擊消耗tab
+        /// </summary>
+        private void OnClickConsumeTab()
         { 
             consumePage.gameObject.SetActive(true);
             infoPage.gameObject.SetActive(false);
@@ -458,12 +528,26 @@ namespace PlantPlanet.Game
             SwitchTabTween(infoTab.transform);
 
         }
-
+        /// <summary>
+        /// 升級按鈕
+        /// </summary>
         private void OnLevelUpBtn()
         {
-            mFunc.levelUpCb();
-            Dispose();
-            PopupManager.Instance.CloseAllPopup().Forget();
+            var condition = mFunc.kind.GetArchitectureConsumeInfo((byte)(mFunc.curLevel + 1));
+            if (condition.CanLevelUp)
+            {
+                mFunc.levelUpCb();
+                Dispose();
+                PopupManager.Instance.CloseAllPopup().Forget();
+            }
+            else
+            {
+                levelUpConsumeCellParent.EveryChild<LevelUpConsumeCell>(c => 
+                {
+                    if(c.isCountInsufficient)
+                    c.ConsumeTextTween().Forget();
+                });
+            }
         }
 
         /// <summary>
@@ -551,13 +635,6 @@ namespace PlantPlanet.Game
             /// </summary>
             public Action levelUpCb;
         }
-
-
-
-
-
-
-
 
     }//----------class
 

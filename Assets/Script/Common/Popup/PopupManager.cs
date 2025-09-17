@@ -21,7 +21,18 @@ namespace PlantPlanet.Common
         /// 彈窗母物件
         /// </summary>
         [SerializeField]
-        private Transform popupParent;
+        private Transform popupParent=null;
+
+        /// <summary>
+        /// 提示彈窗母物件
+        /// </summary>
+        [SerializeField]
+        private Transform tipParent=null;
+
+
+        /// <summary>
+        /// 彈窗參數
+        /// </summary>
 
         private FixedSizeQueue<BasePopupParam> PopupParams=new FixedSizeQueue<BasePopupParam>(5);
         /// <summary>
@@ -37,23 +48,30 @@ namespace PlantPlanet.Common
         ///例如 CanMove
         /// </summary>
         public event Action OnOncePopupOpenCb = null;
-        /// <summary>
-        /// 開啟彈窗 設定母物件及其他設定 先設定透明
-        /// </summary>
-        /// <param name="popup"></param>
-        /// <returns></returns>
 
-        public void SetPopupInit() 
+
+
+
+        /// <summary>
+        /// 初始化
+        /// </summary>
+        protected override void Init()
         {
-        
+            base.Init();
         }
 
-        public async UniTask OpenPopup(BasePopup popup,Func<UniTask> initCb=null)
+
+        public async UniTask OpenPopup(BasePopup popup,Func<UniTask> initCb=null,bool isTip=false)
         {
             popup.gameObject.SetUICanvasGroup(0);
             popup.gameObject.SetActive(true);
             popup.name= popup.GetType().Name;
-            popup.transform.SetParentAndInit(popupParent);
+
+            if (!isTip)
+                popup.transform.SetParentAndInit(popupParent);
+            else
+                popup.transform.SetParentAndInit(tipParent);
+
             popup.transform.SetAsLastSibling();
             var rect = popup.GetComponent<RectTransform>();
             rect.anchoredPosition=new Vector2(0, 0);
@@ -66,7 +84,11 @@ namespace PlantPlanet.Common
         }
 
 
-
+        /// <summary>
+        /// 關閉彈窗
+        /// </summary>
+        /// <param name="popup"></param>
+        /// <returns></returns>
         public  async UniTask ClosePopup( BasePopup popup=null) 
         {
             if (popup != null)
@@ -74,7 +96,7 @@ namespace PlantPlanet.Common
                 await popup.TweenOut();
                 popup.gameObject.SetActive(false);
             }
-
+            
             EventExecute();
             if(PopupParams.Count>0) PopupParams.Dequeue();
         }
@@ -136,6 +158,36 @@ namespace PlantPlanet.Common
             var tarPopup = popupParent.Find(typeof(T).Name);
             if (tarPopup == null) return Instantiate(sparePrefab).GetComponent<T>();
             return tarPopup.GetComponent<T>();
+        }
+        /// <summary>
+        /// 尋找彈窗是否開啟過
+        /// 優化方案，不需重新生成彈窗
+        /// </summary>
+        /// <param name="type"></param>
+        /// <returns></returns>
+        public T FindPopupFromTipParent<T>(GameObject sparePrefab) where T : BasePopup
+        {
+            var tarPopup = tipParent.Find(typeof(T).Name);
+            if (tarPopup == null) return Instantiate(sparePrefab).GetComponent<T>();
+            return tarPopup.GetComponent<T>();
+        }
+        /// <summary>
+        /// 確認是否有彈窗並且是否在休息階段
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <returns></returns>
+        public bool CanFindPopupFromTipParent<T>() where T : BasePopup
+        {
+            
+            var tarPopup = tipParent.Find(typeof(T).Name);
+            if (tarPopup ?? false) 
+            {
+                return tarPopup.gameObject.activeInHierarchy;
+            }
+            else
+            {
+                return false;
+            }
         }
         /// <summary>
         /// 清除事件
