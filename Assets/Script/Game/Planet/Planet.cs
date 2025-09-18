@@ -33,6 +33,8 @@ namespace PlantPlanet.Game
         /// </summary>
         private PlanetFunc mFunc;
 
+        public int PlanetAngleOfPiece => 360/size;
+
 
         //生成星球後 必須讓data知道現在的星球是指這個(可能會生成一個地球篩選器腳本,可以拿到當下星球的所有資料
         public async UniTask Init(PlanetFunc _mfunc)
@@ -66,6 +68,7 @@ namespace PlantPlanet.Game
                         colorRange, 
                         new IngredientData(IngredientKind.Wood, 1),
                         mAngle,
+                        radian,
                         mFunc.size,
                         mFunc.OpenCreateArchitectureListPopup,
                         mFunc.OpenCorrespondArchitecturePopup
@@ -75,10 +78,11 @@ namespace PlantPlanet.Game
                 pieceLIst.Add(pl);
 
             }
-
-
-
         }
+
+
+
+
         public struct PlanetFunc 
         {
             /// <summary>

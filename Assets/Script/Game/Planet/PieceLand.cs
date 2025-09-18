@@ -43,6 +43,15 @@ namespace PlantPlanet.Game
         private Architecture curArchitectureObj = default;
 
         /// <summary>
+        /// 獲得當前土地的建築類型
+        /// </summary>
+        public ArchitectureType GetCurArchType =>curArchitectureObj ? curArchitectureObj.Kind.GetArchitectureType() : ArchitectureType.None;
+        /// <summary>
+        /// 獲得弧度
+        /// </summary>
+        public float GetRadian => mFunc.radian;
+
+        /// <summary>
         /// 自然資源(會被挖光 會以建築的形式做分類
         /// </summary>
         private IngredientData naturalSource;//到時候應該會是包含這個資料的建築
@@ -111,6 +120,7 @@ namespace PlantPlanet.Game
             await UpdateUI();
             pieceUI.Init(new PieceUIDisplayFunc(mFunc.angleToZ,mRenderer.sprite)) ;
             State = LandState.None;
+            
         }
 
 
@@ -137,7 +147,7 @@ namespace PlantPlanet.Game
 
             await LoadAssetManager.LoadAsset<Sprite>
                 (
-                ResourcesPath.ImagePath + string.Format("Piece/Mask/Radian{0}.png",(360f/(uint)mFunc.radian)), 
+                ResourcesPath.ImagePath + string.Format("Piece/Mask/Radian{0}.png",(360f/(uint)mFunc.size)), 
                 res => radianSpr = res
                 );
             mRenderer.sprite = radianSpr;
@@ -291,9 +301,13 @@ namespace PlantPlanet.Game
             /// </summary>
             public float angleToZ;
             /// <summary>
+            /// 弧度 10片
+            /// </summary>
+            public PlanetSize size;
+            /// <summary>
             /// 弧度 45 36
             /// </summary>
-            public PlanetSize radian;
+            public float radian;
             /// <summary>
             /// 點選土地
             /// </summary>
@@ -305,8 +319,8 @@ namespace PlantPlanet.Game
 
 
             public PieceLandFunc(
-                int _landType, IngredientData _naturalSource, float _angle,
-                PlanetSize _radian, Func<PieceLand, UniTask> _OpenCreateArchitectureListPopup,
+                int _landType, IngredientData _naturalSource, float _angle,float _radian,
+                PlanetSize _size, Func<PieceLand, UniTask> _OpenCreateArchitectureListPopup,
                 Func<Architecture, UniTask> _OpenCorrespondArchitecturePopup
                 )
             {
@@ -314,6 +328,7 @@ namespace PlantPlanet.Game
                 naturalSource = _naturalSource;
                 angleToZ = _angle;
                 radian = _radian;
+                size = _size;
                 OpenCreateArchitectureListPopup = _OpenCreateArchitectureListPopup;
                 OpenCorrespondArchitecturePopup=_OpenCorrespondArchitecturePopup;
              }

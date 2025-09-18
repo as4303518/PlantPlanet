@@ -94,13 +94,7 @@ namespace PlantPlanet.Game {
         /// <returns></returns>
         private CharaDirection JudgeMoveDirection(float angle)
         {
-            if (MathAngle.CalcAngleFor0To360(angle-charaFoot.eulerAngles.z)<=180) {
-                return CharaDirection.Left;
-            }
-            else
-            {
-                return CharaDirection.Right;
-            }
+            return MathAngle.JudgeMoveDirection(charaFoot.eulerAngles.z, angle);
         }
         /// <summary>
         /// 設置角色移動到星球的角度

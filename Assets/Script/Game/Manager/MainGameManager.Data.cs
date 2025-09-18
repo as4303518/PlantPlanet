@@ -13,7 +13,7 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 遊戲執行所需參數
         /// </summary>
-        private MainGameExecuteParam param=new MainGameExecuteParam();
+        private MainGameExecuteParam param = new MainGameExecuteParam();
 
         /// <summary>
         /// 遊戲執行所需參數
@@ -28,24 +28,167 @@ namespace PlantPlanet.Game
 
 
 
+
+
+        /// <summary>
+        /// 獲得該土地建築的實際加成值
+        /// </summary>
+        /// <param name="planet"></param>
+        /// <param name="kind"></param>
+        /// <param name="level"></param>
+        /// <returns></returns>
+        private List<float> GetEffectTotalValue(PieceLand land, ArchitectureKind kind, byte level)
+        {
+            if (kind.GetArchitectureType() != ArchitectureType.ImproveMorale
+                && kind.GetArchitectureType() != ArchitectureType.ImproveProduct
+                && kind.GetArchitectureType() != ArchitectureType.ImproveSpeed)
+                return null;
+
+            List<float> totals = new List<float>();
+
+            //這裡還需要精算條件有沒有過
+
+            var extraList = kind.GetInfo().extraAdditions;
+            var effectAdditionList = kind.GetArchitectureEffectTotalFormLevelOfKind(level);
+
+            for (int i = 0; i < extraList.Length; i++)
+            {
+                var extra = extraList[i];
+                var effectValue = effectAdditionList[i];
+                if (ExtraAdditionPass(land, extra)) 
+                {
+                    Debug.Log("提升型建築通過條件");
+                    totals.Add(extra.addStyle switch
+                    {
+                        ExtraAddition.additionStyle.CurrentPlanetArchType => effectValue * GetSpecityArchitectureTypeCount(extra.conditionArchTypeArr),
+                        ExtraAddition.additionStyle.GlobalArchType=>effectValue*GetSpecityArchitectureTypeCount(extra.conditionArchTypeArr,true),
+                        ExtraAddition.additionStyle.CurrentPlanetLand => effectValue * GetSpecityTerrainTypeCount(extra.conditionTerrainKindArr),
+                        ExtraAddition.additionStyle.GlobalLand => effectValue * GetSpecityTerrainTypeCount(extra.conditionTerrainKindArr,true),
+                        _ => effectValue
+                    });
+                }
+            }
+
+            //  var tarLand = PlanetDataCalc.GetPieceLandOfAngle(land.anglePosition, 0);
+
+
+
+
+            return null;
+        }
+
+        /// <summary>
+        /// 判斷條件是否通過
+        /// </summary>
+        /// <param name="land"></param>
+        /// <param name="extra"></param>
+        /// <returns></returns>
+        private bool ExtraAdditionPass(PieceLand land,ExtraAddition extra) 
+        {
+
+            bool isArchType = extra.conditionArchTypeArr != null && extra.conditionArchTypeArr.Length > 0;
+            bool result =extra.condition switch 
+            {
+                ExtraAddition.additionCondition.CurrentPlanet=> isArchType ? GetSpecityArchitectureTypeCount(extra.conditionArchTypeArr)>0 : GetSpecityTerrainTypeCount(extra.conditionTerrainKindArr) > 0,
+                 ExtraAddition.additionCondition.Global => isArchType ? GetSpecityArchitectureTypeCount(extra.conditionArchTypeArr,true) > 0 : GetSpecityTerrainTypeCount(extra.conditionTerrainKindArr,true) > 0,
+                 ExtraAddition.additionCondition.Present=>isArchType?extra.conditionArchTypeArr.Contains(land.GetCurArchType):extra.conditionTerrainKindArr.Contains(land.landType),
+
+                  ExtraAddition.additionCondition.Left=>isArchType?
+                  extra.conditionArchTypeArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.anglePosition,land.anglePosition+land.GetRadian).GetCurArchType):
+                  extra.conditionTerrainKindArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.anglePosition, land.anglePosition + land.GetRadian).landType),
+
+                ExtraAddition.additionCondition.Right => isArchType ?
+                  extra.conditionArchTypeArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.anglePosition, land.anglePosition - land.GetRadian).GetCurArchType) :
+                  extra.conditionTerrainKindArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.anglePosition, land.anglePosition - land.GetRadian).landType),
+
+                ExtraAddition.additionCondition.BothSides => isArchType ?
+                extra.conditionArchTypeArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.anglePosition, land.anglePosition - land.GetRadian).GetCurArchType)&&
+                extra.conditionArchTypeArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.anglePosition, land.anglePosition + land.GetRadian).GetCurArchType) :
+                extra.conditionTerrainKindArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.anglePosition, land.anglePosition - land.GetRadian).landType)&&
+                extra.conditionTerrainKindArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.anglePosition, land.anglePosition + land.GetRadian).landType),
+
+                ExtraAddition.additionCondition.BothSidesOfOne=> isArchType ?
+                extra.conditionArchTypeArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.anglePosition, land.anglePosition - land.GetRadian).GetCurArchType) ||
+                extra.conditionArchTypeArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.anglePosition, land.anglePosition + land.GetRadian).GetCurArchType) :
+                extra.conditionTerrainKindArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.anglePosition, land.anglePosition - land.GetRadian).landType) ||
+                extra.conditionTerrainKindArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.anglePosition, land.anglePosition + land.GetRadian).landType),
+                _ =>true
+            };
+            
+
+            return result;
+        }
+
+
+        /// <summary>
+        /// 根據需求獲得對應的建築類型數量
+        /// </summary>
+        /// <param name="types"></param>
+        /// <param name="global"></param>
+        /// <returns></returns>
+        private int GetSpecityArchitectureTypeCount(ArchitectureType[] types, bool global=false)
+        {
+            int total = 0;
+
+            if (global)
+                for (int i = 0; i < planetList.Count; i++)
+                {
+                    var planet = planetList[i];
+                    for (int a = 0; a < planet.pieceLIst.Count; a++)
+                        if (types.Contains(planet.pieceLIst[a].GetCurArchType))
+                            total++;
+                }
+            else
+                for (int a = 0; a < curPlanet.pieceLIst.Count; a++)
+                    if (types.Contains(curPlanet.pieceLIst[a].GetCurArchType))
+                        total++;
+
+            return total;
+        }
+        /// <summary>
+        /// 根據需求獲得對應的地形類型數量
+        /// </summary>
+        /// <param name="types"></param>
+        /// <param name="global"></param>
+        /// <returns></returns>
+       private int GetSpecityTerrainTypeCount(TerrainKind[] types, bool global=false)
+        {
+            int total = 0;
+
+            if (global)
+                for (int i = 0; i < planetList.Count; i++)
+                {
+                    var planet = planetList[i];
+                    for (int a = 0; a < planet.pieceLIst.Count; a++)
+                        if (types.Contains(planet.pieceLIst[a].landType))
+                            total++;
+                }
+            else
+                for (int a = 0; a < curPlanet.pieceLIst.Count; a++)
+                    if (types.Contains(curPlanet.pieceLIst[a].landType))
+                        total++;
+
+            return total;
+        }
+
         /// <summary>
         /// 假傳入參數
         /// </summary>
         private void FakeParamData()
-        { 
+        {
 
             aData = new GameData()
-            { 
-             architectureBuildingPercent=0,
-              morale=1f,
-              product=1,
-              speed=1
+            {
+                architectureBuildingPercent = 0,
+                morale = 1f,
+                product = 1,
+                speed = 1
             };
 
-        param = new MainGameExecuteParam() 
-        { 
-          canBuildingArchitecture=new List<ArchitectureKind>() 
-          { 
+            param = new MainGameExecuteParam()
+            {
+                canBuildingArchitecture = new List<ArchitectureKind>()
+          {
            ArchitectureKind.Sawmill,
            ArchitectureKind.Quarry,
            ArchitectureKind.StoreHouse,
@@ -57,7 +200,8 @@ namespace PlantPlanet.Game
            ArchitectureKind.AmusementPark,
            ArchitectureKind.Nightclub
           },
-        };
+            };
+
         }
     }
     [Serializable]
@@ -92,7 +236,7 @@ namespace PlantPlanet.Game
 
 
 
-        public GameData(uint _population,float _morale=1,float _product=1,float _speed=1, float _architectureBuildingPercent=1) 
+        public GameData(uint _population, float _morale = 1, float _product = 1, float _speed = 1, float _architectureBuildingPercent = 1)
         {
             population = _population;
             morale = _morale;

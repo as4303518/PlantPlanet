@@ -66,7 +66,17 @@ namespace PlantPlanet.Game
             return false;
         }
 
-
+        /// <summary>
+        /// 獲得指定角度的土地
+        /// </summary>
+        /// <param name="mAngle"></param>
+        /// <param name="tarAngle"></param>
+        /// <returns></returns>
+        public static PieceLand GetPieceLandOfAngle(float mAngle,float tarAngle)
+        {
+            var dir = MathAngle.JudgeMoveDirection(mAngle, tarAngle);
+            return GetPieceLandInfoFormAngle(dir, tarAngle);
+        }
         /// <summary>
         /// 根據角度拿對應位置的土地資訊
         /// </summary>
@@ -128,6 +138,7 @@ namespace PlantPlanet.Game
             return piece;
         }
 
-    }
 
-}
+    }//---------class
+
+}//-------------namespace

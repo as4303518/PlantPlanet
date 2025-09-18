@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static PlantPlanet.Game.Move;
 
 public static class MathAngle 
 {
@@ -70,7 +71,22 @@ public static class MathAngle
 
 
 
-
+    /// <summary>
+    /// 判斷角度相對目標角度的方向
+    /// </summary>
+    /// <param name="angle"></param>
+    /// <returns></returns>
+    public static CharaDirection JudgeMoveDirection(float mAngle,float tarAngle)
+    {
+        if (CalcAngleFor0To360(tarAngle - mAngle) <= 180)
+        {
+            return CharaDirection.Left;
+        }
+        else
+        {
+            return CharaDirection.Right;
+        }
+    }
 
 
 

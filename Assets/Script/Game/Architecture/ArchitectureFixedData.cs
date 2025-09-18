@@ -2014,7 +2014,8 @@ namespace PlantPlanet.Game
         }
 
         /// <summary>
-        /// 透過建築種類跟等級獲得當下的效率加總
+        /// 透過建築種類跟等級獲得當下的加成加總
+        /// 還沒有乘上實際的加總(ex:建築數量，土地數量等)
         /// </summary>
         /// <param name="kind"></param>
         /// <param name="level"></param>
@@ -2364,7 +2365,7 @@ namespace PlantPlanet.Game
         public additionStyle addStyle;
 
         /// <summary>
-        /// 加成類型
+        /// 加成的值的類型
         /// </summary>
         public ArchitectureType addType;
 
@@ -2390,6 +2391,19 @@ namespace PlantPlanet.Game
         /// 條件建築類型 (也是根據數量*上數值的條件
         /// </summary>
         public ArchitectureType[] conditionArchTypeArr;
+
+
+        public byte AdditionFrequencyOfLevel(byte level)
+        {
+            return addStyle switch
+            {
+                  
+                _ => 0
+
+
+
+            };
+        }
 
         /// <summary>
         /// 加成形式
@@ -2461,6 +2475,10 @@ namespace PlantPlanet.Game
             /// 兩邊
             /// </summary>
             BothSides,
+            /// <summary>
+            /// 兩邊其中一邊有就可以
+            /// </summary>
+            BothSidesOfOne,
         }
     }
 

@@ -16,13 +16,18 @@ namespace PlantPlanet.Game
     public partial class MainGameManager : SingletonMonoBehaviour<MainGameManager>
     {
         /// <summary>
-        /// 整個遊戲執行的母物件
+        /// 星球列表
         /// </summary>
-        [SerializeField] private Transform gameParent;
+        public List<Planet> planetList = new List<Planet>();
+
         /// <summary>
         /// 當前的行星
         /// </summary>
         public Planet curPlanet = null;
+        /// <summary>
+        /// 整個遊戲執行的母物件
+        /// </summary>
+        [SerializeField] private Transform gameParent;
         /// <summary>
         /// UI控制管理員
         /// </summary>
@@ -43,24 +48,23 @@ namespace PlantPlanet.Game
             {
                 workerCount = 3
             });
-            CreatePlant();
-            await UniTask.Yield();
+            await CreatePlant();
         } 
 
         /// <summary>
         /// 生成星球
         /// </summary>
-        private void CreatePlant()
+        private async UniTask CreatePlant()
         {
             curPlanet=this.Spawn(PoolObjectType.Planet).GetComponent<Planet>();
             curPlanet.transform.SetParentAndInit(gameParent);
-            curPlanet.Init(new Planet.PlanetFunc() 
+            planetList.Add(curPlanet);
+           await curPlanet.Init(new Planet.PlanetFunc() 
             {
                 size= Planet.PlanetFunc.PlanetSize.PieceOf8,
                 OpenCreateArchitectureListPopup=UIManager.OpenArchitectureListPopup ,
                 OpenCorrespondArchitecturePopup=UIManager.OpenCorrespondArchitecturePopup
-            }
-            ).Forget();
+            });
         }
 
 

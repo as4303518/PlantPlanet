@@ -38,6 +38,7 @@ namespace PlantPlanet.Game
         public EffectAdditionValue[] GetEffectValueArray() 
         {
             var effects = Kind.GetInfo().extraAdditions;
+            var valueList = mFunc.GetEffectTotalValue(mFunc.Land, Kind, mFunc.level);
             EffectAdditionValue[] arr= new EffectAdditionValue[effects.Length];
             for (int i=0;i<arr.Length;i++) 
             {
@@ -53,7 +54,7 @@ namespace PlantPlanet.Game
                         _ =>false
                     },
                     addType = effects[i].addType,
-                    value = mFunc.GetEffectTotalValue(mFunc.Land, Kind, mFunc.level)
+                    value = valueList[i]
                 };
 
             }
@@ -109,7 +110,7 @@ namespace PlantPlanet.Game
             /// <summary>
             /// 獲得該加成的總加成
             /// </summary>
-            public Func<PieceLand, ArchitectureKind, byte, float> GetEffectTotalValue;
+            public Func<PieceLand, ArchitectureKind, byte,List< float>> GetEffectTotalValue;
             /// <summary>
             /// 重新統整加成
             /// (升級，銷毀，加成變動時用
@@ -118,7 +119,7 @@ namespace PlantPlanet.Game
 
             public ImproveArchFunc(PieceLand _land, ArchitectureKind _kind, byte _level,
                 Func<ImproveArch, UniTask> _OpenImproveArchPopup, Func<PieceLand, 
-                    ArchitectureKind, byte, float> _GetEffectTotalValue, Action _refreshEffectValue)
+                    ArchitectureKind, byte, List<float>> _GetEffectTotalValue, Action _refreshEffectValue)
             {
                 level = _level;
                 pieceLand = _land;
