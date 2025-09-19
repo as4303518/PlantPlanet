@@ -10,6 +10,7 @@ using PlantPlanet.Expansion;
 using System.Linq;
 using DG.Tweening;
 using System.Threading;
+using static PlantPlanet.Game.ImproveArch;
 
 namespace PlantPlanet.Game
 {
@@ -123,9 +124,6 @@ namespace PlantPlanet.Game
             
         }
 
-
-
-
         /// <summary>
         /// 數據更新
         /// </summary>
@@ -154,6 +152,12 @@ namespace PlantPlanet.Game
 
             await SetPieceTerrain(mFunc.landType);
         }
+        /// <summary>
+        /// 設置當前土地的地形
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <param name="style"></param>
+        /// <returns></returns>
         public async UniTask SetPieceTerrain(TerrainKind kind,MaskObj.MaskObjStyle style= MaskObj.MaskObjStyle.None) 
         {
             if(tweenToken!=null)tweenToken.Cancel();
@@ -243,10 +247,26 @@ namespace PlantPlanet.Game
                 case ArchitectureType.ImproveProduct:
                 case ArchitectureType.ImproveSpeed:
                 case ArchitectureType.ImproveMorale:
+
                     curArchitectureObj = (Architecture)this.Spawn(PoolObjectType.ImproveArch);
+                    curArchitectureObj.transform.SetParentAndInit(architecturePoint);
+                    curArchitectureObj.GetComponent<ImproveArch>().Init(new ImproveArchFunc(
+                        this,
+                        kind,
+                        level,
+                        mFunc.OpenCorrespondArchitecturePopup,
+                        MainGameManager.Instance.GetEffectTotalValue,
+                        MainGameManager.Instance.RefreshEffectValue
+                        )).Forget();
+
+                    break;
+                case ArchitectureType.Store:
+                    curArchitectureObj = (Architecture)this.Spawn(PoolObjectType.StoreArch);
+                    break;
+                case ArchitectureType.Decorate:
                     break;
                 default:
-                    curArchitectureObj = (Architecture)this.Spawn(PoolObjectType.StoreArch);
+                    Debug.Log("規格外的建築=>"+kind);
                     break;
             }
             State = LandState.HaveArchitecture;
@@ -266,6 +286,31 @@ namespace PlantPlanet.Game
             mFunc.OpenCorrespondArchitecturePopup(curArchitectureObj);
         
         }
+
+        /// <summary>
+        /// 獲得當前建築的影響值
+        /// </summary>
+        public EffectAdditionValue[] GetCurArchEffectValue(bool justGlobal=false) 
+        {
+            if (curArchitectureObj == null) return null;
+            if (curArchitectureObj.Kind.GetArchitectureType() switch
+            {
+                ArchitectureType.ImproveProduct => true,
+                ArchitectureType.ImproveMorale => true,
+                ArchitectureType.ImproveSpeed => true,
+                _ => false
+            })
+                return !justGlobal?
+                    curArchitectureObj.GetComponent<ImproveArch>().GetEffectValueArray():
+                    curArchitectureObj.GetComponent<ImproveArch>().GetEffectValueArray().
+                    Where(v=>v.global==true).ToArray();
+            else
+                return null;
+        }
+
+
+
+
         /// <summary>
         /// 回收建築
         /// </summary>
@@ -275,6 +320,8 @@ namespace PlantPlanet.Game
             curArchitectureObj = null;
             State = LandState.None;
         }
+
+        
 
 
         //必須做ingredient的硬資料 分類哪些是障礙物,哪些是甚麼種類之類

@@ -1,5 +1,6 @@
 using Common.Support;
 using Cysharp.Threading.Tasks;
+using Newtonsoft.Json;
 using PlantPlanet.Game;
 using PlantPlanet.User;
 using System;
@@ -42,21 +43,20 @@ namespace PlantPlanet.Game
             EffectAdditionValue[] arr= new EffectAdditionValue[effects.Length];
             for (int i=0;i<arr.Length;i++) 
             {
-
-                arr[i] = new EffectAdditionValue()
+                Debug.Log("測試=>" + JsonConvert.SerializeObject(valueList));
+                
+                arr[i]= new EffectAdditionValue()
                 {
-                    //global= (effects[i].addStyle== additionStyle.Global|| effects[i].addStyle == additionStyle.GlobalLand|| effects[i].addStyle == additionStyle.GlobalArchType),
                     global = effects[i].addStyle switch
-                    { 
-                         additionStyle.Global=>true,
-                         additionStyle.GlobalLand=>true,
-                        additionStyle.GlobalArchType=>true,
-                        _ =>false
+                    {
+                        additionStyle.Global => true,
+                        additionStyle.GlobalLand => true,
+                        additionStyle.GlobalArchType => true,
+                        _ => false
                     },
                     addType = effects[i].addType,
                     value = valueList[i]
                 };
-
             }
 
             return arr;
@@ -131,6 +131,10 @@ namespace PlantPlanet.Game
 
 
         }
+
+
+
+
         /// <summary>
         /// 返回效果的結果
         /// </summary>

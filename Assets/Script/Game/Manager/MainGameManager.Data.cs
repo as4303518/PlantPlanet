@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using static PlantPlanet.Game.ImproveArch;
 namespace PlantPlanet.Game
 {
     /// <summary>
@@ -26,8 +27,90 @@ namespace PlantPlanet.Game
         /// </summary>
         public GameData aData = new GameData();
 
+        /// <summary>
+        /// 刷新當前的影響值
+        /// </summary>
+        public void RefreshEffectValue() 
+        {
+            Dictionary<ArchitectureType, float[]>dic= GetEffectValueDictionary();
 
 
+            foreach (var dicPair in dic)
+            {
+                var value = dicPair.Value.Sum();
+                switch (dicPair.Key) 
+                {
+                    case ArchitectureType.ImproveMorale:
+                        aData.morale = 1+value;
+                        break;
+                    case ArchitectureType.ImproveProduct:
+                        aData.product = 1 + value;
+                        break;
+                    case ArchitectureType.ImproveSpeed:
+                        aData.speed = 1 + value;
+                        break;
+                }
+            }
+
+            Debug.Log("已成功刷新影響值");
+
+        }
+
+        /// <summary>
+        /// 獲得影響值的dictionary數據
+        /// 0是全域，1是區域(當前星球)
+        /// 後面在面板顯示全域跟區域個別加的值時可以調用
+        /// </summary>
+        /// <returns></returns>
+        private Dictionary<ArchitectureType, float[]> GetEffectValueDictionary() 
+        {
+            Dictionary<ArchitectureType, float[]> dic = new Dictionary<ArchitectureType, float[]>() 
+            {
+                { ArchitectureType.ImproveMorale,new float[2] },
+                { ArchitectureType.ImproveProduct,new float[2] },
+                { ArchitectureType.ImproveSpeed,new float[2] },
+            };
+            List<EffectAdditionValue> list = GetEffectValueOfAll();
+
+            for (int i = 0; i<list.Count; i++) 
+            { 
+                var eav=list[i];
+                dic[eav.addType][eav.global ? 0 : 1] += eav.value;
+            }
+
+            return dic;
+        }
+
+
+        /// <summary>
+        /// 獲得所有影響值
+        /// (含不同星球的全域點
+        /// </summary>
+        /// <returns></returns>
+        private List<EffectAdditionValue> GetEffectValueOfAll() 
+        {
+
+            List<EffectAdditionValue> list = new List<EffectAdditionValue>();
+            for (int i = 0; i < curPlanet.Size; i++)//當前星球
+            {
+                var piece = curPlanet.pieceLIst[i];
+                if (piece.GetCurArchEffectValue() != null)
+                    list.AddRange(piece.GetCurArchEffectValue().ToList());
+            }
+            //所有星球統計
+            for (int i = 0; i < planetList.Count; i++)
+            {
+                var planet = planetList[i];
+                if (planet == curPlanet) continue;
+                for (int a = 0; a < planet.Size; a++) 
+                {
+                    var piece = planet.pieceLIst[i];
+                    if (piece.GetCurArchEffectValue() != null)
+                    list.AddRange(piece.GetCurArchEffectValue(true).ToList());
+                }
+            }
+            return list;
+        }
 
 
         /// <summary>
@@ -37,12 +120,19 @@ namespace PlantPlanet.Game
         /// <param name="kind"></param>
         /// <param name="level"></param>
         /// <returns></returns>
-        private List<float> GetEffectTotalValue(PieceLand land, ArchitectureKind kind, byte level)
+        public List<float> GetEffectTotalValue(PieceLand land, ArchitectureKind kind, byte level)
         {
-            if (kind.GetArchitectureType() != ArchitectureType.ImproveMorale
-                && kind.GetArchitectureType() != ArchitectureType.ImproveProduct
-                && kind.GetArchitectureType() != ArchitectureType.ImproveSpeed)
-                return null;
+
+            bool judge = kind.GetArchitectureType() switch
+            {
+                 ArchitectureType.ImproveMorale=>true,
+                  ArchitectureType.ImproveProduct=>true,
+                   ArchitectureType.ImproveSpeed=>true,
+                   _=>false
+            };
+
+            Debug.Log("建築=>" + kind + "類型" + kind.GetArchitectureType() + "結果=>" + judge);
+            if(!judge)return null;
 
             List<float> totals = new List<float>();
 
@@ -55,26 +145,25 @@ namespace PlantPlanet.Game
             {
                 var extra = extraList[i];
                 var effectValue = effectAdditionList[i];
-                if (ExtraAdditionPass(land, extra)) 
+                if (ExtraAdditionPass(land, extra))
                 {
                     Debug.Log("提升型建築通過條件");
                     totals.Add(extra.addStyle switch
                     {
                         ExtraAddition.additionStyle.CurrentPlanetArchType => effectValue * GetSpecityArchitectureTypeCount(extra.conditionArchTypeArr),
-                        ExtraAddition.additionStyle.GlobalArchType=>effectValue*GetSpecityArchitectureTypeCount(extra.conditionArchTypeArr,true),
+                        ExtraAddition.additionStyle.GlobalArchType => effectValue * GetSpecityArchitectureTypeCount(extra.conditionArchTypeArr, true),
                         ExtraAddition.additionStyle.CurrentPlanetLand => effectValue * GetSpecityTerrainTypeCount(extra.conditionTerrainKindArr),
-                        ExtraAddition.additionStyle.GlobalLand => effectValue * GetSpecityTerrainTypeCount(extra.conditionTerrainKindArr,true),
+                        ExtraAddition.additionStyle.GlobalLand => effectValue * GetSpecityTerrainTypeCount(extra.conditionTerrainKindArr, true),
                         _ => effectValue
                     });
                 }
+                else 
+                {
+                    totals.Add(0);
+                }
             }
 
-            //  var tarLand = PlanetDataCalc.GetPieceLandOfAngle(land.anglePosition, 0);
-
-
-
-
-            return null;
+            return totals;
         }
 
         /// <summary>

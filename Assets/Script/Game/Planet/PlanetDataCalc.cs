@@ -11,9 +11,9 @@ namespace PlantPlanet.Game
         /// 每片土地間的區間
         /// </summary>
         /// <returns></returns>
-        public static int PieceInterval()
+        public static int CurrentPlanetRadian()
         {
-            return 360 / MainGameManager.Instance.curPlanet.size;
+            return MainGameManager.Instance.curPlanet.Radian;
         }
 
         /// <summary>
@@ -30,11 +30,11 @@ namespace PlantPlanet.Game
             switch (direction)
             {
                 case Move.CharaDirection.Left:
-                    interval = PieceInterval();
+                    interval = CurrentPlanetRadian();
                     break;
 
                 case Move.CharaDirection.Right:
-                    interval = -PieceInterval();
+                    interval = -CurrentPlanetRadian();
                     break;
             }
 
@@ -92,7 +92,7 @@ namespace PlantPlanet.Game
             //要另外計算角度問題 例如角度大減角度小350-10 340該如何計算 是以角度兼具除2去判斷? 如果角度加上弧度/2大於360則除以360
             if (piece == null)
             {
-                float dis = (float)PieceInterval() / 2f;//22.5
+                float dis = (float)CurrentPlanetRadian() / 2f;//22.5
                 var resList = MainGameManager.Instance.curPlanet.pieceLIst.FindAll(
                     p =>
                   {

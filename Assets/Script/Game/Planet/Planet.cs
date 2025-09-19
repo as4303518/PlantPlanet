@@ -25,15 +25,17 @@ namespace PlantPlanet.Game
         /// 
        public List<PieceLand> pieceLIst=new List<PieceLand>();
         /// <summary>
-        /// 星球的土地面積
+        /// 星球的土地面積(有幾塊土地
         /// </summary>
-        public int size = 0;
+        public int Size => pieceLIst.Count;
+        /// <summary>
+        /// 當前弧度
+        /// </summary>
+        public int Radian => 360 / Size;
         /// <summary>
         /// 方法腳本
         /// </summary>
         private PlanetFunc mFunc;
-
-        public int PlanetAngleOfPiece => 360/size;
 
 
         //生成星球後 必須讓data知道現在的星球是指這個(可能會生成一個地球篩選器腳本,可以拿到當下星球的所有資料
@@ -50,7 +52,7 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         public async UniTask CreatePiece()
         {
-            size = (int)mFunc.size;
+            var size = (int)mFunc.size;
             var radian = 360 / size;
 
             for (int i=0;i<size;i++) 
@@ -93,7 +95,9 @@ namespace PlantPlanet.Game
             /// 點選土地(有建築時)
             /// </summary>
             public Func<Architecture, UniTask> OpenCorrespondArchitecturePopup;
-
+            /// <summary>
+            /// 顯示有幾塊土地
+            /// </summary>
             public PlanetSize size;
 
             /// <summary>

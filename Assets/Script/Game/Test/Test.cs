@@ -18,17 +18,28 @@ using System.Runtime.CompilerServices;
 //[ExecuteInEditMode]
 public class Test : MonoBehaviour
 {
+    public struct asd {
 
+        public int index;
+    
+    }
 
     public List<string> asdArr;
 
+    
+
     public async UniTask TestA()
     {
-        asdArr.Add("123");
-        asdArr[1] = "zxc";
-        asdArr[2] = "hjk";
-        asdArr[0] = "fff";
-        asdArr.Add("uio");
+
+        asd[] asdArr = new asd[2];
+
+        for (int i = 0; i < asdArr.Length; i++) 
+        {
+        asdArr[i] = new asd() {  index=i};
+        }
+        Debug.Log("測試=>"+JsonConvert.SerializeObject(asdArr));
+
+
         await UniTask.Yield();
 
 

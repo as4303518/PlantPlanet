@@ -537,7 +537,7 @@ namespace PlantPlanet.Game
         private void OnClickComfirmBtn()
         {
             var fixedData = curArchKind.GetInfo();
-            if (fixedData.canBuildTerrain.Contains(mFunc.land.landType))
+            if (fixedData.canBuildTerrain.Contains( TerrainKind.All)|| fixedData.canBuildTerrain.Contains(mFunc.land.landType))
             {
                 mFunc.land.CreateBuildingConstruction(curArchKind, 1);
                 OnClickCloseBtn().Forget();

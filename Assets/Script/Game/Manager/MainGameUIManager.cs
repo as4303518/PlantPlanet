@@ -128,18 +128,18 @@ namespace PlantPlanet.Game
                     }
                     break;
                 case ArchitectureType.Consume:
-
+                    Debug.Log("無法點擊");
                     break;
                 case ArchitectureType.ImproveProduct:
                 case ArchitectureType.ImproveSpeed:
                 case ArchitectureType.ImproveMorale:
-
+                    Debug.Log("說明功能");
                     break;
                 case ArchitectureType.Sale:
 
                     break;
                 case ArchitectureType.Store:
-
+                    Debug.Log("等worker完成才做");
                     break;
                 case ArchitectureType.Decorate:
 

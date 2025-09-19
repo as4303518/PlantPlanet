@@ -25,7 +25,6 @@ namespace Common.Support
         public PoolObject Piece_Prefab;
         public PoolObject BuildingConstructionPrefab;
         public PoolObject TipTextPrefab;
-        public PoolObject TipPopupPrefab;
         public PoolObject MaskUIPrefab;
         public PoolObject MaskObjPrefab;
         public PoolObject ProductionArchPrefab;
@@ -73,10 +72,6 @@ namespace Common.Support
         /// 提示文字
         /// </summary>
         TipText,
-        /// <summary>
-        /// 提示文字
-        /// </summary>
-        TipPopup,
         /// <summary>
         /// 遮罩UI版本
         /// </summary>

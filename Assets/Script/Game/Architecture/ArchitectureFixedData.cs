@@ -1804,7 +1804,29 @@ namespace PlantPlanet.Game
                 new ArchitectureInfo( )
             {
             type= ArchitectureType.ImproveProduct,
-            canBuildTerrain= new List<TerrainKind>(){  TerrainKind.Wild },
+            canBuildTerrain= new List<TerrainKind>(){  TerrainKind.All },
+             extraAdditions=new ExtraAddition[]
+             {
+              new ExtraAddition()//效果範圍 當前星球
+              {
+                addStyle= ExtraAddition.additionStyle.CurrentPlanet,
+                initEffectValue=0.3f,
+                effectValue=0.2f,
+                 addType= ArchitectureType.ImproveSpeed,
+              },
+              new ExtraAddition()// 獎勵範圍 當前星球 ,條件這個星球的所有草地
+              {
+                addStyle= ExtraAddition.additionStyle.CurrentPlanetLand,
+                initEffectValue=0.3f,
+                effectValue=0.2f,
+                 addType= ArchitectureType.ImproveMorale,
+                  condition= ExtraAddition.additionCondition.Right,
+                  conditionTerrainKindArr=new TerrainKind[]
+                  {
+                       TerrainKind.Forest
+                  }
+              }
+             },
             buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<byte, ConsumeCondition>>()
             {
                 { GameMode.Task,new Dictionary<byte, ConsumeCondition>(){
@@ -2015,7 +2037,7 @@ namespace PlantPlanet.Game
 
         /// <summary>
         /// 透過建築種類跟等級獲得當下的加成加總
-        /// 還沒有乘上實際的加總(ex:建築數量，土地數量等)
+        /// 還沒有乘上實際的加總,單純輸出數值(ex:建築數量，土地數量等),
         /// </summary>
         /// <param name="kind"></param>
         /// <param name="level"></param>

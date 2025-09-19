@@ -46,16 +46,27 @@ namespace PlantPlanet.Game
             await base.Init(_func);
             SetButtonSetting();
         }
-
+        /// <summary>
+        /// 設定按鈕
+        /// </summary>
         private void SetButtonSetting() 
         {
             archBtn.onClick.AddListener(()=>mFunc.OpenArchProductionPopup(this).Forget());
         }
 
+        /// <summary>
+        /// 設定是否將製作完成的材料儲存在這棟建築物品的bool
+        /// </summary>
+        /// <param name="_switch"></param>
         public void SetSaveIngredient(bool _switch) 
         { 
             saveIngredientBool = _switch;
         }
+
+        /// <summary>
+        /// 設定是否運輸這棟建築物品的bool
+        /// </summary>
+        /// <param name="_switch"></param>
         public void SetTransportedIngredient(bool _switch)
         {
             

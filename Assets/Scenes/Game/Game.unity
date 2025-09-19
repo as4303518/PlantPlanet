@@ -877,8 +877,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56e09fba9534b9e44963f1a4c9b63992, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gameParent: {fileID: 483556120}
+  planetList: []
   curPlanet: {fileID: 0}
+  gameParent: {fileID: 483556120}
   UIManager: {fileID: 162089186}
   workerManager: {fileID: 1716059446}
   aData:
