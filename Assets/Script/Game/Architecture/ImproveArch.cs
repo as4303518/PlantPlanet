@@ -149,6 +149,7 @@ namespace PlantPlanet.Game
             /// 加成類型
             /// </summary>
             public ArchitectureType addType;
+
             /// <summary>
             /// 總加成值
             /// </summary>

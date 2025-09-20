@@ -64,12 +64,14 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         private Dictionary<ArchitectureType, float[]> GetEffectValueDictionary() 
         {
+
             Dictionary<ArchitectureType, float[]> dic = new Dictionary<ArchitectureType, float[]>() 
             {
                 { ArchitectureType.ImproveMorale,new float[2] },
                 { ArchitectureType.ImproveProduct,new float[2] },
                 { ArchitectureType.ImproveSpeed,new float[2] },
             };
+
             List<EffectAdditionValue> list = GetEffectValueOfAll();
 
             for (int i = 0; i<list.Count; i++) 
@@ -148,7 +150,7 @@ namespace PlantPlanet.Game
                 if (ExtraAdditionPass(land, extra))
                 {
                     Debug.Log("提升型建築通過條件");
-                    totals.Add(extra.addStyle switch
+                    totals.Add( extra.addStyle switch
                     {
                         ExtraAddition.additionStyle.CurrentPlanetArchType => effectValue * GetSpecityArchitectureTypeCount(extra.conditionArchTypeArr),
                         ExtraAddition.additionStyle.GlobalArchType => effectValue * GetSpecityArchitectureTypeCount(extra.conditionArchTypeArr, true),

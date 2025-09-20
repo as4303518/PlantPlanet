@@ -26,7 +26,16 @@ public class Test : MonoBehaviour
 
     public List<string> asdArr;
 
-    
+
+    public void Awake()
+    {
+        Debug.Log("初始");
+    }
+
+    public void Start()
+    {
+        Debug.Log("開始");
+    }
 
     public async UniTask TestA()
     {

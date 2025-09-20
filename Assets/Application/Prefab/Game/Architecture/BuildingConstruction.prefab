@@ -644,3 +644,5 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   againClickTime: 0
+  btnText: {fileID: 0}
+  btnImg: {fileID: 0}
