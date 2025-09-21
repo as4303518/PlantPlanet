@@ -67,7 +67,7 @@ namespace PlantPlanet.Game
             var works=workerList.Where(v => v.CurState == WorkerState.Idle).ToList();
             var work = works.GetAngleDifferenceWorker(land.anglePosition);
             
-            work.SetProposeToWorker(pac);//獲得工作
+            work.SetProposeToWorker(land,pac);//獲得工作
             //給工人工作=>
             return work;
         }
@@ -81,7 +81,7 @@ namespace PlantPlanet.Game
             var works = workerList.Where(v => v.CurState == WorkerState.Idle).ToList();
             var work = works.GetAngleDifferenceWorker(land.anglePosition);
 
-            work.SetProposeToWorker(workerState);//獲得工作
+            work.SetProposeToWorker(land,workerState);//獲得工作
             //給工人工作=>
             return work;
         }

@@ -29,7 +29,14 @@ namespace PlantPlanet.User
         public Dictionary<uint,bool> questNum;
 
 
+        #region other setting 其他設定
+        /// <summary>
+        /// 是否在遊戲裡的建築簡介呈現縮寫
+        /// Ex:通過條件，建築建造在右手是草原的土地上，當前星球每個森林增加0.5士氣 (目前總共增加:2.5)  括弧為簡寫呈現的
+        /// </summary>
+        public bool isAbbreviation ;
 
+        #endregion
 
 
         /// <summary>

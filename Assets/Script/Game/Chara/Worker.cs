@@ -89,17 +89,20 @@ namespace PlantPlanet.Game
         /// 設置工作給角色
         /// </summary>
         /// <param name="_propose"></param>
-        public void SetProposeToWorker(ProductionAndConsumption _propose) 
+        public void SetProposeToWorker(PieceLand land,ProductionAndConsumption _propose) 
         { 
+            workPlace = land;
             propose = _propose;
             CurState = WorkerState.Working;
         }
         /// <summary>
         /// 設置工作給角色
+        /// 蓋房子，做農場類生產  腳色不用真正做事，只要到達目的，不能被使喚其他工作就好
         /// </summary>
         /// <param name="_propose"></param>
-        public void SetProposeToWorker(WorkerState state= WorkerState.GoToDestination)
+        public void SetProposeToWorker(PieceLand land,WorkerState state= WorkerState.GoToDestination)
         {
+            workPlace=land;
             propose = default;
             CurState = state;
         }
@@ -165,6 +168,7 @@ namespace PlantPlanet.Game
         WithdrawIngredient,
         /// <summary>
         /// 前往目的
+        /// 蓋房子，做農場類生產  腳色不用真正做事，只要到達目的，不能被使喚其他工作就好
         /// </summary>
         GoToDestination
 

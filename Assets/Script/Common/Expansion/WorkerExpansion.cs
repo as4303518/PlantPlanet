@@ -57,7 +57,7 @@ namespace PlantPlanet.Expansion
         }
 
         /// <summary>
-        /// 根據工作任務返回對應的角色
+        /// 根據工作任務地點返回最近的閒置角色
         /// </summary>
         /// <param name="list"></param>
         /// <param name="pac"></param>
