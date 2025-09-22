@@ -42,6 +42,10 @@ namespace PlantPlanet.Game
         /// 當前的建築物
         /// </summary>
         private Architecture curArchitectureObj = default;
+        /// <summary>
+        /// 獲得該土地的當前建築
+        /// </summary>
+        public Architecture GetCurArchitectureObject => curArchitectureObj;
 
         /// <summary>
         /// 獲得當前土地的建築類型
@@ -289,6 +293,7 @@ namespace PlantPlanet.Game
 
         /// <summary>
         /// 獲得當前建築的影響值
+        /// 因為其他非當前星球的只需要拿全域
         /// </summary>
         public EffectAdditionValue[] GetCurArchEffectValue(bool justGlobal=false) 
         {

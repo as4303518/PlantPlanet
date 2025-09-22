@@ -221,7 +221,7 @@ namespace PlantPlanet.Game
         public async UniTask OpenLevelPopup<T>(Architecture<T> arch) where T : IArchitectureFunc
         {
 
-            if (arch.mFunc.Kind.IsMaxLevel(arch.mFunc.Level))
+            if (arch.mFunc.Kind.MaxLevel()<= arch.mFunc.Level)
             {
                 Debug.Log("已經是最大等級");
                 return;

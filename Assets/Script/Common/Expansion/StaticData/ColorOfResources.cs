@@ -7,7 +7,7 @@ namespace Common.StaticExpansion
     /// <summary>
     /// 顏色靜態擴充
     /// </summary>
-    public static class ResourcesOfColor
+    public static class ColorOfResources
     {
         /// <summary>
         /// 對文字置入漸層顏色標籤

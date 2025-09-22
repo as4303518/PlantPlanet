@@ -9,6 +9,9 @@ using Newtonsoft.Json;
 using Unity.VisualScripting;
 using UnityEngine.SocialPlatforms;
 using static UnityEngine.InputManagerEntry;
+using Cysharp.Threading.Tasks;
+using System.Text;
+using Common.Support;
 
 
 
@@ -2054,17 +2057,7 @@ namespace PlantPlanet.Game
             for (int i = 0; i < extraList.Length; i++) 
             {
                 var extra=extraList[i];
-                var value = extra.addStyle switch
-                {
-                    ExtraAddition.additionStyle.Global => extra.initEffectValue+extra.effectValue*(level-1),
-                    ExtraAddition.additionStyle.GlobalArchType => extra.initEffectValue+ extra.effectValue *Mathf.FloorToInt( (level-1)/3),
-                    ExtraAddition.additionStyle.GlobalLand => extra.initEffectValue + extra.effectValue * Mathf.FloorToInt((level - 1) / 3),
-                    ExtraAddition.additionStyle.CurrentPlanet => extra.initEffectValue + extra.effectValue * (level-1),
-                    ExtraAddition.additionStyle.CurrentPlanetArchType => extra.initEffectValue + extra.effectValue * Mathf.FloorToInt((level - 1) / 3),
-                    ExtraAddition.additionStyle.CurrentPlanetLand => extra.initEffectValue + extra.effectValue * Mathf.FloorToInt((level - 1) / 3),
-                    _ => 0
-                };
-            totals.Add(value);
+                totals.Add(extra.EffectValueOfLevel(level));
             }
             return totals;
         }
@@ -2076,10 +2069,10 @@ namespace PlantPlanet.Game
         /// <param name="kind"></param>
         /// <param name="level"></param>
         /// <returns></returns>
-        public static bool IsMaxLevel(this ArchitectureKind kind ,byte level )
+        public static byte MaxLevel(this ArchitectureKind kind )
         {
             
-            return staticArchitectureDictionary[kind].buildAndExchangeCondition[MUser.curMode].Count <= level;
+            return (byte)staticArchitectureDictionary[kind].buildAndExchangeCondition[MUser.curMode].Count;
         }
 
     }
@@ -2414,18 +2407,136 @@ namespace PlantPlanet.Game
         /// </summary>
         public ArchitectureType[] conditionArchTypeArr;
 
-
-        public byte AdditionFrequencyOfLevel(byte level)
+        /// <summary>
+        /// 功能介紹
+        /// ex 需求條件:左邊建築類行為(生產，製造)當前星球的每棟(生產,製造)類型建築增加士氣0.5
+        /// </summary>
+        /// <param name="level"></param>
+        /// <returns></returns>
+        public async UniTask  Introduce(byte level,Action<string>cb)
         {
-            return addStyle switch
+            List<UniTask> list = new List<UniTask>();
+
+            StringBuilder Build = new StringBuilder();
+            string[] strArr = Enumerable.Repeat("", 20).ToArray();
+            int[] formatArr = Enumerable.Repeat(-1, 2).ToArray();//因應format需求 需要format的count到結束的count
+            int count = 0;
+
+
+            if (condition != additionCondition.None) 
             {
-                  
-                _ => 0
+                list.Add(UICodeName.RequirementsConditions.eTranslate(str => strArr[count]=str));
+                count++;
+                var cond = (UICodeName)Enum.Parse(typeof(UICodeName), condition.ToString());
+                list.Add(cond.eTranslate(str => strArr[count] = str));
+                count ++;
+                list.Add( JoinConditionKindString(strArr, _count => count += _count));
+            }
+            
+            var style = (UICodeName)Enum.Parse(typeof(UICodeName), addStyle.ToString());
+            list.Add(style.eTranslate(str => strArr[count] = str));
+            count++;
+            switch (addStyle) 
+            {
+                case additionStyle.GlobalLand:
+                case additionStyle.CurrentPlanetLand:
+                case additionStyle.GlobalArchType:
+                case additionStyle.CurrentPlanetArchType:
+                    formatArr[0] = (count - 1);
+                   list.Add( JoinConditionKindString(strArr, _count => 
+                   { 
+                       count += _count;
+                    formatArr[1] = _count;
+                   }));
+                    break;
+            }
+            list.Add(addType.eTranslate(str => strArr[count] = str));
+            count++;
+            strArr[count] = EffectValueOfLevel(level).ToString();
+            count++;
 
+            await UniTask.WhenAll(list);
 
+            for (int i=0;i<strArr.Length;i++)
+            {
+                if (formatArr[0] > 0 && i == formatArr[0]) 
+                {
+                    int frequency = formatArr[1];
+                    string[] tempArr = new string[formatArr[1]];
 
-            };
+                    for (int a=0; a < frequency; a++) 
+                    {
+                        tempArr[a] = strArr[(i + a+1)];
+                    }
+                    Build.AppendFormat(strArr[i], tempArr);
+                    i += frequency;
+                }
+                Build.Append(strArr[i]);
+            }
+            cb(Build.ToString());
         }
+
+       
+        /// <summary>
+        /// 傳入條件類型
+        /// </summary>
+        /// <returns></returns>
+        private async UniTask JoinConditionKindString(string[] strArr,Action<int> cb)
+        {
+            List<UniTask>list= new List<UniTask>(); 
+            int count = 0;
+            if (conditionTerrainKindArr != null || conditionArchTypeArr != null)
+            {
+                UICodeName type = conditionTerrainKindArr != null ? UICodeName.TerrainTypeIs : UICodeName.ArchitectureTypeIs;
+                list.Add(type.eTranslate(str => strArr[count] = str));
+                count++;
+
+                switch (type)
+                {
+                    case UICodeName.TerrainTypeIs:
+                        for (int i = 0; i < conditionTerrainKindArr.Length; i++)
+                        {
+                            var terrain = conditionTerrainKindArr[i];
+                            list.Add(terrain.eTranslate(str => strArr[count] = str));
+                            count++;
+                        }
+
+                        break;
+                    case UICodeName.ArchitectureTypeIs:
+                        for (int i = 0; i < conditionArchTypeArr.Length; i++)
+                        {
+                            var archType = conditionArchTypeArr[i];
+                            list.Add(archType.eTranslate(str => strArr[count] = str));
+                            count++;
+                        }
+                        break;
+                }
+            }
+            cb(count);
+            await UniTask.WhenAll(list);
+        }
+        /// <summary>
+        /// 根據等級計算條件通過的基礎加乘
+        /// </summary>
+        /// <param name="level"></param>
+        /// <returns></returns>
+        public float EffectValueOfLevel(byte level) 
+        {
+            var value = addStyle switch
+            {
+                ExtraAddition.additionStyle.Global => initEffectValue + effectValue * (level - 1),
+                ExtraAddition.additionStyle.GlobalArchType => initEffectValue + effectValue * Mathf.FloorToInt((level - 1) / 3),
+                ExtraAddition.additionStyle.GlobalLand => initEffectValue + effectValue * Mathf.FloorToInt((level - 1) / 3),
+                ExtraAddition.additionStyle.CurrentPlanet => initEffectValue + effectValue * (level - 1),
+                ExtraAddition.additionStyle.CurrentPlanetArchType => initEffectValue + effectValue * Mathf.FloorToInt((level - 1) / 3),
+                ExtraAddition.additionStyle.CurrentPlanetLand => initEffectValue + effectValue * Mathf.FloorToInt((level - 1) / 3),
+                _ => 0
+            };
+
+            return value;
+
+        }
+
 
         /// <summary>
         /// 加成形式

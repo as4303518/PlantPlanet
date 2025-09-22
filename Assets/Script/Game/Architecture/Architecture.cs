@@ -21,6 +21,7 @@ namespace PlantPlanet.Game
 
         public override ArchitectureKind Kind { get { return mFunc.Kind; } }
 
+        public override byte Level { get { return mFunc.Level; } }
 
         public virtual async UniTask Init(T t) 
         {
@@ -96,7 +97,7 @@ namespace PlantPlanet.Game
 
         public abstract ArchitectureKind Kind { get; }
 
-
+        public abstract byte Level { get; }
         protected abstract void Dispose();
 
         /// <summary>

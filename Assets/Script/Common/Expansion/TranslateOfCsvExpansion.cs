@@ -39,9 +39,12 @@ namespace Common.Support
         /// 物件  建築  材料 地形  偏單字
         /// </summary>
         /// <param name="str"></param>
-        public static void Translate(this ArchitectureKind str, Action<string> cb)
+        public static void Translate(this ArchitectureKind str, Action<string> cb=null, bool isIllustrate = false)
         {
-            TranslateOfCsv.GetSpecifyValueOfCsvFile(str.ToString(), AssetTextType.NameTable, MUser.MyLanguage, cb);
+            if (!isIllustrate)
+                 TranslateOfCsv.GetSpecifyValueOfCsvFile(str.ToString(), AssetTextType.NameTable, MUser.MyLanguage, cb);
+            else
+                TranslateOfCsv.GetSpecifyValueOfCsvFile(str.ToString(), AssetTextType.IllustrateTable, MUser.MyLanguage, cb);
         }
         /// <summary>
         /// 翻譯文字
@@ -75,10 +78,29 @@ namespace Common.Support
         /// 翻譯文字
         /// </summary>
         /// <param name="str"></param>
-        public static async UniTask eTranslate(this ArchitectureKind str, Action<string> cb)
+        public static async UniTask eTranslate(this ArchitectureKind str,Action<string> cb=null, ArchitectureKindArticleStyle style= ArchitectureKindArticleStyle.None)
         {
-            await TranslateOfCsv.eGetSpecifyValueOfCsvFile(str.ToString(), AssetTextType.NameTable, MUser.MyLanguage, cb);
+            switch (style) 
+            {
+                case ArchitectureKindArticleStyle.None:
+                    await TranslateOfCsv.eGetSpecifyValueOfCsvFile(str.ToString(), AssetTextType.NameTable, MUser.MyLanguage, cb);
+                    break;
+                case ArchitectureKindArticleStyle.Illustrate:
+                    await TranslateOfCsv.eGetSpecifyValueOfCsvFile(str.ToString(), AssetTextType.IllustrateTable, MUser.MyLanguage, cb);
+                    break;
+                case ArchitectureKindArticleStyle.Effect:
+                    await TranslateOfCsv.eGetSpecifyValueOfCsvFile(str.ToString()+"Effect", AssetTextType.IllustrateTable, MUser.MyLanguage, cb);
+                    break;
+            }
         }
+
+        public enum ArchitectureKindArticleStyle
+        {
+            None,
+            Illustrate,
+            Effect
+        }
+
         /// <summary>
         /// 翻譯文字
         /// </summary>
@@ -107,6 +129,9 @@ namespace Common.Support
         {
             await TranslateOfCsv.eGetSpecifyValueOfCsvFile(str.ToString(), AssetTextType.UITable, MUser.MyLanguage, cb);
         }
+
+
+
         /// <summary>
         /// 翻譯文字
         /// </summary>
@@ -127,6 +152,8 @@ namespace Common.Support
         {
             await TranslateOfCsv.eGetSpecifyValueOfCsvFile(str.ToString(), AssetTextType.IllustrateTable, MUser.MyLanguage, cb);
         }
+
+
     }
     #endregion
 
@@ -150,6 +177,7 @@ namespace Common.Support
         Consume,
         Store,
         Increase,
+        Total,
         Population,
         Farm,
         ImproveMorale,
@@ -160,6 +188,14 @@ namespace Common.Support
         Condition,
         ByProduction,
 
+        RequirementsConditions,
+        Present,
+        Left,
+        Right,
+        BothSides,
+        BothSidesOfOne,
+        TerrainTypeIs,
+        ArchitectureTypeIs,
 
 
         #endregion
@@ -169,6 +205,7 @@ namespace Common.Support
         ProductConditionPopup,
         LevelUpPopup,
         DestoryArchitecturePopup,
+        ArchitectureInfoPopup,
 
         NewProductionCondition,
         ImprovedProductionCondition,
@@ -184,12 +221,23 @@ namespace Common.Support
         RemainingAvailableField,
         RemainingFieldFull,
         CurrentPlanet,
+        /// <summary>
+        /// 當前星球的每片{0}土地
+        /// </summary>
         CurrentPlanetLand,
+        /// <summary>
+        /// 當前星球的每棟{0}類型建築
+        /// </summary>
         CurrentPlanetArchType,
         Global,
+        /// <summary>
+        /// 全域的每片{0}土地
+        /// </summary>
         GlobalLand,
+        /// <summary>
+        /// 全域的每棟{0}類型建築
+        /// </summary>
         GlobalArchType,
-
 
 
 

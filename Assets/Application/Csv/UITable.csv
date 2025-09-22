@@ -13,6 +13,7 @@ Fabrication$製造合成$$Fabrication$$
 Consume$消耗$$Consume$$
 Store$儲存$$Store$$
 Increase$增加$$Increase$$
+Total$總計$$Total$$
 Population$人口$$Population$$
 Farm$農場$$Farm$$
 ImproveMorale$提升士氣$$ImproveMorale$$
@@ -22,6 +23,14 @@ Decorate$裝飾$$Decorate$$
 Sale$買賣$$Sale$$
 Condition$條件$$Condition$$
 ByProduction$副產品$$ByProduction$$
+RequirementsConditions$需求條件:$$RequirementsConditions$$
+Present$當前$$Present$$
+Left$左邊$$Left$$
+Right$右邊$$Right$$
+BothSides$兩邊$$BothSides$$
+BothSidesOfOne$其中一邊$$BothSidesOfOne$$
+TerrainTypeIs$土地類型為$$TerrainTypeIs$$
+ArchitectureTypeIs$建築類型為$$ArchitectureTypeIs$$
 ArchitectureProductionPopup$產品生產彈窗$$ArchitectureProductionPopup$$
 ProductConditionPopup$產品生產資訊$$ProductConditionPopup$$
 LevelUpPopup$升級資訊$$LevelUpPopup$$
@@ -40,8 +49,8 @@ PleaseSelectProduction$請選擇生產的材料$$PleaseSelectProduction$$
 RemainingAvailableField$剩餘可用欄位:$$RemainingAvailableField$$
 RemainingFieldFull$剩餘欄位已滿$$RemainingFieldFull$$
 CurrentPlanet$當前星球$$CurrentPlanet$$
-CurrentPlanetLand$當前星球的每片特定土地$$CurrentPlanetLand$$
-CurrentPlanetArchType$當前星球的每棟特定類型建築$$CurrentPlanetArchType$$
+CurrentPlanetLand$當前星球的每片{0}土地$$CurrentPlanetLand$$
+CurrentPlanetArchType$當前星球的每棟{0}類型建築$$CurrentPlanetArchType$$
 Global$全域$$Global$$
-GlobalLand$全域的每片特定土地$$GlobalLand$$
-GlobalArchType$全域的每棟特定類型建築$$GlobalArchType$$
+GlobalLand$全域的每片{0}土地$$GlobalLand$$
+GlobalArchType$全域的每棟{0}類型建築$$GlobalArchType$$

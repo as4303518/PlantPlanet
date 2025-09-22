@@ -41,7 +41,9 @@ public class BuildingUnderConstruction : Architecture
     /// </summary>
     private List<VolumeAndCount> inventoryQuantity;
 
-    public override ArchitectureKind Kind { get { return  ArchitectureKind.None; } }
+    public override ArchitectureKind Kind => ArchitectureKind.None;
+
+    public override byte Level => 0;
 
     /// <summary>
     /// Data
@@ -85,6 +87,12 @@ public class BuildingUnderConstruction : Architecture
         /// 建造完成後的回調
         /// </summary>
         public Action buildingComplete;
+        /// <summary>
+        /// 停止建造
+        /// 返回土地為空，返回建材等
+        /// </summary>
+        public Action stopBuildCb;
+
         /// <summary>
         /// 最大建造時間
         /// </summary>
