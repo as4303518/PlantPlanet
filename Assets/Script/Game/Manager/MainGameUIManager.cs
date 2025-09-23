@@ -52,6 +52,11 @@ namespace PlantPlanet.Game
         [SerializeField]
         private GameObject productConditionInfoPopupPrefab = null;
         /// <summary>
+        /// 建築資訊彈窗
+        /// </summary>
+        [SerializeField]
+        private GameObject architectureInfoPopupPrefab = null;
+        /// <summary>
         /// 升級建築彈窗
         /// </summary>
         [SerializeField]
@@ -189,7 +194,7 @@ namespace PlantPlanet.Game
         {
             //檢查是否不是特殊建築
 
-            var spPopup = PopupManager.Instance.FindPopupFromPopupParent<FarmProductionPopup>( farmProductionPopupPrefab);
+            var spPopup = PopupManager.Instance.FindPopupFromPopupParent<FarmProductionPopup>(farmProductionPopupPrefab);
             await PopupManager.Instance.OpenPopup(spPopup,
                 async () =>
                 {
@@ -210,9 +215,56 @@ namespace PlantPlanet.Game
                         reserveProductCb = arch.SetSaveIngredient,
                         transportedProductCb = arch.SetTransportedIngredient,
                         removeFarmDataCb = arch.RemoveFarmProductionData
-                    });});
+                    }); });
 
         }
+
+        public async UniTask OpenArchInfoPopup(PieceLand _land,Architecture arch)
+        {
+            var spPopup = PopupManager.Instance.FindPopupFromPopupParent<ArchitectureInfoPopup>(architectureInfoPopupPrefab);
+            ArchitectureInfoPopup.ArchitectureInfoPopupFunc data = new ArchitectureInfoPopup.ArchitectureInfoPopupFunc() 
+            {
+                 land = _land
+            };
+
+            var workerManager = MainGameManager.Instance.workerManager;
+
+            switch (arch.Kind.GetArchitectureType()) 
+            {
+                case  ArchitectureType.None:
+                    BuildingUnderConstruction build = (BuildingUnderConstruction)arch;
+                    data.calc = build.calcTime;
+                    data.workerCount = () => build.workerList.Count;
+                    data.buildMaxPopulation=build.maxPopulationCount;
+                    data.addBuildWorkerCb =()=> workerManager.SetWorkerToWorker(_land);
+                    data.reduceBuildWorkerCb =build.DisChargeWorker;
+                    break;
+                case ArchitectureType.ImproveMorale:
+                case ArchitectureType.ImproveSpeed:
+                case ArchitectureType.ImproveProduct:
+                    ImproveArch improveArch= (ImproveArch)arch;
+                    data.levelUpCb =()=> OpenLevelPopup(improveArch);
+                    data.destoryCb = improveArch.OnClickDestoryArchitecture;
+                    break;
+                case ArchitectureType.Production:
+                case ArchitectureType.Fabrication:
+                    ProductionArch productionArch = (ProductionArch)arch;
+                    data.levelUpCb = () => OpenLevelPopup(productionArch);
+                    data.destoryCb = productionArch.OnClickDestoryArchitecture;
+                    break;
+            }
+
+            await PopupManager.Instance.OpenPopup(spPopup,
+             async () =>
+                {
+                    await spPopup.Init(data);
+                });
+
+
+           }
+    
+
+
         /// <summary>
         /// 開啟建築等級升級彈窗
         /// </summary>

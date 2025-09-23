@@ -16,7 +16,9 @@ using UnityEngine.UI;
 
 namespace PlantPlanet.Game
 {
-
+    /// <summary>
+    /// 建築資訊彈窗
+    /// </summary>
     public class ArchitectureInfoPopup : BasePopup
     {
         /// <summary>
@@ -72,7 +74,7 @@ namespace PlantPlanet.Game
         private CustomButton destoryBtn;
 
         [SerializeField]
-        private CustomButton levelBtn;
+        private ConditionCustomButton levelBtn;
 
         /// <summary>
         /// 加仔母物件 取消建造 調整工人數等
@@ -84,10 +86,10 @@ namespace PlantPlanet.Game
         private Image loadBar;
 
         /// <summary>
-        /// 剩餘可用欄位
+        /// 剩餘可用人數
         /// </summary>
         [SerializeField]
-        private TextMeshProUGUI remainFieldText;
+        private TextMeshProUGUI remainPopulationText;
 
         /// <summary>
         /// 時間顯示文字
@@ -95,7 +97,7 @@ namespace PlantPlanet.Game
         [SerializeField]
         private TextMeshProUGUI timeText;
         /// <summary>
-        /// 詳派遣工人數量
+        /// 目前派遣工人數量
         /// </summary>
         [SerializeField]
         private TextMeshProUGUI countText;
@@ -139,34 +141,52 @@ namespace PlantPlanet.Game
             else
                 introductionParent.gameObject.SetActive(true);
 
-            if (mFunc.calc == null)
-            {
-                universalParent.gameObject.SetActive(false);
-                loadBarParent.gameObject.SetActive(true);
-            }
-            else if(arch.Kind.GetArchitectureType()== ArchitectureType.Decorate)
+            if (arch.Kind.GetArchitectureType() == ArchitectureType.Decorate)
             {
                 universalParent.gameObject.SetActive(false);
                 loadBarParent.gameObject.SetActive(false);
             }
-            else
+            else if(mFunc.calc==null)
             {
                 universalParent.gameObject.SetActive(true);
                 loadBarParent.gameObject.SetActive(false);
+                list.Add(UICodeName.Destory.eTranslate(str => destoryBtn.SetChildBtnText(str)));
+                list.Add( levelBtn.JudgeCondition(new ConditionCustomButton.ConditionCustomButtonFunc
+                    (
+                    ()=>mFunc.land.curArchitectureObj.Level<mFunc.land.curArchitectureObj.Kind.MaxLevel(),
+                    "BlueSquare",
+                    UICodeName.LevelUp,
+                    "DarkGarySquare",
+                     UICodeName.AchieveMaxLevel
+                    )));
+             //   list.Add(UICodeName.LevelUp.eTranslate(str => levelBtn.SetChildBtnText(str)));
+            }
+            else
+            {
+                universalParent.gameObject.SetActive(false);
+                loadBarParent.gameObject.SetActive(true);
+                mFunc.calc.OnDisplayProgress += DisplayTime;
+                list.Add(UpdateCanAssignPopulationText());
             }
 
-            
-
-            mFunc.calc.OnDisplayProgress += DisplayTime;
-
+            list.Add(UICodeName.ArchitectureInfoPopup.eTranslate(str => titleText.text = str));
+            list.Add(UICodeName.IntorduceAbbreviation.eTranslate(str => abbreviationText.text = str));
             levelText.text = "LV:" + arch.Level;
             list.Add(arch.Kind.eTranslate(str => archNameText.text = str));
-            list.Add(UICodeName.ArchitectureInfoPopup.eTranslate(str => titleText.text = str));
+
             list.Add(arch.Kind.eTranslate(str => introductionText.text = str,  TranslateOfCsvExpansion.ArchitectureKindArticleStyle.Illustrate));
             list.Add(DisplayContent());
 
-            
             await UniTask.WhenAll(list);
+        }
+        /// <summary>
+        /// 更新可分派人數
+        /// </summary>
+        private async UniTask UpdateCanAssignPopulationText() 
+        {
+            countText.text = mFunc.workerCount.ToString();
+            await UICodeName.RemainingAvailablePopuplation.eTranslate(str => 
+           remainPopulationText.text = str + MainGameManager.Instance.workerManager.GetWorkerStateCount(WorkerState.Idle));
         }
 
         /// <summary>
@@ -341,7 +361,29 @@ namespace PlantPlanet.Game
             MUser.mUserData.isAbbreviation = _switch;
             string reserveBtnPath = MUser.mUserData.isAbbreviation ? "OnBtn" : "OffBtn";
             abbreviationBtn.SetBtnImg(reserveBtnPath);
+            introductionParent.gameObject.SetActive(!_switch);
+            archInfoContent.EveryChild<ArchitectureInfoCell>(c => c.SetDisplayText(_switch));
 
+        }
+
+        private void OnClickAddBtn() 
+        {
+            if (mFunc.buildMaxPopulation <= mFunc.workerCount()) return;
+            mFunc.addBuildWorkerCb?.Invoke();
+        }
+        private void OnClickRecudeBtn()
+        {
+            if ( mFunc.workerCount()<=0) return;
+            mFunc.reduceBuildWorkerCb?.Invoke();
+        }
+
+        private void OnClickLevelUpBtn() 
+        {
+            mFunc.levelUpCb?.Invoke();
+        }
+        private void OnClickDestoryBtn()
+        {
+            mFunc.destoryCb?.Invoke();
         }
 
         private void DisplayTime(string time,float percent) 
@@ -364,19 +406,21 @@ namespace PlantPlanet.Game
             ///  含建築 種類 等級 土地種類  跟土地的判斷等
             /// </summary>
             public PieceLand land;
-
+            #region building state
             /// <summary>
             /// 進度條
             /// </summary>
             public CalculateTime calc;
             /// <summary>
-            /// 升級建築
+            /// 建造人口上限
             /// </summary>
-            public Action levelUpCb;
+            public int buildMaxPopulation;
+
             /// <summary>
-            /// 銷毀建築
+            /// 工人數量
             /// </summary>
-            public Action destoryCb;
+            public Func<int> workerCount;
+
             /// <summary>
             /// 增加建築工人
             /// </summary>
@@ -385,10 +429,19 @@ namespace PlantPlanet.Game
             /// 減少建築工人
             /// </summary>
             public Action reduceBuildWorkerCb;
+            #endregion
+
+
+            #region 升級狀態
             /// <summary>
-            /// 確認工人數量的回調
+            /// 升級建築
             /// </summary>
-            public Func<int> confirmWorkerCountCb;
+            public Func<UniTask> levelUpCb;
+            /// <summary>
+            /// 銷毀建築
+            /// </summary>
+            public Action destoryCb;
+            #endregion
         }
 
 

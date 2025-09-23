@@ -17,11 +17,11 @@ namespace PlantPlanet.Game
     /// </summary>
     public class IngredientCellBackground : IngredientCell
     {
-        public readonly string BlueCircle = "Assets/Application/Image/Common/Button/BlueCircle.png";
+        public readonly string BlueCircle = "Assets/Application/Image/Common/Background/BlueCircle.png";
 
-        public readonly string RedCircle = "Assets/Application/Image/Common/Button/RedCircle.png";
+        public readonly string RedCircle = "Assets/Application/Image/Common/Background/RedCircle.png";
 
-        public readonly string OrangeCircle = "Assets/Application/Image/Common/Button/OrangeCircle.png";
+        public readonly string OrangeCircle = "Assets/Application/Image/Common/Background/OrangeCircle.png";
         /// <summary>
         /// 背景圖像
         /// </summary>

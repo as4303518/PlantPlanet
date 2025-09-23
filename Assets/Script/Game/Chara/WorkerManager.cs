@@ -64,9 +64,7 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         public Worker SetWorkerToWorker(PieceLand land,ProductionAndConsumption pac)
         {
-            var works=workerList.Where(v => v.CurState == WorkerState.Idle).ToList();
-            var work = works.GetAngleDifferenceWorker(land.anglePosition);
-            
+            var work = FindNearWorkerOfIdle(land);
             work.SetProposeToWorker(land,pac);//獲得工作
             //給工人工作=>
             return work;
@@ -78,24 +76,19 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         public Worker SetWorkerToWorker(PieceLand land, WorkerState workerState= WorkerState.GoToDestination)
         {
-            var works = workerList.Where(v => v.CurState == WorkerState.Idle).ToList();
-            var work = works.GetAngleDifferenceWorker(land.anglePosition);
-
+            var work = FindNearWorkerOfIdle(land);
             work.SetProposeToWorker(land,workerState);//獲得工作
             //給工人工作=>
             return work;
         }
-        /// <summary>
-        /// 安排工作者休息
-        /// 設置離工作進度最慢的工作者休息
-        /// </summary>
-        /// <returns></returns>
-        public async UniTask SetWorkerToIdleState(Worker worker)
+        private Worker FindNearWorkerOfIdle(PieceLand land) 
         {
-            //讓工作者進入休息
-            worker.CurState = WorkerState.Idle;
-            await UniTask.Yield();
+            var works = workerList.Where(v => v.CurState == WorkerState.Idle).ToList();
+            return works.GetAngleDifferenceWorker(land.anglePosition);
+
         }
+
+
         /// <summary>
         /// 獲得工作者對應狀態的數量
         /// </summary>

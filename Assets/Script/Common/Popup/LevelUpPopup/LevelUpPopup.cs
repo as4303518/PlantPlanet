@@ -52,22 +52,12 @@ namespace PlantPlanet.Game
         /// 升級確認按鈕
         /// </summary>
         [SerializeField]
-        private CustomButton levelUpConfirmBtn;
-        /// <summary>
-        /// 升級確認文字
-        /// </summary>
-        [SerializeField]
-        private TextMeshProUGUI levelUpConfirmText;
+        private ConditionCustomButton levelUpConfirmBtn;
         /// <summary>
         /// 取消按鈕
         /// </summary>
         [SerializeField]
         private CustomButton CancelBtn;
-        /// <summary>
-        /// 取消文字
-        /// </summary>
-        [SerializeField]
-        private TextMeshProUGUI cancelText;
 
         #endregion
 
@@ -183,9 +173,15 @@ namespace PlantPlanet.Game
            list.Add( UICodeName.Consume.eTranslate(str => { consumeTabText.text = str; }));
             list.Add(UICodeName.Info.eTranslate(str => infoTabText.text = str));
             list.Add(UICodeName.ConsumeIngredients.eTranslate(str => { consumeTitleText.text = str; }));
-            list.Add(UICodeName.ConfirmLevelUp.eTranslate(str => levelUpConfirmText.text = str));
-            list.Add(UICodeName.Cancel.eTranslate(str => cancelText.text = str));
-
+            list.Add(UICodeName.Cancel.eTranslate(str => CancelBtn.SetChildBtnText(str) ));
+            list.Add(levelUpConfirmBtn.JudgeCondition(new ConditionCustomButton.ConditionCustomButtonFunc
+            (
+            () => mFunc.curLevel< mFunc.kind.MaxLevel(),
+            "BlueSquare",
+            UICodeName.LevelUp,
+            "DarkGarySquare",
+             UICodeName.AchieveMaxLevel
+            )));
             curLevelText.text = "LV:" + mFunc.curLevel;
             upgradeLevelUpText.text = "LV:" + (mFunc.curLevel+1);
 
@@ -201,6 +197,7 @@ namespace PlantPlanet.Game
             CancelBtn.onClick.AddListener(()=>OnClickCloseBtn().Forget());
             infoTab.onClick.AddListener(OnClickInfoTab);
             consumeTab.onClick.AddListener(OnClickConsumeTab);
+
             levelUpConfirmBtn.onClick.AddListener(OnLevelUpBtn);
         }
         /// <summary>

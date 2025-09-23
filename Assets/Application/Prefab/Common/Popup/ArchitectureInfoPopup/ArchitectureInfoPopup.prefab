@@ -2189,10 +2189,10 @@ MonoBehaviour:
   archInfoContent: {fileID: 732868135736068640}
   universalParent: {fileID: 8863355859575462353}
   destoryBtn: {fileID: 8696216230114354563}
-  levelBtn: {fileID: 8590948465743815857}
+  levelBtn: {fileID: 0}
   loadBarParent: {fileID: 8358989242537657326}
   loadBar: {fileID: 870060870138761182}
-  remainFieldText: {fileID: 9198467969890611962}
+  remainPopulationText: {fileID: 0}
   timeText: {fileID: 4255043932999296914}
   countText: {fileID: 9084070329869421392}
   addBtn: {fileID: 3806177496176530963}

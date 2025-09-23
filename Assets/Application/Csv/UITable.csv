@@ -44,9 +44,11 @@ NewProductionCondition$新增生產序列$$NewProductionCondition$$
 ImprovedProductionCondition$改良生產條件$$ImprovedProductionCondition$$
 ImprovedEffect$提升效果$$ImprovedEffect$$
 IncreasePopulation$增加人口$$IncreasePopulation$$
+AchieveMaxLevel$以達到最大等級$$AchieveMaxLevel$$
 IncreaseField$增加欄位$$IncreaseField$$
 PleaseSelectProduction$請選擇生產的材料$$PleaseSelectProduction$$
 RemainingAvailableField$剩餘可用欄位:$$RemainingAvailableField$$
+RemainingAvailablePopuplation$剩餘可用人數:$$RemainingAvailablePopuplation$$
 RemainingFieldFull$剩餘欄位已滿$$RemainingFieldFull$$
 CurrentPlanet$當前星球$$CurrentPlanet$$
 CurrentPlanetLand$當前星球的每片{0}土地$$CurrentPlanetLand$$

@@ -45,20 +45,28 @@ namespace PlantPlanet.Game
 
         protected override async UniTask UpdateUI()
         {
-            List<UniTask> tasks = new List<UniTask>();
+            List<UniTask> list = new List<UniTask>();
 
-            tasks.Add(UICodeName.ArchitectureProductionPopup.eTranslate(str => titleText.text = str));
-            tasks.Add(mFunc.kind.eTranslate(str => archNameText.text = str));
-            tasks.Add(UICodeName.ReserveProducts.eTranslate(str => reserveProductsText.text = str));
-            tasks.Add(UICodeName.TransportedProducts.eTranslate(str => transportedProductsText.text = str));
-            tasks.Add(UpdateDispatchPersonnelText());
+            list.Add(UICodeName.ArchitectureProductionPopup.eTranslate(str => titleText.text = str));
+            list.Add(mFunc.kind.eTranslate(str => archNameText.text = str));
+            list.Add(UICodeName.ReserveProducts.eTranslate(str => reserveProductsText.text = str));
+            list.Add(UICodeName.TransportedProducts.eTranslate(str => transportedProductsText.text = str));
+            list.Add(UpdateDispatchPersonnelText());
 
-            tasks.Add(UICodeName.LevelUp.eTranslate(str => levelUpBtn.SetChildBtnText(str)));
-            tasks.Add(UICodeName.Destory.eTranslate(str => destoryBtn.SetChildBtnText(str)));
-            tasks.Add(UpdateCell());
+           // list.Add(UICodeName.LevelUp.eTranslate(str => levelUpBtn.SetChildBtnText(str)));
+            list.Add(levelUpBtn.JudgeCondition(new ConditionCustomButton.ConditionCustomButtonFunc
+            (
+            () => mFunc.level < mFunc.kind.MaxLevel(),
+            "BlueSquare",
+            UICodeName.LevelUp,
+            "DarkGarySquare",
+             UICodeName.AchieveMaxLevel
+            )));
+            list.Add(UICodeName.Destory.eTranslate(str => destoryBtn.SetChildBtnText(str)));
+            list.Add(UpdateCell());
             levelText.text = "LV: " + mFunc.level;
             //設置中間的cell
-            await UniTask.WhenAll(tasks);
+            await UniTask.WhenAll(list);
 
         }
         /// <summary>

@@ -1,3 +1,4 @@
+using Common.Support;
 using Cysharp.Threading.Tasks;
 using PlantPlanet.Common;
 using System.Collections;
@@ -61,7 +62,7 @@ namespace PlantPlanet.Game
         /// 升級按鈕
         /// </summary>
         [SerializeField]
-        protected CustomButton levelUpBtn;
+        protected ConditionCustomButton levelUpBtn;
         /// <summary>
         /// 摧毀按鈕
         /// </summary>

@@ -63,12 +63,13 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 刪除建築
         /// </summary>
-        protected virtual void DestoryArchitecture() 
+        protected void DestoryArchitecture() 
         {
             Dispose();
             mFunc.Land.RecycleArchitecture();
             PopupManager.Instance.CloseAllPopup().Forget();
         }
+
 
     }
 
@@ -99,14 +100,14 @@ namespace PlantPlanet.Game
 
         public abstract byte Level { get; }
         protected abstract void Dispose();
-
+        
         /// <summary>
         /// 銷毀建築，需要開啟彈窗詢問
         /// </summary>
         public virtual void OnClickDestoryArchitecture()
         {
             //必須把材料搬空才行，有材料的話會連材料一起銷毀
-            Debug.Log("Not Destory Function");
+            Debug.Log("Not On Click Destory");
         }
         public virtual void OnClickArchitecture()
         {

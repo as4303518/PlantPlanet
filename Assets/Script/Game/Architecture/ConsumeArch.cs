@@ -65,7 +65,6 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         public override async UniTask OnBuildArchitectureTween()
         {
-            await base.OnBuildArchitectureTween();
             await TweenAnimation();
         }
 

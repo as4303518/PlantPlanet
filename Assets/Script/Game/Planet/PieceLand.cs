@@ -41,7 +41,16 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 當前的建築物
         /// </summary>
-        private Architecture curArchitectureObj = default;
+        public Architecture curArchitectureObj = default;
+
+        /// <summary>
+        /// 當前的建造
+        /// </summary>
+        public BuildingUnderConstruction curBuildingUnderConstructionObj = default;
+
+
+
+
         /// <summary>
         /// 獲得該土地的當前建築
         /// </summary>
@@ -91,6 +100,8 @@ namespace PlantPlanet.Game
                 switch (value)
                 {
                     case LandState.None:
+                        ClearCurArchitecture();
+                        ClearCurBuildArchitecture();
                         pieceUI.SetPieceBtn(() => mFunc.OpenCreateArchitectureListPopup(this).Forget());
                         break;
                     case LandState.BuildingConstruction:
@@ -101,7 +112,10 @@ namespace PlantPlanet.Game
                         //已完成建築時，開啟建築面板
                         pieceUI.SetPieceBtn(()=> SetHaveArchitectureSetPieceUIBtn());
                         break;
-
+                    case LandState.ArchitectureLevelUp:
+                        //顯示新增的按鈕
+                        
+                        break;
                 }
 
             }
@@ -198,21 +212,24 @@ namespace PlantPlanet.Game
         /// <summary>
         ///  ///生成建造建築中
         /// </summary>
-        public void CreateBuildingConstruction(ArchitectureKind kind,byte level)
+        public void CreateBuildingConstruction(ArchitectureKind kind,byte _level)
         {
             
             // var sp = Instantiate(buildingConstructionPrefab,transform);
             var sp = this.Spawn( PoolObjectType.BuildingConstruction);
             sp.transform.SetParentAndInit(architecturePoint);
-            var maxValue = kind.GetArchitectureBuildTime(level);
+            curBuildingUnderConstructionObj = sp.GetComponent<BuildingUnderConstruction>();
+            var maxValue = kind.GetArchitectureBuildTime(_level);
             sp.GetComponent<BuildingUnderConstruction>()
                 .Init(new BuildingUnderConstruction.BuildingUnderConstructionFunc() 
                 {
+                     preBuildArch=kind,
+                      level=_level,
                     calcDateTime = new CalculateTime(maxValue),
-                     buildingComplete=()=>CreateArchitecture(kind,level).Forget()
+                     buildingComplete=()=>CreateArchitecture(kind,_level).Forget(),
+                      
                 });
             sp.gameObject.SetActive(true);
-            curArchitectureObj = sp.GetComponent<Architecture>();
             State = LandState.BuildingConstruction;
         }
         /// <summary>
@@ -223,8 +240,8 @@ namespace PlantPlanet.Game
         {
             //根據類型生成建築prefab
             //調整星球大小調整建築大小
-            if (curArchitectureObj != null) RecycleArchitecture();
-
+            if (curArchitectureObj != null) ClearCurArchitecture();
+            if (curBuildingUnderConstructionObj != null) ClearCurBuildArchitecture();
             //var type = ArchitectureFixedData.GetArchitectureType(kind);
             var type = kind.GetArchitectureType();
             switch (type)
@@ -277,6 +294,15 @@ namespace PlantPlanet.Game
             Debug.Log("生成建築=>"+kind.ToString());
         
         }
+
+        private void StopBuild(byte level) 
+        {
+            ClearCurBuildArchitecture();
+            if (level <= 1)RecycleArchitecture();
+        }
+
+
+
         /// <summary>
         /// 設定當有建築時，點選土地UI的反饋
         /// </summary>
@@ -313,7 +339,21 @@ namespace PlantPlanet.Game
                 return null;
         }
 
-
+        public void SetRecycleState(LandState state = LandState.None) 
+        {
+            switch (state) 
+            {
+            case LandState.None:
+                    curArchitectureObj?.ReturnToPool();
+                    curBuildingUnderConstructionObj?.ReturnToPool();
+                    curArchitectureObj = null;
+                    curBuildingUnderConstructionObj = null;
+                    break;
+            
+            }
+        
+        
+        }
 
 
         /// <summary>
@@ -321,12 +361,24 @@ namespace PlantPlanet.Game
         /// </summary>
         public void RecycleArchitecture() 
         {
-            curArchitectureObj.ReturnToPool();
-            curArchitectureObj = null;
-            State = LandState.None;
+            State= LandState.None;
         }
 
-        
+        private void ClearCurArchitecture() 
+        {
+            curArchitectureObj?.ReturnToPool();
+            curArchitectureObj = null;
+        }
+
+        /// <summary>
+        /// 回收建造建築
+        /// </summary>
+        public void ClearCurBuildArchitecture()
+        {
+            curBuildingUnderConstructionObj?.OnClickDestoryArchitecture();
+            curBuildingUnderConstructionObj = null;
+        }
+
 
 
         //必須做ingredient的硬資料 分類哪些是障礙物,哪些是甚麼種類之類
@@ -427,7 +479,7 @@ namespace PlantPlanet.Game
     /// <summary>
     /// 土地狀態
     /// </summary>
-    enum LandState 
+    public enum LandState 
     { 
         /// <summary>
         /// 無
@@ -440,7 +492,12 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 有建築
         /// </summary>
-        HaveArchitecture
+        HaveArchitecture,
+        /// <summary>
+        /// 建築升等
+        /// 維持原建築功能，新增按鈕給玩家派遣工人與查看建築升等情況
+        /// </summary>
+        ArchitectureLevelUp
     
     }
    

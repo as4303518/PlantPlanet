@@ -196,7 +196,7 @@ namespace Common.Support
         BothSidesOfOne,
         TerrainTypeIs,
         ArchitectureTypeIs,
-
+        IntorduceAbbreviation,
 
         #endregion
 
@@ -211,6 +211,7 @@ namespace Common.Support
         ImprovedProductionCondition,
         ImprovedEffect,
         IncreasePopulation,
+        AchieveMaxLevel,
         IncreaseField,
         ConsumeIngredients,
         ConfirmLevelUp,
@@ -219,6 +220,7 @@ namespace Common.Support
         TransportedProducts,
         PleaseSelectProduction,
         RemainingAvailableField,
+        RemainingAvailablePopuplation,
         RemainingFieldFull,
         CurrentPlanet,
         /// <summary>

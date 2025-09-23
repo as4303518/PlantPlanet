@@ -6,14 +6,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
-using System.Xml;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.UI;
 using static PlantPlanet.Game.FarmProductionArch;
 using static PlantPlanet.Game.FarmProductionPopup;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace PlantPlanet.Game
 {
@@ -145,20 +141,27 @@ namespace PlantPlanet.Game
 
         protected override async UniTask UpdateUI()
         {
-            List<UniTask> tasks = new List<UniTask>();
+            List<UniTask> list = new List<UniTask>();
             chooseProductKindWindow.SetActive(false);
-            tasks.Add(UICodeName.ArchitectureProductionPopup.eTranslate(str => titleText.text = str));
-            tasks.Add(mFunc.kind.eTranslate(str => archNameText.text = str));
-            tasks.Add(UICodeName.ReserveProducts.eTranslate(str => reserveProductsText.text = str));
-            tasks.Add(UICodeName.TransportedProducts.eTranslate(str => transportedProductsText.text = str));
-            tasks.Add(UICodeName.LevelUp.eTranslate(str => levelUpBtn.SetChildBtnText(str)));
-            tasks.Add(UICodeName.Destory.eTranslate(str => destoryBtn.SetChildBtnText(str)));
-            tasks.Add(UpdateCell());
+            list.Add(UICodeName.ArchitectureProductionPopup.eTranslate(str => titleText.text = str));
+            list.Add(mFunc.kind.eTranslate(str => archNameText.text = str));
+            list.Add(UICodeName.ReserveProducts.eTranslate(str => reserveProductsText.text = str));
+            list.Add(UICodeName.TransportedProducts.eTranslate(str => transportedProductsText.text = str));
+            list.Add(levelUpBtn.JudgeCondition(new ConditionCustomButton.ConditionCustomButtonFunc
+            (
+            () => mFunc.level < mFunc.kind.MaxLevel(),
+            "BlueSquare",
+            UICodeName.LevelUp,
+            "DarkGarySquare",
+             UICodeName.AchieveMaxLevel
+            )));
+            list.Add(UICodeName.Destory.eTranslate(str => destoryBtn.SetChildBtnText(str)));
+            list.Add(UpdateCell());
             levelText.text = "LV: " + mFunc.level;
-            tasks.Add(UpdateDispatchPersonnelText());
-            tasks.Add(UpdateRemainFieldText());
+            list.Add(UpdateDispatchPersonnelText());
+            list.Add(UpdateRemainFieldText());
             //設置中間的cell
-            await UniTask.WhenAll(tasks);
+            await UniTask.WhenAll(list);
         }
 
         /// <summary>
