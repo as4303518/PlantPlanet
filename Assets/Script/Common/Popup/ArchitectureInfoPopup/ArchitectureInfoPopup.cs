@@ -81,7 +81,9 @@ namespace PlantPlanet.Game
         /// </summary>
         [SerializeField]
         private Transform loadBarParent;
-
+        /// <summary>
+        /// 加載圖片
+        /// </summary>
         [SerializeField]
         private Image loadBar;
 
@@ -101,9 +103,14 @@ namespace PlantPlanet.Game
         /// </summary>
         [SerializeField]
         private TextMeshProUGUI countText;
-
+        /// <summary>
+        /// 增加按鈕
+        /// </summary>
         [SerializeField]
         private CustomButton addBtn;
+        /// <summary>
+        /// 減少按鈕
+        /// </summary>
         [SerializeField]
         private CustomButton reduceBtn;
 
@@ -392,6 +399,16 @@ namespace PlantPlanet.Game
             loadBar.fillAmount = percent;
         
         }
+
+        protected override void ButtonDispose()
+        {
+            levelBtn.onClick.RemoveAllListeners();
+            destoryBtn.onClick.RemoveAllListeners();
+            addBtn.onClick.RemoveAllListeners();
+            reduceBtn.onClick.RemoveAllListeners();
+
+        }
+
 
         protected override void Dispose()
         {

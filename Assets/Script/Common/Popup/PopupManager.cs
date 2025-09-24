@@ -124,7 +124,8 @@ namespace PlantPlanet.Common
         private void EventExecute()
         {
             bool isOpen = false;
-            popupParent.EveryChild(c =>
+
+            popupParent.EveryChild(c=>
             { 
                 if(c.gameObject.activeSelf)isOpen = true;
             });

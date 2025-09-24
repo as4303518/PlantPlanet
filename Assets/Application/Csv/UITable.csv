@@ -23,6 +23,8 @@ Decorate$裝飾$$Decorate$$
 Sale$買賣$$Sale$$
 Condition$條件$$Condition$$
 ByProduction$副產品$$ByProduction$$
+ArchitectureInfo$建築資訊$$ArchitectureInfo$$
+ArchFunction$功能彈窗$$ArchFunction$$
 RequirementsConditions$需求條件:$$RequirementsConditions$$
 Present$當前$$Present$$
 Left$左邊$$Left$$
@@ -31,6 +33,9 @@ BothSides$兩邊$$BothSides$$
 BothSidesOfOne$其中一邊$$BothSidesOfOne$$
 TerrainTypeIs$土地類型為$$TerrainTypeIs$$
 ArchitectureTypeIs$建築類型為$$ArchitectureTypeIs$$
+IntorduceAbbreviation$簡介縮寫$$IntorduceAbbreviation$$
+CancelBuilding$取消建造$$CancelBuilding$$
+CancelLevel$取消升級$$CancelLevel$$
 ArchitectureProductionPopup$產品生產彈窗$$ArchitectureProductionPopup$$
 ProductConditionPopup$產品生產資訊$$ProductConditionPopup$$
 LevelUpPopup$升級資訊$$LevelUpPopup$$

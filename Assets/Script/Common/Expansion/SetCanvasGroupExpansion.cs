@@ -185,23 +185,45 @@ namespace Common.Support
                 }
             }
         }
-
         /// <summary>
-        /// 遍歷 子物件
+        /// 遍歷子物件
         /// </summary>
         /// <param name=""></param>
-        public static void EveryChild(this Transform trans, Action<Transform> cb)
+        public static async UniTask eEveryChild(this Transform trans,float delay, Action<int, Transform> cb)
         {
             if (trans.childCount > 0)
             {
                 for (int i = 0; i < trans.childCount; i++)
                 {
                     var child = trans.GetChild(i);
-                    cb(child);
+                    cb(i, child);
+                    await UniTask.WaitForSeconds(delay);
                 }
             }
         }
-
+        /// <summary>
+        /// 遍歷 子物件
+        /// </summary>
+        /// <param name=""></param>
+        public static void EveryChild(this Transform trans, Action<int,Transform> cb)
+        {
+            if (trans.childCount > 0)
+            {
+                for (int i = 0; i < trans.childCount; i++)
+                {
+                    var child = trans.GetChild(i);
+                    cb(i,child);
+                }
+            }
+        }
+        /// <summary>
+        /// 遍歷 子物件
+        /// </summary>
+        /// <param name=""></param>
+        public static void EveryChild(this Transform trans, Action<Transform> cb)
+        {
+            trans.EveryChild((i, c) => cb(c));
+        }
         /// <summary>
         /// 遍歷 子物件
         /// </summary>

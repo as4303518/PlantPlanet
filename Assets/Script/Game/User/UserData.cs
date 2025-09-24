@@ -74,18 +74,25 @@ namespace PlantPlanet.User
             else
                 return false;
         }
-
         /// <summary>
         /// 生產pac的條件
         /// </summary>
         /// <returns></returns>
         public bool ProductPacCondition(ProductionAndConsumption pac)
         {
-            if (pac.consumeExchange != null && pac.consumeExchange.Count > 0)
+            return ProductPacCondition(pac.consumeExchange);
+        }
+        /// <summary>
+        /// 生產pac的條件
+        /// </summary>
+        /// <returns></returns>
+        public bool ProductPacCondition(List<VolumeAndCount> vacList)
+        {
+            if (vacList != null && vacList.Count > 0)
             {
-                for (int i = 0; i < pac.consumeExchange.Count; i++)
+                for (int i = 0; i < vacList.Count; i++)
                 {
-                    var consume = pac.consumeExchange[i];
+                    var consume = vacList[i];
                     if (!ConfirmIngredientCountSufficient(consume))
                     {
                         Debug.Log("材料不足=>" + consume.kind);
@@ -93,7 +100,7 @@ namespace PlantPlanet.User
                     }
                 }
                 //到這裡代表材料充足
-                TakeOutIngredient(pac);
+                TakeOutIngredient(vacList);
             }
             return true;
         }
@@ -117,11 +124,13 @@ namespace PlantPlanet.User
         /// </summary>
         /// <param name="kind"></param>
         /// <returns></returns>
-        public void DepositIngredient(VolumeAndCount vac)
+        public void DepositIngredient(params VolumeAndCount[] vacArr)
         {
-
-
-            DepositIngredient(vac.kind,(uint)vac.count);
+            for (int i = 0; i < vacArr.Length; i++)
+            { 
+                var vac=vacArr[i];
+                DepositIngredient(vac.kind, (uint)vac.count);
+            }
         }
 
         /// <summary>
@@ -158,6 +167,20 @@ namespace PlantPlanet.User
                 TakeOutIngredient(vac.kind, (uint)vac.count);
             }
         }
+        /// <summary>
+        /// 取出材料
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <returns></returns>
+        private void TakeOutIngredient(List<VolumeAndCount> vacList)
+        {
+            for (int i = 0; i < vacList.Count; i++)
+            {
+                var vac = vacList[i];
+                TakeOutIngredient(vac.kind, (uint)vac.count);
+            }
+        }
+
         /// <summary>
         /// 取出材料
         /// </summary>

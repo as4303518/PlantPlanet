@@ -187,7 +187,8 @@ namespace Common.Support
         Sale,
         Condition,
         ByProduction,
-
+        ArchitectureInfo,
+        ArchFunction,
         RequirementsConditions,
         Present,
         Left,
@@ -197,7 +198,8 @@ namespace Common.Support
         TerrainTypeIs,
         ArchitectureTypeIs,
         IntorduceAbbreviation,
-
+        CancelBuilding,
+        CancelLevel,
         #endregion
 
         #region 少數關鍵字

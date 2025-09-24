@@ -66,14 +66,17 @@ namespace PlantPlanet.Game
 
                 await pl.Init
                     (
-                    new PieceLand.PieceLandFunc(
-                        colorRange, 
+                    new PieceLand.PieceLandFunc
+                    (
+                        colorRange,
                         new IngredientData(IngredientKind.Wood, 1),
                         mAngle,
                         radian,
                         mFunc.size,
                         mFunc.OpenCreateArchitectureListPopup,
-                        mFunc.OpenCorrespondArchitecturePopup
+                        mFunc.OpenCorrespondArchitecturePopup,
+                        mFunc.OpenArchInfoPopup
+
                         )
                     );
 
@@ -95,6 +98,10 @@ namespace PlantPlanet.Game
             /// 點選土地(有建築時)
             /// </summary>
             public Func<Architecture, UniTask> OpenCorrespondArchitecturePopup;
+            /// <summary>
+            /// 點選土地(有建築時)
+            /// </summary>
+            public Func<PieceLand,Architecture, UniTask> OpenArchInfoPopup;
             /// <summary>
             /// 顯示有幾塊土地
             /// </summary>

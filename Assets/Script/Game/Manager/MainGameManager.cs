@@ -1,6 +1,7 @@
 using Common.Support;
 using Cysharp.Threading.Tasks;
 using PlantPlanet.User;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading;
@@ -24,6 +25,16 @@ namespace PlantPlanet.Game
         /// 當前的行星
         /// </summary>
         public Planet curPlanet = null;
+        [SerializeField]
+        /// <summary>
+        /// 關注管理員
+        /// </summary>
+        private FocusManager focusManager = null;
+
+        public Action<PieceLand> GetFocus=>focusManager.GetFocus;
+
+        public PieceLand focusLand => focusManager.land;
+
         /// <summary>
         /// 整個遊戲執行的母物件
         /// </summary>
@@ -63,7 +74,9 @@ namespace PlantPlanet.Game
             {
                 size= Planet.PlanetFunc.PlanetSize.PieceOf8,
                 OpenCreateArchitectureListPopup=UIManager.OpenArchitectureListPopup ,
-                OpenCorrespondArchitecturePopup=UIManager.OpenCorrespondArchitecturePopup
+                OpenCorrespondArchitecturePopup=UIManager.OpenCorrespondArchitecturePopup,
+                 OpenArchInfoPopup=UIManager.OpenArchInfoPopup,
+
             });
         }
 

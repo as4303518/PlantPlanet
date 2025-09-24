@@ -92,6 +92,7 @@ namespace PlantPlanet.Game
         /// </summary>
         public async UniTask OpenArchitectureListPopup(PieceLand _land)
         {
+            Debug.Log("偵測是否開啟");
             var spPopup = PopupManager.Instance.FindPopupFromPopupParent<ArchitectureListPopup>(architectureListPopupPrefab);
 
             await PopupManager.Instance.OpenPopup(
@@ -229,29 +230,38 @@ namespace PlantPlanet.Game
 
             var workerManager = MainGameManager.Instance.workerManager;
 
-            switch (arch.Kind.GetArchitectureType()) 
+
+            if (arch.Kind == ArchitectureKind.None) 
             {
-                case  ArchitectureType.None:
-                    BuildingUnderConstruction build = (BuildingUnderConstruction)arch;
-                    data.calc = build.calcTime;
-                    data.workerCount = () => build.workerList.Count;
-                    data.buildMaxPopulation=build.maxPopulationCount;
-                    data.addBuildWorkerCb =()=> workerManager.SetWorkerToWorker(_land);
-                    data.reduceBuildWorkerCb =build.DisChargeWorker;
-                    break;
-                case ArchitectureType.ImproveMorale:
-                case ArchitectureType.ImproveSpeed:
-                case ArchitectureType.ImproveProduct:
-                    ImproveArch improveArch= (ImproveArch)arch;
-                    data.levelUpCb =()=> OpenLevelPopup(improveArch);
-                    data.destoryCb = improveArch.OnClickDestoryArchitecture;
-                    break;
-                case ArchitectureType.Production:
-                case ArchitectureType.Fabrication:
-                    ProductionArch productionArch = (ProductionArch)arch;
-                    data.levelUpCb = () => OpenLevelPopup(productionArch);
-                    data.destoryCb = productionArch.OnClickDestoryArchitecture;
-                    break;
+                BuildingUnderConstruction build = (BuildingUnderConstruction)arch;
+                data.calc = build.calcTime;
+                data.workerCount = () => build.workerList.Count;
+                data.buildMaxPopulation = build.maxPopulationCount;
+                data.addBuildWorkerCb = () => workerManager.SetWorkerToWorker(_land);
+                data.reduceBuildWorkerCb = build.DisChargeWorker;
+
+            }
+            else
+            {
+                switch (arch.Kind.GetArchitectureType())
+                {
+                    case ArchitectureType.ImproveMorale:
+                    case ArchitectureType.ImproveSpeed:
+                    case ArchitectureType.ImproveProduct:
+                        ImproveArch improveArch = (ImproveArch)arch;
+                        data.levelUpCb = () => OpenLevelPopup(improveArch);
+                        data.destoryCb = improveArch.OnClickDestoryArchitecture;
+                        break;
+                    /*    case ArchitectureType.Production:
+                        case ArchitectureType.Fabrication:
+                            ProductionArch productionArch = (ProductionArch)arch;
+                            data.levelUpCb = () => OpenLevelPopup(productionArch);
+                            data.destoryCb = productionArch.OnClickDestoryArchitecture;
+                            break;*/
+                    default:
+                        Debug.Log("未加入實作的類別=>" + arch.Kind);
+                        break;
+                }
             }
 
             await PopupManager.Instance.OpenPopup(spPopup,
@@ -287,7 +297,7 @@ namespace PlantPlanet.Game
                 {
                     curLevel = arch.mFunc.Level,
                     kind = arch.mFunc.Kind,
-                    levelUpCb = arch.LevelUp,
+                    levelUpCb =()=>arch.mFunc.Land.CurArchitectureLevelUp(arch.LevelUp),
                     InfoPopupCb = PopupManager.Instance.OpenConsumeInfoPopup
                 });
             });

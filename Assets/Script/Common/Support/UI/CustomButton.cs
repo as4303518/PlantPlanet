@@ -1,6 +1,7 @@
 using Common.Support;
 using Cysharp.Threading.Tasks;
 using PlantPlanet.Support;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -92,6 +93,36 @@ namespace Common.Support
             else
                 Debug.LogWarning("沒抓到圖片=>" + path);
         }
-
+        /// <summary>
+        /// 透過data設定按鈕
+        /// </summary>
+        /// <returns></returns>
+        public async UniTask SetButtonSettingFormData(ButtonFunctionPackage data,Action cb=null) 
+        {
+            List<UniTask> list=new List<UniTask>();
+            list.Add(data.displayStr.eTranslate(str => SetChildBtnText(str)));
+            list.Add(LoadAssetManager.LoadAsset<Sprite>(string.Format(ResourcesPath.BtnGroupPath, data.btnSprPath), res => btnImg.sprite = res));
+            await UniTask.WhenAll(list);
+            onClick.AddListener(() => data.OnClickCb());
+            cb?.Invoke();
+        }
+    }
+    /// <summary>
+    /// 按鈕功能Data
+    /// </summary>
+    public struct ButtonFunctionPackage
+    {
+        /// <summary>
+        /// 按鈕顯示文字
+        /// </summary>
+        public UICodeName displayStr;
+        /// <summary>
+        /// 按鈕背景圖像
+        /// </summary>
+        public string btnSprPath;
+        /// <summary>
+        /// 按鈕點擊後的功能
+        /// </summary>
+        public Action OnClickCb;
     }
 }

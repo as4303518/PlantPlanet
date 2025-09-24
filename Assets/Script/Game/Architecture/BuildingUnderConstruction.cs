@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Common.Support;
 using Cysharp.Threading.Tasks;
+using PlantPlanet.Expansion;
 
 namespace PlantPlanet.Game
 {
@@ -23,6 +24,13 @@ namespace PlantPlanet.Game
         /// </summary>
         [SerializeField]
         private TextMeshProUGUI displayTime;
+
+        /// <summary>
+        /// 取消建造
+        /// </summary>
+        [SerializeField]
+        private CustomButton cancelBuildBtn;
+
         /// <summary>
         /// 建造的工人們
         /// </summary>
@@ -39,13 +47,10 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 要求的數量
         /// (先以般材料為主，如果材料缺少，就根據需求量來判定能蓋幾趴)
+        /// 會直接從總倉庫拿
         /// </summary>
-        private List<VolumeAndCount> requestQuantity;
+        public List<VolumeAndCount> RequestIngredient=> mfunc.requestIngredient;
 
-        /// <summary>
-        /// 當前存貨數量
-        /// </summary>
-        private List<VolumeAndCount> inventoryQuantity;
         /// <summary>
         /// 時間計算
         /// </summary>
@@ -58,7 +63,7 @@ namespace PlantPlanet.Game
 
         public override ArchitectureKind Kind => ArchitectureKind.None;
 
-        public override byte Level => 0;
+        public override byte Level => mfunc.level;
 
         /// <summary>
         /// Data
@@ -69,19 +74,27 @@ namespace PlantPlanet.Game
         /// 
         /// </summary>
         /// <param name="_func"></param>
-        public void Init(BuildingUnderConstructionFunc _func)
+        public async UniTask Init(BuildingUnderConstructionFunc _func)
         {
             mfunc = _func;
             //calcDateTime = mfunc.calcDateTime;
+            await UpdateUI();
+            SetButtonSetting();
             StartCountDown().Forget();
         }
 
-        private void UpdateUI() 
+        private async UniTask UpdateUI() 
         {
-        
+            await mfunc.preBuildArch.GetArchitectureSpr(spr => mainSprRender.sprite = spr);
             //此腳本尚未加載mainSpriteRenderer 
         
         
+        }
+
+        private void SetButtonSetting() 
+        {
+            ButtonDispose();
+            archBtn.onClick.AddListener(OnClickArchitecture);
         }
 
         public async UniTask StartCountDown()
@@ -90,16 +103,20 @@ namespace PlantPlanet.Game
             await mfunc.calcDateTime.StartCalc((timeStr, bar) =>
             {
                 displayTime.text = timeStr;
-                loadingBarImg.fillAmount = bar;                   
-                mfunc.calcDateTime.SetRecudeValue = 
-                MainGameManager.Instance.aData.morale*Mathf.Clamp(1+(workerList.Count*0.25f),1,maxPopulationCount);
+                loadingBarImg.fillAmount = bar;
+                mfunc.calcDateTime.SetRecudeValue =
+                MainGameManager.Instance.aData.morale * Mathf.Clamp(1 + (workerList.Count * 0.25f), 1, maxPopulationCount);
             },
-            mfunc.buildingComplete
+            ()=> {
+                DisChargeAllWorker();
+                mfunc.buildingComplete(); 
+            }
             );
         }
 
+
         /// <summary>
-        /// 
+        /// 減少建造人數
         /// </summary>
         public void DisChargeWorker() 
         {
@@ -108,15 +125,29 @@ namespace PlantPlanet.Game
             workerList.Remove(worker);
             worker.SetIdleToWorker();
         }
-
+        /// <summary>
+        /// 將所有建築工人恢復至閒置狀態
+        /// </summary>
+        private void DisChargeAllWorker()
+        {
+            if (workerList.Count <= 0) return;
+            for (int i = 0; i < workerList.Count; i++) workerList[i].SetIdleToWorker();
+            workerList.Clear();
+        }
         public override void OnClickArchitecture()
         {
+            mfunc.openPieceLandFunctionBtnPopup?.Invoke();
             //#### to do 開啟建築資訊彈窗
         }
 
         public override void OnClickDestoryArchitecture()
         {
             Dispose();
+        }
+
+        private void ButtonDispose() 
+        {
+            archBtn.onClick.RemoveAllListeners();
         }
 
         protected override void Dispose()
@@ -134,24 +165,26 @@ namespace PlantPlanet.Game
             /// </summary>
             public ArchitectureKind preBuildArch;
             /// <summary>
-            /// 建造預升等級
+            /// 提升的等級
             /// </summary>
             public byte level;
             /// <summary>
             /// 建造完成後的回調
             /// </summary>
             public Action buildingComplete;
-            /// <summary>
-            /// 停止建造
-            /// 返回土地為空，返回建材等
-            /// 或者取消升等
-            /// </summary>
-            public Action stopBuildCb;
 
             /// <summary>
             /// 最大建造時間
             /// </summary>
             public CalculateTime calcDateTime;
+            /// <summary>
+            /// 開啟土地的多功能UI按鈕
+            /// </summary>
+            public Action openPieceLandFunctionBtnPopup;
+            /// <summary>
+            /// 建造的所需材料
+            /// </summary>
+            public List<VolumeAndCount> requestIngredient;
 
         }
 
