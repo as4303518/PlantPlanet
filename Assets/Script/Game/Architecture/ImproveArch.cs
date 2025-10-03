@@ -29,10 +29,10 @@ namespace PlantPlanet.Game
         }
         private void SetButtonSetting()
         {
-            archBtn.onClick.AddListener(() => mFunc.OpenImproveArchPopup(this).Forget());
+            archBtn.onClick.AddListener(() => mFunc.OpenArchFunctionBtnList());
         }
 
-        /// <summary>
+     /*   /// <summary>
         /// 獲得所有相應加成的數值
         /// </summary>
         /// <returns></returns>
@@ -60,7 +60,7 @@ namespace PlantPlanet.Game
             }
 
             return arr;
-        }
+        }*/
 
         /// <summary>
         /// 建築升級設定
@@ -71,7 +71,9 @@ namespace PlantPlanet.Game
         }
         protected override void Dispose()
         {
-            mFunc.refreshEffectValue();
+            //因為建築還未刪，這時候跑加成數據刷新 也只會把沒刪掉的建築算進去
+            //mFunc.refreshEffectValue();
+
         }
 
         public struct ImproveArchFunc : IArchitectureFunc
@@ -106,7 +108,7 @@ namespace PlantPlanet.Game
             /// <summary>
             /// 開啟鼓舞視窗
             /// </summary>
-            public Func<ImproveArch, UniTask> OpenImproveArchPopup;
+            public Action OpenArchFunctionBtnList;
             /// <summary>
             /// 獲得該加成的總加成
             /// </summary>
@@ -118,13 +120,13 @@ namespace PlantPlanet.Game
             public Action refreshEffectValue;
 
             public ImproveArchFunc(PieceLand _land, ArchitectureKind _kind, byte _level,
-                Func<ImproveArch, UniTask> _OpenImproveArchPopup, Func<PieceLand, 
+                Action _OpenArchFunctionBtnList, Func<PieceLand, 
                     ArchitectureKind, byte, List<float>> _GetEffectTotalValue, Action _refreshEffectValue)
             {
                 level = _level;
                 pieceLand = _land;
                 kind = _kind;
-                OpenImproveArchPopup = _OpenImproveArchPopup;
+                OpenArchFunctionBtnList = _OpenArchFunctionBtnList;
                 GetEffectTotalValue = _GetEffectTotalValue;
                 refreshEffectValue= _refreshEffectValue;
             }

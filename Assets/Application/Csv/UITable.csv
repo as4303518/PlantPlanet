@@ -26,6 +26,7 @@ ByProduction$副產品$$ByProduction$$
 ArchitectureInfo$建築資訊$$ArchitectureInfo$$
 ArchFunction$功能彈窗$$ArchFunction$$
 RequirementsConditions$需求條件:$$RequirementsConditions$$
+AfterAchieveCondition$達成條件後:$$AfterAchieveCondition$$
 Present$當前$$Present$$
 Left$左邊$$Left$$
 Right$右邊$$Right$$
@@ -36,8 +37,11 @@ ArchitectureTypeIs$建築類型為$$ArchitectureTypeIs$$
 IntorduceAbbreviation$簡介縮寫$$IntorduceAbbreviation$$
 CancelBuilding$取消建造$$CancelBuilding$$
 CancelLevel$取消升級$$CancelLevel$$
+LevelComplete$升級完成$$LevelComplete$$
+BuildingComplete$建造完成$$BuildingComplete$$
 ArchitectureProductionPopup$產品生產彈窗$$ArchitectureProductionPopup$$
 ProductConditionPopup$產品生產資訊$$ProductConditionPopup$$
+ArchitectureInfoPopup$建築資訊$$ArchitectureInfoPopup$$
 LevelUpPopup$升級資訊$$LevelUpPopup$$
 DestoryArchitecturePopup$刪除建築$$DestoryArchitecturePopup$$
 ConsumeIngredients$消耗素材$$ConsumeIngredients$$
@@ -55,6 +59,8 @@ PleaseSelectProduction$請選擇生產的材料$$PleaseSelectProduction$$
 RemainingAvailableField$剩餘可用欄位:$$RemainingAvailableField$$
 RemainingAvailablePopuplation$剩餘可用人數:$$RemainingAvailablePopuplation$$
 RemainingFieldFull$剩餘欄位已滿$$RemainingFieldFull$$
+BuildFail$建造失敗$$BuildFail$$
+NotAvailableBuildLand$非可建造的土地$$NotAvailableBuildLand$$
 CurrentPlanet$當前星球$$CurrentPlanet$$
 CurrentPlanetLand$當前星球的每片{0}土地$$CurrentPlanetLand$$
 CurrentPlanetArchType$當前星球的每棟{0}類型建築$$CurrentPlanetArchType$$

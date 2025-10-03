@@ -1619,7 +1619,7 @@ MonoBehaviour:
       m_Calls: []
   againClickTime: 0
   btnText: {fileID: 0}
-  btnImg: {fileID: 0}
+  btnImg: {fileID: 2494893348336073253}
 --- !u!114 &1345267733467748034
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2019,6 +2019,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8236289380821806647, guid: 9b02920f09a80f842aca57d10e535449, type: 3}
+      propertyPath: btnImg
+      value: 
+      objectReference: {fileID: 8837928731968398876}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2029,3 +2033,14 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 4656346302223935114, guid: 9b02920f09a80f842aca57d10e535449, type: 3}
   m_PrefabInstance: {fileID: 5488644776986224461}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8837928731968398876 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3930855237482496337, guid: 9b02920f09a80f842aca57d10e535449, type: 3}
+  m_PrefabInstance: {fileID: 5488644776986224461}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

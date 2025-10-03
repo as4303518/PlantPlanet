@@ -37,7 +37,6 @@ namespace PlantPlanet.Game
         public void Dispose() 
         {
             contentText.text = "";
-        
         }
 
 

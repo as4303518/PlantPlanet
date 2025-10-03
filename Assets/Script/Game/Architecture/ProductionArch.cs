@@ -51,7 +51,7 @@ namespace PlantPlanet.Game
         /// </summary>
         private void SetButtonSetting() 
         {
-            archBtn.onClick.AddListener(()=>mFunc.OpenArchProductionPopup(this).Forget());
+            archBtn.onClick.AddListener(()=>mFunc.openArchFunctionBtnList());
         }
 
         /// <summary>
@@ -76,26 +76,14 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 刪除建築
         /// </summary>
-        public override void OnClickDestoryArchitecture()
+        public void OnClickDestoryArchitecture()
         {
-            IllustrateTableName content ;
-            if (InventoryQuantity!=null&&InventoryQuantity.Any(v => v.count > 0)) 
-            {
-                content =  IllustrateTableName.CanYouConfirmDestoryArchitectureBeforeStoredIngredient;
-                
-            }
-            else
-            {
-                content = IllustrateTableName.CanYouConfirmDestoryArchitecture;
-            }
-            PopupManager.Instance.OpenConfirmPopup(
-                new ConfirmPopup.ConfirmPopupFunc() 
-                { 
-                 title= UICodeName.DestoryArchitecturePopup,
-                 content= content,
-                 confirmCb=DestoryArchitecture
-                },true).Forget();
-
+            Debug.Log("是這個?");
+               OnClickDestoryArchitecture
+                    (
+                    IllustrateTableName.CanYouConfirmDestoryArchitectureBeforeStoredIngredient,
+                    ()=>InventoryQuantity != null && InventoryQuantity.Any(v => v.count > 0)
+                    );
         }
 
         protected override void Dispose()
@@ -145,19 +133,24 @@ namespace PlantPlanet.Game
             /// 顯示土地
             /// </summary>
             public PieceLand Land{ get { return pieceLand; } }
-
             /// <summary>
+            /// 開啟建築的方法陣列
+            /// </summary>
+            public Action openArchFunctionBtnList;
+
+           /* /// <summary>
             /// 開啟生產建築彈窗
             /// </summary>
-            public Func<ProductionArch,UniTask> OpenArchProductionPopup;
+            public Func<ProductionArch,UniTask> OpenArchProductionPopup;*/
 
 
-            public ProductionArchFunc(PieceLand _land,ArchitectureKind _kind, byte _level , Func<ProductionArch,UniTask> _OpenArchProductionPopup) 
+            public ProductionArchFunc(PieceLand _land,ArchitectureKind _kind, byte _level, Action _openArchFunctionBtnList) 
             { 
                 level = _level;
                 pieceLand = _land;
                 kind = _kind;
-                OpenArchProductionPopup = _OpenArchProductionPopup;
+                openArchFunctionBtnList = _openArchFunctionBtnList;
+                //OpenArchProductionPopup = _OpenArchProductionPopup;
             }
 
 

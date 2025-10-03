@@ -138,5 +138,26 @@ namespace PlantPlanet.Expansion
             cb(terrainSpr);
 
         }
+        /// <summary>
+        /// 透過 kind 獲得對應的 functionIcon
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <param name="cb"></param>
+        /// <returns></returns>
+        public async static UniTask GetTerrainLandPiece(this TerrainKind kind,int angle, Action<Sprite> cb)
+        {
+            Sprite terrainSpr = null;
+            await LoadAssetManager.LoadAsset<Sprite>(
+                ResourcesPath.LandPiecePath+kind.ToString()+angle+".png"
+                , res => {
+                    terrainSpr = res;
+                });
+            cb(terrainSpr);
+
+        }
+
+
+
+
     }//----class
 }//---------namespace

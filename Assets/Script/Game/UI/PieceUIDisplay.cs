@@ -1,6 +1,7 @@
 using Common.Support;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
+using Newtonsoft.Json;
 using PlantPlanet.Support;
 using System;
 using System.Collections;
@@ -95,6 +96,11 @@ namespace PlantPlanet.Game
             pieceBtn.onClick.RemoveAllListeners();
             if (OnClickAction != null) pieceBtn.onClick.AddListener(OnClickAction);
         }*/
+
+
+
+        private CancellationTokenSource setBtnFunctionToken = new CancellationTokenSource();
+
         /// <summary>
         /// 設置按鈕外貌與功能
         /// </summary>
@@ -103,13 +109,18 @@ namespace PlantPlanet.Game
         public async UniTask SetButtonFunction(params ButtonFunctionPackage[] dataArr) 
         {
             CloseFunctionBtn();
+            setBtnFunctionToken=new CancellationTokenSource();
             List<UniTask> list = new List<UniTask>();
+
             for (int i = 0; i < dataArr.Length; i++) 
             {
                 var data=dataArr[i];
-                var btn=buttonParent.GetChild(i).GetComponent<CustomButton>();
-
-               list.Add( btn.SetButtonSettingFormData(data,()=>btn.gameObject.SetActive(true)));
+                var btnChild = buttonParent.GetChild(i);
+                var btn=btnChild.GetComponentInChildren<CustomButton>();
+               list.Add( btn.SetButtonSettingFormData(
+                   data,
+                   ()=> btnChild.gameObject.SetActive(true),
+                   setBtnFunctionToken.Token));
             }
             await UniTask.WhenAll(list);
         }
@@ -120,9 +131,10 @@ namespace PlantPlanet.Game
         /// </summary>
         public void CloseFunctionBtn()
         {
+            setBtnFunctionToken?.Cancel();
             buttonParent.EveryChild(c => 
             { 
-                c.GetComponent<CustomButton>().onClick.RemoveAllListeners();
+                c.GetComponentInChildren<CustomButton>().onClick.RemoveAllListeners();
                 c.gameObject.SetActive(false);
             });
         }
@@ -156,7 +168,14 @@ namespace PlantPlanet.Game
         { 
             await UniTask.Yield();
         }
-
+        /// <summary>
+        /// 清空顯示狀態
+        /// </summary>
+        public void ClearPieceDisplayState()
+        {
+            MainGameManager.Instance.GetFocus(null);
+            pieceBtn.onClick.RemoveAllListeners();
+        }
         public void Dispose()
         {
             pieceBtn.onClick.RemoveAllListeners();
@@ -169,7 +188,7 @@ namespace PlantPlanet.Game
         private async UniTask PieceLandUITweenIn(CancellationToken token) 
         {
             buttonParent.gameObject.SetActive(true);
-            buttonParent.gameObject.SetUICanvasGroup(1);
+            buttonParent.gameObject.SetUICanvasGroup(0);
 
             buttonParent.gameObject.eSetUICanvasGroup(1,duration:0.25f,token:token).Forget();
             if (buttonParent.childCount > 0)
@@ -177,15 +196,26 @@ namespace PlantPlanet.Game
                 for (int i = 0; i < buttonParent.childCount; i++)
                 {
                     var rect = buttonParent.GetChild(i).GetComponent<RectTransform>();
-                    rect.anchoredPosition = new Vector2(60, rect.anchoredPosition.y);
+                    rect.eulerAngles = new Vector3(0, 0, 180);
                 }
+
                 for (int i = 0; i < buttonParent.childCount; i++)
                 {
                     var rect = buttonParent.GetChild(i).GetComponent<RectTransform>();
-                    rect.DOAnchorPosX(0, 0.25f).WithCancellation(token).Forget();
-                     await UniTask.WaitForSeconds(0.05f,cancellationToken:token);
+                    rect.DOLocalRotate(Vector3.zero, 0.25f)
+                        .OnUpdate(() => 
+                        {
+                            var list = buttonParent.GetComponentsInChildren<CustomButton>();
+                            for (int i = 0; i < list.Length; i++) list[i].transform.eulerAngles = MainGameManager.Instance.perspectiveObj.eulerAngles;
+                        })
+                        .WithCancellation(token).Forget();
+
+                    //rect.DOAnchorPosX(0, 0.25f).WithCancellation(token).Forget();
+                    // await UniTask.WaitForSeconds(0.05f,cancellationToken:token);
                 }
             }
+            await UniTask.Yield();
+
         }
         /// <summary>
         /// piece ui 動畫

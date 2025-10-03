@@ -20,7 +20,7 @@ namespace PlantPlanet._Editor
 
         private void OnEnable()
         {
-            tar = (Move)target;
+            //tar = (Move)target;
             targetAngleProp = serializedObject.FindProperty("targetAngle");
             speedProp = serializedObject.FindProperty("speed");
             underPieceProp = serializedObject.FindProperty("underPiece");
@@ -40,7 +40,7 @@ namespace PlantPlanet._Editor
             EditorGUILayout.PropertyField(moveTypeProp);
             EditorGUILayout.PropertyField(underPieceProp);*/
 
-            if (GUILayout.Button("開始移動"))
+         /*   if (GUILayout.Button("開始移動"))
             {
                 //tar.StartCoroutine(tar.NormalMoveToTargetAngle(tar.TargetAngle));
                 //tar.StartCoroutine(tar.ReverseMoveToTargetAngle(tar.TargetAngle));
@@ -48,7 +48,7 @@ namespace PlantPlanet._Editor
                 {
                     Debug.Log("方向=>" + direction);
                 }).Forget();
-            }
+            }*/
 
             serializedObject.ApplyModifiedProperties();
         }

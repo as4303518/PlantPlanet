@@ -539,12 +539,12 @@ namespace PlantPlanet.Game
             var fixedData = curArchKind.GetInfo();
             if (fixedData.canBuildTerrain.Contains( TerrainKind.All)|| fixedData.canBuildTerrain.Contains(mFunc.land.landType))
             {
-                mFunc.land.CreateBuildingConstruction(curArchKind, 1).Forget();
+                mFunc.land.CreateBuildingConstruction(false, curArchKind, 1).Forget();
                 OnClickCloseBtn().Forget();
             }
             else
             {
-                TipManager.Instance.Release("非可建造的土地");
+                TipManager.Instance.Release(UICodeName.NotAvailableBuildLand);
             }
 
         }

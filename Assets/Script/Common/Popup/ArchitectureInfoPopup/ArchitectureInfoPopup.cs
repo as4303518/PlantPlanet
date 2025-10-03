@@ -1,6 +1,8 @@
 using Common.StaticExpansion;
 using Common.Support;
 using Cysharp.Threading.Tasks;
+using DG.Tweening;
+using Newtonsoft.Json;
 using PlantPlanet.Common;
 using PlantPlanet.Expansion;
 using PlantPlanet.User;
@@ -9,6 +11,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -47,6 +50,12 @@ namespace PlantPlanet.Game
         [SerializeField]
         private CustomButton abbreviationBtn;
         /// <summary>
+        /// 建築主視覺
+        /// </summary>
+        [SerializeField]
+        private Image archMainVisualImg;
+
+        /// <summary>
         /// 詳細介紹母物件
         /// </summary>
         [SerializeField]
@@ -56,12 +65,17 @@ namespace PlantPlanet.Game
         /// </summary>
         [SerializeField]
         private TextMeshProUGUI introductionText;
+        /// <summary>
+        /// 資訊cell 捲動
+        /// </summary>
+        [SerializeField]
+        private ScrollRect ContentCellScrollRect;
 
         /// <summary>
         /// 建築資訊母物件
         /// </summary>
         [SerializeField]
-        private Transform archInfoContent;
+        private RectTransform archInfoContent;
         /// <summary>
         /// 普遍的母物件 銷毀 升級
         /// </summary>
@@ -113,6 +127,11 @@ namespace PlantPlanet.Game
         /// </summary>
         [SerializeField]
         private CustomButton reduceBtn;
+        /// <summary>
+        /// 完成文字
+        /// </summary>
+        [SerializeField]
+        private TextMeshProUGUI completeText;
 
 
         /// <summary>
@@ -135,53 +154,69 @@ namespace PlantPlanet.Game
             ButtonDispose();
             OnClickAbbreviation(MUser.mUserData.isAbbreviation);
             abbreviationBtn.onClick.AddListener(() => OnClickAbbreviation(!MUser.mUserData.isAbbreviation));
+            addBtn.onClick.AddListener(OnClickAddBtn);
+            reduceBtn.onClick.AddListener(OnClickRecudeBtn);
+            levelBtn.onClick.AddListener(OnClickLevelUpBtn);
+            destoryBtn.onClick.AddListener(OnClickDestoryBtn);
+            filterBtn.onClick.AddListener(() => OnClickCloseBtn().Forget());
 
         }
 
         private async UniTask UpdateUI()
         {
             List<UniTask> list = new List<UniTask>();
-            var arch = mFunc.land.GetCurArchitectureObject;
-
+            ContentCellScrollRect.verticalNormalizedPosition = 1;
+            completeText.gameObject.SetActive(false);
             if (MUser.mUserData.isAbbreviation)
                 introductionParent.gameObject.SetActive(false);
             else
                 introductionParent.gameObject.SetActive(true);
 
-            if (arch.Kind.GetArchitectureType() == ArchitectureType.Decorate)
+            if (mFunc.arch.Kind == ArchitectureKind.None) 
             {
+                BuildingUnderConstruction build = (BuildingUnderConstruction)mFunc.arch;
+                mFunc.calc.OnComplete += CompleteBuild;
+                mFunc.calc.OnDisplayProgress += DisplayTime;
                 universalParent.gameObject.SetActive(false);
-                loadBarParent.gameObject.SetActive(false);
-            }
-            else if(mFunc.calc==null)
-            {
-                universalParent.gameObject.SetActive(true);
-                loadBarParent.gameObject.SetActive(false);
-                list.Add(UICodeName.Destory.eTranslate(str => destoryBtn.SetChildBtnText(str)));
-                list.Add( levelBtn.JudgeCondition(new ConditionCustomButton.ConditionCustomButtonFunc
-                    (
-                    ()=>mFunc.land.curArchitectureObj.Level<mFunc.land.curArchitectureObj.Kind.MaxLevel(),
-                    "BlueSquare",
-                    UICodeName.LevelUp,
-                    "DarkGarySquare",
-                     UICodeName.AchieveMaxLevel
-                    )));
-             //   list.Add(UICodeName.LevelUp.eTranslate(str => levelBtn.SetChildBtnText(str)));
+                loadBarParent.gameObject.SetActive(true);
+                list.Add(build.preKind.GetArchitectureSpr(spr => archMainVisualImg.sprite = spr));
+
+                list.Add(UpdateCanAssignPopulationText());
+                list.Add(build.preKind.eTranslate(str => archNameText.text = str));
+                list.Add(build.preKind.eTranslate(str => introductionText.text = EmjioOfResources.Emjio.Introduce.GetIngredientEmjio() + str, TranslateOfCsvExpansion.ArchitectureKindArticleStyle.Illustrate));
             }
             else
             {
-                universalParent.gameObject.SetActive(false);
-                loadBarParent.gameObject.SetActive(true);
-                mFunc.calc.OnDisplayProgress += DisplayTime;
-                list.Add(UpdateCanAssignPopulationText());
+
+                list.Add(mFunc.arch.Kind.GetArchitectureSpr(spr => archMainVisualImg.sprite = spr));
+                if (mFunc.arch.Kind.GetArchitectureType() == ArchitectureType.Decorate)
+                {
+                    universalParent.gameObject.SetActive(false);
+                    loadBarParent.gameObject.SetActive(false);
+                }
+                else
+                {
+                    universalParent.gameObject.SetActive(true);
+                    loadBarParent.gameObject.SetActive(false);
+                    list.Add(UICodeName.Destory.eTranslate(str => destoryBtn.SetChildBtnText(str)));
+                    list.Add(levelBtn.JudgeCondition(new ConditionCustomButton.ConditionCustomButtonFunc
+                        (
+                        () => mFunc.land.curArchitectureObj.Level < mFunc.land.curArchitectureObj.Kind.MaxLevel(),
+                        "BlueSquare",
+                        UICodeName.LevelUp,
+                        "DarkGarySquare",
+                         UICodeName.AchieveMaxLevel
+                        )));
+                    //   list.Add(UICodeName.LevelUp.eTranslate(str => levelBtn.SetChildBtnText(str)));
+                }
+                list.Add(mFunc.arch.Kind.eTranslate(str => archNameText.text = str));
+                list.Add(mFunc.arch.Kind.eTranslate(str => introductionText.text = EmjioOfResources.Emjio.Introduce.GetIngredientEmjio() + str, TranslateOfCsvExpansion.ArchitectureKindArticleStyle.Illustrate));
             }
+
 
             list.Add(UICodeName.ArchitectureInfoPopup.eTranslate(str => titleText.text = str));
             list.Add(UICodeName.IntorduceAbbreviation.eTranslate(str => abbreviationText.text = str));
-            levelText.text = "LV:" + arch.Level;
-            list.Add(arch.Kind.eTranslate(str => archNameText.text = str));
-
-            list.Add(arch.Kind.eTranslate(str => introductionText.text = str,  TranslateOfCsvExpansion.ArchitectureKindArticleStyle.Illustrate));
+            levelText.text = "LV:" + mFunc.arch.Level;
             list.Add(DisplayContent());
 
             await UniTask.WhenAll(list);
@@ -191,7 +226,7 @@ namespace PlantPlanet.Game
         /// </summary>
         private async UniTask UpdateCanAssignPopulationText() 
         {
-            countText.text = mFunc.workerCount.ToString();
+            countText.text = mFunc.workerCount().ToString();
             await UICodeName.RemainingAvailablePopuplation.eTranslate(str => 
            remainPopulationText.text = str + MainGameManager.Instance.workerManager.GetWorkerStateCount(WorkerState.Idle));
         }
@@ -202,47 +237,52 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         private async UniTask DisplayContent() 
         {
-            var arch = mFunc.land.GetCurArchitectureObject;
+          //  var arch = mFunc.land.GetCurArchitectureObject;
+
             List<UniTask> list = new List<UniTask>();
             ArchitectureInfoCell.ArchitectureInfoCellFunc[] dataList=new ArchitectureInfoCell.ArchitectureInfoCellFunc[0];
+            var Kind=mFunc.arch.Kind== 
+                ArchitectureKind.None?
+                mFunc.land.curBuildingUnderConstructionObj.preKind
+                :mFunc.arch.Kind;
 
-            var extraInfo = arch.Kind.GetArchitectureType() switch
+            var extraInfo = Kind.GetArchitectureType() switch
             {
-                ArchitectureType.ImproveMorale => arch.Kind.GetInfo().extraAdditions,
-                ArchitectureType.ImproveSpeed => arch.Kind.GetInfo().extraAdditions,
-                ArchitectureType.ImproveProduct => arch.Kind.GetInfo().extraAdditions,
+                ArchitectureType.ImproveMorale => Kind.GetInfo().extraAdditions,
+                ArchitectureType.ImproveSpeed => Kind.GetInfo().extraAdditions,
+                ArchitectureType.ImproveProduct => Kind.GetInfo().extraAdditions,
                 _ =>null
             };
 
-            switch (arch.Kind.GetArchitectureType()) 
+            switch (Kind.GetArchitectureType()) 
             {
                 case ArchitectureType.Production:
                 case ArchitectureType.Fabrication:
                     dataList = new ArchitectureInfoCell.ArchitectureInfoCellFunc[2];
-
-                    list.Add( LoadProductionIngredient(arch.Kind.GetArchitectureProduceList(arch.Kind.MaxLevel())
-                        .Select(v => v.productIngredient).ToArray(), 
+                    var pacList = Kind.GetArchitectureProduceList(Kind.MaxLevel());
+                    list.Add( LoadProductionIngredient(
+                         UICodeName.Production,
+                        pacList.Select(v => v.productIngredient).ToArray(), 
                         str => dataList[0]=new ArchitectureInfoCell.ArchitectureInfoCellFunc()
                         {
                              abbreviation=str,
                              content=str,
                         }));
-
-                    list.Add(LoadProductionIngredient(arch.Kind.GetArchitectureProduceList(arch.Kind.MaxLevel())
-                        .Select(v => v.consumeExchange).ToArray(),
+                    list.Add(LoadProductionIngredient(
+                        UICodeName.Consume,
+                        pacList.Select(v => v.consumeExchange).ToArray(),
                         str => dataList[1] = new ArchitectureInfoCell.ArchitectureInfoCellFunc()
                         {
                             abbreviation = str,
                             content = str,
                         }));
 
-
                     break;
                 case ArchitectureType.Consume:
                 case ArchitectureType.Sale:
                 case ArchitectureType.Store:
                     dataList = new ArchitectureInfoCell.ArchitectureInfoCellFunc[1];
-                    list.Add(arch.Kind.eTranslate(str => dataList[0] = new ArchitectureInfoCell.ArchitectureInfoCellFunc() 
+                    list.Add(Kind.eTranslate(str => dataList[0] = new ArchitectureInfoCell.ArchitectureInfoCellFunc() 
                     {
                      abbreviation=str,
                      content=str,
@@ -254,9 +294,10 @@ namespace PlantPlanet.Game
                 case ArchitectureType.ImproveMorale:
                 case ArchitectureType.ImproveSpeed:
                     dataList = new ArchitectureInfoCell.ArchitectureInfoCellFunc[extraInfo.Length];
-                    var valueList=((ImproveArch)arch).GetEffectValueArray();
+                    //var valueList=((ImproveArch)arch).GetEffectValueArray();
+                    var valueList = mFunc.land.GetEffectValueArray(Kind,mFunc.arch.Level);
 
-                    for(int i=0;i<extraInfo.Length;i++)
+                    for (int i=0;i<extraInfo.Length;i++)
                         list.Add(LoadImproveArch(extraInfo[i], valueList[i].value,data => dataList[i]=data ));
                     break;
             }
@@ -272,13 +313,13 @@ namespace PlantPlanet.Game
         /// </summary>
         /// <param name="productIngredient"></param>
         /// <returns></returns>
-        private async UniTask LoadProductionIngredient(List<VolumeAndCount>[] productIngredient,Action<string> cb ) 
+        private async UniTask LoadProductionIngredient(UICodeName titleName,List<VolumeAndCount>[] productIngredient,Action<string> cb ) 
         {
             List<UniTask> list = new List<UniTask>();
             string[] strArr = new string[0];
             StringBuilder build = new StringBuilder();
             
-            var productList = productIngredient.Select(v => v.Select(c => c.kind).ToArray()).ToArray();
+            var productList = productIngredient.Where(v=>v!=null).Select(v => v.Select(c => c.kind).ToArray()).ToArray();
 
             int count = 0;
             for (int i = 0; i < productList.Length; i++) 
@@ -286,11 +327,11 @@ namespace PlantPlanet.Game
 
             strArr = new string[count + 2];
             strArr[0] = EmjioOfResources.Emjio.Effect.GetIngredientEmjio();
-            list.Add(UICodeName.Production.eTranslate(str => strArr[1] = str));
+            list.Add(titleName.eTranslate(str => strArr[1] = str));
 
             for (int i = 0; i < productList.Length; i++)
                 for (int a = 0; a < productList[i].Length; a++)
-                    list.Add(productList[i][a].eTranslate(str => strArr[i + 2] = str));
+                    list.Add(productList[i][a].eTranslate(str => strArr[i + 2] =","+ str));
 
             await UniTask.WhenAll(list);
             for (int i = 0; i < strArr.Length; i++)build.Append(strArr[i]);
@@ -308,21 +349,21 @@ namespace PlantPlanet.Game
         {
             List<UniTask> list=new List<UniTask>();
             StringBuilder builder = new StringBuilder();
-            string [] strArr=new string[2];
+            string [] strArr=new string[3];
             string detail = "";
             string _abbreviation= "";
 
             list.Add( data.Introduce(mFunc.land.GetCurArchitectureObject.Level,str=>detail=str));
-
-            list.Add(UICodeName.Total.eTranslate(str => strArr[0] = str));
-            list.Add(data.addType.eTranslate(str => strArr[1] = str));
+            strArr[0] = EmjioOfResources.Emjio.Effect.GetIngredientEmjio();
+            list.Add(UICodeName.Total.eTranslate(str => strArr[1] =str));
+            list.Add(data.addType.eTranslate(str => strArr[2] = str));
 
             await UniTask.WhenAll(list);
 
             for(int i=0;i<strArr.Length;i++)builder.Append(strArr[i]);
-            builder.Append(totalValue);
+            builder.Append(totalValue.ToString().SetColorGradientLabel( ColorGradient.LToDBlueVer));
 
-            detail+= builder.ToString(); 
+            detail+= "\n\n"+ builder.ToString(); 
 
             _abbreviation =builder.ToString();
             //builder.Append()
@@ -367,23 +408,31 @@ namespace PlantPlanet.Game
         {
             MUser.mUserData.isAbbreviation = _switch;
             string reserveBtnPath = MUser.mUserData.isAbbreviation ? "OnBtn" : "OffBtn";
-            abbreviationBtn.SetBtnImg(reserveBtnPath);
+            abbreviationBtn.SetBtnImg(reserveBtnPath).Forget();
             introductionParent.gameObject.SetActive(!_switch);
+            archMainVisualImg.gameObject.SetActive(!_switch);
             archInfoContent.EveryChild<ArchitectureInfoCell>(c => c.SetDisplayText(_switch));
-
+            LayoutRebuilder.ForceRebuildLayoutImmediate(archInfoContent);
         }
 
         private void OnClickAddBtn() 
         {
-            if (mFunc.buildMaxPopulation <= mFunc.workerCount()) return;
+            if (mFunc.buildMaxPopulation <= mFunc.workerCount()
+                ||mFunc.calc.GetLoadingPercent()>=1
+                || !MainGameManager.Instance.workerManager.CanDispatchWorker
+                ) return;
             mFunc.addBuildWorkerCb?.Invoke();
+            UpdateCanAssignPopulationText().Forget();
         }
         private void OnClickRecudeBtn()
         {
-            if ( mFunc.workerCount()<=0) return;
+            if ( mFunc.workerCount()<=0 || mFunc.calc.GetLoadingPercent() >=1) return;
             mFunc.reduceBuildWorkerCb?.Invoke();
+            UpdateCanAssignPopulationText().Forget();
         }
-
+        /// <summary>
+        /// 提升等級按鈕
+        /// </summary>
         private void OnClickLevelUpBtn() 
         {
             mFunc.levelUpCb?.Invoke();
@@ -391,6 +440,40 @@ namespace PlantPlanet.Game
         private void OnClickDestoryBtn()
         {
             mFunc.destoryCb?.Invoke();
+        }
+
+
+
+        /// <summary>
+        /// 縮放動畫的key
+        /// </summary>
+        private CancellationTokenSource scaleToken=new CancellationTokenSource();
+
+        /// <summary>
+        /// 完成建造的顯示
+        /// </summary>
+        private void CompleteBuild() 
+        {
+            scaleToken?.Cancel();
+            scaleToken = new CancellationTokenSource();
+            if (mFunc.land.isLevelUp)
+                UICodeName.LevelComplete.eTranslate(str => completeText.text = str).Forget();
+            else
+                UICodeName.BuildingComplete.eTranslate(str => completeText.text = str).Forget();
+
+            completeText.transform.localScale = Vector3.one;
+
+            completeText.transform.DOScale(new Vector3(1.3f,1.3f,1.3f),0.4f)
+                .SetEase( Ease.InOutSine)
+                .SetLoops(-1, LoopType.Yoyo)
+                .WithCancellation(scaleToken.Token);
+
+            completeText.gameObject.SetActive(true);
+            loadBarParent.gameObject.SetActive(false);
+            countText.text = "0";
+
+            mFunc.calc.OnComplete -= CompleteBuild;
+
         }
 
         private void DisplayTime(string time,float percent) 
@@ -406,14 +489,20 @@ namespace PlantPlanet.Game
             destoryBtn.onClick.RemoveAllListeners();
             addBtn.onClick.RemoveAllListeners();
             reduceBtn.onClick.RemoveAllListeners();
-
+            filterBtn.onClick.RemoveAllListeners();
+            abbreviationBtn.onClick.RemoveAllListeners();
         }
 
 
         protected override void Dispose()
         {
             archInfoContent.SetActiveChildObj(false);
-            mFunc.calc.OnDisplayProgress -= DisplayTime;
+            scaleToken?.Cancel();
+            if (mFunc.calc != null)
+            {
+                mFunc.calc.OnDisplayProgress -= DisplayTime;
+                mFunc.calc.OnComplete -= CompleteBuild;
+            }
         }
 
         public struct ArchitectureInfoPopupFunc 
@@ -423,6 +512,11 @@ namespace PlantPlanet.Game
             ///  含建築 種類 等級 土地種類  跟土地的判斷等
             /// </summary>
             public PieceLand land;
+            /// <summary>
+            /// 資料中的建築
+            /// </summary>
+            public Architecture arch;
+
             #region building state
             /// <summary>
             /// 進度條

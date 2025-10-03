@@ -12,10 +12,24 @@ namespace Common.Support
     public class CalculateTime 
     {
         /// <summary>
+        /// 顯示進度的事件
+        /// </summary>
+        public event Action<string, float> OnDisplayProgress = null;
+        /// <summary>
+        /// 完成計時後的事件
+        /// </summary>
+        public event Action OnComplete = null;
+
+        /// <summary>
         /// 當前值
         /// 三種情況(正常建造,秒建造好，有進度加成的提前建造)
         /// </summary>
         private float curValue;
+        /// <summary>
+        /// 當前值顯示
+        /// </summary>
+        public float CurValue => curValue;
+
         /// <summary>
         /// 減少的值
         /// </summary>
@@ -23,22 +37,14 @@ namespace Common.Support
         /// <summary>
         /// 設置減少的速度
         /// </summary>
-        public float SetRecudeValue { set {
+        public float SetRecudeValue { set 
+            {
                 recudeValue = value;
             } }
         /// <summary>
         /// 最大值
         /// </summary>
         private float maxValue;
-        /// <summary>
-        /// 顯示進度的事件
-        /// </summary>
-        public event Action<string, float> OnDisplayProgress=null;
-
-        /// <summary>
-        /// 完成計時後的事件
-        /// </summary>
-        public event Action OnComplete=null;
 
         /// <summary>
         /// 計時token
@@ -74,14 +80,6 @@ namespace Common.Support
             OnComplete?.Invoke();
             complete?.Invoke();
         }
-        /// <summary>
-        /// 暫停時間
-        /// </summary>
-        public void StopCalc()
-        {
-            token?.Cancel();
-            //token?.Dispose();
-        }
 
         /// <summary>
         /// 暫停重製歸零
@@ -91,7 +89,24 @@ namespace Common.Support
             StopCalc();
             curValue = maxValue;
         }
-
+        /// <summary>
+        /// 倒數計時
+        /// </summary>
+        /// <returns></returns>
+        private async UniTask CountDown(Action<string, float> cb = null)
+        {
+            while (curValue >= 0)
+            {
+                // var time = Time.deltaTime;
+                // await UniTask.WaitForSeconds(time, cancellationToken: token.Token);
+                await UniTask.Yield(token.Token);
+                //  Debug.Log("當前數值=>" + curValue);
+                //  Debug.Log("減的秒數=>" + recudeValue * Time.deltaTime);
+                curValue -= recudeValue * Time.deltaTime;
+                OnDisplayProgress?.Invoke(GetDisplayTime(), GetLoadingPercent());
+                cb?.Invoke(GetDisplayTime(), GetLoadingPercent());
+            }
+        }
         /// <summary>
         /// 獲得當前完成的趴數
         /// </summary>
@@ -104,14 +119,6 @@ namespace Common.Support
             return (maxValue - curValue) / maxValue;
         }
 
-        /*/// <summary>
-        /// 取消訂閱
-        /// </summary>
-        public void OnDisable(params Action<string>[] sub)
-        {
-            for (int i=0;i<sub.Length;i++) OnDisplayText-=sub[i];
-        }
-        */
         /// <summary>
         /// 顯示當前秒數
         /// </summary>
@@ -126,19 +133,22 @@ namespace Common.Support
         }
 
         /// <summary>
-        /// 倒數計時
+        /// 暫停時間
         /// </summary>
-        /// <returns></returns>
-        private async UniTask CountDown(Action<string,float> cb=null)
+        public void StopCalc()
         {
-            while (curValue >= 0)
-            {
-                await UniTask.WaitForSeconds(Time.deltaTime, cancellationToken: token.Token);
-                curValue -= recudeValue*Time.deltaTime;
-                OnDisplayProgress?.Invoke(GetDisplayTime(), GetLoadingPercent());
-                cb?.Invoke(GetDisplayTime(), GetLoadingPercent());
-            }
+            token?.Cancel();
+            //token?.Dispose();
         }
+        /// <summary>
+        /// 處置
+        /// </summary>
+        public void Dispose() 
+        {
+            StopCalc();
+            OnDisplayProgress = null;
+            OnComplete = null;
 
+        }
     }
 }

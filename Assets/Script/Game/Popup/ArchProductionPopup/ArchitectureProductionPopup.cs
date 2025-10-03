@@ -120,7 +120,7 @@ namespace PlantPlanet.Game
         {
             //已達到可工作的最大人數或閒置人數少於等於0
             if (WorkerMaxCount() <= mFunc.workerList.Count||
-                MainGameManager.Instance.workerManager.GetWorkerStateCount( WorkerState.Idle)<=0) return;
+                !MainGameManager.Instance.workerManager.CanDispatchWorker) return;
             mFunc.workerList.Add(mFunc.SetWorkerToJobPositions(pac));
             UpdateDispatchPersonnelText().Forget();
         }
@@ -150,7 +150,7 @@ namespace PlantPlanet.Game
         {
             mFunc.reserveProductBool = reserveBool;
             string reserveBtnPath = mFunc.reserveProductBool ? "OnBtn" : "OffBtn";
-            reserveProductsBtn.SetBtnImg(reserveBtnPath);
+            reserveProductsBtn.SetBtnImg(reserveBtnPath).Forget();
             mFunc.reserveProductCb(reserveBool);
         }
         /// <summary>
@@ -160,7 +160,7 @@ namespace PlantPlanet.Game
         {
             mFunc.transportedProductBool = transportedBool;
             string reserveBtnPath = mFunc.transportedProductBool ? "OnBtn" : "OffBtn";
-            transportedProductsBtn.SetBtnImg(reserveBtnPath);
+            transportedProductsBtn.SetBtnImg(reserveBtnPath).Forget();
             mFunc.transportedProductCb(transportedBool);
         }
         /// <summary>

@@ -48,8 +48,9 @@ namespace PlantPlanet.Expansion
                 {
                     if (tarWorker == null)
                         tarWorker = worker;
-                    else if (worker.CurProgressRateBar < tarWorker.CurProgressRateBar)
-                        tarWorker = worker;
+                    //####額外判斷
+               /*     else if (worker.CurProgressRateBar < tarWorker.CurProgressRateBar)
+                        tarWorker = worker;*/
                 }
             }
 
@@ -68,7 +69,7 @@ namespace PlantPlanet.Expansion
             for (int i = 0; i < list.Count; i++)
             {
                 var worker = list[i];                                  //離目標更遠                                                                                            離目標更近
-                if(tarWorker==null|| MathAngle.GetAngleDifference(tarWorker.move.selfAngle, tarAngle) > MathAngle.GetAngleDifference(worker.move.selfAngle, tarAngle))
+                if(tarWorker==null|| MathAngle.GetAngleDifference(tarWorker.move.zPos, tarAngle) > MathAngle.GetAngleDifference(worker.move.zPos, tarAngle))
                     tarWorker = worker;
 
             }

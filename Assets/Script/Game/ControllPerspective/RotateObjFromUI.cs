@@ -23,6 +23,11 @@ public class RotateObjFromUI : MonoBehaviour, IDisposable
     [SerializeField]
     private GameObject mRotateObj;
     /// <summary>
+    /// 攝影機旋轉視角的角度
+    /// </summary>
+    public Transform perspectiveObj=>mRotateObj.transform;
+
+    /// <summary>
     /// 縮放
     /// 可以測定當前的滑鼠位置是否是讓星球旋轉 反方向 
     /// (因為zoom變化，讓絕對位置pos 下面越變越顯示越多)

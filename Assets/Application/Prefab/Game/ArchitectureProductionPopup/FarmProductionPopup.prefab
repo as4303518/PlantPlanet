@@ -159,7 +159,7 @@ MonoBehaviour:
       m_Calls: []
   againClickTime: 0
   btnText: {fileID: 0}
-  btnImg: {fileID: 0}
+  btnImg: {fileID: 4708858988762236907}
 --- !u!1 &661261848019594184
 GameObject:
   m_ObjectHideFlags: 0
@@ -422,8 +422,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -10, y: 5}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 5}
+  m_SizeDelta: {x: -72, y: -58}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &119849187793081000
 CanvasRenderer:
@@ -719,7 +719,7 @@ MonoBehaviour:
       m_Calls: []
   againClickTime: 0
   btnText: {fileID: 0}
-  btnImg: {fileID: 0}
+  btnImg: {fileID: 2519979537547736290}
 --- !u!1 &1425709502107420694
 GameObject:
   m_ObjectHideFlags: 0
@@ -1158,7 +1158,7 @@ MonoBehaviour:
       m_Calls: []
   againClickTime: 0
   btnText: {fileID: 0}
-  btnImg: {fileID: 0}
+  btnImg: {fileID: 6288684663327619419}
 --- !u!222 &1340766633967090042
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1582,7 +1582,7 @@ MonoBehaviour:
       m_Calls: []
   againClickTime: 0
   btnText: {fileID: 0}
-  btnImg: {fileID: 0}
+  btnImg: {fileID: 5125346306866466647}
 --- !u!1 &2448283253268299136
 GameObject:
   m_ObjectHideFlags: 0
@@ -2132,7 +2132,7 @@ MonoBehaviour:
       m_Calls: []
   againClickTime: 0
   btnText: {fileID: 0}
-  btnImg: {fileID: 0}
+  btnImg: {fileID: 3713587789933536944}
 --- !u!1 &3853693176451618683
 GameObject:
   m_ObjectHideFlags: 0
@@ -2435,8 +2435,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -10, y: 5}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 4}
+  m_SizeDelta: {x: -72, y: -60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2380596221601592483
 CanvasRenderer:
@@ -2780,7 +2780,7 @@ MonoBehaviour:
       m_Calls: []
   againClickTime: 0
   btnText: {fileID: 0}
-  btnImg: {fileID: 0}
+  btnImg: {fileID: 7019956172667736023}
 --- !u!1 &4819162489650992080
 GameObject:
   m_ObjectHideFlags: 0
@@ -3531,7 +3531,7 @@ MonoBehaviour:
       m_Calls: []
   againClickTime: 0
   btnText: {fileID: 0}
-  btnImg: {fileID: 0}
+  btnImg: {fileID: 6946163290248499174}
 --- !u!1 &6496633068822626885
 GameObject:
   m_ObjectHideFlags: 0
@@ -3923,7 +3923,7 @@ MonoBehaviour:
       m_Calls: []
   againClickTime: 0
   btnText: {fileID: 0}
-  btnImg: {fileID: 0}
+  btnImg: {fileID: 8172786912199191872}
 --- !u!1 &6629577104787496322
 GameObject:
   m_ObjectHideFlags: 0
@@ -4235,7 +4235,7 @@ MonoBehaviour:
       m_Calls: []
   againClickTime: 0
   btnText: {fileID: 0}
-  btnImg: {fileID: 0}
+  btnImg: {fileID: 288111623275730733}
 --- !u!1 &7290100554821283788
 GameObject:
   m_ObjectHideFlags: 0

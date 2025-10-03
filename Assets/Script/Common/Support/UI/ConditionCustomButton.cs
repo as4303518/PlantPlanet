@@ -31,14 +31,14 @@ namespace Common.Support
             if (mFunc.onJudge== null || mFunc .onJudge()) 
             {
                 interactable = true;
-                SetBtnImg(mFunc.passSpritePath);
+                SetBtnImg(mFunc.passSpritePath).Forget();
                 await mFunc.passStr.eTranslate(str => SetChildBtnText(str));
 
             }
             else
             {
                 interactable = false;
-                SetBtnImg(mFunc.failSpritePath);
+                SetBtnImg(mFunc.failSpritePath).Forget();
                 await mFunc.failStr.eTranslate(str => SetChildBtnText(str));
             }
         

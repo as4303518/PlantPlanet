@@ -11,6 +11,11 @@ namespace PlantPlanet.Game
     /// </summary>
     public partial class MainGameManager
     {
+
+
+        #region data
+
+        public int MaxPopulation => 32;
         /// <summary>
         /// 遊戲執行所需參數
         /// </summary>
@@ -20,12 +25,12 @@ namespace PlantPlanet.Game
         /// 遊戲執行所需參數
         /// </summary>
         public MainGameExecuteParam Param { get { return param; } }
-
-
         /// <summary>
         /// 玩家遊戲內相關數值
         /// </summary>
         public GameData aData = new GameData();
+
+        #endregion
 
         /// <summary>
         /// 刷新當前的影響值
@@ -41,13 +46,13 @@ namespace PlantPlanet.Game
                 switch (dicPair.Key) 
                 {
                     case ArchitectureType.ImproveMorale:
-                        aData.morale = 1+value;
+                        aData.morale = aData.initMorale+value;
                         break;
                     case ArchitectureType.ImproveProduct:
-                        aData.product = 1 + value;
+                        aData.product = aData.initProduct + value;
                         break;
                     case ArchitectureType.ImproveSpeed:
-                        aData.speed = 1 + value;
+                        aData.speed = aData.initSpeed+ value;
                         break;
                 }
             }
@@ -271,15 +276,18 @@ namespace PlantPlanet.Game
             aData = new GameData()
             {
                 architectureBuildingPercent = 0,
-                morale = 1f,
+                initMorale=5f,
+                initProduct = 1,
+                initSpeed = 1,
+                morale = 5f,
                 product = 1,
                 speed = 1
             };
 
             param = new MainGameExecuteParam()
             {
-                canBuildingArchitecture = new List<ArchitectureKind>()
-          {
+           canBuildingArchitecture = new List<ArchitectureKind>() 
+           {
            ArchitectureKind.Sawmill,
            ArchitectureKind.Quarry,
            ArchitectureKind.StoreHouse,
@@ -290,11 +298,14 @@ namespace PlantPlanet.Game
            ArchitectureKind.Kitchen,
            ArchitectureKind.AmusementPark,
            ArchitectureKind.Nightclub
-          },
+           },
+            canAddpopulation = true,
+             initPopulation=3
             };
-
+             
         }
     }
+
     [Serializable]
     /// <summary>
     /// 遊戲執行數據(紀錄  士氣，速度  等數值)
@@ -304,18 +315,36 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 人口
         /// </summary>
-        public uint population;
+        public int population;
+
+
+        /// <summary>
+        /// 士氣初始值
+        /// </summary>
+        public float initMorale;
+        /// <summary>
+        /// 產能初始值
+        /// </summary>
+        public float initProduct;
+        /// <summary>
+        /// 速度初始值
+        /// </summary>
+        public float initSpeed;
+
+
 
         /// <summary>
         /// 士氣
         /// </summary>
         public float morale;
+
         /// <summary>
         /// 產能
         /// </summary>
         public float product;
+
         /// <summary>
-        /// 速度
+        /// 速度(顯示在遊戲裡給玩家看得)
         /// </summary>
         public float speed;
 
@@ -327,12 +356,16 @@ namespace PlantPlanet.Game
 
 
 
-        public GameData(uint _population, float _morale = 1, float _product = 1, float _speed = 1, float _architectureBuildingPercent = 1)
+        public GameData(int _population,  float _initMorale = 1, float _initProduct = 1, float _initSpeed = 1, float _architectureBuildingPercent = 1)
         {
+
             population = _population;
-            morale = _morale;
-            product = _product;
-            speed = _speed;
+            initMorale = _initMorale;
+            initProduct = _initProduct;
+            initSpeed = _initSpeed;
+            morale = _initMorale;
+            product = _initProduct;
+            speed = _initSpeed;
             architectureBuildingPercent = _architectureBuildingPercent;
         }
 
@@ -348,6 +381,16 @@ namespace PlantPlanet.Game
         /// 可建造的建築
         /// </summary>
         public List<ArchitectureKind> canBuildingArchitecture;
+
+        /// <summary>
+        /// 不同關卡給的初始人數不同
+        /// </summary>
+        public int initPopulation;
+        /// <summary>
+        /// 可以增加人口
+        /// 部分關卡不行
+        /// </summary>
+        public bool canAddpopulation;
 
     }
 

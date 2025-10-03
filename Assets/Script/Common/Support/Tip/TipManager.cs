@@ -38,11 +38,18 @@ namespace PlantPlanet.Common
         /// <param name="str"></param>
         public void Release(string str)
         {
-            //tipQueue.Enqueue(str);
-            //CheckTipListRelease();
             CreateTipTween(str).Forget();
         }
-
+        /// <summary>
+        /// 將提示按上排程
+        /// </summary>
+        /// <param name="str"></param>
+        public void Release(UICodeName code)
+        {
+            //tipQueue.Enqueue(str);
+            //CheckTipListRelease();
+            code.eTranslate(str => CreateTipTween(str).Forget()).Forget();
+        }
         /// <summary>
         /// 檢查是否還有
         /// </summary>

@@ -21,7 +21,7 @@ namespace PlantPlanet.Game
 
 
         [SerializeField]
-        public Move move = null;
+        public abstract Move move { get; }
 
 
         //需要一個初始化的功能(中斷或暫停的需求

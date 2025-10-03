@@ -411,10 +411,10 @@ MonoBehaviour:
       m_HorizontalBearingY: 115.6
       m_HorizontalAdvance: 128
     m_GlyphRect:
-      m_X: 262
-      m_Y: -27
-      m_Width: 128
-      m_Height: 128
+      m_X: 287
+      m_Y: 8
+      m_Width: 75
+      m_Height: 75
     m_Scale: 1
     m_AtlasIndex: 0
     m_ClassDefinitionType: 0
@@ -443,10 +443,10 @@ MonoBehaviour:
       m_HorizontalBearingY: 115.6
       m_HorizontalAdvance: 128
     m_GlyphRect:
-      m_X: 396
-      m_Y: -29
-      m_Width: 128
-      m_Height: 128
+      m_X: 425
+      m_Y: 0
+      m_Width: 80
+      m_Height: 80
     m_Scale: 1
     m_AtlasIndex: 0
     m_ClassDefinitionType: 0

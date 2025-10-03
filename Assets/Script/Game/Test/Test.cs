@@ -1,72 +1,54 @@
-﻿using Cysharp.Threading.Tasks;
-using DG.Tweening;
-using System;
+﻿using Common.Support;
+using Cysharp.Threading.Tasks;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEditor;
 using UnityEngine;
-using PlantPlanet.Game;
-using Common.Support;
-using Newtonsoft.Json;
-using System.Linq;
-using TMPro;
-using System.Runtime.CompilerServices;
+using UnityEngine.UI;
 
 
 
 //[ExecuteInEditMode]
 public class Test : MonoBehaviour
 {
-    public struct asd {
 
-        public int index;
-    
-    }
-
-    public List<string> asdArr;
+    [SerializeField]
+    private MaskableGraphic graphic;
 
 
-    public void Awake()
-    {
-        Debug.Log("初始");
-    }
 
-    public void Start()
-    {
-        Debug.Log("開始");
-    }
+    private CancellationTokenSource tokenSource = null;
 
     public async UniTask TestA()
     {
+        tokenSource?.Cancel();
+        tokenSource = new CancellationTokenSource();
+        await graphic.tMaskHardHighLight(token: tokenSource);
 
-        asd[] asdArr = new asd[2];
-
-        for (int i = 0; i < asdArr.Length; i++) 
+       /* if (spriteRenderer != null)
         {
-        asdArr[i] = new asd() {  index=i};
-        }
-        Debug.Log("測試=>"+JsonConvert.SerializeObject(asdArr));
+            float width = spriteRenderer.sprite.rect.width / spriteRenderer.sprite.pixelsPerUnit;
+            float height = spriteRenderer.sprite.rect.height / spriteRenderer.sprite.pixelsPerUnit;
+            Debug.Log("bonder=>" + spriteRenderer.bounds);
+            Debug.Log("bonder w=>" +width+"bonder h=>"+height);
+            Debug.Log("rect size=>" + spriteRenderer.sprite.rect.size+ "bonder size=>" + spriteRenderer.sprite.bounds.size);
+        }*/
+
+        /*    seq.Append(coinIcon.DOScale(1.5f, 0.2f).SetEase(Ease.OutBack)) // 爆發放大
+               .Append(coinIcon.DOShakeScale(0.3f, 0.3f, 20, 90, true))    // 碎抖動                            // 淡出
+               .OnComplete(() =>
+               {
+                   coinIcon.transform.localScale = Vector3.one;
+               });*/
+
+        
 
 
-        await UniTask.Yield();
-
-
-        //  tarText.TextWaveEffect(gameObject,4,20).Forget();
-      /*  string name = "";
-        await IngredientKind.Chicken.GetByProduction().eTranslate(str => name = str);
-
-        Debug.Log("拿到的獎品=>"+name);*/
-        //LevelArrowTween();
-        //CountDown().Forget();
-
-        //  ints.Remove(mlevel);
-        //Debug.Log("狀態=>"+arrA.SequenceEqual(arrb));
-        //   var data = ArchitectureFixedData.GetArchitectureProduceList(ArchitectureKind.Sawmill, mlevel);
-
-        //Debug.Log("等級是"+mlevel+"測試=>"+JsonConvert.SerializeObject(data));
-        // transform.DOMoveX(1, 1).ToUniTask().AttachExternalCancellation();
     }
+
+
+
 
     private async UniTask CountDown() 
     {
@@ -74,7 +56,6 @@ public class Test : MonoBehaviour
         while (true) 
         {
            // if (gameObject == null) return;
-            Debug.Log("記數=>"+num);
             await UniTask.WaitForSeconds(1);
             num++;
         }

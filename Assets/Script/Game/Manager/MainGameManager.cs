@@ -49,18 +49,38 @@ namespace PlantPlanet.Game
         /// </summary>
         public WorkerManager workerManager = new WorkerManager();
 
+        #region data
+
+        /// <summary>
+        /// 攝影機旋轉視角的角度 
+        /// 顯示土地UI正確角度用
+        /// </summary>
+        public Transform perspectiveObj => UIManager.rotatePlanetUI.perspectiveObj;
+
+        #endregion
+
 
         public new  async UniTask Init() 
         {
 
             FakeParamData();
             UIManager.Init();
+            focusManager.Init();
             workerManager.Init(new WorkerManager.WorkerManagerFunc()
             {
-                workerCount = 3
+                workerCount=3
             });
-            await CreatePlant();
+        }
+
+        private async UniTask CalcTime(string str) 
+        {
+            while (true) 
+            {
+                await UniTask.Yield();
+                Debug.Log("測試結果=>"+str);
+            }
         } 
+
 
         /// <summary>
         /// 生成星球

@@ -233,6 +233,10 @@ namespace PlantPlanet.User
             };
 
             DepositIngredient(IngredientKind.Board, 20);
+            DepositIngredient(IngredientKind.Wood, 20);
+            DepositIngredient(IngredientKind.LaminateBoard, 20);
+            DepositIngredient(IngredientKind.Slate, 20);
+            DepositIngredient(IngredientKind.Stone, 20);
         }
 
 

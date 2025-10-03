@@ -7,6 +7,8 @@ using PlantPlanet.Expansion;
 using System.Threading;
 using UnityEngine.UI;
 using PlantPlanet.Common;
+using System;
+using DG.Tweening;
 
 namespace PlantPlanet.Game
 {
@@ -35,6 +37,8 @@ namespace PlantPlanet.Game
             mainSprRender.sprite = tarSpr;
             var btnImg = archBtn.GetComponent<Image>();
             btnImg.sprite = tarSpr;
+            if(tarSpr!=null)
+            btnImg.alphaHitTestMinimumThreshold = 0.2f;
            // btnImg.SetNativeSize();
         }
 
@@ -55,11 +59,30 @@ namespace PlantPlanet.Game
 
             return mFunc.Kind.GetArchitectureConsumeInfo(level);
         }
-
         /// <summary>
         /// 刪除建築
         /// </summary>
-        protected void DestoryArchitecture() 
+        public  void OnClickDestoryArchitecture(IllustrateTableName conditionTitleName = IllustrateTableName.CanYouConfirmDestoryArchitecture,Func<bool>condition=null)
+        {
+            IllustrateTableName content = IllustrateTableName.CanYouConfirmDestoryArchitecture;
+
+            if (condition != null&&condition())
+                    content = IllustrateTableName.CanYouConfirmDestoryArchitectureBeforeStoredIngredient;
+
+
+            PopupManager.Instance.OpenConfirmPopup(
+                new ConfirmPopup.ConfirmPopupFunc()
+                {
+                    title = UICodeName.DestoryArchitecturePopup,
+                    content = content,
+                    confirmCb = DestoryArchitecture
+                }, true).Forget();
+
+        }
+        /// <summary>
+        /// 刪除建築
+        /// </summary>
+        public override void DestoryArchitecture() 
         {
             Dispose();
             mFunc.Land.RecycleArchitecture();
@@ -100,7 +123,7 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 銷毀建築，需要開啟彈窗詢問
         /// </summary>
-        public virtual void OnClickDestoryArchitecture()
+        public virtual void DestoryArchitecture()
         {
             //必須把材料搬空才行，有材料的話會連材料一起銷毀
             Debug.Log("Not On Click Destory");
@@ -122,8 +145,14 @@ namespace PlantPlanet.Game
         {
             gameObject.SetActive(true);
             tweenToken = new CancellationTokenSource();
-            transform.tScale(Vector3.one).Forget();
-            await mainSprRender.tSpriteMaterialEffect(token:tweenToken);
+            //transform.tScale(Vector3.one).Forget();
+            transform.localScale = Vector3.zero;
+             transform.DOScale(new Vector3(1f, 1.4f, 1f), 0.5f) .OnComplete(() => 
+             {
+                 transform.tScale(Vector3.one,0.8f,startScale:transform.localScale,token:tweenToken).Forget();
+             }
+             ).WithCancellation(tweenToken.Token).Forget();
+            await mainSprRender.tMaskHighLight(token:tweenToken);
         }
         /// <summary>
         /// 摧毀建築時的tween
@@ -133,8 +162,18 @@ namespace PlantPlanet.Game
         public virtual async UniTask OnDestoryArchitectureTween()
         {
             tweenToken = new CancellationTokenSource();
+            var sp=this.Spawn(PoolObjectType.MaskObj);
+
+            await sp.GetComponent<MaskObj>().Init(new MaskObj.MaskObjFunc() 
+            {
+                style= MaskObj.MaskObjStyle.Dissolve,
+                render=mainSprRender,
+                dur=0.3f,
+                fadeOut=true,
+                token=tweenToken
+            });
+
             transform.tScale(Vector3.zero).Forget();
-            await mainSprRender.tSpriteMaterialEffect(token:tweenToken);
         }
 
     }

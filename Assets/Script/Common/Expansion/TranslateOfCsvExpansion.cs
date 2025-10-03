@@ -163,6 +163,7 @@ namespace Common.Support
     public enum UICodeName
     {
         #region 公用
+        None,
         Destory,
         Cancel,
         LevelUp,
@@ -190,6 +191,7 @@ namespace Common.Support
         ArchitectureInfo,
         ArchFunction,
         RequirementsConditions,
+        AfterAchieveCondition,
         Present,
         Left,
         Right,
@@ -200,6 +202,8 @@ namespace Common.Support
         IntorduceAbbreviation,
         CancelBuilding,
         CancelLevel,
+        LevelComplete,
+        BuildingComplete,
         #endregion
 
         #region 少數關鍵字
@@ -208,6 +212,7 @@ namespace Common.Support
         LevelUpPopup,
         DestoryArchitecturePopup,
         ArchitectureInfoPopup,
+
 
         NewProductionCondition,
         ImprovedProductionCondition,
@@ -224,6 +229,8 @@ namespace Common.Support
         RemainingAvailableField,
         RemainingAvailablePopuplation,
         RemainingFieldFull,
+        BuildFail,
+        NotAvailableBuildLand,
         CurrentPlanet,
         /// <summary>
         /// 當前星球的每片{0}土地

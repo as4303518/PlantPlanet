@@ -22,11 +22,6 @@ namespace PlantPlanet.Game
         private Zoom zoom = null;
         [SerializeField]
         private Transform popupParent;
-        /// <summary>
-        /// 提示
-        /// </summary>
-        [SerializeField]
-        private Transform tipParent;
 
         [Header("PopupPrefab")]
         #region 彈窗Popup
@@ -92,7 +87,6 @@ namespace PlantPlanet.Game
         /// </summary>
         public async UniTask OpenArchitectureListPopup(PieceLand _land)
         {
-            Debug.Log("偵測是否開啟");
             var spPopup = PopupManager.Instance.FindPopupFromPopupParent<ArchitectureListPopup>(architectureListPopupPrefab);
 
             await PopupManager.Instance.OpenPopup(
@@ -194,7 +188,6 @@ namespace PlantPlanet.Game
         public async UniTask OpenFarmProductionPopup(FarmProductionArch arch)
         {
             //檢查是否不是特殊建築
-
             var spPopup = PopupManager.Instance.FindPopupFromPopupParent<FarmProductionPopup>(farmProductionPopupPrefab);
             await PopupManager.Instance.OpenPopup(spPopup,
                 async () =>
@@ -208,7 +201,7 @@ namespace PlantPlanet.Game
                         transportedProductBool = arch.transportedIngredientBool,
                         dataList = arch.farmProductionArchDatas,
                         workerList = arch.workerList,
-                        SetWorkerToJobPositions = state => MainGameManager.Instance.workerManager.SetWorkerToWorker(arch.mFunc.Land, state),
+                        SetWorkerToJobPositions = state => MainGameManager.Instance.workerManager.SetWorkerToWork(arch.mFunc.Land, state),
                         SetWorkerToIdle = worker => worker.SetIdleToWorker(),
                         openInfoPopup = PopupManager.Instance.OpenConsumeInfoPopup,
                         destoryArchitecturePopup = arch.OnClickDestoryArchitecture,
@@ -225,7 +218,8 @@ namespace PlantPlanet.Game
             var spPopup = PopupManager.Instance.FindPopupFromPopupParent<ArchitectureInfoPopup>(architectureInfoPopupPrefab);
             ArchitectureInfoPopup.ArchitectureInfoPopupFunc data = new ArchitectureInfoPopup.ArchitectureInfoPopupFunc() 
             {
-                 land = _land
+                 land = _land,
+                  arch = arch,
             };
 
             var workerManager = MainGameManager.Instance.workerManager;
@@ -237,7 +231,7 @@ namespace PlantPlanet.Game
                 data.calc = build.calcTime;
                 data.workerCount = () => build.workerList.Count;
                 data.buildMaxPopulation = build.maxPopulationCount;
-                data.addBuildWorkerCb = () => workerManager.SetWorkerToWorker(_land);
+                data.addBuildWorkerCb = () => build.AddWorker(_land);
                 data.reduceBuildWorkerCb = build.DisChargeWorker;
 
             }
@@ -250,14 +244,14 @@ namespace PlantPlanet.Game
                     case ArchitectureType.ImproveProduct:
                         ImproveArch improveArch = (ImproveArch)arch;
                         data.levelUpCb = () => OpenLevelPopup(improveArch);
-                        data.destoryCb = improveArch.OnClickDestoryArchitecture;
+                        data.destoryCb = () =>improveArch.OnClickDestoryArchitecture();
                         break;
-                    /*    case ArchitectureType.Production:
+                        case ArchitectureType.Production:
                         case ArchitectureType.Fabrication:
                             ProductionArch productionArch = (ProductionArch)arch;
                             data.levelUpCb = () => OpenLevelPopup(productionArch);
                             data.destoryCb = productionArch.OnClickDestoryArchitecture;
-                            break;*/
+                            break;
                     default:
                         Debug.Log("未加入實作的類別=>" + arch.Kind);
                         break;

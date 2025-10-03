@@ -13,23 +13,39 @@ namespace PlantPlanet.Game
 
     public class BuildingUnderConstruction : Architecture
     {
-
         /// <summary>
-        /// 進度bar
+        /// 圓形進度bar背景
+        /// 建造用
         /// </summary>
         [SerializeField]
-        private Image loadingBarImg;
+        private Image circleLoadingBarBackground;
+        /// <summary>
+        /// 圓形進度bar
+        /// 建造用
+        /// </summary>
+        [SerializeField]
+        private Image circleLoadingBarImg;
+
+        /// <summary>
+        /// 橫向進度bar背景
+        /// 升級用
+        /// </summary>
+        [SerializeField]
+        private Image horLoadingBarBackground;
+        /// <summary>
+        /// 橫向進度bar
+        /// 升級用
+        /// </summary>
+        [SerializeField]
+        private Image horLoadingBarImg;
+
+
+
         /// <summary>
         /// 顯示時間文字
         /// </summary>
         [SerializeField]
         private TextMeshProUGUI displayTime;
-
-        /// <summary>
-        /// 取消建造
-        /// </summary>
-        [SerializeField]
-        private CustomButton cancelBuildBtn;
 
         /// <summary>
         /// 建造的工人們
@@ -49,26 +65,34 @@ namespace PlantPlanet.Game
         /// (先以般材料為主，如果材料缺少，就根據需求量來判定能蓋幾趴)
         /// 會直接從總倉庫拿
         /// </summary>
-        public List<VolumeAndCount> RequestIngredient=> mfunc.requestIngredient;
+        public List<VolumeAndCount> RequestIngredient=> mFunc.requestIngredient;
 
         /// <summary>
         /// 時間計算
         /// </summary>
-        public CalculateTime calcTime=>mfunc.calcDateTime;
+        public CalculateTime calcTime=>mFunc.calcDateTime;
         /// <summary>
         /// 最大同時建造人口數
         /// </summary>
-        public int maxPopulationCount = 32;
+        public int maxPopulationCount => MainGameManager.Instance.MaxPopulation;
 
+        /// <summary>
+        /// 準備要蓋的建築
+        /// </summary>
+        public ArchitectureKind preKind => mFunc.preBuildArch;
 
+        /// <summary>
+        /// 建築類型為無
+        /// </summary>
         public override ArchitectureKind Kind => ArchitectureKind.None;
 
-        public override byte Level => mfunc.level;
+        public override byte Level => mFunc.level;
+
 
         /// <summary>
         /// Data
         /// </summary>
-        private BuildingUnderConstructionFunc mfunc = new BuildingUnderConstructionFunc();
+        private BuildingUnderConstructionFunc mFunc = new BuildingUnderConstructionFunc();
         #endregion
         /// <summary>
         /// 
@@ -76,19 +100,40 @@ namespace PlantPlanet.Game
         /// <param name="_func"></param>
         public async UniTask Init(BuildingUnderConstructionFunc _func)
         {
-            mfunc = _func;
+            mFunc = _func;
             //calcDateTime = mfunc.calcDateTime;
             await UpdateUI();
             SetButtonSetting();
             StartCountDown().Forget();
         }
 
+        
+
         private async UniTask UpdateUI() 
         {
-            await mfunc.preBuildArch.GetArchitectureSpr(spr => mainSprRender.sprite = spr);
+            if (!mFunc.isLevelUp)
+            {
+                mainSprRender.gameObject.SetActive(true);
+                archBtn.gameObject.SetActive(true);
+                await mFunc.preBuildArch.GetArchitectureSpr(spr => 
+                {
+                    var btnImg = archBtn.GetComponent<Image>();
+                    mainSprRender.sprite = spr;
+                    btnImg.sprite = spr;
+                    if(spr!=null)
+                    btnImg.alphaHitTestMinimumThreshold = 0.2f;
+                });
+                horLoadingBarBackground.gameObject.SetActive(false);
+                circleLoadingBarBackground.gameObject.SetActive(true);
+            }
+            else
+            {
+                horLoadingBarBackground.gameObject.SetActive(true);
+                archBtn.gameObject.SetActive(false);
+                circleLoadingBarBackground.gameObject.SetActive(false);
+                mainSprRender.gameObject.SetActive(false);
+            }
             //此腳本尚未加載mainSpriteRenderer 
-        
-        
         }
 
         private void SetButtonSetting() 
@@ -100,20 +145,34 @@ namespace PlantPlanet.Game
         public async UniTask StartCountDown()
         {
             // calcDateTime.SetRecudeValue = MainGameManager.Instance.aData.morale;
-            await mfunc.calcDateTime.StartCalc((timeStr, bar) =>
+            await mFunc.calcDateTime.StartCalc((timeStr, bar) =>
             {
                 displayTime.text = timeStr;
-                loadingBarImg.fillAmount = bar;
-                mfunc.calcDateTime.SetRecudeValue =
+
+                if (!mFunc.isLevelUp)
+                    circleLoadingBarImg.fillAmount = bar;
+                else
+                    horLoadingBarImg.fillAmount = bar;
+
+                mFunc.calcDateTime.SetRecudeValue =
                 MainGameManager.Instance.aData.morale * Mathf.Clamp(1 + (workerList.Count * 0.25f), 1, maxPopulationCount);
             },
             ()=> {
+                mainSprRender.gameObject.SetActive(false);
                 DisChargeAllWorker();
-                mfunc.buildingComplete(); 
+                mFunc.buildingComplete(); 
             }
             );
         }
-
+        /// <summary>
+        /// 增加建造人數
+        /// </summary>
+        /// <param name="_land"></param>
+        public void AddWorker(PieceLand _land) 
+        {
+           var work=MainGameManager.Instance.workerManager.SetWorkerToWork(_land);
+            if(work!=null)workerList.Add(work);
+        }
 
         /// <summary>
         /// 減少建造人數
@@ -121,7 +180,7 @@ namespace PlantPlanet.Game
         public void DisChargeWorker() 
         {
             if (workerList.Count <= 0) return ;
-            var worker = workerList[workerList.Count];
+            var worker = workerList[workerList.Count-1];
             workerList.Remove(worker);
             worker.SetIdleToWorker();
         }
@@ -136,30 +195,32 @@ namespace PlantPlanet.Game
         }
         public override void OnClickArchitecture()
         {
-            mfunc.openPieceLandFunctionBtnPopup?.Invoke();
+            mFunc.openPieceLandFunctionBtnPopup?.Invoke();
             //#### to do 開啟建築資訊彈窗
         }
 
-        public override void OnClickDestoryArchitecture()
+        public override void DestoryArchitecture()
         {
             Dispose();
         }
-
+        protected override void Dispose()
+        {
+            mFunc.calcDateTime?.StopCalc();
+            this.ReturnToPool();
+        }
         private void ButtonDispose() 
         {
             archBtn.onClick.RemoveAllListeners();
         }
 
-        protected override void Dispose()
-        {
-            mfunc.calcDateTime?.StopCalc();
-            this.ReturnToPool();
-        }
-
-
 
         public struct BuildingUnderConstructionFunc
         {
+            /// <summary>
+            /// 是否為升等，或者是創建?
+            /// </summary>
+            public bool isLevelUp;
+
             /// <summary>
             /// 要準備蓋的建築
             /// </summary>
@@ -191,7 +252,7 @@ namespace PlantPlanet.Game
         public void OnDestroy()
         {
             //建造失敗後的人口與材料返回
-            mfunc.calcDateTime?.StopCalc();
+            mFunc.calcDateTime?.StopCalc();
         }
 
     }

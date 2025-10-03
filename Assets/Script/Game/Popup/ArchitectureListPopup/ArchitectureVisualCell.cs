@@ -27,7 +27,7 @@ namespace PlantPlanet.Game
         /// 建築按鈕
         /// </summary>
         [SerializeField]
-        private Button architectureBtn;
+        private CustomButton architectureBtn;
         /// <summary>
         /// 材料卡
         /// </summary>

@@ -437,7 +437,7 @@ MonoBehaviour:
       m_Calls: []
   againClickTime: 0
   btnText: {fileID: 0}
-  btnImg: {fileID: 0}
+  btnImg: {fileID: 4888405122301641252}
 --- !u!1 &962180023603454042
 GameObject:
   m_ObjectHideFlags: 0
@@ -784,7 +784,7 @@ MonoBehaviour:
       m_Calls: []
   againClickTime: 0
   btnText: {fileID: 0}
-  btnImg: {fileID: 0}
+  btnImg: {fileID: 2355845309033014295}
 --- !u!1 &1270190189458620677
 GameObject:
   m_ObjectHideFlags: 0
@@ -1201,7 +1201,7 @@ MonoBehaviour:
       m_Calls: []
   againClickTime: 0
   btnText: {fileID: 0}
-  btnImg: {fileID: 0}
+  btnImg: {fileID: 7470072456692412465}
 --- !u!1 &1960701941148070406
 GameObject:
   m_ObjectHideFlags: 0
@@ -1504,9 +1504,7 @@ MonoBehaviour:
   infoTab: {fileID: 5918874818397046830}
   infoTabText: {fileID: 5030472783504505849}
   levelUpConfirmBtn: {fileID: 4931807992386336661}
-  levelUpConfirmText: {fileID: 0}
   CancelBtn: {fileID: 4626383802048162899}
-  cancelText: {fileID: 384859602351256282}
   consumePage: {fileID: 1664185124473791468}
   curLevelText: {fileID: 4092176931159012868}
   upgradeLevelUpText: {fileID: 5198328635639295603}
@@ -2101,7 +2099,7 @@ MonoBehaviour:
       m_Calls: []
   againClickTime: 0
   btnText: {fileID: 0}
-  btnImg: {fileID: 0}
+  btnImg: {fileID: 6792182790624514496}
 --- !u!1 &4784331687493981059
 GameObject:
   m_ObjectHideFlags: 0
@@ -2463,7 +2461,7 @@ MonoBehaviour:
       m_Calls: []
   againClickTime: 0
   btnText: {fileID: 0}
-  btnImg: {fileID: 0}
+  btnImg: {fileID: 6022542801769191949}
 --- !u!1 &5350384042127236308
 GameObject:
   m_ObjectHideFlags: 0
@@ -2573,8 +2571,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -50, y: -50}
+  m_AnchoredPosition: {x: 0, y: 4.5}
+  m_SizeDelta: {x: -72, y: -61}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3581140874233695628
 CanvasRenderer:
@@ -3248,7 +3246,7 @@ MonoBehaviour:
       m_Calls: []
   againClickTime: 0
   btnText: {fileID: 0}
-  btnImg: {fileID: 0}
+  btnImg: {fileID: 7700818942053634139}
 --- !u!1 &7058271565967466929
 GameObject:
   m_ObjectHideFlags: 0
@@ -4113,8 +4111,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -10, y: 5}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 4}
+  m_SizeDelta: {x: -72, y: -60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5210234701744478112
 CanvasRenderer:

@@ -13,6 +13,10 @@ using System.Threading;
 using static PlantPlanet.Game.ImproveArch;
 using PlantPlanet.User;
 using Unity.VisualScripting;
+using PlantPlanet.Common;
+using Newtonsoft.Json;
+using static PlantPlanet.Game.ExtraAddition;
+using static UnityEngine.InputManagerEntry;
 
 namespace PlantPlanet.Game
 {
@@ -71,7 +75,9 @@ namespace PlantPlanet.Game
         /// 自然資源(會被挖光 會以建築的形式做分類
         /// </summary>
         private IngredientData naturalSource;//到時候應該會是包含這個資料的建築
-
+        /// <summary>
+        /// 當前土地
+        /// </summary>
         public TerrainKind landType=>mFunc.landType;
 
         /// <summary>
@@ -92,14 +98,34 @@ namespace PlantPlanet.Game
         /// </summary>
         private bool isFocus;
 
+        #region data
+
+
         /// <summary>
         /// 建築資訊按鈕設定
         /// </summary>
-        private ButtonFunctionPackage ArchInfoBtnSetting => new ButtonFunctionPackage()
+        private ButtonFunctionPackage ArchInfoBtnSetting(Architecture curArch)
+        { 
+            return new  ButtonFunctionPackage()
+            {
+               // displayStr = UICodeName.ArchitectureInfo,
+                displayStr = UICodeName.None,
+                btnSprPath = "ExclamationMarkSquareBtn",
+                OnClickCb = () =>
+                {
+                    mFunc.OpenArchInfoPopup(this, curArch).Forget();
+                }
+            };
+        }
+        /// <summary>
+        /// 建築功能按鈕設定
+        /// </summary>
+        private ButtonFunctionPackage ArchFunctionBtnSetting => new ButtonFunctionPackage()
         {
-            displayStr = UICodeName.ArchitectureInfo,
-            btnSprPath = "CoffceColor",
-            OnClickCb = () => mFunc.OpenArchInfoPopup(this, curArchitectureObj).Forget()
+            //displayStr = UICodeName.ArchFunction,
+            displayStr = UICodeName.None,
+            btnSprPath = "FunctionBtn",
+            OnClickCb = () => mFunc.OpenCorrespondArchitecturePopup(curArchitectureObj).Forget()
         };
 
         /// <summary>
@@ -107,21 +133,23 @@ namespace PlantPlanet.Game
         /// </summary>
         private ButtonFunctionPackage CancelBuildBtnSetting => new ButtonFunctionPackage()
         {
-            displayStr = UICodeName.CancelBuilding,
-            btnSprPath = "PinkSquare",
-            OnClickCb = () => StopBuild(curBuildingUnderConstructionObj.Level, curBuildingUnderConstructionObj.RequestIngredient)
+            //displayStr = UICodeName.CancelBuilding,
+            displayStr = UICodeName.None,
+            btnSprPath = "CancelBtn",
+            OnClickCb = () => StopBuild()
         };
-
+        #endregion
         /// <summary>
         /// UI控制
         /// </summary>
         [SerializeField]
         private PieceUIDisplay pieceUI = null;
 
-
+        public bool isLevelUp => curArchitectureObj != null;
 
         private LandState State
         {
+            
             set
             {
                 switch (value)
@@ -129,7 +157,7 @@ namespace PlantPlanet.Game
                     case LandState.None:
                         ClearCurArchitecture();
                         ClearCurBuildArchitecture();
-
+                        MainGameManager.Instance.GetFocus(null);
                         pieceUI.SetPieceBtn(() =>
                         {
                             MainGameManager.Instance.GetFocus(null);
@@ -138,16 +166,17 @@ namespace PlantPlanet.Game
                         break;
                     case LandState.BuildingConstruction:
                         //正在建造建築時的資訊視窗(分配工人，增加建造速度)
-                        SetBuildingConstructionBtn();
+                        SetBuildingConstructionStateBtn();
                         pieceUI.SetPieceBtn(() => MainGameManager.Instance.GetFocus(this));
                         break;
                     case LandState.HaveArchitecture:
                         //已完成建築時，開啟建築面板
-                        SetHaveArchitectureBtn();
+                        ClearCurBuildArchitecture();
+                        SetHaveArchitectureStateBtn();
                         pieceUI.SetPieceBtn(()=> MainGameManager.Instance.GetFocus(this));
                         break;
                     case LandState.ArchitectureLevelUp:
-                        SetArchitectureLevelUpBtn();
+                        SetArchitectureLevelUpStateBtn();
                         pieceUI.SetPieceBtn(() => MainGameManager.Instance.GetFocus(this));
                         //顯示新增的按鈕
                         //SetArchitectureLevelUpSetPieceUIBtn();
@@ -194,15 +223,7 @@ namespace PlantPlanet.Game
         private async UniTask UpdateUI()
         {
             transform.eulerAngles = new Vector3(0, 0, mFunc.angleToZ);
-            Sprite radianSpr = null;
-            Color pieceCol = Color.white;
 
-            await LoadAssetManager.LoadAsset<Sprite>
-                (
-                ResourcesPath.ImagePath + string.Format("Piece/Mask/Radian{0}.png",(360f/(uint)mFunc.size)), 
-                res => radianSpr = res
-                );
-            mRenderer.sprite = radianSpr;
 
             await SetPieceTerrain(mFunc.landType);
         }
@@ -210,61 +231,69 @@ namespace PlantPlanet.Game
         /// 設置當前土地的地形
         /// </summary>
         /// <param name="kind"></param>
-        /// <param name="style"></param>
+        /// <param name="style">如果不要效果直接設置的話 就none (星球生成時會用到)</param>
         /// <returns></returns>
         public async UniTask SetPieceTerrain(TerrainKind kind,MaskObj.MaskObjStyle style= MaskObj.MaskObjStyle.None) 
         {
+            var angle = 360 / (int)mFunc.size;
+
             if(tweenToken!=null)tweenToken.Cancel();
             tweenToken = new CancellationTokenSource();
-            Color pieceCol = Color.white;
-            switch (kind)
-            {
-                case TerrainKind.Wild:
-                    pieceCol = Color.yellow;
-                    break;
-                case TerrainKind.Grass:
-                    pieceCol = Color.green;
-                    break;
-                case TerrainKind.Forest:
-                    pieceCol = new Color(0, 0.55f, 0, 1);
-                    break;
-                case TerrainKind.RockyGround:
-                    obstacle = true;
-                    pieceCol = Color.gray;
-                    break;
-            }
+            Sprite origineSpr = mRenderer.sprite;
+            await kind.GetTerrainLandPiece(angle, spr => mRenderer.sprite=spr);
+
+
+            /*   Color pieceCol = Color.white;
+               switch (kind)
+               {
+                   case TerrainKind.Wild:
+                       pieceCol = Color.yellow;
+                       break;
+                   case TerrainKind.Grass:
+                       pieceCol = Color.green;
+                       break;
+                   case TerrainKind.Forest:
+                       pieceCol = new Color(0, 0.55f, 0, 1);
+                       break;
+                   case TerrainKind.RockyGround:
+                       obstacle = true;
+                       pieceCol = Color.gray;
+                       break;
+               }*/
+            mFunc.landType= kind;
+
+            //Assets/Application/Image/Piece/Mask/RockyGround45.png
+            //Assets/Application/Image/Piece/Mask/RockGround45.png
 
             if (style!= MaskObj.MaskObjStyle.None)
             {
-                mRenderer.tSpriteMaterialEffect(style,token:tweenToken,dur:1.6f).Forget();
-                mRenderer.color = pieceCol;
-                await UniTask.WaitForSeconds(1);
-            }
-            else
-            {
-                mRenderer.color = pieceCol;
+                await mRenderer.tDissolve(origineSpr,token:tweenToken,dur:1.6f);
             }
         }
+
+        #region 設定土地的生成 
+
         /// <summary>
-        ///  ///生成建造建築中
+        ///  生成建造建築中
         /// </summary>
-        public async UniTask CreateBuildingConstruction(ArchitectureKind kind,byte _level)
+        public async UniTask CreateBuildingConstruction(bool isLevelUp,ArchitectureKind kind,byte _level)
         {
-            await CreateBuildingConstruction(kind, _level,()=>CreateArchitecture(kind, _level).Forget());
+            await CreateBuildingConstruction(isLevelUp,kind, _level,()=>CreateArchitecture(kind, _level).Forget());
         }
         /// <summary>
         ///  ///生成建造建築中
         /// </summary>
-        public async UniTask CreateBuildingConstruction(ArchitectureKind kind, byte _level,Action _buildComplete)
+        public async UniTask CreateBuildingConstruction(bool isLevelUp,ArchitectureKind kind, byte _level,Action _buildComplete)
         {
             var maxValue = kind.GetArchitectureBuildTime(_level);
             var levelUpConsume = kind.GetArchitectureConsumeInfo(_level).levelUpConsume;
 
-            if (!MUser.mUserData.ProductPacCondition(levelUpConsume))
+            //####open
+           /* if (!MUser.mUserData.ProductPacCondition(levelUpConsume))
             {
-                Debug.Log("建造失敗");
+                TipManager.Instance.Release(UICodeName.BuildFail);
                 return;
-            }
+            }*/
 
             var sp = this.Spawn(PoolObjectType.BuildingConstruction);
             sp.transform.SetParentAndInit(architecturePoint);
@@ -273,6 +302,7 @@ namespace PlantPlanet.Game
             await sp.GetComponent<BuildingUnderConstruction>()
                 .Init(new BuildingUnderConstruction.BuildingUnderConstructionFunc()
                 {
+                    isLevelUp = isLevelUp,
                     preBuildArch = kind,
                     level = _level,
                     requestIngredient = levelUpConsume,
@@ -282,6 +312,10 @@ namespace PlantPlanet.Game
 
                 });
             sp.gameObject.SetActive(true);
+
+            if(curArchitectureObj!=null)
+            State = LandState.ArchitectureLevelUp;
+            else
             State = LandState.BuildingConstruction;
         }
         /// <summary>
@@ -294,6 +328,8 @@ namespace PlantPlanet.Game
             //調整星球大小調整建築大小
             if (curArchitectureObj != null) ClearCurArchitecture();
             if (curBuildingUnderConstructionObj != null) ClearCurBuildArchitecture();
+
+            pieceUI.ClearPieceDisplayState();
             //var type = ArchitectureFixedData.GetArchitectureType(kind);
             var type = kind.GetArchitectureType();
             switch (type)
@@ -309,7 +345,7 @@ namespace PlantPlanet.Game
                     curArchitectureObj.transform.SetParentAndInit(architecturePoint);
                     await curArchitectureObj.GetComponent<ProductionArch>()
                         .Init(
-                        new ProductionArch.ProductionArchFunc(this,kind,level,mFunc.OpenCorrespondArchitecturePopup)
+                        new ProductionArch.ProductionArchFunc(this, kind, level,()=> MainGameManager.Instance.GetFocus(this))
                         );
                     break;
                 case ArchitectureType.Consume:
@@ -327,7 +363,7 @@ namespace PlantPlanet.Game
                         this,
                         kind,
                         level,
-                        mFunc.OpenCorrespondArchitecturePopup,
+                        () => MainGameManager.Instance.GetFocus(this),
                         MainGameManager.Instance.GetEffectTotalValue,
                         MainGameManager.Instance.RefreshEffectValue
                         )).Forget();
@@ -350,6 +386,10 @@ namespace PlantPlanet.Game
         
         }
 
+        #endregion
+
+        #region 設定土地狀態遷換後的按鈕
+
         /// <summary>
         /// 當前建築的升級
         /// </summary>
@@ -357,6 +397,7 @@ namespace PlantPlanet.Game
         public void CurArchitectureLevelUp(Action levelUpCb) 
         {
             CreateBuildingConstruction(
+                true,
                 curArchitectureObj.Kind,
                 (byte)(curArchitectureObj.Level + 1),
                 () => 
@@ -365,20 +406,17 @@ namespace PlantPlanet.Game
                     State = LandState.HaveArchitecture;
                 }
                 ).Forget();
-        
-        
-            State = LandState.ArchitectureLevelUp;
-        
+           // State = LandState.ArchitectureLevelUp;
         }
 
         /// <summary>
         /// 設置建造時的按鈕選項
         /// </summary>
-        private void SetBuildingConstructionBtn() 
+        private void SetBuildingConstructionStateBtn() 
         {
             ButtonFunctionPackage[] btnFuncArr = new ButtonFunctionPackage[]
             {
-                ArchInfoBtnSetting,
+                ArchInfoBtnSetting(curBuildingUnderConstructionObj),
                 CancelBuildBtnSetting,
             };
             pieceUI.SetButtonFunction(btnFuncArr).Forget();
@@ -387,7 +425,7 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 設定當有建築時，點選土地UI的反饋
         /// </summary>
-        private void SetHaveArchitectureBtn()
+        private void SetHaveArchitectureStateBtn()
         {
             if (curArchitectureObj == null) 
             {
@@ -397,7 +435,7 @@ namespace PlantPlanet.Game
 
             List<ButtonFunctionPackage> btnFuncList=new List<ButtonFunctionPackage>();
 
-            btnFuncList.Add(ArchInfoBtnSetting);
+            btnFuncList.Add(ArchInfoBtnSetting(curArchitectureObj));
             switch (curArchitectureObj.Kind.GetArchitectureType())
             {
                 case ArchitectureType.Production:
@@ -405,25 +443,19 @@ namespace PlantPlanet.Game
                 case ArchitectureType.Store:
                 case ArchitectureType.Sale:
 
-                    btnFuncList.Add(new ButtonFunctionPackage()
-                    {
-                        displayStr = UICodeName.ArchFunction,
-                        btnSprPath = "OrangeSquare",
-                        OnClickCb = () => mFunc.OpenCorrespondArchitecturePopup(curArchitectureObj).Forget()
-                    });
+                    btnFuncList.Add(ArchFunctionBtnSetting);
                     break;
             }
-
             pieceUI.SetButtonFunction(btnFuncList.ToArray()).Forget();
         }
         /// <summary>
         /// 設置升級建造中的建築狀態
         /// </summary>
-        private void SetArchitectureLevelUpBtn() 
+        private void SetArchitectureLevelUpStateBtn() 
         {
             List<ButtonFunctionPackage> btnFuncList = new List<ButtonFunctionPackage>();
 
-            btnFuncList.Add(ArchInfoBtnSetting);
+            btnFuncList.Add(ArchInfoBtnSetting(curBuildingUnderConstructionObj));
             switch (curArchitectureObj.Kind.GetArchitectureType())
             {
                 case ArchitectureType.Production:
@@ -431,12 +463,7 @@ namespace PlantPlanet.Game
                 case ArchitectureType.Store:
                 case ArchitectureType.Sale:
 
-                    btnFuncList.Add(new ButtonFunctionPackage()
-                    {
-                        displayStr = UICodeName.ArchFunction,
-                        btnSprPath = "OrangeSquare",
-                        OnClickCb = () => mFunc.OpenCorrespondArchitecturePopup(curArchitectureObj).Forget()
-                    });
+                    btnFuncList.Add(ArchFunctionBtnSetting);
                     break;
             }
             btnFuncList.Add(CancelBuildBtnSetting);
@@ -445,6 +472,9 @@ namespace PlantPlanet.Game
 
 
         }
+
+        #endregion
+
         /// <summary>
         /// 獲得當前建築的影響值
         /// 因為其他非當前星球的只需要拿全域
@@ -460,12 +490,47 @@ namespace PlantPlanet.Game
                 _ => false
             })
                 return !justGlobal?
-                    curArchitectureObj.GetComponent<ImproveArch>().GetEffectValueArray():
-                    curArchitectureObj.GetComponent<ImproveArch>().GetEffectValueArray().
+                    GetEffectValueArray(curArchitectureObj.Kind,curArchitectureObj.Level) :
+                    GetEffectValueArray(curArchitectureObj.Kind, curArchitectureObj.Level).
                     Where(v=>v.global==true).ToArray();
             else
                 return null;
         }
+        /// <summary>
+        /// 獲得所有相應加成的數值
+        /// 寫在這裡也可以方便預演(未蓋建築前先看數值)
+        /// </summary>
+        /// <returns></returns>
+        public EffectAdditionValue[] GetEffectValueArray(ArchitectureKind kind,byte level)
+        {
+            var effects = kind.GetInfo().extraAdditions;
+         //   var valueList = mFunc.GetEffectTotalValue(mFunc.Land, Kind, mFunc.level);
+            var valueList = MainGameManager.Instance.GetEffectTotalValue(this,kind,level);
+
+            EffectAdditionValue[] arr = new EffectAdditionValue[effects.Length];
+            for (int i = 0; i < arr.Length; i++)
+            {
+
+                arr[i] = new EffectAdditionValue()
+                {
+                    global = effects[i].addStyle switch
+                    {
+                        additionStyle.Global => true,
+                        additionStyle.GlobalLand => true,
+                        additionStyle.GlobalArchType => true,
+                        _ => false
+                    },
+                    addType = effects[i].addType,
+                    value = valueList[i]
+                };
+            }
+
+            return arr;
+        }
+
+
+
+
         /// <summary>
         /// 開啟UI
         /// 根據不同狀態有不同反應
@@ -485,21 +550,24 @@ namespace PlantPlanet.Game
         public void RecycleArchitecture() 
         {
             State= LandState.None;
+            MainGameManager.Instance.RefreshEffectValue();
         }
         /// <summary>
         /// 停止建造
         /// </summary>
         /// <param name="level"></param>
         /// <param name="requestIngredient"></param>
-        private void StopBuild(byte level, List<VolumeAndCount> requestIngredient)
+        private void StopBuild()
         {
-            MUser.mUserData.DepositIngredient(requestIngredient.ToArray());
+            MUser.mUserData.DepositIngredient(curBuildingUnderConstructionObj.RequestIngredient.ToArray());
             ClearCurBuildArchitecture();
-            if (level <= 1)
+            MainGameManager.Instance.GetFocus(null);
+            if (curArchitectureObj==null)
                 State = LandState.None;
             else
                 State = LandState.HaveArchitecture;
         }
+
 
         private void ClearCurArchitecture() 
         {
@@ -512,7 +580,7 @@ namespace PlantPlanet.Game
         /// </summary>
         public void ClearCurBuildArchitecture()
         {
-            curBuildingUnderConstructionObj?.OnClickDestoryArchitecture();
+            curBuildingUnderConstructionObj?.DestoryArchitecture();
             curBuildingUnderConstructionObj = null;
         }
 

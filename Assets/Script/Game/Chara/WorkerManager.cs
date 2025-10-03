@@ -24,8 +24,10 @@ namespace PlantPlanet.Game
         /// 工作者陣列
         /// </summary>
         public List<Worker> workerList = new List<Worker>();
-
-
+        /// <summary>
+        /// 檢測是否可派人
+        /// </summary>
+        public bool CanDispatchWorker => GetWorkerStateCount(WorkerState.Idle) > 0;
 
         private WorkerManagerFunc mFunc=default;
         /// <summary>
@@ -42,18 +44,18 @@ namespace PlantPlanet.Game
         /// </summary>
         private void CreateEnvironment()
         {
-            for (int i = 0; i < mFunc.workerCount; i++) workerList.Add(CreateWorker());
+            for (int i = 0; i < mFunc.workerCount; i++) workerList.Add(CreateWorker(new WorkerStateData()));
         }
 
         /// <summary>
         /// 生成角色
         /// </summary>
         /// <returns></returns>
-        private Worker CreateWorker()
+        private Worker CreateWorker( WorkerStateData data)
         {
             Worker worker = (Worker)this.Spawn(PoolObjectType.Worker);
             worker.transform.SetParent(charaCreateParent);
-            worker.Init().Forget();
+            worker.Init(data).Forget();
             //後續要附上造型
             return worker;
         }
@@ -65,6 +67,7 @@ namespace PlantPlanet.Game
         public Worker SetWorkerToWorker(PieceLand land,ProductionAndConsumption pac)
         {
             var work = FindNearWorkerOfIdle(land);
+            if (work == null) return null;
             work.SetProposeToWorker(land,pac);//獲得工作
             //給工人工作=>
             return work;
@@ -74,9 +77,11 @@ namespace PlantPlanet.Game
         /// 設置離地點最近的工作者去工作
         /// </summary>
         /// <returns></returns>
-        public Worker SetWorkerToWorker(PieceLand land, WorkerState workerState= WorkerState.GoToDestination)
+        public Worker SetWorkerToWork(PieceLand land, WorkerState workerState= WorkerState.GoToDestination)
         {
             var work = FindNearWorkerOfIdle(land);
+            Debug.Log("工人=>"+work);
+            if (work == null) return null;
             work.SetProposeToWorker(land,workerState);//獲得工作
             //給工人工作=>
             return work;

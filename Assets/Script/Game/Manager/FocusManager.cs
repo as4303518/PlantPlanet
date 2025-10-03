@@ -47,6 +47,7 @@ namespace PlantPlanet.Game
 
         public void GetFocus(PieceLand _land=null) 
         {
+            if (land == _land) return;
             ClearLand();
             land = _land;
             land?.SetPieceLandUIState(_land);

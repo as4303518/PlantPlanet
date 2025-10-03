@@ -12,6 +12,8 @@ using static UnityEngine.InputManagerEntry;
 using Cysharp.Threading.Tasks;
 using System.Text;
 using Common.Support;
+using Common.StaticExpansion;
+using PlantPlanet.Expansion;
 
 
 
@@ -39,7 +41,7 @@ namespace PlantPlanet.Game
                 new ArchitectureInfo( )
             {
             type= ArchitectureType.Production,
-            canBuildTerrain= new List<TerrainKind>(){ TerrainKind.Grass },
+            canBuildTerrain= new List<TerrainKind>(){ TerrainKind.All },
             buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<byte, ConsumeCondition>>()
             {
                 { GameMode.Task,new Dictionary<byte, ConsumeCondition>(){
@@ -63,6 +65,7 @@ namespace PlantPlanet.Game
                         {2,
                             new ConsumeCondition()
                             {
+                             buildTime =1,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
                                   new VolumeAndCount(IngredientKind.LaminateBoard, 5), new VolumeAndCount(IngredientKind.Slate, 5)
@@ -80,6 +83,7 @@ namespace PlantPlanet.Game
                         {3,
                             new ConsumeCondition()
                             {
+                             buildTime =20,
                             levelUpConsume=new List<VolumeAndCount>()
                             {
                                   new VolumeAndCount(IngredientKind.LaminateBoard, 20), new VolumeAndCount(IngredientKind.Slate, 20)
@@ -2001,6 +2005,7 @@ namespace PlantPlanet.Game
                     }
                 }
             }
+            Debug.Log("成品=>" + JsonConvert.SerializeObject(list));
             return list;
         }
 
@@ -2419,18 +2424,22 @@ namespace PlantPlanet.Game
 
             StringBuilder Build = new StringBuilder();
             string[] strArr = Enumerable.Repeat("", 20).ToArray();
-            int[] formatArr = Enumerable.Repeat(-1, 2).ToArray();//因應format需求 需要format的count到結束的count
+            string[] formatArr = null;//因應format需求 需要format的count到結束的count
             int count = 0;
-
 
             if (condition != additionCondition.None) 
             {
-                list.Add(UICodeName.RequirementsConditions.eTranslate(str => strArr[count]=str));
+
+                list.Add(UICodeName.RequirementsConditions.eTranslate(str => strArr[count]=str.SetColorGradientLabel( ColorGradient.YellowToOrangeVer)));
                 count++;
                 var cond = (UICodeName)Enum.Parse(typeof(UICodeName), condition.ToString());
                 list.Add(cond.eTranslate(str => strArr[count] = str));
                 count ++;
-                list.Add( JoinConditionKindString(strArr, _count => count += _count));
+                list.Add( JoinConditionKindString(strArr,count, _count => count = _count));
+                strArr[count-1] += "\n\n";
+                list.Add(UICodeName.AfterAchieveCondition.eTranslate(str => strArr[count] = str.SetColorGradientLabel(ColorGradient.YellowToOrangeVer)));
+                count++;
+
             }
             
             var style = (UICodeName)Enum.Parse(typeof(UICodeName), addStyle.ToString());
@@ -2442,38 +2451,28 @@ namespace PlantPlanet.Game
                 case additionStyle.CurrentPlanetLand:
                 case additionStyle.GlobalArchType:
                 case additionStyle.CurrentPlanetArchType:
-                    formatArr[0] = (count - 1);
-                   list.Add( JoinConditionKindString(strArr, _count => 
-                   { 
-                       count += _count;
-                    formatArr[1] = _count;
-                   }));
+                     formatArr = Enumerable.Repeat("", 5).ToArray();//因應format需求 需要format的count到結束的count
+                    list.Add( JoinConditionKindString(formatArr,0, null,false));
                     break;
             }
             list.Add(addType.eTranslate(str => strArr[count] = str));
             count++;
-            strArr[count] = EffectValueOfLevel(level).ToString();
+            strArr[count] = EffectValueOfLevel(level).ToString().SetColorGradientLabel( ColorGradient.LToDBlueVer);
             count++;
 
             await UniTask.WhenAll(list);
 
+           // Debug.Log("測試2=>"+JsonConvert.SerializeObject(strArr));
+
             for (int i=0;i<strArr.Length;i++)
             {
-                if (formatArr[0] > 0 && i == formatArr[0]) 
-                {
-                    int frequency = formatArr[1];
-                    string[] tempArr = new string[formatArr[1]];
-
-                    for (int a=0; a < frequency; a++) 
-                    {
-                        tempArr[a] = strArr[(i + a+1)];
-                    }
-                    Build.AppendFormat(strArr[i], tempArr);
-                    i += frequency;
-                }
                 Build.Append(strArr[i]);
             }
-            cb(Build.ToString());
+
+            if (formatArr != null)
+                cb( string.Format(Build.ToString(), formatArr));
+            else
+                cb(Build.ToString());
         }
 
        
@@ -2481,15 +2480,18 @@ namespace PlantPlanet.Game
         /// 傳入條件類型
         /// </summary>
         /// <returns></returns>
-        private async UniTask JoinConditionKindString(string[] strArr,Action<int> cb)
+        private async UniTask JoinConditionKindString(string[] strArr,int startIndex,Action<int> cb,bool needTitle=true)
         {
             List<UniTask>list= new List<UniTask>(); 
-            int count = 0;
+            int count = startIndex;
             if (conditionTerrainKindArr != null || conditionArchTypeArr != null)
             {
                 UICodeName type = conditionTerrainKindArr != null ? UICodeName.TerrainTypeIs : UICodeName.ArchitectureTypeIs;
-                list.Add(type.eTranslate(str => strArr[count] = str));
-                count++;
+                if (needTitle)
+                {
+                    list.Add(type.eTranslate(str => strArr[count] = str));
+                    count++;
+                }
 
                 switch (type)
                 {
@@ -2497,7 +2499,7 @@ namespace PlantPlanet.Game
                         for (int i = 0; i < conditionTerrainKindArr.Length; i++)
                         {
                             var terrain = conditionTerrainKindArr[i];
-                            list.Add(terrain.eTranslate(str => strArr[count] = str));
+                            list.Add(terrain.eTranslate(str => strArr[count] = str.SetColorGradientLabel( ColorGradient.LToDGreenVer)));
                             count++;
                         }
 
@@ -2506,13 +2508,13 @@ namespace PlantPlanet.Game
                         for (int i = 0; i < conditionArchTypeArr.Length; i++)
                         {
                             var archType = conditionArchTypeArr[i];
-                            list.Add(archType.eTranslate(str => strArr[count] = str));
+                            list.Add(archType.eTranslate(str => strArr[count] = str.SetColorGradientLabel(ColorGradient.LToDGreenVer)));
                             count++;
                         }
                         break;
                 }
             }
-            cb(count);
+            cb?.Invoke(count);
             await UniTask.WhenAll(list);
         }
         /// <summary>

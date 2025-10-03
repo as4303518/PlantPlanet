@@ -104,7 +104,7 @@ namespace PlantPlanet.Game
         private void OnClickByProductionBtn(bool _switch)
         {
             var btnImgPath = _switch ? "GreenSquare" : "PinkSquare";
-            byProductBtn.SetBtnImg(btnImgPath);
+            byProductBtn.SetBtnImg(btnImgPath).Forget();
             mFunc.byProductCb(_switch);
         }
         /// <summary>
