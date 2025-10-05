@@ -277,6 +277,7 @@ namespace PlantPlanet.Game
         /// </summary>
         public async UniTask CreateBuildingConstruction(bool isLevelUp,ArchitectureKind kind,byte _level)
         {
+
             await CreateBuildingConstruction(isLevelUp,kind, _level,()=>CreateArchitecture(kind, _level).Forget());
         }
         /// <summary>
@@ -336,8 +337,8 @@ namespace PlantPlanet.Game
             if (curBuildingUnderConstructionObj != null) ClearCurBuildArchitecture();
 
             pieceUI.ClearPieceDisplayState();
-            //var type = ArchitectureFixedData.GetArchitectureType(kind);
             var type = kind.GetArchitectureType();
+
             switch (type)
             {
                 case ArchitectureType.Production:
@@ -387,7 +388,7 @@ namespace PlantPlanet.Game
                     Debug.Log("規格外的建築=>"+kind);
                     break;
             }
-
+        
             if(type!= ArchitectureType.Consume)
             State = LandState.HaveArchitecture;
 

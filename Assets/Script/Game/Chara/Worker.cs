@@ -99,7 +99,7 @@ namespace PlantPlanet.Game
         /// 處置格式化
         /// 方便下一個worker匯入
         /// </summary>
-        protected override void Dispose() 
+        protected void Dispose() 
         {
             DeSubscription();
             aData = null;

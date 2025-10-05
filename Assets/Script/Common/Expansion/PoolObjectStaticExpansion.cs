@@ -21,6 +21,7 @@ namespace Common.Support
         {
             string[] enumArr = Enum.GetNames(typeof(PoolObjectType));
             PoolObjectType mPoolObjectType = PoolObjectType.None;
+
             for (int i = 0; i < enumArr.Length; i++)
             {
                 var tarEnum = enumArr[i];
@@ -40,7 +41,12 @@ namespace Common.Support
                 return;
             }
 
-            ObjectPoolManager.Instance.ReturnToPool(mPoolObjectType, obj);
+            Debug.Log("測試1=>"+mPoolObjectType);
+            Debug.Log("測試2=>" +obj.name);
+
+              ObjectPoolManager.Instance.ReturnToPool(mPoolObjectType, obj);
+
+
         }
 
         /// <summary>

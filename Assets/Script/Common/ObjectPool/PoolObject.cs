@@ -15,14 +15,14 @@ namespace Common.Support
         /// </summary>
         public virtual void EndState()
         {
-            Dispose();
+          //  Dispose();
             gameObject.SetActive(false);
         }
 
-        protected virtual void Dispose() 
+     /*   protected virtual void Dispose() 
         {
             Debug.Log("Not setting Dispose");
-        }
+        }*/
 
         /// <summary>
         /// 釋放

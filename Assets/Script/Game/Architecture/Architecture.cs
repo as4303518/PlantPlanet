@@ -121,7 +121,7 @@ namespace PlantPlanet.Game
 
         public  ArchitectureData aData;
 
-        protected override abstract void Dispose();
+        protected  abstract void Dispose();
         
         /// <summary>
         /// 銷毀建築，需要開啟彈窗詢問
