@@ -81,12 +81,12 @@ namespace PlantPlanet.Game
         /// </summary>
         public ArchitectureKind preKind => mFunc.preBuildArch;
 
-        /// <summary>
+    /*    /// <summary>
         /// 建築類型為無
         /// </summary>
-        public override ArchitectureKind Kind => ArchitectureKind.None;
+        public override ArchitectureKind Kind => ArchitectureKind.BuildingConstruction;
 
-        public override byte Level => mFunc.level;
+        public override byte Level => mFunc.level;*/
 
 
         /// <summary>
@@ -98,9 +98,10 @@ namespace PlantPlanet.Game
         /// 
         /// </summary>
         /// <param name="_func"></param>
-        public async UniTask Init(BuildingUnderConstructionFunc _func)
+        public async UniTask Init(BuildingUnderConstructionData data,BuildingUnderConstructionFunc _func)
         {
             mFunc = _func;
+            aData = data;
             //calcDateTime = mfunc.calcDateTime;
             await UpdateUI();
             SetButtonSetting();
@@ -213,6 +214,26 @@ namespace PlantPlanet.Game
             archBtn.onClick.RemoveAllListeners();
         }
 
+
+        public struct BuildingUnderConstructionData :ArchitectureData
+        {
+            /// <summary>
+            /// 個別建築種類
+            /// </summary>
+            public ArchitectureKind Kind { get { return kind; } set { kind = value; } }
+            /// <summary>
+            /// 建築的類型
+            /// </summary>
+            private ArchitectureKind kind;
+            /// <summary>
+            /// 個別建築種類
+            /// </summary>
+            public byte Level { get { return level; } set { level = value; } }
+            /// <summary>
+            /// 等級
+            /// </summary>
+            private byte level;
+        }
 
         public struct BuildingUnderConstructionFunc
         {

@@ -1,32 +1,29 @@
-using Common.Support;
 using Cysharp.Threading.Tasks;
-using Newtonsoft.Json;
-using PlantPlanet.Game;
-using PlantPlanet.User;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using static PlantPlanet.Game.ExtraAddition;
+using static PlantPlanet.Game.ImproveArch;
 
 namespace PlantPlanet.Game
 {
     /// <summary>
     /// 鼓動效能的建築
     /// </summary>
-    public class ImproveArch : Architecture<ImproveArch.ImproveArchFunc>
+    public class ImproveArch : Architecture<ImproveArchData, ImproveArchFunc>
     {
 
         /// <summary>
         /// 初始化
         /// </summary>
         /// <returns></returns>
-        public override async UniTask Init(ImproveArchFunc _func)
+        public override async UniTask Init(ImproveArchData data, ImproveArchFunc _func)
         {
-            await base.Init(_func);
+            await base.Init(data,_func);
             SetButtonSetting();
             mFunc.refreshEffectValue();
         }
+
         private void SetButtonSetting()
         {
             archBtn.onClick.AddListener(() => mFunc.OpenArchFunctionBtnList());
@@ -76,27 +73,33 @@ namespace PlantPlanet.Game
 
         }
 
-        public struct ImproveArchFunc : IArchitectureFunc
+        public struct ImproveArchData : ArchitectureData 
         {
+            /// <summary>
+            /// 個別建築種類
+            /// </summary>
+            public ArchitectureKind Kind { get { return kind; } set { kind = value; } }
             /// <summary>
             /// 建築的類型
             /// </summary>
             private ArchitectureKind kind;
+
             /// <summary>
-            /// 建築的類型
+            /// 個別建築種類
             /// </summary>
-            public ArchitectureKind Kind { get { return kind; } }
+            public byte Level { get { return level; } set { level = value; } }
 
             /// <summary>
             /// 等級
             /// </summary>
-            public byte level;
+            private byte level;
 
-            /// <summary>
-            /// 建築的類型
-            /// </summary>
-            public byte Level { get { return level; } set { level = value; } }
 
+        }
+
+
+        public struct ImproveArchFunc : IArchitectureFunc
+        {
             /// <summary>
             /// 對應的土地
             /// </summary>
@@ -110,24 +113,16 @@ namespace PlantPlanet.Game
             /// </summary>
             public Action OpenArchFunctionBtnList;
             /// <summary>
-            /// 獲得該加成的總加成
-            /// </summary>
-            public Func<PieceLand, ArchitectureKind, byte,List< float>> GetEffectTotalValue;
-            /// <summary>
             /// 重新統整加成
             /// (升級，銷毀，加成變動時用
             /// </summary>
             public Action refreshEffectValue;
 
-            public ImproveArchFunc(PieceLand _land, ArchitectureKind _kind, byte _level,
-                Action _OpenArchFunctionBtnList, Func<PieceLand, 
+            public ImproveArchFunc(PieceLand _land, Action _OpenArchFunctionBtnList, Func<PieceLand, 
                     ArchitectureKind, byte, List<float>> _GetEffectTotalValue, Action _refreshEffectValue)
             {
-                level = _level;
                 pieceLand = _land;
-                kind = _kind;
                 OpenArchFunctionBtnList = _OpenArchFunctionBtnList;
-                GetEffectTotalValue = _GetEffectTotalValue;
                 refreshEffectValue= _refreshEffectValue;
             }
 

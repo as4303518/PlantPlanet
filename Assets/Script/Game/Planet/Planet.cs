@@ -62,22 +62,25 @@ namespace PlantPlanet.Game
                 PoolObject sp = this.Spawn(PoolObjectType.Piece_);
                 sp.transform.SetParentAndInit(transform);
                 PieceLand pl = sp.GetComponent<PieceLand>();
-                var colorRange = UnityEngine.Random.Range(2, 7);
+                var terrainRange = UnityEngine.Random.Range(2, 7);
 
                 await pl.Init
                     (
+                    new PieceLand.PieceLandData() 
+                    {
+                     landType= (TerrainKind)Enum.ToObject(typeof(TerrainKind), terrainRange),
+                      angleToZ=mAngle,
+                      radian=radian,
+                       
+
+
+                    },
                     new PieceLand.PieceLandFunc
                     (
-                        colorRange,
-                        new IngredientData(IngredientKind.Wood, 1),
-                        mAngle,
-                        radian,
-                        mFunc.size,
                         mFunc.OpenCreateArchitectureListPopup,
                         mFunc.OpenCorrespondArchitecturePopup,
                         mFunc.OpenArchInfoPopup
-
-                        )
+                    )
                     );
 
                 pieceLIst.Add(pl);
@@ -86,6 +89,23 @@ namespace PlantPlanet.Game
         }
 
 
+        /// <summary>
+        /// 星期數據
+        /// </summary>
+        public struct PlanetData 
+        {
+            /// <summary>
+            /// 土地數據
+            /// </summary>
+            public List<PieceLand.PieceLandData> landDataList;
+        
+        
+        
+        
+        
+        
+        
+        }
 
 
         public struct PlanetFunc 

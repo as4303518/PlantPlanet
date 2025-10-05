@@ -18,23 +18,26 @@ namespace PlantPlanet.Game
         /// </summary>
 
         public event Action<WorkerState> OnStateChange = null;
-        /// <summary>
-        /// 工作地點
-        /// 會根據不同的建築會有不同的應對(農場類的到達地點就會結束)
-        /// </summary>
-        public PieceLand workPlace;
-        /// <summary>
-        /// 目標
-        /// </summary>
-        private ProductionAndConsumption propose;
+
+
         /// <summary>
         /// 顯示目標
         /// </summary>
-        public ProductionAndConsumption Propose { get { return propose; } }
+        public ProductionAndConsumption Propose { get { return data.propose; } }
+
         /// <summary>
-        /// 個人 工作，休息進度，走路
+        /// 角色在星球上的位置(角色在z軸的位置)
         /// </summary>
-        private CalculateTime personProcess = null;
+        public float zPos => move.zPos;
+        /// <summary>
+        /// 當前星球
+        /// </summary>
+        public Planet curPlanet => data.curPlanet;
+
+        /// <summary>
+        /// 個人 工作，休息進度
+        /// </summary>
+        private CalculateTime workProcess = null;
         /// <summary>
         /// 走路
         /// </summary>
@@ -67,11 +70,13 @@ namespace PlantPlanet.Game
                     case WorkerState.Idle:
                         //取消動畫
                         //放回材料到原位
-                        propose = default;
+                        data = default;
                         break;
                     case WorkerState.RunToGetThing:
                         break;
                     case WorkerState.Working:
+                        //檢查材料是否足夠任務目標
+                        //工作地點尚未被
                         break;
                     case WorkerState.PlaceToThing:
                         break;
@@ -94,61 +99,55 @@ namespace PlantPlanet.Game
             }
         }
         #region data
+
         /// <summary>
-        /// 角色在星球上的位置(角色在z軸的位置)
+        /// 角色當前的目標地點 
         /// </summary>
-        private float zPos = 0;
+        public PieceLand tarPlace;
+        /// <summary>
+        /// 當前需求道具
+        /// </summary>
+        public VolumeAndCount curRequestIngredient ;
+        /// <summary>
+        /// 需求道具(已獲得
+        /// </summary>
+        public List<VolumeAndCount> requestIngredientList=new List<VolumeAndCount>();
+
+        /// <summary>
+        /// 玩家工作的數據
+        /// </summary>
+        public WorkerData data;
+
         /// <summary>
         /// 角色士氣值
         /// </summary>
         private float moraleValue = 100;
         #endregion
 
+        #region public function
         public async UniTask Init()
         {
             CurState = WorkerState.Idle;
             await UniTask.Yield();
         }
 
-
-        /// <summary>
-        ///  設置角色移動到星球的角度
-        /// </summary>
-        /// <param name="_targetAngle"></param>
-        /// <param name="cb">秒數跟角度返回  </param>
-        /// <returns></returns>
-        private async UniTask MoveToAngle(float _targetAngle,Action<string,float> cb)
+        public async UniTask MoveChara(float angle) 
         {
-            var dis = Mathf.DeltaAngle(zPos, _targetAngle);
+            await move.MoveChara(angle);
 
-            CalculateTime calcMove = new CalculateTime(dis, MoveSpeed());
-
-            await calcMove.StartCalc((str, f) =>
-            {
-                calcMove.SetRecudeValue = MoveSpeed();
-                var angleZ = Mathf.MoveTowardsAngle(zPos, _targetAngle, Time.deltaTime * MoveSpeed());
-                cb(str, angleZ);
-                //charaFoot.eulerAngles = new Vector3(0, 0, angleZ);
-            }
-            );
-        }
-
-        /// <summary>
-        /// 角色移動速度
-        /// </summary>
-        /// <returns></returns>
-        public float MoveSpeed()
-        {
-            return MainGameManager.Instance.aData.speed * 10;
         }
 
         /// <summary>
         /// 設置工作給角色
         /// </summary>
         /// <param name="_propose"></param>
-        public void SetProposeToWorker(PieceLand land, ProductionAndConsumption _propose)
+        public void SetProposeToWorker(Planet workPlanet,PieceLand land, ProductionAndConsumption _propose)
         {
-            propose = _propose;
+            data = new WorkerData()
+            {
+                workPlace = land,
+                propose = _propose
+            };
             CurState = WorkerState.Working;
         }
         /// <summary>
@@ -156,9 +155,12 @@ namespace PlantPlanet.Game
         /// 蓋房子，做農場類生產  腳色不用真正做事，只要到達目的，不能被使喚其他工作就好
         /// </summary>
         /// <param name="_propose"></param>
-        public void SetProposeToWorker(PieceLand land, WorkerState state = WorkerState.GoToDestination)
+        public void SetProposeToWorker(Planet workPlanet,PieceLand land, WorkerState state = WorkerState.GoToDestination)
         {
-            propose = default;
+            data = new WorkerData()
+            {
+                workPlace = land,
+            };
             CurState = state;
         }
         /// <summary>
@@ -185,12 +187,57 @@ namespace PlantPlanet.Game
                     CurState = state;
                     break;
             }
-            propose = default;
-            workPlace = null;
+            data = default;
+        }
+
+        #endregion
+
+
+
+
+
+        /// <summary>
+        /// 偵測目標地點是否更換
+        /// 玩家刪除建築或蓋新建築會用到，需要更換目標地點
+        /// </summary>
+        private void DetectProposePlace() 
+        {
+            if (tarPlace == null)
+            {
+                
+            }
         }
 
 
     }//------------class
+
+
+
+    /// <summary>
+    /// 玩家工作的基本資訊
+    /// 換工作前基本不會變
+    /// </summary>
+    public struct WorkerData 
+    {
+        /// <summary>
+        /// 角色當前所屬的星球
+        /// </summary>
+        public Planet curPlanet ;
+        /// <summary>
+        /// 工作地點
+        /// 會根據不同的建築會有不同的應對(農場類的到達地點就會結束)
+        /// </summary>
+        public PieceLand workPlace;
+
+        /// <summary>
+        /// 目標
+        /// </summary>
+        public ProductionAndConsumption propose;
+
+        
+
+    }
+
 
     /// <summary>
     /// 角色工作狀態

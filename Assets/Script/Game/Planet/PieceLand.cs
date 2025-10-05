@@ -64,26 +64,23 @@ namespace PlantPlanet.Game
 
         /// <summary>
         /// 獲得當前土地的建築類型
+        ///  計算加乘類型
         /// </summary>
         public ArchitectureType GetCurArchType =>curArchitectureObj ? curArchitectureObj.Kind.GetArchitectureType() : ArchitectureType.None;
+
         /// <summary>
         /// 獲得弧度
         /// </summary>
-        public float GetRadian => mFunc.radian;
-
-        /// <summary>
-        /// 自然資源(會被挖光 會以建築的形式做分類
-        /// </summary>
-        private IngredientData naturalSource;//到時候應該會是包含這個資料的建築
+        public float GetRadian => aData.radian;
         /// <summary>
         /// 當前土地
         /// </summary>
-        public TerrainKind landType=>mFunc.landType;
+        public TerrainKind landType=>aData.landType;
 
         /// <summary>
         /// 土地位於的角度
         /// </summary>
-        public float anglePosition { get { return mFunc.angleToZ; } }
+        public float anglePosition { get { return aData.angleToZ; } }
         /// <summary>
         /// 是否會阻礙通行
         /// </summary>
@@ -188,21 +185,24 @@ namespace PlantPlanet.Game
 
         private CancellationTokenSource tweenToken= new CancellationTokenSource();
 
+        private PieceLandData aData;
 
         private PieceLandFunc mFunc;
 
         #endregion
+
         /// <summary>
         /// 初始化
         /// </summary>
-        /// <param name="_data"></param>
+        /// <param name="mFunc"></param>
         /// <returns></returns>
-        public async UniTask Init(PieceLandFunc _data)
+        public async UniTask Init(PieceLandData data,PieceLandFunc mFunc)
         {
-            mFunc = _data;
+            aData = data;
+            this.mFunc = mFunc;
             UpdateData();
             await UpdateUI();
-            pieceUI.Init(new PieceUIDisplayFunc(mFunc.angleToZ,mRenderer.sprite)) ;
+            pieceUI.Init(new PieceUIDisplayFunc(aData.angleToZ, mRenderer.sprite)) ;
             State = LandState.None;
             
         }
@@ -222,10 +222,10 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         private async UniTask UpdateUI()
         {
-            transform.eulerAngles = new Vector3(0, 0, mFunc.angleToZ);
+            transform.eulerAngles = new Vector3(0, 0, aData.angleToZ);
 
 
-            await SetPieceTerrain(mFunc.landType);
+            await SetPieceTerrain(aData.landType);
         }
         /// <summary>
         /// 設置當前土地的地形
@@ -235,12 +235,11 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         public async UniTask SetPieceTerrain(TerrainKind kind,MaskObj.MaskObjStyle style= MaskObj.MaskObjStyle.None) 
         {
-            var angle = 360 / (int)mFunc.size;
 
             if(tweenToken!=null)tweenToken.Cancel();
             tweenToken = new CancellationTokenSource();
             Sprite origineSpr = mRenderer.sprite;
-            await kind.GetTerrainLandPiece(angle, spr => mRenderer.sprite=spr);
+            await kind.GetTerrainLandPiece((int)aData.radian, spr => mRenderer.sprite=spr);
 
 
             /*   Color pieceCol = Color.white;
@@ -260,7 +259,7 @@ namespace PlantPlanet.Game
                        pieceCol = Color.gray;
                        break;
                }*/
-            mFunc.landType= kind;
+            aData.landType= kind;
 
             //Assets/Application/Image/Piece/Mask/RockyGround45.png
             //Assets/Application/Image/Piece/Mask/RockGround45.png
@@ -299,8 +298,15 @@ namespace PlantPlanet.Game
             sp.transform.SetParentAndInit(architecturePoint);
             curBuildingUnderConstructionObj = sp.GetComponent<BuildingUnderConstruction>();
 
-            await sp.GetComponent<BuildingUnderConstruction>()
-                .Init(new BuildingUnderConstruction.BuildingUnderConstructionFunc()
+            await sp.GetComponent<BuildingUnderConstruction>() .Init(
+                new BuildingUnderConstruction.BuildingUnderConstructionData() 
+                {
+                  Kind= kind,
+                  Level=_level
+                },
+                
+                
+                new BuildingUnderConstruction.BuildingUnderConstructionFunc()
                 {
                     isLevelUp = isLevelUp,
                     preBuildArch = kind,
@@ -345,13 +351,17 @@ namespace PlantPlanet.Game
                     curArchitectureObj.transform.SetParentAndInit(architecturePoint);
                     await curArchitectureObj.GetComponent<ProductionArch>()
                         .Init(
-                        new ProductionArch.ProductionArchFunc(this, kind, level,()=> MainGameManager.Instance.GetFocus(this))
+                        new ProductionArch.ProductionArchData() {  Level=level, Kind=kind},
+                        new ProductionArch.ProductionArchFunc(this,()=> MainGameManager.Instance.GetFocus(this))
                         );
                     break;
                 case ArchitectureType.Consume:
                     curArchitectureObj = (Architecture)this.Spawn(PoolObjectType.ConsumeArch);
                     curArchitectureObj.transform.SetParentAndInit(architecturePoint);
-                    curArchitectureObj.GetComponent<ConsumeArch>().Init(new ConsumeArch.ConsumeArchFunc(this, kind, level)).Forget();
+                    curArchitectureObj.GetComponent<ConsumeArch>().Init(
+                        new ConsumeArch.ConsumeArchData() { Kind=kind, Level=level },
+                        new ConsumeArch.ConsumeArchFunc(this)
+                        ).Forget();
                     break;
                 case ArchitectureType.ImproveProduct:
                 case ArchitectureType.ImproveSpeed:
@@ -359,10 +369,10 @@ namespace PlantPlanet.Game
 
                     curArchitectureObj = (Architecture)this.Spawn(PoolObjectType.ImproveArch);
                     curArchitectureObj.transform.SetParentAndInit(architecturePoint);
-                    curArchitectureObj.GetComponent<ImproveArch>().Init(new ImproveArchFunc(
+                    curArchitectureObj.GetComponent<ImproveArch>().Init(
+                        new ImproveArchData() { Kind=kind, Level=level },
+                        new ImproveArchFunc(
                         this,
-                        kind,
-                        level,
                         () => MainGameManager.Instance.GetFocus(this),
                         MainGameManager.Instance.GetEffectTotalValue,
                         MainGameManager.Instance.RefreshEffectValue
@@ -496,6 +506,7 @@ namespace PlantPlanet.Game
             else
                 return null;
         }
+       
         /// <summary>
         /// 獲得所有相應加成的數值
         /// 寫在這裡也可以方便預演(未蓋建築前先看數值)
@@ -590,33 +601,68 @@ namespace PlantPlanet.Game
 
 
         //建築或資源樣貌(可能是自然資源的石頭之類或樹
+        /// <summary>
+        /// 土地數據
+        /// </summary>
+        public struct PieceLandData
+        {
 
+            /*/// <summary>
+            /// 弧度 10片(跟角色速度有關，應該寫在星球)
+            /// </summary>
+            public PlanetSize size;*/
+            /// <summary>
+            /// 土地種類(含顏色跟enum
+            /// </summary>
+            public TerrainKind landType;
+            /// <summary>
+            /// z軸角度
+            /// </summary>
+            public float angleToZ;
+            /// <summary>
+            /// 弧度 45 36
+            /// </summary>
+            public float radian;
+            /// <summary>
+            /// 當前的建築
+            /// </summary>
+            public ArchitectureKind archKind;
+            /// <summary>
+            /// 建築的數據
+            /// (主要紀錄建築的庫存
+            /// </summary>
+            public ArchitectureData archData;
+
+          /*  /// <summary>
+            /// 獲得當前建築的影響值
+            /// 因為其他非當前星球的只需要拿全域
+            /// </summary>
+            public EffectAdditionValue[] GetCurArchEffectValue(bool justGlobal = false)
+            {
+                if (archKind == ArchitectureKind.None) return null;
+                if (archKind.GetArchitectureType() switch
+                {
+                    ArchitectureType.ImproveProduct => true,
+                    ArchitectureType.ImproveMorale => true,
+                    ArchitectureType.ImproveSpeed => true,
+                    _ => false
+                })
+                    return !justGlobal ?
+                        GetEffectValueArray(archKind, archData.Level) :
+                        GetEffectValueArray(archKind, archData.Level).
+                        Where(v => v.global == true).ToArray();
+                else
+                    return null;
+            }*/
+
+
+        }
 
         /// <summary>
         /// 土地加載后所需的資料
         /// </summary>
         public struct PieceLandFunc
         {
-            /// <summary>
-            /// 土地種類(含顏色跟enum
-            /// </summary>
-            public TerrainKind landType;
-            /// <summary>
-            /// 材料種類
-            /// </summary>
-            public IngredientData naturalSource;
-            /// <summary>
-            /// z軸角度
-            /// </summary>
-            public float angleToZ;
-            /// <summary>
-            /// 弧度 10片
-            /// </summary>
-            public PlanetSize size;
-            /// <summary>
-            /// 弧度 45 36
-            /// </summary>
-            public float radian;
             /// <summary>
             /// 點選土地
             /// </summary>
@@ -634,18 +680,11 @@ namespace PlantPlanet.Game
 
 
             public PieceLandFunc(
-                int _landType, IngredientData _naturalSource, 
-                float _angle,float _radian,PlanetSize _size, 
                 Func<PieceLand, UniTask> _OpenCreateArchitectureListPopup,
                 Func<Architecture, UniTask> _OpenCorrespondArchitecturePopup,
                 Func<PieceLand, Architecture, UniTask> _OpenArchInfoPopup
                 )
             {
-                landType = (TerrainKind)Enum.ToObject(typeof(TerrainKind), _landType);
-                naturalSource = _naturalSource;
-                angleToZ = _angle;
-                radian = _radian;
-                size = _size;
                 OpenCreateArchitectureListPopup = _OpenCreateArchitectureListPopup;
                 OpenCorrespondArchitecturePopup=_OpenCorrespondArchitecturePopup;
                 OpenArchInfoPopup = _OpenArchInfoPopup;
@@ -653,8 +692,7 @@ namespace PlantPlanet.Game
 
         }
 
-
-    }
+    }//---------class
     /// <summary>
     /// 土地種類
     /// </summary>

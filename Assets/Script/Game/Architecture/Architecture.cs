@@ -9,21 +9,20 @@ using UnityEngine.UI;
 using PlantPlanet.Common;
 using System;
 using DG.Tweening;
+using Unity.VisualScripting;
 
 namespace PlantPlanet.Game
 {
 
-    public abstract class Architecture<T> : Architecture  where T :IArchitectureFunc
+    public abstract class Architecture<D,T> : Architecture where D : ArchitectureData where T :IArchitectureFunc 
     {
         public T mFunc;
 
-        public override ArchitectureKind Kind { get { return mFunc.Kind; } }
 
-        public override byte Level { get { return mFunc.Level; } }
-
-        public virtual async UniTask Init(T t) 
+        public virtual async UniTask Init(D d,T t) 
         {
             mFunc = t;
+            aData = d;
             await LoadMainRenderer();
             await OnBuildArchitectureTween();
         }
@@ -33,7 +32,7 @@ namespace PlantPlanet.Game
         protected async UniTask LoadMainRenderer()
         {
             Sprite tarSpr = null;
-            await mFunc.Kind.GetArchitectureSpr(res => tarSpr = res);
+            await aData.Kind.GetArchitectureSpr(res => tarSpr = res);
             mainSprRender.sprite = tarSpr;
             var btnImg = archBtn.GetComponent<Image>();
             btnImg.sprite = tarSpr;
@@ -44,8 +43,8 @@ namespace PlantPlanet.Game
 
         public virtual void LevelUp() 
         {
-            mFunc.Level  =(byte)(mFunc.Level  +1);
-            Debug.Log("跑建築升級,升級到=>"+(mFunc.Level));
+            aData.Level  =(byte)(aData.Level  +1);
+            Debug.Log("跑建築升級,升級到=>"+(aData.Level));
             //跳出升級特效
         }
 
@@ -55,9 +54,9 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         public ConsumeCondition GetLevelUpCondition()
         {
-            byte level = mFunc.Level < (byte)10 ?  (byte)(mFunc.Level+1): (byte)10 ;
+            byte level = aData.Level < (byte)10 ?  (byte)(aData.Level+1): (byte)10 ;
 
-            return mFunc.Kind.GetArchitectureConsumeInfo(level);
+            return aData.Kind.GetArchitectureConsumeInfo(level);
         }
         /// <summary>
         /// 刪除建築
@@ -92,7 +91,7 @@ namespace PlantPlanet.Game
 
     }
 
-    public abstract class Architecture : PoolObject, IArchitecture
+    public abstract class Architecture : PoolObject,IArchitecture
     {
         //生產或合成所產生的物件(還未放倉庫，留在建築的，後面如果有角色要去拿，會提前先對該建築做判斷，沒材料的角色會原地等待材料)
 
@@ -115,10 +114,14 @@ namespace PlantPlanet.Game
         protected CancellationTokenSource tweenToken;
         #endregion
 
-        public abstract ArchitectureKind Kind { get; }
+        public ArchitectureKind Kind =>aData.Kind;
 
-        public abstract byte Level { get; }
-        protected abstract void Dispose();
+        public byte Level => aData.Level;
+
+
+        public  ArchitectureData aData;
+
+        protected override abstract void Dispose();
         
         /// <summary>
         /// 銷毀建築，需要開啟彈窗詢問
@@ -179,6 +182,17 @@ namespace PlantPlanet.Game
     }
 
 
+    public interface ArchitectureData 
+    {
+        /// <summary>
+        /// 個別建築種類
+        /// </summary>
+        public ArchitectureKind Kind { get; set; }
 
+        /// <summary>
+        /// 個別建築種類
+        /// </summary>
+        public byte Level { get; set; }
+    };
 
 }//-------namespace 

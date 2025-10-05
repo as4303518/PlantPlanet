@@ -172,7 +172,7 @@ namespace PlantPlanet.Game
             else
                 introductionParent.gameObject.SetActive(true);
 
-            if (mFunc.arch.Kind == ArchitectureKind.None) 
+            if (mFunc.arch.Kind == ArchitectureKind.BuildingConstruction) 
             {
                 BuildingUnderConstruction build = (BuildingUnderConstruction)mFunc.arch;
                 mFunc.calc.OnComplete += CompleteBuild;
@@ -242,7 +242,7 @@ namespace PlantPlanet.Game
             List<UniTask> list = new List<UniTask>();
             ArchitectureInfoCell.ArchitectureInfoCellFunc[] dataList=new ArchitectureInfoCell.ArchitectureInfoCellFunc[0];
             var Kind=mFunc.arch.Kind== 
-                ArchitectureKind.None?
+                ArchitectureKind.BuildingConstruction ?
                 mFunc.land.curBuildingUnderConstructionObj.preKind
                 :mFunc.arch.Kind;
 

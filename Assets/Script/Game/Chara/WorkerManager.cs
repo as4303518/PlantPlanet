@@ -24,6 +24,11 @@ namespace PlantPlanet.Game
         /// 工作者陣列
         /// </summary>
         public List<Worker> workerList = new List<Worker>();
+
+        /// <summary>
+        /// 工作者陣列
+        /// </summary>
+        public List<WorkerStateData> workerDataList = new List<WorkerStateData>();
         /// <summary>
         /// 檢測是否可派人
         /// </summary>
@@ -44,7 +49,12 @@ namespace PlantPlanet.Game
         /// </summary>
         private void CreateEnvironment()
         {
-            for (int i = 0; i < mFunc.workerCount; i++) workerList.Add(CreateWorker(new WorkerStateData()));
+            for (int i = 0; i < mFunc.workerCount; i++) 
+            { 
+                WorkerStateData data= new WorkerStateData();
+                workerDataList.Add(data);
+                workerList.Add(CreateWorker(data)); 
+            }
         }
 
         /// <summary>
@@ -80,16 +90,30 @@ namespace PlantPlanet.Game
         public Worker SetWorkerToWork(PieceLand land, WorkerState workerState= WorkerState.GoToDestination)
         {
             var work = FindNearWorkerOfIdle(land);
-            Debug.Log("工人=>"+work);
             if (work == null) return null;
             work.SetProposeToWorker(land,workerState);//獲得工作
             //給工人工作=>
             return work;
         }
+        /// <summary>
+        /// 找最近的閒置工人
+        /// </summary>
+        /// <param name="land"></param>
+        /// <returns></returns>
         private Worker FindNearWorkerOfIdle(PieceLand land) 
         {
-            var works = workerList.Where(v => v.CurState == WorkerState.Idle).ToList();
-            return works.GetAngleDifferenceWorker(land.anglePosition);
+            var curPlanet = MainGameManager.Instance.curPlanet;
+            var workDatas = workerDataList.Where(v => v.CurState == WorkerState.Idle);
+            if (workDatas.Any(v=>v.curPlanet==curPlanet)) 
+            {
+                var works = workerList.Where(v => v.CurState == WorkerState.Idle).ToList();
+                return works.GetAngleDifferenceWorker(land.anglePosition);
+            }
+            else
+            {
+                return CreateWorker(workDatas.ToArray()[0]);
+            }
+
 
         }
 

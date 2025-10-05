@@ -114,11 +114,11 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         public async UniTask OpenCorrespondArchitecturePopup(Architecture arch)
         {
-            switch (arch.Kind.GetArchitectureType())
+            switch (arch.aData.Kind.GetArchitectureType())
             {
                 case ArchitectureType.Production:
                 case ArchitectureType.Fabrication:
-                    if (!ArchitectureFixedData.SpecialProductionArchitecture.Contains(arch.Kind))
+                    if (!ArchitectureFixedData.SpecialProductionArchitecture.Contains(arch.aData.Kind))
                     {
                         await OpenArchProductionPopup(arch.GetComponent<ProductionArch>());
                     }
@@ -166,8 +166,8 @@ namespace PlantPlanet.Game
                     await spPopup.Init(
             new ArchitectureProductionPopup.ArchitectureProductionPopupFunc()
             {
-                kind = arch.mFunc.Kind,
-                level = arch.mFunc.level,
+                kind = arch.Kind,
+                level = arch.Level,
                 reserveProductBool = arch.saveIngredientBool,
                 transportedProductBool = arch.transportedIngredientBool,
                 workerList = arch.workerList,
@@ -195,8 +195,8 @@ namespace PlantPlanet.Game
                     await spPopup.Init(
                     new FarmProductionPopup.FarmProductionPopupFunc()
                     {
-                        kind = arch.mFunc.Kind,
-                        level = arch.mFunc.level,
+                        kind = arch.Kind,
+                        level = arch.Level,
                         reserveProductBool = arch.saveIngredientBool,
                         transportedProductBool = arch.transportedIngredientBool,
                         dataList = arch.farmProductionArchDatas,
@@ -212,7 +212,12 @@ namespace PlantPlanet.Game
                     }); });
 
         }
-
+        /// <summary>
+        /// 開啟建築資訊彈窗
+        /// </summary>
+        /// <param name="_land"></param>
+        /// <param name="arch"></param>
+        /// <returns></returns>
         public async UniTask OpenArchInfoPopup(PieceLand _land,Architecture arch)
         {
             var spPopup = PopupManager.Instance.FindPopupFromPopupParent<ArchitectureInfoPopup>(architectureInfoPopupPrefab);
@@ -225,7 +230,7 @@ namespace PlantPlanet.Game
             var workerManager = MainGameManager.Instance.workerManager;
 
 
-            if (arch.Kind == ArchitectureKind.None) 
+            if (arch.aData.Kind == ArchitectureKind.BuildingConstruction) 
             {
                 BuildingUnderConstruction build = (BuildingUnderConstruction)arch;
                 data.calc = build.calcTime;
@@ -237,7 +242,7 @@ namespace PlantPlanet.Game
             }
             else
             {
-                switch (arch.Kind.GetArchitectureType())
+                switch (arch.aData.Kind.GetArchitectureType())
                 {
                     case ArchitectureType.ImproveMorale:
                     case ArchitectureType.ImproveSpeed:
@@ -253,7 +258,7 @@ namespace PlantPlanet.Game
                             data.destoryCb = productionArch.OnClickDestoryArchitecture;
                             break;
                     default:
-                        Debug.Log("未加入實作的類別=>" + arch.Kind);
+                        Debug.Log("未加入實作的類別=>" + arch.aData.Kind);
                         break;
                 }
             }
@@ -274,10 +279,10 @@ namespace PlantPlanet.Game
         /// </summary>
         /// <param name="condition"></param>
         /// <returns></returns>
-        public async UniTask OpenLevelPopup<T>(Architecture<T> arch) where T : IArchitectureFunc
+        public async UniTask OpenLevelPopup<D,T>(Architecture<D,T> arch) where D : ArchitectureData where T : IArchitectureFunc
         {
 
-            if (arch.mFunc.Kind.MaxLevel()<= arch.mFunc.Level)
+            if (arch.Kind.MaxLevel()<= arch.Level)
             {
                 Debug.Log("已經是最大等級");
                 return;
@@ -289,8 +294,8 @@ namespace PlantPlanet.Game
             {
                 await spPopup.Init(new LevelUpPopup.LevelUpPopupFunc()
                 {
-                    curLevel = arch.mFunc.Level,
-                    kind = arch.mFunc.Kind,
+                    curLevel = arch.Level,
+                    kind = arch.Kind,
                     levelUpCb =()=>arch.mFunc.Land.CurArchitectureLevelUp(arch.LevelUp),
                     InfoPopupCb = PopupManager.Instance.OpenConsumeInfoPopup
                 });

@@ -2629,6 +2629,11 @@ namespace PlantPlanet.Game
         /// </summary>
         None,
         /// <summary>
+        /// 建造中的建築
+        /// 可以規避能力加成，避免建造中也可生產能力
+        /// </summary>
+        BuildingConstruction,
+        /// <summary>
         /// 火箭，民防，倉庫(儲存)
         /// </summary>
         Housing,

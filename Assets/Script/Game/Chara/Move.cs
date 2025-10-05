@@ -35,7 +35,7 @@ namespace PlantPlanet.Game {
         /// </summary>
         /// <param name="angle"></param>
         /// <returns></returns>
-        public async UniTask MoveChara(float angle,Action<CharaDirection> cb)
+        public async UniTask MoveChara(float angle)
         {
             //根據角度位置計算向左向右
             //之後根據自己位置計算加減一格的星球土地是否能通過
@@ -72,8 +72,6 @@ namespace PlantPlanet.Game {
                         break;
                 }
             }
-            cb(direction);
-
         }
         /// <summary>
         /// 判斷角色的移動方向

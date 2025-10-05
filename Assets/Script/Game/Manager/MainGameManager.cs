@@ -1,12 +1,9 @@
 using Common.Support;
 using Cysharp.Threading.Tasks;
-using PlantPlanet.User;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Threading;
 using UnityEngine;
-using UnityEngine.Pool;
 
 
 namespace PlantPlanet.Game
@@ -70,17 +67,8 @@ namespace PlantPlanet.Game
             {
                 workerCount=3
             });
+           await CreatePlant();
         }
-
-        private async UniTask CalcTime(string str) 
-        {
-            while (true) 
-            {
-                await UniTask.Yield();
-                Debug.Log("測試結果=>"+str);
-            }
-        } 
-
 
         /// <summary>
         /// 生成星球
@@ -96,7 +84,6 @@ namespace PlantPlanet.Game
                 OpenCreateArchitectureListPopup=UIManager.OpenArchitectureListPopup ,
                 OpenCorrespondArchitecturePopup=UIManager.OpenCorrespondArchitecturePopup,
                  OpenArchInfoPopup=UIManager.OpenArchInfoPopup,
-
             });
         }
 

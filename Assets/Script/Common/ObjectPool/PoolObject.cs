@@ -1,6 +1,5 @@
 using Cysharp.Threading.Tasks;
 using PlantPlanet.Common;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -16,7 +15,13 @@ namespace Common.Support
         /// </summary>
         public virtual void EndState()
         {
+            Dispose();
             gameObject.SetActive(false);
+        }
+
+        protected virtual void Dispose() 
+        {
+            Debug.Log("Not setting Dispose");
         }
 
         /// <summary>

@@ -10,17 +10,17 @@ namespace PlantPlanet.Game
     /// <summary>
     /// 消耗型建築
     /// </summary>
-    public class ConsumeArch : Architecture<ConsumeArch.ConsumeArchFunc>
+    public class ConsumeArch : Architecture<ConsumeArch.ConsumeArchData,ConsumeArch.ConsumeArchFunc>
     {
 
         //進入專屬的建築動畫
         //開啟能力
         //返回空的土地
 
-        public override async UniTask Init(ConsumeArchFunc _func)
+        public override async UniTask Init(ConsumeArchData data,ConsumeArchFunc _func)
         {
             SetButtonSetting();
-            await base.Init(_func);
+            await base.Init(data,_func);
             await EnableArchitectureFunction();
         }
         private void SetButtonSetting()
@@ -35,7 +35,7 @@ namespace PlantPlanet.Game
         /// </summary>
         private async UniTask EnableArchitectureFunction() 
         {
-            switch (mFunc.Kind)
+            switch (Kind)
             {
                 case ArchitectureKind.DetectionMachine:
                     break;
@@ -87,27 +87,33 @@ namespace PlantPlanet.Game
 
         }
 
-
-        public struct ConsumeArchFunc : IArchitectureFunc
+        public struct ConsumeArchData :ArchitectureData
         {
+            /// <summary>
+            /// 個別建築種類
+            /// </summary>
+            public ArchitectureKind Kind { get { return kind; } set { kind = value; } }
             /// <summary>
             /// 建築的類型
             /// </summary>
             private ArchitectureKind kind;
+
             /// <summary>
-            /// 建築的類型
+            /// 個別建築種類
             /// </summary>
-            public ArchitectureKind Kind { get { return kind; } }
+            public byte Level { get { return level; } set { level = value; } }
 
             /// <summary>
             /// 等級
             /// </summary>
-            public byte level;
+            private byte level;
 
-            /// <summary>
-            /// 建築的類型
-            /// </summary>
-            public byte Level { get { return level; } set { level = value; } }
+
+
+        }
+
+        public struct ConsumeArchFunc : IArchitectureFunc
+        {
 
             /// <summary>
             /// 對應的土地
@@ -121,11 +127,9 @@ namespace PlantPlanet.Game
 
 
 
-            public ConsumeArchFunc(PieceLand _land, ArchitectureKind _kind, byte _level)
+            public ConsumeArchFunc(PieceLand _land)
             {
-                level = _level;
                 pieceLand = _land;
-                kind = _kind;
             }
 
         }

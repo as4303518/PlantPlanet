@@ -45,7 +45,8 @@ namespace PlantPlanet.Game
         /// <param name="_propose"></param>
         public void SetProposeToWorker(PieceLand land, ProductionAndConsumption _propose)
         {
-            aData.SetProposeToWorker(land,_propose);
+            var planet = MainGameManager.Instance.curPlanet;
+            aData.SetProposeToWorker(planet,land,_propose);
         }
         /// <summary>
         /// 設置工作給角色
@@ -54,7 +55,8 @@ namespace PlantPlanet.Game
         /// <param name="_propose"></param>
         public void SetProposeToWorker(PieceLand land, WorkerState state = WorkerState.GoToDestination)
         {
-            aData.SetProposeToWorker(land,state);
+            var planet = MainGameManager.Instance.curPlanet;
+            aData.SetProposeToWorker(planet,land,state);
         }
 
         /// <summary>
@@ -68,20 +70,39 @@ namespace PlantPlanet.Game
         }
         /// <summary>
         /// 狀態設定
+        /// (透過狀態變化，設定角色的造型，動作等
         /// </summary>
         private void StateSetting(WorkerState state = WorkerState.Idle) 
         {
-        
+
+            //角色動畫製作
+            switch (state) 
+            {
+                case WorkerState.None:
+                    break;
+                case WorkerState.WithdrawIngredient:
+                    break;
+                case WorkerState.Working:
+                    break;
+                case WorkerState.RunToGetThing:
+                    break;
+                case WorkerState.PlaceToThing:
+                    break;
+                case WorkerState.GoToDestination:
+                    break;
+            }
         
         
         }
 
         /// <summary>
         /// 處置格式化
+        /// 方便下一個worker匯入
         /// </summary>
-        private void Dispose() 
+        protected override void Dispose() 
         {
             DeSubscription();
+            aData = null;
         
         }
         /// <summary>
@@ -92,7 +113,7 @@ namespace PlantPlanet.Game
             aData.OnStateChange += StateSetting;
         }
         /// <summary>
-        /// 取消訂閱
+        /// 取消訂閱(與狀態切換數據脫離
         /// </summary>
         private void DeSubscription()
         {

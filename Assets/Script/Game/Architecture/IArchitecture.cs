@@ -33,16 +33,6 @@ public interface IArchitectureFunc
     /// </summary>
     public PieceLand Land { get; }
 
-    /// <summary>
-    /// 個別建築種類
-    /// </summary>
-    public ArchitectureKind Kind { get; }
-
-    /// <summary>
-    /// 個別建築種類
-    /// </summary>
-    public byte Level { get; set; }
-
 
 }
 

@@ -98,7 +98,8 @@ namespace Common.Support
             if (obj.GetComponent<PoolObject>()) 
                 obj.GetComponent<PoolObject>()?.EndState();
             else 
-            obj.gameObject.SetActive(false);
+                obj.gameObject.SetActive(false);
+
             obj.transform.SetParent(transform);
             poolDictionary[type].Enqueue(obj);
         }
