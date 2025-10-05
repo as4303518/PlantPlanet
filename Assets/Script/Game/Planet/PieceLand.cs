@@ -185,7 +185,7 @@ namespace PlantPlanet.Game
 
         private CancellationTokenSource tweenToken= new CancellationTokenSource();
 
-        private PieceLandData aData;
+        public PieceLandData aData;
 
         private PieceLandFunc mFunc;
 
@@ -374,7 +374,6 @@ namespace PlantPlanet.Game
                         new ImproveArchFunc(
                         this,
                         () => MainGameManager.Instance.GetFocus(this),
-                        MainGameManager.Instance.GetEffectTotalValue,
                         MainGameManager.Instance.RefreshEffectValue
                         )).Forget();
 
@@ -485,7 +484,7 @@ namespace PlantPlanet.Game
 
         #endregion
 
-        /// <summary>
+      /*  /// <summary>
         /// 獲得當前建築的影響值
         /// 因為其他非當前星球的只需要拿全域
         /// </summary>
@@ -537,10 +536,7 @@ namespace PlantPlanet.Game
             }
 
             return arr;
-        }
-
-
-
+        }*/
 
         /// <summary>
         /// 開啟UI
@@ -632,8 +628,12 @@ namespace PlantPlanet.Game
             /// (主要紀錄建築的庫存
             /// </summary>
             public ArchitectureData archData;
+            /// <summary>
+            /// 獲得建築類型
+            /// </summary>
+            public ArchitectureType GetCurArchType => archKind.GetArchitectureType();
 
-          /*  /// <summary>
+            /// <summary>
             /// 獲得當前建築的影響值
             /// 因為其他非當前星球的只需要拿全域
             /// </summary>
@@ -653,7 +653,40 @@ namespace PlantPlanet.Game
                         Where(v => v.global == true).ToArray();
                 else
                     return null;
-            }*/
+            }
+
+            /// <summary>
+            /// 獲得所有相應加成的數值
+            /// 寫在這裡也可以方便預演(未蓋建築前先看數值)
+            /// </summary>
+            /// <returns></returns>
+            public EffectAdditionValue[] GetEffectValueArray(ArchitectureKind kind, byte level)
+            {
+                var effects = kind.GetInfo().extraAdditions;
+                //   var valueList = mFunc.GetEffectTotalValue(mFunc.Land, Kind, mFunc.level);
+                var valueList = MainGameManager.Instance.GetEffectTotalValue(this, kind, level);
+
+                EffectAdditionValue[] arr = new EffectAdditionValue[effects.Length];
+                for (int i = 0; i < arr.Length; i++)
+                {
+
+                    arr[i] = new EffectAdditionValue()
+                    {
+                        global = effects[i].addStyle switch
+                        {
+                            additionStyle.Global => true,
+                            additionStyle.GlobalLand => true,
+                            additionStyle.GlobalArchType => true,
+                            _ => false
+                        },
+                        addType = effects[i].addType,
+                        value = valueList[i]
+                    };
+                }
+
+                return arr;
+            }
+
 
 
         }

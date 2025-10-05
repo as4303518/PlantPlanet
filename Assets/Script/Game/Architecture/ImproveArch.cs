@@ -118,8 +118,7 @@ namespace PlantPlanet.Game
             /// </summary>
             public Action refreshEffectValue;
 
-            public ImproveArchFunc(PieceLand _land, Action _OpenArchFunctionBtnList, Func<PieceLand, 
-                    ArchitectureKind, byte, List<float>> _GetEffectTotalValue, Action _refreshEffectValue)
+            public ImproveArchFunc(PieceLand _land, Action _OpenArchFunctionBtnList, Action _refreshEffectValue)
             {
                 pieceLand = _land;
                 OpenArchFunctionBtnList = _OpenArchFunctionBtnList;

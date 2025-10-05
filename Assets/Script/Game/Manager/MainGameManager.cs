@@ -13,15 +13,13 @@ namespace PlantPlanet.Game
     /// </summary>
     public partial class MainGameManager : SingletonMonoBehaviour<MainGameManager>
     {
-        /// <summary>
-        /// 星球列表
-        /// </summary>
-        public List<Planet> planetList = new List<Planet>();
 
         /// <summary>
         /// 當前的行星
         /// </summary>
         public Planet curPlanet = null;
+
+
         [SerializeField]
         /// <summary>
         /// 關注管理員
@@ -47,7 +45,10 @@ namespace PlantPlanet.Game
         public WorkerManager workerManager = new WorkerManager();
 
         #region data
-
+        /// <summary>
+        /// 星球列表
+        /// </summary>
+        public List<Planet.PlanetData> planetDataList = new List<Planet.PlanetData>();
         /// <summary>
         /// 攝影機旋轉視角的角度 
         /// 顯示土地UI正確角度用
@@ -75,16 +76,25 @@ namespace PlantPlanet.Game
         /// </summary>
         private async UniTask CreatePlant()
         {
+            var data=new Planet.PlanetData();
             curPlanet=this.Spawn(PoolObjectType.Planet).GetComponent<Planet>();
             curPlanet.transform.SetParentAndInit(gameParent);
-            planetList.Add(curPlanet);
-           await curPlanet.Init(new Planet.PlanetFunc() 
+            
+            planetDataList.Add(data);
+           await curPlanet.Init(
+               new Planet.PlanetData
+               (
+                   (uint)planetDataList.Count,
+                   Planet.PlanetSize.PieceOf8,
+                   new List<PieceLand.PieceLandData>()
+               ),
+               new Planet.PlanetFunc() 
             {
-                size= Planet.PlanetFunc.PlanetSize.PieceOf8,
                 OpenCreateArchitectureListPopup=UIManager.OpenArchitectureListPopup ,
                 OpenCorrespondArchitecturePopup=UIManager.OpenCorrespondArchitecturePopup,
                  OpenArchInfoPopup=UIManager.OpenArchInfoPopup,
-            });
+            }
+               );
         }
 
 

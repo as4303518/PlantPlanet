@@ -295,7 +295,7 @@ namespace PlantPlanet.Game
                 case ArchitectureType.ImproveSpeed:
                     dataList = new ArchitectureInfoCell.ArchitectureInfoCellFunc[extraInfo.Length];
                     //var valueList=((ImproveArch)arch).GetEffectValueArray();
-                    var valueList = mFunc.land.GetEffectValueArray(Kind,mFunc.arch.Level);
+                    var valueList = mFunc.land.aData.GetEffectValueArray(Kind,mFunc.arch.Level);
 
                     for (int i=0;i<extraInfo.Length;i++)
                         list.Add(LoadImproveArch(extraInfo[i], valueList[i].value,data => dataList[i]=data ));

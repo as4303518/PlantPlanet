@@ -1959,7 +1959,9 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         public static ArchitectureType GetArchitectureType(this ArchitectureKind kind)
         {
-            return staticArchitectureDictionary[kind].type;
+            if (staticArchitectureDictionary.ContainsKey(kind))
+                return staticArchitectureDictionary[kind].type;
+            else return ArchitectureType.None;
         }
 
         /// <summary>

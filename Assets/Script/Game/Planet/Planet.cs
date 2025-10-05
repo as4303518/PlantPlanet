@@ -27,11 +27,17 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 星球的土地面積(有幾塊土地
         /// </summary>
-        public int Size => pieceLIst.Count;
+        public int Size => aData.Size;
         /// <summary>
         /// 當前弧度
         /// </summary>
         public int Radian => 360 / Size;
+
+        /// <summary>
+        /// 星球數據
+        /// </summary>
+        public PlanetData aData;
+
         /// <summary>
         /// 方法腳本
         /// </summary>
@@ -39,8 +45,9 @@ namespace PlantPlanet.Game
 
 
         //生成星球後 必須讓data知道現在的星球是指這個(可能會生成一個地球篩選器腳本,可以拿到當下星球的所有資料
-        public async UniTask Init(PlanetFunc _mfunc)
+        public async UniTask Init(PlanetData data,PlanetFunc _mfunc)
         {
+            aData= data;
             mFunc = _mfunc;
             await CreatePiece();
         }
@@ -52,40 +59,40 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         public async UniTask CreatePiece()
         {
-            var size = (int)mFunc.size;
-            var radian = 360 / size;
+            List<UniTask> list= new List<UniTask>();
 
-            for (int i=0;i<size;i++) 
+            for (int i=0;i<Size;i++) 
             { 
-               int mAngle=radian * i;
+               int mAngle=Radian * i;
                 
                 PoolObject sp = this.Spawn(PoolObjectType.Piece_);
                 sp.transform.SetParentAndInit(transform);
                 PieceLand pl = sp.GetComponent<PieceLand>();
                 var terrainRange = UnityEngine.Random.Range(2, 7);
 
-                await pl.Init
-                    (
-                    new PieceLand.PieceLandData() 
-                    {
-                     landType= (TerrainKind)Enum.ToObject(typeof(TerrainKind), terrainRange),
-                      angleToZ=mAngle,
-                      radian=radian,
-                       
+                var pieceData = new PieceLand.PieceLandData()
+                {
+                    landType = (TerrainKind)Enum.ToObject(typeof(TerrainKind), terrainRange),
+                    angleToZ = mAngle,
+                    radian = Radian,
+                };
 
-
-                    },
+                list.Add( pl.Init
+                (
+                    pieceData,
                     new PieceLand.PieceLandFunc
                     (
                         mFunc.OpenCreateArchitectureListPopup,
                         mFunc.OpenCorrespondArchitecturePopup,
                         mFunc.OpenArchInfoPopup
-                    )
-                    );
+                    ))
+                );
 
+                aData.landDataList.Add(pieceData);
                 pieceLIst.Add(pl);
-
             }
+
+            await UniTask.WhenAll(list);
         }
 
 
@@ -95,16 +102,36 @@ namespace PlantPlanet.Game
         public struct PlanetData 
         {
             /// <summary>
+            /// 星球編號 方便運算辨識
+            /// </summary>
+            public uint num;
+            /// <summary>
             /// 土地數據
             /// </summary>
             public List<PieceLand.PieceLandData> landDataList;
-        
-        
-        
-        
-        
-        
-        
+
+            /// <summary>
+            /// 顯示有幾塊土地
+            /// </summary>
+            private PlanetSize size;
+
+            /// <summary>
+            /// 星球的土地面積(有幾塊土地
+            /// </summary>
+            public int Size => (int)size;
+            /// <summary>
+            /// 當前弧度
+            /// </summary>
+            public int Radian => 360 / Size;
+
+            public PlanetData(uint _num,PlanetSize _size, List<PieceLand.PieceLandData> _landDataList) 
+            {
+                num = _num;
+                size = _size;
+                landDataList = _landDataList;
+            }
+
+
         }
 
 
@@ -122,36 +149,31 @@ namespace PlantPlanet.Game
             /// 點選土地(有建築時)
             /// </summary>
             public Func<PieceLand,Architecture, UniTask> OpenArchInfoPopup;
-            /// <summary>
-            /// 顯示有幾塊土地
-            /// </summary>
-            public PlanetSize size;
 
-            /// <summary>
-            /// 星球大小
-            /// </summary>
-            public enum PlanetSize
-            {
-                /// <summary>
-                /// 弧度45 8片土地
-                /// </summary>
-                PieceOf8 = 8,
-                /// <summary>
-                /// 弧度36 10片土地
-                /// </summary>
-                PieceOf10 = 10,
-                /// <summary>
-                /// 弧度30 12片土地
-                /// </summary>
-                PieceOf12 = 12,
-                /// <summary>
-                /// 弧度24 15片土地
-                /// </summary>
-                PieceOf15 = 15,
-
-            }
         }
+        /// <summary>
+        /// 星球大小
+        /// </summary>
+        public enum PlanetSize
+        {
+            /// <summary>
+            /// 弧度45 8片土地
+            /// </summary>
+            PieceOf8 = 8,
+            /// <summary>
+            /// 弧度36 10片土地
+            /// </summary>
+            PieceOf10 = 10,
+            /// <summary>
+            /// 弧度30 12片土地
+            /// </summary>
+            PieceOf12 = 12,
+            /// <summary>
+            /// 弧度24 15片土地
+            /// </summary>
+            PieceOf15 = 15,
 
+        }
 
 
     }//--class

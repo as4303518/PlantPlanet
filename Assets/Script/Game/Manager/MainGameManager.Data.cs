@@ -77,7 +77,7 @@ namespace PlantPlanet.Game
                 { ArchitectureType.ImproveSpeed,new float[2] },
             };
 
-            List<EffectAdditionValue> list = GetEffectValueOfAll();
+            List<EffectAdditionValue> list = GetEffectValueOfAll(curPlanet.aData);
 
             for (int i = 0; i<list.Count; i++) 
             { 
@@ -94,24 +94,24 @@ namespace PlantPlanet.Game
         /// (含不同星球的全域點
         /// </summary>
         /// <returns></returns>
-        private List<EffectAdditionValue> GetEffectValueOfAll() 
+        private List<EffectAdditionValue> GetEffectValueOfAll(Planet.PlanetData planetData) 
         {
 
             List<EffectAdditionValue> list = new List<EffectAdditionValue>();
-            for (int i = 0; i < curPlanet.Size; i++)//當前星球
+            for (int i = 0; i < planetData.Size; i++)//當前星球
             {
-                var piece = curPlanet.pieceLIst[i];
+                var piece = planetData.landDataList[i];
                 if (piece.GetCurArchEffectValue() != null)
                     list.AddRange(piece.GetCurArchEffectValue().ToList());
             }
             //所有星球統計
-            for (int i = 0; i < planetList.Count; i++)
+            for (int i = 0; i < planetDataList.Count; i++)
             {
-                var planet = planetList[i];
-                if (planet == curPlanet) continue;
+                var planet = planetDataList[i];
+                if (planet.num == planetData.num) continue;
                 for (int a = 0; a < planet.Size; a++) 
                 {
-                    var piece = planet.pieceLIst[i];
+                    var piece = planet.landDataList[i];
                     if (piece.GetCurArchEffectValue() != null)
                     list.AddRange(piece.GetCurArchEffectValue(true).ToList());
                 }
@@ -127,7 +127,7 @@ namespace PlantPlanet.Game
         /// <param name="kind"></param>
         /// <param name="level"></param>
         /// <returns></returns>
-        public List<float> GetEffectTotalValue(PieceLand land, ArchitectureKind kind, byte level)
+        public List<float> GetEffectTotalValue(PieceLand.PieceLandData land, ArchitectureKind kind, byte level)
         {
 
             bool judge = kind.GetArchitectureType() switch
@@ -179,7 +179,7 @@ namespace PlantPlanet.Game
         /// <param name="land"></param>
         /// <param name="extra"></param>
         /// <returns></returns>
-        private bool ExtraAdditionPass(PieceLand land,ExtraAddition extra) 
+        private bool ExtraAdditionPass(PieceLand.PieceLandData land,ExtraAddition extra) 
         {
 
             bool isArchType = extra.conditionArchTypeArr != null && extra.conditionArchTypeArr.Length > 0;
@@ -190,24 +190,24 @@ namespace PlantPlanet.Game
                  ExtraAddition.additionCondition.Present=>isArchType?extra.conditionArchTypeArr.Contains(land.GetCurArchType):extra.conditionTerrainKindArr.Contains(land.landType),
 
                   ExtraAddition.additionCondition.Left=>isArchType?
-                  extra.conditionArchTypeArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.anglePosition,land.anglePosition+land.GetRadian).GetCurArchType):
-                  extra.conditionTerrainKindArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.anglePosition, land.anglePosition + land.GetRadian).landType),
+                  extra.conditionArchTypeArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.angleToZ,land.angleToZ+land.radian).GetCurArchType):
+                  extra.conditionTerrainKindArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.angleToZ, land.angleToZ + land.radian).landType),
 
                 ExtraAddition.additionCondition.Right => isArchType ?
-                  extra.conditionArchTypeArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.anglePosition, land.anglePosition - land.GetRadian).GetCurArchType) :
-                  extra.conditionTerrainKindArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.anglePosition, land.anglePosition - land.GetRadian).landType),
+                  extra.conditionArchTypeArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.angleToZ, land.angleToZ - land.radian).GetCurArchType) :
+                  extra.conditionTerrainKindArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.angleToZ, land.angleToZ - land.radian).landType),
 
                 ExtraAddition.additionCondition.BothSides => isArchType ?
-                extra.conditionArchTypeArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.anglePosition, land.anglePosition - land.GetRadian).GetCurArchType)&&
-                extra.conditionArchTypeArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.anglePosition, land.anglePosition + land.GetRadian).GetCurArchType) :
-                extra.conditionTerrainKindArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.anglePosition, land.anglePosition - land.GetRadian).landType)&&
-                extra.conditionTerrainKindArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.anglePosition, land.anglePosition + land.GetRadian).landType),
+                extra.conditionArchTypeArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.angleToZ, land.angleToZ - land.radian).GetCurArchType)&&
+                extra.conditionArchTypeArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.angleToZ, land.angleToZ + land.radian).GetCurArchType) :
+                extra.conditionTerrainKindArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.angleToZ, land.angleToZ - land.radian).landType)&&
+                extra.conditionTerrainKindArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.angleToZ, land.angleToZ + land.radian).landType),
 
                 ExtraAddition.additionCondition.BothSidesOfOne=> isArchType ?
-                extra.conditionArchTypeArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.anglePosition, land.anglePosition - land.GetRadian).GetCurArchType) ||
-                extra.conditionArchTypeArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.anglePosition, land.anglePosition + land.GetRadian).GetCurArchType) :
-                extra.conditionTerrainKindArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.anglePosition, land.anglePosition - land.GetRadian).landType) ||
-                extra.conditionTerrainKindArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.anglePosition, land.anglePosition + land.GetRadian).landType),
+                extra.conditionArchTypeArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.angleToZ, land.angleToZ - land.radian).GetCurArchType) ||
+                extra.conditionArchTypeArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.angleToZ, land.angleToZ + land.radian).GetCurArchType) :
+                extra.conditionTerrainKindArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.angleToZ, land.angleToZ - land.radian).landType) ||
+                extra.conditionTerrainKindArr.Contains(PlanetDataCalc.GetPieceLandOfAngle(land.angleToZ, land.angleToZ + land.radian).landType),
                 _ =>true
             };
             
@@ -227,11 +227,11 @@ namespace PlantPlanet.Game
             int total = 0;
 
             if (global)
-                for (int i = 0; i < planetList.Count; i++)
+                for (int i = 0; i < planetDataList.Count; i++)
                 {
-                    var planet = planetList[i];
-                    for (int a = 0; a < planet.pieceLIst.Count; a++)
-                        if (types.Contains(planet.pieceLIst[a].GetCurArchType))
+                    var planet = planetDataList[i];
+                    for (int a = 0; a < planet.landDataList.Count; a++)
+                        if (types.Contains(planet.landDataList[a].GetCurArchType))
                             total++;
                 }
             else
@@ -252,11 +252,11 @@ namespace PlantPlanet.Game
             int total = 0;
 
             if (global)
-                for (int i = 0; i < planetList.Count; i++)
+                for (int i = 0; i < planetDataList.Count; i++)
                 {
-                    var planet = planetList[i];
-                    for (int a = 0; a < planet.pieceLIst.Count; a++)
-                        if (types.Contains(planet.pieceLIst[a].landType))
+                    var datas = planetDataList[i];
+                    for (int a = 0; a < datas.landDataList.Count; a++)
+                        if (types.Contains(datas.landDataList[a].landType))
                             total++;
                 }
             else
