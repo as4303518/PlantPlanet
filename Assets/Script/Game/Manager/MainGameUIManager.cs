@@ -172,7 +172,7 @@ namespace PlantPlanet.Game
                 reserveProductBool = data.saveIngredientBool,
                 transportedProductBool = data.transportedIngredientBool,
                 workerDataList = data.workerDataList,
-                SetWorkerToJobPositions = pac => MainGameManager.Instance.workerManager.SetWorkerToWorker(arch.mFunc.Land, pac),
+                SetWorkerToJobPositions = pac => MainGameManager.Instance.workerManager.SetWorkerToWorker(arch.aData.LandData, pac),
                 SetWorkerToIdle = worker => worker.SetIdleToWorker(),
                 openInfoPopup = PopupManager.Instance.OpenConsumeInfoPopup,
                 destoryArchitecturePopup = arch.OnClickDestoryArchitecture,
@@ -202,7 +202,7 @@ namespace PlantPlanet.Game
                         transportedProductBool = arch.aData.transportedIngredientBool,
                         dataList = arch.farmProductionArchDatas,
                         workerList = arch.aData.workerDataList,
-                        SetWorkerToJobPositions = state => MainGameManager.Instance.workerManager.SetWorkerToWork(arch.mFunc.Land, state),
+                        SetWorkerToJobPositions = state => MainGameManager.Instance.workerManager.SetWorkerToWork(arch.aData.LandData, state),
                         SetWorkerToIdle = worker => worker.SetIdleToWorker(),
                         openInfoPopup = PopupManager.Instance.OpenConsumeInfoPopup,
                         destoryArchitecturePopup = arch.OnClickDestoryArchitecture,
@@ -224,7 +224,7 @@ namespace PlantPlanet.Game
             var spPopup = PopupManager.Instance.FindPopupFromPopupParent<ArchitectureInfoPopup>(architectureInfoPopupPrefab);
             ArchitectureInfoPopup.ArchitectureInfoPopupFunc data = new ArchitectureInfoPopup.ArchitectureInfoPopupFunc() 
             {
-                 land = _land,
+                 landData = _land.aData,
                   arch = arch,
             };
 
@@ -237,7 +237,7 @@ namespace PlantPlanet.Game
                 data.calc = build.calcTime;
                 data.workerCount = () => build.workerList.Count;
                 data.buildMaxPopulation = build.maxPopulationCount;
-                data.addBuildWorkerCb = () => build.AddWorker(_land);
+                data.addBuildWorkerCb = () => build.AddWorker(_land.aData);
                 data.reduceBuildWorkerCb = build.DisChargeWorker;
 
             }

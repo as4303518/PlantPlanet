@@ -193,6 +193,8 @@ namespace PlantPlanet.Game
 
     public interface IArchitectureData 
     {
+        public PieceLand.PieceLandData LandData { get; set; }
+
         /// <summary>
         /// 個別建築種類
         /// </summary>

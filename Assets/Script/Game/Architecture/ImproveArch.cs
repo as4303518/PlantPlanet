@@ -78,6 +78,14 @@ namespace PlantPlanet.Game
             /// <summary>
             /// 個別建築種類
             /// </summary>
+            public PieceLand.PieceLandData LandData { get { return landData; } set { landData = value; } }
+            /// <summary>
+            /// 建築的類型
+            /// </summary>
+            private PieceLand.PieceLandData landData;
+            /// <summary>
+            /// 個別建築種類
+            /// </summary>
             public ArchitectureKind Kind { get { return kind; } set { kind = value; } }
             /// <summary>
             /// 建築的類型

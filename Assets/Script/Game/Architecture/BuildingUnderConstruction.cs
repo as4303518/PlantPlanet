@@ -170,7 +170,7 @@ namespace PlantPlanet.Game
         /// 增加建造人數
         /// </summary>
         /// <param name="_land"></param>
-        public void AddWorker(PieceLand _land) 
+        public void AddWorker(PieceLand.PieceLandData _land) 
         {
            var work=MainGameManager.Instance.workerManager.SetWorkerToWork(_land);
             if(work!=null)workerList.Add(work);
@@ -218,6 +218,14 @@ namespace PlantPlanet.Game
 
         public class BuildingUnderConstructionData :IArchitectureData
         {
+            /// <summary>
+            /// 個別建築種類
+            /// </summary>
+            public PieceLand.PieceLandData LandData { get { return landData; } set { landData = value; } }
+            /// <summary>
+            /// 建築的類型
+            /// </summary>
+            private PieceLand.PieceLandData landData;
             /// <summary>
             /// 個別建築種類
             /// </summary>

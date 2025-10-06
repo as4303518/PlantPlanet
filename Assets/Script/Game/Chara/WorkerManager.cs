@@ -42,81 +42,91 @@ namespace PlantPlanet.Game
         public void Init(WorkerManagerFunc  _func)
         { 
             mFunc = _func;
-            CreateEnvironment();
+            CreateEnvironment().Forget();
         }
         /// <summary>
         /// 生成環境
         /// </summary>
-        private void CreateEnvironment()
+        private async UniTask CreateEnvironment()
         {
+            List<UniTask> list= new List<UniTask>();
             for (int i = 0; i < mFunc.workerCount; i++) 
             { 
                 WorkerStateData data= new WorkerStateData();
                 workerDataList.Add(data);
-                workerList.Add(CreateWorker(data)); 
+                list.Add(CreateWorker(data, worker => workerList.Add(worker)));
             }
+            await UniTask .WhenAll(list);
         }
 
         /// <summary>
-        /// 生成角色
+        /// 設置數據為顯示
         /// </summary>
         /// <returns></returns>
-        private Worker CreateWorker( WorkerStateData data)
+        private async UniTask CreateWorker(WorkerStateData data, Action<Worker> skinCB=null)
         {
-            Worker worker = (Worker)this.Spawn(PoolObjectType.Worker);
-            worker.transform.SetParent(charaCreateParent);
-            worker.Init(data).Forget();
-            //後續要附上造型
-            return worker;
+            Worker work = (Worker)this.Spawn(PoolObjectType.Worker);
+            work.transform.SetParent(charaCreateParent);
+            await work.Init(data);
+            workerList.Add(work);
+            skinCB?.Invoke(work);
+
         }
         /// <summary>
         /// 安排閒置的工作者工作
         /// 設置離地點最近的工作者去工作
         /// </summary>
         /// <returns></returns>
-        public WorkerStateData SetWorkerToWorker(PieceLand land,ProductionAndConsumption pac)
+        public WorkerStateData SetWorkerToWorker(PieceLand.PieceLandData land,ProductionAndConsumption pac)
         {
-            var work = FindNearWorkerOfIdle(land);
-            if (work == null) return null;
-            work.SetProposeToWorker(land,pac);//獲得工作
+            var workData = FindNearWorkerOfIdle(land);
+            if (workData == null) return null;
+            workData.SetProposeToWorker(land,pac);//獲得工作
+            if (workData.skin == null)
+            {
+                CreateWorker(workData).Forget();
+            }
             //給工人工作=>
-            return work;
+            return workData;
         }
         /// <summary>
         /// 安排閒置的工作者工作
         /// 設置離地點最近的工作者去工作
         /// </summary>
         /// <returns></returns>
-        public WorkerStateData SetWorkerToWork(PieceLand land, WorkerState workerState= WorkerState.GoToDestination)
+        public WorkerStateData SetWorkerToWork(PieceLand.PieceLandData land, WorkerState workerState= WorkerState.GoToDestination)
         {
-            var work = FindNearWorkerOfIdle(land);
-            if (work == null) return null;
-            work.SetProposeToWorker(land,workerState);//獲得工作
+            var workData = FindNearWorkerOfIdle(land);
+            if (workData == null) return null;
+            workData.SetProposeToWorker(land,workerState);//獲得工作
+            if (workData.skin == null) 
+            {
+                CreateWorker(workData).Forget();
+            }
             //給工人工作=>
-            return work;
+            return workData;
         }
         /// <summary>
         /// 找最近的閒置工人
         /// </summary>
         /// <param name="land"></param>
         /// <returns></returns>
-        private WorkerStateData FindNearWorkerOfIdle(PieceLand land) 
+        private WorkerStateData FindNearWorkerOfIdle(PieceLand.PieceLandData land) 
         {
-            var curPlanet = MainGameManager.Instance.curPlanet;
+            if(!workerDataList.Any(v=>v.CurState== WorkerState.Idle))return null;
+
+            var curPlanetData = MainGameManager.Instance.curPlanet.aData;
             var workDatas = workerDataList.Where(v => v.CurState == WorkerState.Idle);
-            if (workDatas.Any(v=>v.curPlanet==curPlanet)) 
+            if (workDatas.Any(v=>v.curPlanetData==curPlanetData)) 
             {
                 var works = workerDataList.Where(v => v.CurState == WorkerState.Idle).ToList();
-                return works.GetAngleDifferenceWorker(land.anglePosition);
+                return works.GetAngleDifferenceWorker(land.angleToZ);
             }
             else
             {
                 return workDatas.ToArray()[0];
             }
-
-
         }
-
 
         /// <summary>
         /// 獲得工作者對應狀態的數量
@@ -124,8 +134,10 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         public byte GetWorkerStateCount(WorkerState state) 
         {
-            return (byte)workerList.Where(v => v.CurState == state).Count();
+            return (byte)workerDataList.Where(v => v.CurState == state).Count();
         }
+
+
 
 
         public struct WorkerManagerFunc 

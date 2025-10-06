@@ -53,33 +53,65 @@ namespace PlantPlanet.Game
         }
 
 
+        /* /// <summary>
+         /// 生成土地
+         /// </summary>
+         /// <returns></returns>
+         public async UniTask CreatePiece()
+         {
+             List<UniTask> list= new List<UniTask>();
+
+             for (int i=0;i<Size;i++) 
+             { 
+                int mAngle=Radian * i;
+
+                 PoolObject sp = this.Spawn(PoolObjectType.Piece_);
+                 sp.transform.SetParentAndInit(transform);
+                 PieceLand pl = sp.GetComponent<PieceLand>();
+                 var terrainRange = UnityEngine.Random.Range(2, 7);
+
+                 var pieceData = new PieceLand.PieceLandData()
+                 {
+                     landType = (TerrainKind)Enum.ToObject(typeof(TerrainKind), terrainRange),
+                     angleToZ = mAngle,
+                     radian = Radian,
+                 };
+
+                 list.Add( pl.Init
+                 (
+                     pieceData,
+                     new PieceLand.PieceLandFunc
+                     (
+                         mFunc.OpenCreateArchitectureListPopup,
+                         mFunc.OpenCorrespondArchitecturePopup,
+                         mFunc.OpenArchInfoPopup
+                     ))
+                 );
+
+                 aData.landDataList.Add(pieceData);
+                 pieceLIst.Add(pl);
+             }
+
+             await UniTask.WhenAll(list);
+         }*/
+
         /// <summary>
         /// 生成土地
         /// </summary>
         /// <returns></returns>
         public async UniTask CreatePiece()
         {
-            List<UniTask> list= new List<UniTask>();
+            List<UniTask> list = new List<UniTask>();
 
-            for (int i=0;i<Size;i++) 
-            { 
-               int mAngle=Radian * i;
-                
+            for (int i = 0; i < Size; i++)
+            {
                 PoolObject sp = this.Spawn(PoolObjectType.Piece_);
                 sp.transform.SetParentAndInit(transform);
                 PieceLand pl = sp.GetComponent<PieceLand>();
-                var terrainRange = UnityEngine.Random.Range(2, 7);
 
-                var pieceData = new PieceLand.PieceLandData()
-                {
-                    landType = (TerrainKind)Enum.ToObject(typeof(TerrainKind), terrainRange),
-                    angleToZ = mAngle,
-                    radian = Radian,
-                };
-
-                list.Add( pl.Init
+                list.Add(pl.Init
                 (
-                    pieceData,
+                    aData.landDataList[i],
                     new PieceLand.PieceLandFunc
                     (
                         mFunc.OpenCreateArchitectureListPopup,
@@ -87,19 +119,16 @@ namespace PlantPlanet.Game
                         mFunc.OpenArchInfoPopup
                     ))
                 );
-
-                aData.landDataList.Add(pieceData);
                 pieceLIst.Add(pl);
             }
 
             await UniTask.WhenAll(list);
         }
 
-
         /// <summary>
         /// 星期數據
         /// </summary>
-        public struct PlanetData 
+        public class PlanetData 
         {
             /// <summary>
             /// 星球編號 方便運算辨識
@@ -124,12 +153,57 @@ namespace PlantPlanet.Game
             /// </summary>
             public int Radian => 360 / Size;
 
+            /// <summary>
+            /// 指定生成
+            /// </summary>
+            /// <param name="_num"></param>
+            /// <param name="_size"></param>
+            /// <param name="_landDataList"></param>
             public PlanetData(uint _num,PlanetSize _size, List<PieceLand.PieceLandData> _landDataList) 
             {
                 num = _num;
                 size = _size;
                 landDataList = _landDataList;
             }
+            /// <summary>
+            /// 隨機生成(指定地形)
+            /// </summary>
+            /// <param name="_num"></param>
+            /// <param name="_size"></param>
+            /// <param name="terrains"></param>
+            public PlanetData(uint _num, PlanetSize _size, params TerrainKind[] terrains)
+            {
+                num = _num;
+                size = _size;
+                landDataList = CreatePlanetData(terrains);
+            }
+
+            /// <summary>
+            /// 隨機生成星球數據(指定地形)
+            /// </summary>
+            private List<PieceLand.PieceLandData> CreatePlanetData(params TerrainKind[] terrains)
+            {
+                List<PieceLand.PieceLandData> datas = new List<PieceLand.PieceLandData>();
+
+                for (int i = 0; i < (int)size; i++)
+                {
+                    var ran = UnityEngine.Random.Range(0, terrains.Length);
+                    var terrainKind = terrains[ran];
+
+                    datas.Add(new PieceLand.PieceLandData()
+                    {
+                        planetData = this,
+                        angleToZ = i *Radian,
+                        landType = terrainKind,
+                        radian=Radian
+                    });
+                }
+                return datas;
+            }
+
+
+
+
 
 
         }
@@ -174,6 +248,9 @@ namespace PlantPlanet.Game
             PieceOf15 = 15,
 
         }
+
+        
+
 
 
     }//--class

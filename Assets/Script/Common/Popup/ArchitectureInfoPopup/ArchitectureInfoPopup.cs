@@ -203,7 +203,7 @@ namespace PlantPlanet.Game
                     list.Add(UICodeName.Destory.eTranslate(str => destoryBtn.SetChildBtnText(str)));
                     list.Add(levelBtn.JudgeCondition(new ConditionCustomButton.ConditionCustomButtonFunc
                         (
-                        () => mFunc.land.curArchitectureObj.Level < mFunc.land.curArchitectureObj.Kind.MaxLevel(),
+                        () => mFunc.landData.archData.Level < mFunc.landData.archData.Kind.MaxLevel(),
                         "BlueSquare",
                         UICodeName.LevelUp,
                         "DarkGarySquare",
@@ -245,7 +245,7 @@ namespace PlantPlanet.Game
             ArchitectureInfoCell.ArchitectureInfoCellFunc[] dataList=new ArchitectureInfoCell.ArchitectureInfoCellFunc[0];
             var Kind=mFunc.arch.Kind== 
                 ArchitectureKind.BuildingConstruction ?
-                mFunc.land.curBuildingUnderConstructionObj.preKind
+                mFunc.landData.land.curBuildingUnderConstructionObj.preKind
                 :mFunc.arch.Kind;
 
             var extraInfo = Kind.GetArchitectureType() switch
@@ -297,7 +297,7 @@ namespace PlantPlanet.Game
                 case ArchitectureType.ImproveSpeed:
                     dataList = new ArchitectureInfoCell.ArchitectureInfoCellFunc[extraInfo.Length];
                     //var valueList=((ImproveArch)arch).GetEffectValueArray();
-                    var valueList = mFunc.land.aData.GetEffectValueArray(Kind,mFunc.arch.Level);
+                    var valueList = mFunc.landData.GetEffectValueArray(Kind,mFunc.arch.Level);
 
                     for (int i=0;i<extraInfo.Length;i++)
                         list.Add(LoadImproveArch(extraInfo[i], valueList[i].value,data => dataList[i]=data ));
@@ -355,7 +355,7 @@ namespace PlantPlanet.Game
             string detail = "";
             string _abbreviation= "";
 
-            list.Add( data.Introduce(mFunc.land.GetCurArchitectureObject.Level,str=>detail=str));
+            list.Add( data.Introduce(mFunc.landData.archData.Level,str=>detail=str));
             strArr[0] = EmjioOfResources.Emjio.Effect.GetIngredientEmjio();
             list.Add(UICodeName.Total.eTranslate(str => strArr[1] =str));
             list.Add(data.addType.eTranslate(str => strArr[2] = str));
@@ -458,7 +458,7 @@ namespace PlantPlanet.Game
         {
             scaleToken?.Cancel();
             scaleToken = new CancellationTokenSource();
-            if (mFunc.land.isLevelUp)
+            if (mFunc.landData.isLevelUp)
                 UICodeName.LevelComplete.eTranslate(str => completeText.text = str).Forget();
             else
                 UICodeName.BuildingComplete.eTranslate(str => completeText.text = str).Forget();
@@ -513,7 +513,7 @@ namespace PlantPlanet.Game
             /// 點選的土地
             ///  含建築 種類 等級 土地種類  跟土地的判斷等
             /// </summary>
-            public PieceLand land;
+            public PieceLand.PieceLandData landData;
             /// <summary>
             /// 資料中的建築
             /// </summary>

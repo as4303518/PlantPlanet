@@ -34,19 +34,19 @@ namespace PlantPlanet.Game
         public async UniTask Init(WorkerStateData _data)
         {   
             aData = _data;
+            aData.skin = this;
             await _data.Init();
             SubscriptionEvent();
             
         }
 
-        /// <summary>
+      /*  /// <summary>
         /// 設置工作給角色
         /// </summary>
         /// <param name="_propose"></param>
         public void SetProposeToWorker(PieceLand land, ProductionAndConsumption _propose)
         {
-            var planet = MainGameManager.Instance.curPlanet;
-            aData.SetProposeToWorker(land,_propose, planet);
+            aData.SetProposeToWorker(land,_propose);
         }
         /// <summary>
         /// 設置工作給角色
@@ -55,8 +55,7 @@ namespace PlantPlanet.Game
         /// <param name="_propose"></param>
         public void SetProposeToWorker(PieceLand land, WorkerState state = WorkerState.GoToDestination)
         {
-            var planet = MainGameManager.Instance.curPlanet;
-            aData.SetProposeToWorker(land,state, planet);
+            aData.SetProposeToWorker(land,state);
         }
 
         /// <summary>
@@ -67,7 +66,7 @@ namespace PlantPlanet.Game
         public void SetIdleToWorker(WorkerState state = WorkerState.Idle)
         {
             aData.SetIdleToWorker(state);
-        }
+        }*/
         /// <summary>
         /// 狀態設定
         /// (透過狀態變化，設定角色的造型，動作等

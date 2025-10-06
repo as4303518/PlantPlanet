@@ -32,7 +32,7 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 當前星球
         /// </summary>
-        public Planet curPlanet => data.curPlanet;
+        public Planet.PlanetData curPlanetData => data.curPlanetData;
 
         /// <summary>
         /// 個人 工作，休息進度
@@ -112,7 +112,10 @@ namespace PlantPlanet.Game
         /// 需求道具(已獲得
         /// </summary>
         public List<VolumeAndCount> requestIngredientList=new List<VolumeAndCount>();
-
+        /// <summary>
+        /// 角色顯示在遊戲中的的實體皮膚
+        /// </summary>
+        public Worker skin;
         /// <summary>
         /// 玩家工作的數據
         /// </summary>
@@ -128,7 +131,6 @@ namespace PlantPlanet.Game
         public async UniTask Init()
         {
             CurState = WorkerState.Idle;
-            await UniTask.Yield();
         }
 
         public async UniTask MoveChara(float angle) 
@@ -141,15 +143,15 @@ namespace PlantPlanet.Game
         /// 設置工作給角色
         /// </summary>
         /// <param name="_propose"></param>
-        public void SetProposeToWorker(PieceLand land, ProductionAndConsumption _propose, Planet workPlanet=null)
+        public void SetProposeToWorker(PieceLand.PieceLandData land, ProductionAndConsumption _propose, Planet.PlanetData workPlanet=null)
         {
 
-            if (workPlanet == null) workPlanet = MainGameManager.Instance.curPlanet;
+            if (workPlanet == null) workPlanet = MainGameManager.Instance.curPlanet.aData;
 
             data = new WorkerData()
             {
-                 curPlanet=workPlanet,
-                workPlace = land,
+                 curPlanetData=workPlanet,
+                workPlaceData = land,
                 propose = _propose
             };
             CurState = WorkerState.Working;
@@ -159,14 +161,14 @@ namespace PlantPlanet.Game
         /// 蓋房子，做農場類生產  腳色不用真正做事，只要到達目的，不能被使喚其他工作就好
         /// </summary>
         /// <param name="_propose"></param>
-        public void SetProposeToWorker(PieceLand land, WorkerState state = WorkerState.GoToDestination, Planet workPlanet = null)
+        public void SetProposeToWorker(PieceLand.PieceLandData land, WorkerState state = WorkerState.GoToDestination, Planet.PlanetData workPlanet = null)
         {
-            if (workPlanet == null) workPlanet = MainGameManager.Instance.curPlanet;
+            if (workPlanet == null) workPlanet = MainGameManager.Instance.curPlanet.aData;
 
             data = new WorkerData()
             {
-                 curPlanet = workPlanet,
-                workPlace = land,
+                curPlanetData = workPlanet,
+                workPlaceData = land,
             };
             CurState = state;
         }
@@ -229,12 +231,12 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 角色當前所屬的星球
         /// </summary>
-        public Planet curPlanet ;
+        public Planet.PlanetData curPlanetData ;
         /// <summary>
         /// 工作地點
         /// 會根據不同的建築會有不同的應對(農場類的到達地點就會結束)
         /// </summary>
-        public PieceLand workPlace;
+        public PieceLand.PieceLandData workPlaceData;
 
         /// <summary>
         /// 目標

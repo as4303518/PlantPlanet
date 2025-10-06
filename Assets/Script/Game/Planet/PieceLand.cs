@@ -142,8 +142,6 @@ namespace PlantPlanet.Game
         [SerializeField]
         private PieceUIDisplay pieceUI = null;
 
-        public bool isLevelUp => curArchitectureObj != null;
-
         private LandState State
         {
             
@@ -200,6 +198,7 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         public async UniTask Init(PieceLandData data,PieceLandFunc mFunc)
         {
+            
             aData = data;
             this.mFunc = mFunc;
             UpdateData();
@@ -333,7 +332,11 @@ namespace PlantPlanet.Game
                     curArchitectureObj.transform.SetParentAndInit(architecturePoint);
                     await curArchitectureObj.GetComponent<ProductionArch>()
                         .Init(
-                        new ProductionArch.ProductionArchData() {  Level=level, Kind=kind},
+                        new ProductionArch.ProductionArchData() {  
+                            Level=level, 
+                            Kind=kind,
+                            LandData=aData
+                        },
                         new ProductionArch.ProductionArchFunc(this,()=> MainGameManager.Instance.GetFocus(this))
                         );
                     break;
@@ -341,7 +344,11 @@ namespace PlantPlanet.Game
                     curArchitectureObj = (Architecture)this.Spawn(PoolObjectType.ConsumeArch);
                     curArchitectureObj.transform.SetParentAndInit(architecturePoint);
                     curArchitectureObj.GetComponent<ConsumeArch>().Init(
-                        new ConsumeArch.ConsumeArchData() { Kind=kind, Level=level },
+                        new ConsumeArch.ConsumeArchData() { 
+                            Kind=kind,
+                            Level=level,
+                            LandData = aData
+                        },
                         new ConsumeArch.ConsumeArchFunc(this)
                         ).Forget();
                     break;
@@ -352,7 +359,11 @@ namespace PlantPlanet.Game
                     curArchitectureObj = (Architecture)this.Spawn(PoolObjectType.ImproveArch);
                     curArchitectureObj.transform.SetParentAndInit(architecturePoint);
                     curArchitectureObj.GetComponent<ImproveArch>().Init(
-                        new ImproveArchData() { Kind=kind, Level=level },
+                        new ImproveArchData() { 
+                            Kind=kind, 
+                            Level=level,
+                            LandData = aData
+                        },
                         new ImproveArchFunc(
                         this,
                         () => MainGameManager.Instance.GetFocus(this),
@@ -585,10 +596,7 @@ namespace PlantPlanet.Game
         public struct PieceLandData
         {
             #region param 參數類
-            /*/// <summary>
-            /// 弧度 10片(跟角色速度有關，應該寫在星球)
-            /// </summary>
-            public PlanetSize size;*/
+            public PieceLand land;
             /// <summary>
             /// 土地種類(含顏色跟enum
             /// </summary>
@@ -597,6 +605,11 @@ namespace PlantPlanet.Game
             /// z軸角度
             /// </summary>
             public float angleToZ;
+            /// <summary>
+            /// 所屬的星球
+            /// </summary>
+            public Planet.PlanetData planetData;
+
             /// <summary>
             /// 弧度 45 36
             /// </summary>
@@ -617,7 +630,10 @@ namespace PlantPlanet.Game
             /// 獲得建築類型
             /// </summary>
             public ArchitectureType GetCurArchType => archKind.GetArchitectureType();
-
+            /// <summary>
+            /// 不適升級建造跟無的話 通常都是建築升級
+            /// </summary>
+            public bool isLevelUp => archKind !=  ArchitectureKind.None && archKind != ArchitectureKind.BuildingConstruction;
             /// <summary>
             /// 獲得當前建築的影響值
             /// 因為其他非當前星球的只需要拿全域
@@ -694,7 +710,7 @@ namespace PlantPlanet.Game
             /// 土地資訊彈窗
             /// 建造與提升型建築時顯示用
             /// </summary>
-            public Func<PieceLand,Architecture, UniTask> OpenArchInfoPopup;
+            public Func<PieceLand, Architecture, UniTask> OpenArchInfoPopup;
 
 
             public PieceLandFunc(
@@ -741,10 +757,6 @@ namespace PlantPlanet.Game
         /// 雪地(適合做倉庫，可以存放特別多東西，特殊建築也有加乘)
         /// </summary>
         Snow,
-        /// <summary>
-        /// 阻礙
-        /// </summary>
-        Obstacle
     }
     /// <summary>
     /// 土地狀態

@@ -3,6 +3,7 @@ using Cysharp.Threading.Tasks;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 
@@ -64,10 +65,12 @@ namespace PlantPlanet.Game
             FakeParamData();
             UIManager.Init();
             focusManager.Init();
-            workerManager.Init(new WorkerManager.WorkerManagerFunc()
+            workerManager.Init(
+                new WorkerManager.WorkerManagerFunc()
             {
                 workerCount=3
-            });
+             }
+                );
            await CreatePlant();
         }
 
@@ -76,26 +79,73 @@ namespace PlantPlanet.Game
         /// </summary>
         private async UniTask CreatePlant()
         {
-            var data=new Planet.PlanetData();
-            curPlanet=this.Spawn(PoolObjectType.Planet).GetComponent<Planet>();
+            var data = CreatePlanetData(Planet.PlanetSize.PieceOf8, TerrainKind.Snow,TerrainKind.Grass);
+            planetDataList.Add(data);
+
+            curPlanet =this.Spawn(PoolObjectType.Planet).GetComponent<Planet>();
             curPlanet.transform.SetParentAndInit(gameParent);
             
-            planetDataList.Add(data);
            await curPlanet.Init(
-               new Planet.PlanetData
-               (
-                   (uint)planetDataList.Count,
-                   Planet.PlanetSize.PieceOf8,
-                   new List<PieceLand.PieceLandData>()
-               ),
+               data,
                new Planet.PlanetFunc() 
             {
                 OpenCreateArchitectureListPopup=UIManager.OpenArchitectureListPopup ,
                 OpenCorrespondArchitecturePopup=UIManager.OpenCorrespondArchitecturePopup,
                  OpenArchInfoPopup=UIManager.OpenArchInfoPopup,
-            }
-               );
+            });
+
         }
+
+        /// <summary>
+        /// 隨機生成星球數據(指定地形)
+        /// </summary>
+        private Planet.PlanetData CreatePlanetData(Planet.PlanetSize size, params TerrainKind[] terrains)
+        {
+            if (terrains.Contains(TerrainKind.All)) 
+            {
+                var arr = ((TerrainKind[])Enum.GetValues(typeof(TerrainKind))).ToList();
+                arr.Remove(TerrainKind.All);
+                arr.Remove(TerrainKind.None);
+                terrains=arr.ToArray();
+            }
+
+
+            var planetData = new Planet.PlanetData
+            (
+               (uint)planetDataList.Count,
+               size,
+               terrains
+            );
+
+            planetDataList.Add(planetData);
+
+            return planetData;
+        }
+
+
+        /// <summary>
+        /// 生成星球數據
+        /// </summary>
+        private Planet.PlanetData CreatePlanetData(Planet.PlanetSize size, List<PieceLand.PieceLandData> pieceDatas) 
+        {
+            var planetData = new Planet.PlanetData
+                (
+                   (uint)planetDataList.Count,
+                   size,
+                   pieceDatas
+                );
+
+            planetDataList.Add(planetData);
+
+            return planetData;
+        }
+
+
+
+
+
+
+
 
 
     }
