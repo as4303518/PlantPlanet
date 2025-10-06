@@ -19,11 +19,6 @@ namespace Common.Support
             gameObject.SetActive(false);
         }
 
-     /*   protected virtual void Dispose() 
-        {
-            Debug.Log("Not setting Dispose");
-        }*/
-
         /// <summary>
         /// 釋放
         /// </summary>

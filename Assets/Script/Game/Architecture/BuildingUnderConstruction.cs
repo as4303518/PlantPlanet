@@ -7,11 +7,12 @@ using UnityEngine.UI;
 using Common.Support;
 using Cysharp.Threading.Tasks;
 using PlantPlanet.Expansion;
+using static PlantPlanet.Game.BuildingUnderConstruction;
 
 namespace PlantPlanet.Game
 {
 
-    public class BuildingUnderConstruction : Architecture
+    public class BuildingUnderConstruction : Architecture<BuildingUnderConstructionData>
     {
         /// <summary>
         /// 圓形進度bar背景
@@ -50,7 +51,7 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 建造的工人們
         /// </summary>
-        public List<Worker> workerList = new List<Worker>();
+        public List<WorkerStateData> workerList = new List<WorkerStateData>();
 
 
         /// <summary>
@@ -215,7 +216,7 @@ namespace PlantPlanet.Game
         }
 
 
-        public struct BuildingUnderConstructionData :ArchitectureData
+        public class BuildingUnderConstructionData :IArchitectureData
         {
             /// <summary>
             /// 個別建築種類

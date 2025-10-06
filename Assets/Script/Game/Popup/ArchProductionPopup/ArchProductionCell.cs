@@ -176,7 +176,7 @@ public class ArchProductionCell : MonoBehaviour
         /// 普通生產紀錄哪些人在甚麼崗位 ex: {2 4 4 }兩個人在排序4的崗位
         /// 農莊與農場 紀錄正在生產幾號商品 ex: 田地{2 4 4} 假如一個2是小麥，4是番茄，那就是一個小麥跟兩個番茄
         /// </summary>
-        public List<Worker> taskPosArr;
+        public List<WorkerStateData> taskPosArr;
 
         /// <summary>
         /// 設置工作者到對應的工作崗位 

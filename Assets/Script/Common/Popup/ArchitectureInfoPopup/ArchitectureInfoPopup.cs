@@ -13,6 +13,7 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -175,6 +176,7 @@ namespace PlantPlanet.Game
             if (mFunc.arch.Kind == ArchitectureKind.BuildingConstruction) 
             {
                 BuildingUnderConstruction build = (BuildingUnderConstruction)mFunc.arch;
+
                 mFunc.calc.OnComplete += CompleteBuild;
                 mFunc.calc.OnDisplayProgress += DisplayTime;
                 universalParent.gameObject.SetActive(false);

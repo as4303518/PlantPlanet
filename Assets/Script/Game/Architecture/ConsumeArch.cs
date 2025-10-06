@@ -87,7 +87,7 @@ namespace PlantPlanet.Game
 
         }
 
-        public struct ConsumeArchData :ArchitectureData
+        public struct ConsumeArchData :IArchitectureData
         {
             /// <summary>
             /// 個別建築種類

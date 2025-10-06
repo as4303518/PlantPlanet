@@ -14,7 +14,7 @@ using Unity.VisualScripting;
 namespace PlantPlanet.Game
 {
 
-    public abstract class Architecture<D,T> : Architecture where D : ArchitectureData where T :IArchitectureFunc 
+    public abstract class Architecture<D,T> : Architecture<D> where D : IArchitectureData where T :IArchitectureFunc 
     {
         public T mFunc;
 
@@ -83,7 +83,6 @@ namespace PlantPlanet.Game
         /// </summary>
         public override void DestoryArchitecture() 
         {
-            Dispose();
             mFunc.Land.RecycleArchitecture();
             PopupManager.Instance.CloseAllPopup().Forget();
         }
@@ -91,7 +90,19 @@ namespace PlantPlanet.Game
 
     }
 
-    public abstract class Architecture : PoolObject,IArchitecture
+    public abstract class Architecture<T> : Architecture  where T : IArchitectureData
+    {
+
+        public override ArchitectureKind Kind =>aData.Kind;
+
+        public override byte Level => aData.Level;
+
+
+        public  T aData;
+
+    }
+
+    public abstract class Architecture : PoolObject, IArchitecture 
     {
         //生產或合成所產生的物件(還未放倉庫，留在建築的，後面如果有角色要去拿，會提前先對該建築做判斷，沒材料的角色會原地等待材料)
 
@@ -113,16 +124,13 @@ namespace PlantPlanet.Game
         /// </summary>
         protected CancellationTokenSource tweenToken;
         #endregion
+        public abstract ArchitectureKind Kind {  get; }
 
-        public ArchitectureKind Kind =>aData.Kind;
+        public abstract byte Level { get; }
 
-        public byte Level => aData.Level;
+        protected abstract void Dispose();
 
 
-        public  ArchitectureData aData;
-
-        protected  abstract void Dispose();
-        
         /// <summary>
         /// 銷毀建築，需要開啟彈窗詢問
         /// </summary>
@@ -150,12 +158,12 @@ namespace PlantPlanet.Game
             tweenToken = new CancellationTokenSource();
             //transform.tScale(Vector3.one).Forget();
             transform.localScale = Vector3.zero;
-             transform.DOScale(new Vector3(1f, 1.4f, 1f), 0.5f) .OnComplete(() => 
-             {
-                 transform.tScale(Vector3.one,0.8f,startScale:transform.localScale,token:tweenToken).Forget();
-             }
-             ).WithCancellation(tweenToken.Token).Forget();
-            await mainSprRender.tMaskHighLight(token:tweenToken);
+            transform.DOScale(new Vector3(1f, 1.4f, 1f), 0.5f).OnComplete(() =>
+            {
+                transform.tScale(Vector3.one, 0.8f, startScale: transform.localScale, token: tweenToken).Forget();
+            }
+            ).WithCancellation(tweenToken.Token).Forget();
+            await mainSprRender.tMaskHighLight(token: tweenToken);
         }
         /// <summary>
         /// 摧毀建築時的tween
@@ -165,15 +173,15 @@ namespace PlantPlanet.Game
         public virtual async UniTask OnDestoryArchitectureTween()
         {
             tweenToken = new CancellationTokenSource();
-            var sp=this.Spawn(PoolObjectType.MaskObj);
+            var sp = this.Spawn(PoolObjectType.MaskObj);
 
-            await sp.GetComponent<MaskObj>().Init(new MaskObj.MaskObjFunc() 
+            await sp.GetComponent<MaskObj>().Init(new MaskObj.MaskObjFunc()
             {
-                style= MaskObj.MaskObjStyle.Dissolve,
-                render=mainSprRender,
-                dur=0.3f,
-                fadeOut=true,
-                token=tweenToken
+                style = MaskObj.MaskObjStyle.Dissolve,
+                render = mainSprRender,
+                dur = 0.3f,
+                fadeOut = true,
+                token = tweenToken
             });
 
             transform.tScale(Vector3.zero).Forget();
@@ -182,7 +190,8 @@ namespace PlantPlanet.Game
     }
 
 
-    public interface ArchitectureData 
+
+    public interface IArchitectureData 
     {
         /// <summary>
         /// 個別建築種類

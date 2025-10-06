@@ -73,7 +73,7 @@ namespace PlantPlanet.Game
 
         }
 
-        public struct ImproveArchData : ArchitectureData 
+        public class ImproveArchData : IArchitectureData 
         {
             /// <summary>
             /// 個別建築種類

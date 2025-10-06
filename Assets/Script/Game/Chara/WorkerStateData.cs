@@ -141,10 +141,14 @@ namespace PlantPlanet.Game
         /// 設置工作給角色
         /// </summary>
         /// <param name="_propose"></param>
-        public void SetProposeToWorker(Planet workPlanet,PieceLand land, ProductionAndConsumption _propose)
+        public void SetProposeToWorker(PieceLand land, ProductionAndConsumption _propose, Planet workPlanet=null)
         {
+
+            if (workPlanet == null) workPlanet = MainGameManager.Instance.curPlanet;
+
             data = new WorkerData()
             {
+                 curPlanet=workPlanet,
                 workPlace = land,
                 propose = _propose
             };
@@ -155,10 +159,13 @@ namespace PlantPlanet.Game
         /// 蓋房子，做農場類生產  腳色不用真正做事，只要到達目的，不能被使喚其他工作就好
         /// </summary>
         /// <param name="_propose"></param>
-        public void SetProposeToWorker(Planet workPlanet,PieceLand land, WorkerState state = WorkerState.GoToDestination)
+        public void SetProposeToWorker(PieceLand land, WorkerState state = WorkerState.GoToDestination, Planet workPlanet = null)
         {
+            if (workPlanet == null) workPlanet = MainGameManager.Instance.curPlanet;
+
             data = new WorkerData()
             {
+                 curPlanet = workPlanet,
                 workPlace = land,
             };
             CurState = state;

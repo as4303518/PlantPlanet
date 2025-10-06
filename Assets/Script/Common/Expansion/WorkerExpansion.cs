@@ -19,7 +19,7 @@ namespace PlantPlanet.Expansion
         /// <param name="list"></param>
         /// <param name="pac"></param>
         /// <returns></returns>
-        public static byte StatisticsCountToSamePac(this List<Worker> list, ProductionAndConsumption pac)
+        public static byte StatisticsCountToSamePac(this List<WorkerStateData> list, ProductionAndConsumption pac)
         {
             byte count = 0;
             for (int i = 0; i < list.Count; i++)
@@ -38,9 +38,9 @@ namespace PlantPlanet.Expansion
         /// <param name="list"></param>
         /// <param name="pac"></param>
         /// <returns></returns>
-        public static Worker AssignToChara(this List<Worker> list, ProductionAndConsumption pac)
+        public static WorkerStateData AssignToChara(this List<WorkerStateData> list, ProductionAndConsumption pac)
         {
-            Worker tarWorker = null;
+            WorkerStateData tarWorker = null;
             for (int i = 0; i < list.Count; i++)
             {
                 var worker = list[i];
@@ -63,9 +63,9 @@ namespace PlantPlanet.Expansion
         /// <param name="list"></param>
         /// <param name="pac"></param>
         /// <returns></returns>
-        public static Worker GetAngleDifferenceWorker(this List<Worker> list, float tarAngle)
+        public static WorkerStateData GetAngleDifferenceWorker(this List<WorkerStateData> list, float tarAngle)
         {
-            Worker tarWorker = null;
+            WorkerStateData tarWorker = null;
             for (int i = 0; i < list.Count; i++)
             {
                 var worker = list[i];                                  //離目標更遠                                                                                            離目標更近

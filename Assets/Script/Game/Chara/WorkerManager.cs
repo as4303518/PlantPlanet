@@ -74,7 +74,7 @@ namespace PlantPlanet.Game
         /// 設置離地點最近的工作者去工作
         /// </summary>
         /// <returns></returns>
-        public Worker SetWorkerToWorker(PieceLand land,ProductionAndConsumption pac)
+        public WorkerStateData SetWorkerToWorker(PieceLand land,ProductionAndConsumption pac)
         {
             var work = FindNearWorkerOfIdle(land);
             if (work == null) return null;
@@ -87,7 +87,7 @@ namespace PlantPlanet.Game
         /// 設置離地點最近的工作者去工作
         /// </summary>
         /// <returns></returns>
-        public Worker SetWorkerToWork(PieceLand land, WorkerState workerState= WorkerState.GoToDestination)
+        public WorkerStateData SetWorkerToWork(PieceLand land, WorkerState workerState= WorkerState.GoToDestination)
         {
             var work = FindNearWorkerOfIdle(land);
             if (work == null) return null;
@@ -100,18 +100,18 @@ namespace PlantPlanet.Game
         /// </summary>
         /// <param name="land"></param>
         /// <returns></returns>
-        private Worker FindNearWorkerOfIdle(PieceLand land) 
+        private WorkerStateData FindNearWorkerOfIdle(PieceLand land) 
         {
             var curPlanet = MainGameManager.Instance.curPlanet;
             var workDatas = workerDataList.Where(v => v.CurState == WorkerState.Idle);
             if (workDatas.Any(v=>v.curPlanet==curPlanet)) 
             {
-                var works = workerList.Where(v => v.CurState == WorkerState.Idle).ToList();
+                var works = workerDataList.Where(v => v.CurState == WorkerState.Idle).ToList();
                 return works.GetAngleDifferenceWorker(land.anglePosition);
             }
             else
             {
-                return CreateWorker(workDatas.ToArray()[0]);
+                return workDatas.ToArray()[0];
             }
 
 

@@ -91,7 +91,7 @@ namespace PlantPlanet.Game
                 await sp.GetComponent<ArchProductionCell>().Init(new ArchProductionCell.ArchPorductionCellFunc()
                 {
                     curNum = i,
-                    taskPosArr = mFunc.workerList,
+                    taskPosArr = mFunc.workerDataList,
                     SetWorkerToJobPositions = OnClickCellAddBtn,
                     SetWorkerToIdle = OnClickCellReduceBtn,
                     openInfoPopup = () => OnClickInfoBtn(data),
@@ -109,7 +109,7 @@ namespace PlantPlanet.Game
         {
             await UICodeName.DispatchPersonnel.eTranslate(
                     str => dispatchPersonnelText.text = str + WorkerMaxCount() +
-                    "/" + mFunc.workerList.Count +
+                    "/" + mFunc.workerDataList.Count +
                     "(" + MainGameManager.Instance.workerManager.GetWorkerStateCount(WorkerState.Idle)+ ")");
         }
 
@@ -119,9 +119,9 @@ namespace PlantPlanet.Game
         private void OnClickCellAddBtn(ProductionAndConsumption pac)
         {
             //已達到可工作的最大人數或閒置人數少於等於0
-            if (WorkerMaxCount() <= mFunc.workerList.Count||
+            if (WorkerMaxCount() <= mFunc.workerDataList.Count||
                 !MainGameManager.Instance.workerManager.CanDispatchWorker) return;
-            mFunc.workerList.Add(mFunc.SetWorkerToJobPositions(pac));
+            mFunc.workerDataList.Add(mFunc.SetWorkerToJobPositions(pac));
             UpdateDispatchPersonnelText().Forget();
         }
         /// <summary>
@@ -129,11 +129,11 @@ namespace PlantPlanet.Game
         /// </summary>
         private void OnClickCellReduceBtn( ProductionAndConsumption condition)
         {
-            if (mFunc.workerList.StatisticsCountToSamePac(condition) <= 0) return;
+            if (mFunc.workerDataList.StatisticsCountToSamePac(condition) <= 0) return;
 
-            var worker = mFunc.workerList.AssignToChara(condition);
+            var worker = mFunc.workerDataList.AssignToChara(condition);
             mFunc.SetWorkerToIdle(worker);
-            mFunc.workerList.Remove(worker);
+            mFunc.workerDataList.Remove(worker);
             UpdateDispatchPersonnelText().Forget();
         }
         /// <summary>
@@ -232,7 +232,7 @@ namespace PlantPlanet.Game
             /// <summary>
             /// 普通生產紀錄哪些人在甚麼崗位 
             /// </summary>
-            public List<Worker> workerList;
+            public List<WorkerStateData> workerDataList;
 
             /// <summary>
             /// 回傳工作崗位
@@ -259,12 +259,12 @@ namespace PlantPlanet.Game
             /// <summary>
             /// 設置工作者到對應的工作崗位 
             /// </summary>
-            public Func< ProductionAndConsumption,Worker> SetWorkerToJobPositions;
+            public Func< ProductionAndConsumption,WorkerStateData> SetWorkerToJobPositions;
 
             /// <summary>
             /// 設置工作者休息閒置
             /// </summary>
-            public Action<Worker> SetWorkerToIdle;
+            public Action<WorkerStateData> SetWorkerToIdle;
 
             /// <summary>
             /// 摧毀建築方法

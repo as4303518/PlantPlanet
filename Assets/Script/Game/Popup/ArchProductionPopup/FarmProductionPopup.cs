@@ -506,7 +506,7 @@ namespace PlantPlanet.Game
             /// <summary>
             /// 普通生產紀錄哪些人在甚麼崗位 
             /// </summary>
-            public List<Worker> workerList;
+            public List<WorkerStateData> workerList;
             /// <summary>
             /// 生產序列數據
             /// </summary>
@@ -540,12 +540,12 @@ namespace PlantPlanet.Game
             /// <summary>
             /// 設置工作者到對應的工作崗位 
             /// </summary>
-            public Func<WorkerState, Worker> SetWorkerToJobPositions;
+            public Func<WorkerState, WorkerStateData> SetWorkerToJobPositions;
 
             /// <summary>
             /// 設置工作者休息閒置
             /// </summary>
-            public Action<Worker>SetWorkerToIdle;
+            public Action<WorkerStateData> SetWorkerToIdle;
 
             /// <summary>
             /// 摧毀建築方法

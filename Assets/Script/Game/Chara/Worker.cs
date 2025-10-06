@@ -46,7 +46,7 @@ namespace PlantPlanet.Game
         public void SetProposeToWorker(PieceLand land, ProductionAndConsumption _propose)
         {
             var planet = MainGameManager.Instance.curPlanet;
-            aData.SetProposeToWorker(planet,land,_propose);
+            aData.SetProposeToWorker(land,_propose, planet);
         }
         /// <summary>
         /// 設置工作給角色
@@ -56,7 +56,7 @@ namespace PlantPlanet.Game
         public void SetProposeToWorker(PieceLand land, WorkerState state = WorkerState.GoToDestination)
         {
             var planet = MainGameManager.Instance.curPlanet;
-            aData.SetProposeToWorker(planet,land,state);
+            aData.SetProposeToWorker(land,state, planet);
         }
 
         /// <summary>
@@ -103,7 +103,6 @@ namespace PlantPlanet.Game
         {
             DeSubscription();
             aData = null;
-        
         }
         /// <summary>
         /// 訂閱事件

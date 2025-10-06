@@ -114,11 +114,11 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         public async UniTask OpenCorrespondArchitecturePopup(Architecture arch)
         {
-            switch (arch.aData.Kind.GetArchitectureType())
+            switch (arch.Kind.GetArchitectureType())
             {
                 case ArchitectureType.Production:
                 case ArchitectureType.Fabrication:
-                    if (!ArchitectureFixedData.SpecialProductionArchitecture.Contains(arch.aData.Kind))
+                    if (!ArchitectureFixedData.SpecialProductionArchitecture.Contains(arch.Kind))
                     {
                         await OpenArchProductionPopup(arch.GetComponent<ProductionArch>());
                     }
@@ -159,6 +159,7 @@ namespace PlantPlanet.Game
             //檢查是否不是特殊建築
 
             var spPopup = PopupManager.Instance.FindPopupFromPopupParent<ArchitectureProductionPopup>(archProductionPopupPrefab);
+            ProductionArch.ProductionArchData data = arch.aData;
 
             await PopupManager.Instance.OpenPopup(spPopup,
                 async () =>
@@ -168,9 +169,9 @@ namespace PlantPlanet.Game
             {
                 kind = arch.Kind,
                 level = arch.Level,
-                reserveProductBool = arch.saveIngredientBool,
-                transportedProductBool = arch.transportedIngredientBool,
-                workerList = arch.workerList,
+                reserveProductBool = data.saveIngredientBool,
+                transportedProductBool = data.transportedIngredientBool,
+                workerDataList = data.workerDataList,
                 SetWorkerToJobPositions = pac => MainGameManager.Instance.workerManager.SetWorkerToWorker(arch.mFunc.Land, pac),
                 SetWorkerToIdle = worker => worker.SetIdleToWorker(),
                 openInfoPopup = PopupManager.Instance.OpenConsumeInfoPopup,
@@ -197,10 +198,10 @@ namespace PlantPlanet.Game
                     {
                         kind = arch.Kind,
                         level = arch.Level,
-                        reserveProductBool = arch.saveIngredientBool,
-                        transportedProductBool = arch.transportedIngredientBool,
+                        reserveProductBool = arch.aData.saveIngredientBool,
+                        transportedProductBool = arch.aData.transportedIngredientBool,
                         dataList = arch.farmProductionArchDatas,
-                        workerList = arch.workerList,
+                        workerList = arch.aData.workerDataList,
                         SetWorkerToJobPositions = state => MainGameManager.Instance.workerManager.SetWorkerToWork(arch.mFunc.Land, state),
                         SetWorkerToIdle = worker => worker.SetIdleToWorker(),
                         openInfoPopup = PopupManager.Instance.OpenConsumeInfoPopup,
@@ -230,7 +231,7 @@ namespace PlantPlanet.Game
             var workerManager = MainGameManager.Instance.workerManager;
 
 
-            if (arch.aData.Kind == ArchitectureKind.BuildingConstruction) 
+            if (arch.Kind == ArchitectureKind.BuildingConstruction) 
             {
                 BuildingUnderConstruction build = (BuildingUnderConstruction)arch;
                 data.calc = build.calcTime;
@@ -242,7 +243,7 @@ namespace PlantPlanet.Game
             }
             else
             {
-                switch (arch.aData.Kind.GetArchitectureType())
+                switch (arch.Kind.GetArchitectureType())
                 {
                     case ArchitectureType.ImproveMorale:
                     case ArchitectureType.ImproveSpeed:
@@ -258,7 +259,7 @@ namespace PlantPlanet.Game
                             data.destoryCb = productionArch.OnClickDestoryArchitecture;
                             break;
                     default:
-                        Debug.Log("未加入實作的類別=>" + arch.aData.Kind);
+                        Debug.Log("未加入實作的類別=>" + arch.Kind);
                         break;
                 }
             }
@@ -279,7 +280,7 @@ namespace PlantPlanet.Game
         /// </summary>
         /// <param name="condition"></param>
         /// <returns></returns>
-        public async UniTask OpenLevelPopup<D,T>(Architecture<D,T> arch) where D : ArchitectureData where T : IArchitectureFunc
+        public async UniTask OpenLevelPopup<D,T>(Architecture<D,T> arch) where D : IArchitectureData where T : IArchitectureFunc
         {
 
             if (arch.Kind.MaxLevel()<= arch.Level)

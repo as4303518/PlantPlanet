@@ -12,31 +12,9 @@ namespace PlantPlanet.Game
 {
     public class ProductionArch : Architecture<ProductionArch.ProductionArchData, ProductionArch.ProductionArchFunc>
     {
-        /// <summary>
-        /// 當前存貨數量
-        /// (留存的資源，合成用，否則材料成功採集或合成的話，一定得放回倉庫，所有生產，
-        /// 除了自己生產自己放以外,都必須放回倉庫)
-        /// </summary>
-        private List<VolumeAndCount> InventoryQuantity=new List<VolumeAndCount>();
-
-        /// <summary>
-        /// 普通生產紀錄哪些人在甚麼崗位 ex: {2 4 4 }兩個人在排序4的崗位
-        /// 農莊與農場 紀錄正在生產幾號商品 ex: 田地{2 4 4} 假如一個2是小麥，4是番茄，那就是一個小麥跟兩個番茄
-        /// </summary>
-        public List<Worker> workerList=new List<Worker>();
-
-        /// <summary>
-        /// 儲存材料到本地
-        /// </summary>
-        public bool saveIngredientBool = false;
-        /// <summary>
-        /// 撤回物品
-        /// 所有設置清理的工作者會撤回這棟建築的物品
-        /// 去火箭上做設置
-        /// </summary>
-        public bool transportedIngredientBool = false;
 
 
+        
 
         /// <summary>
         /// 初始化
@@ -62,7 +40,7 @@ namespace PlantPlanet.Game
         /// <param name="_switch"></param>
         public void SetSaveIngredient(bool _switch) 
         { 
-            saveIngredientBool = _switch;
+            aData.saveIngredientBool = _switch;
         }
 
         /// <summary>
@@ -72,7 +50,7 @@ namespace PlantPlanet.Game
         public void SetTransportedIngredient(bool _switch)
         {
             
-            transportedIngredientBool = _switch;
+            aData.transportedIngredientBool = _switch;
         }
 
         /// <summary>
@@ -80,25 +58,24 @@ namespace PlantPlanet.Game
         /// </summary>
         public void OnClickDestoryArchitecture()
         {
-            Debug.Log("是這個?");
                OnClickDestoryArchitecture
                     (
                     IllustrateTableName.CanYouConfirmDestoryArchitectureBeforeStoredIngredient,
-                    ()=>InventoryQuantity != null && InventoryQuantity.Any(v => v.count > 0)
+                    ()=>aData.InventoryQuantity != null && aData.InventoryQuantity.Any(v => v.count > 0)
                     );
         }
 
         protected override void Dispose()
         {
-            InventoryQuantity.Clear();
+            aData.InventoryQuantity.Clear();
 
-            if(workerList!=null)
-                for (int i = 0; i < workerList.Count; i++) 
-                    workerList[i].SetIdleToWorker();
+            if(aData.workerDataList != null)
+                for (int i = 0; i < aData.workerDataList.Count; i++)
+                    aData.workerDataList[i].SetIdleToWorker();
 
-            workerList.Clear();
-            saveIngredientBool = false;
-            transportedIngredientBool= false;
+            aData.workerDataList.Clear();
+            aData.saveIngredientBool = false;
+            aData.transportedIngredientBool= false;
             //workerList. MainGameManager.Instance.workerManager.SetWorkerToIdleState
 
         }
@@ -106,7 +83,7 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 生產建築數據加載
         /// </summary>
-        public struct ProductionArchData :ArchitectureData
+        public class ProductionArchData :IArchitectureData
         {
 
             /// <summary>
@@ -132,7 +109,7 @@ namespace PlantPlanet.Game
             /// (留存的資源，合成用，否則材料成功採集或合成的話，一定得放回倉庫，所有生產，
             /// 除了自己生產自己放以外,都必須放回倉庫)
             /// </summary>
-            private List<VolumeAndCount> InventoryQuantity;
+            public List<VolumeAndCount> InventoryQuantity;
 
             /// <summary>
             /// 普通生產紀錄哪些人在甚麼崗位 ex: {2 4 4 }兩個人在排序4的崗位

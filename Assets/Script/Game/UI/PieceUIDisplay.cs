@@ -178,8 +178,8 @@ namespace PlantPlanet.Game
         }
         public void Dispose()
         {
-            pieceBtn.onClick.RemoveAllListeners();
         }
+
 
         /// <summary>
         /// piece ui 動畫
@@ -232,6 +232,9 @@ namespace PlantPlanet.Game
                 duration: 0.25f, 
                 token: token);
         }
+
+
+
 
     }
 

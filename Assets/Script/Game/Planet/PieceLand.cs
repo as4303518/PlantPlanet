@@ -184,7 +184,9 @@ namespace PlantPlanet.Game
         }
 
         private CancellationTokenSource tweenToken= new CancellationTokenSource();
-
+        /// <summary>
+        /// 數據類型
+        /// </summary>
         public PieceLandData aData;
 
         private PieceLandFunc mFunc;
@@ -241,28 +243,7 @@ namespace PlantPlanet.Game
             Sprite origineSpr = mRenderer.sprite;
             await kind.GetTerrainLandPiece((int)aData.radian, spr => mRenderer.sprite=spr);
 
-
-            /*   Color pieceCol = Color.white;
-               switch (kind)
-               {
-                   case TerrainKind.Wild:
-                       pieceCol = Color.yellow;
-                       break;
-                   case TerrainKind.Grass:
-                       pieceCol = Color.green;
-                       break;
-                   case TerrainKind.Forest:
-                       pieceCol = new Color(0, 0.55f, 0, 1);
-                       break;
-                   case TerrainKind.RockyGround:
-                       obstacle = true;
-                       pieceCol = Color.gray;
-                       break;
-               }*/
             aData.landType= kind;
-
-            //Assets/Application/Image/Piece/Mask/RockyGround45.png
-            //Assets/Application/Image/Piece/Mask/RockGround45.png
 
             if (style!= MaskObj.MaskObjStyle.None)
             {
@@ -603,7 +584,7 @@ namespace PlantPlanet.Game
         /// </summary>
         public struct PieceLandData
         {
-
+            #region param 參數類
             /*/// <summary>
             /// 弧度 10片(跟角色速度有關，應該寫在星球)
             /// </summary>
@@ -628,7 +609,10 @@ namespace PlantPlanet.Game
             /// 建築的數據
             /// (主要紀錄建築的庫存
             /// </summary>
-            public ArchitectureData archData;
+            public IArchitectureData archData;
+
+            #endregion
+
             /// <summary>
             /// 獲得建築類型
             /// </summary>
