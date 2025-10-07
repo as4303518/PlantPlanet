@@ -201,6 +201,7 @@ namespace PlantPlanet.Game
                     universalParent.gameObject.SetActive(true);
                     loadBarParent.gameObject.SetActive(false);
                     list.Add(UICodeName.Destory.eTranslate(str => destoryBtn.SetChildBtnText(str)));
+
                     list.Add(levelBtn.JudgeCondition(new ConditionCustomButton.ConditionCustomButtonFunc
                         (
                         () => mFunc.landData.archData.Level < mFunc.landData.archData.Kind.MaxLevel(),

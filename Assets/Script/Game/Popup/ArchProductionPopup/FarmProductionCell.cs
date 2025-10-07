@@ -49,7 +49,7 @@ namespace PlantPlanet.Game
         [SerializeField]
         private Image byProductProgress;
 
-        public FarmProductionArch.FarmProductionArchData GetData { get { return mFunc.data; } } 
+        public FarmProductionArch.FarmProductionArchCellData GetData { get { return mFunc.data; } } 
 
         private FarmPorductionCellfunc mFunc;
 
@@ -136,7 +136,7 @@ namespace PlantPlanet.Game
             /// <summary>
             /// 產品生產數據與狀態
             /// </summary>
-            public FarmProductionArch.FarmProductionArchData data;
+            public FarmProductionArch.FarmProductionArchCellData data;
             /// <summary>
             /// 資訊回調
             /// </summary>

@@ -107,6 +107,10 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         private async UniTask UpdateDispatchPersonnelText()
         {
+            Debug.Log("測試1=>"+ WorkerMaxCount());
+            Debug.Log("測試2=>" + mFunc);
+            Debug.Log("測試3=>" + mFunc.workerDataList.Count);
+            Debug.Log("測試4=>" + MainGameManager.Instance.workerManager.GetWorkerStateCount(WorkerState.Idle));
             await UICodeName.DispatchPersonnel.eTranslate(
                     str => dispatchPersonnelText.text = str + WorkerMaxCount() +
                     "/" + mFunc.workerDataList.Count +

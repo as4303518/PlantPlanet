@@ -33,6 +33,11 @@ public interface IArchitectureFunc
     /// </summary>
     public PieceLand Land { get; }
 
+    /// <summary>
+    /// 啟用建造動畫
+    /// </summary>
+    public bool TweenIn { get; }
+
 
 }
 

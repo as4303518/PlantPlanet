@@ -252,7 +252,7 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         private async UniTask AddCell(ProductionAndConsumption _pac)
         {
-            var data = new FarmProductionArchData(_pac);
+            var data = new FarmProductionArchCellData(_pac);
             GameObject sp = null;
             mFunc.dataList.Add(data);
             sp = farmProductionCellParent.GetComponentsInChildren<FarmProductionCell>(true)?.FirstOrDefault(v=>!v.gameObject.activeInHierarchy)?.gameObject??null;
@@ -268,7 +268,7 @@ namespace PlantPlanet.Game
         /// <param name="data"></param>
         /// <param name="cell"></param>
         /// <returns></returns>
-        private async UniTask CreateCell(FarmProductionArchData data, GameObject cell)
+        private async UniTask CreateCell(FarmProductionArchCellData data, GameObject cell)
         {
             cell.SetActive(true);
             cell.transform.SetParentAndInit(farmProductionCellParent);
@@ -480,6 +480,8 @@ namespace PlantPlanet.Game
 
 
         #endregion
+
+
         /// <summary>
         /// data
         /// </summary>
@@ -510,7 +512,7 @@ namespace PlantPlanet.Game
             /// <summary>
             /// 生產序列數據
             /// </summary>
-            public List<FarmProductionArchData> dataList;
+            public List<FarmProductionArchCellData> dataList;
 
             /// <summary>
             /// 回傳工作崗位
@@ -525,7 +527,7 @@ namespace PlantPlanet.Game
             /// <summary>
             /// 產品運回倉庫 回調
             /// </summary>
-            public Action<FarmProductionArchData> removeFarmDataCb;
+            public Action<FarmProductionArchCellData> removeFarmDataCb;
             /// <summary>
             /// 開啟資訊彈窗
             /// </summary>

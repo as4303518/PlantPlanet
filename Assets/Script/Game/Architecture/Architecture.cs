@@ -14,7 +14,7 @@ using Unity.VisualScripting;
 namespace PlantPlanet.Game
 {
 
-    public abstract class Architecture<D,T> : Architecture<D> where D : IArchitectureData where T :IArchitectureFunc 
+    public abstract class Architecture<D,T> : Architecture<D> where D : ArchitectureData where T :IArchitectureFunc 
     {
         public T mFunc;
 
@@ -24,6 +24,7 @@ namespace PlantPlanet.Game
             mFunc = t;
             aData = d;
             await LoadMainRenderer();
+            if(t.TweenIn)
             await OnBuildArchitectureTween();
         }
         /// <summary>
@@ -90,7 +91,7 @@ namespace PlantPlanet.Game
 
     }
 
-    public abstract class Architecture<T> : Architecture  where T : IArchitectureData
+    public abstract class Architecture<T> : Architecture  where T : ArchitectureData
     {
 
         public override ArchitectureKind Kind =>aData.Kind;
@@ -190,6 +191,39 @@ namespace PlantPlanet.Game
     }
 
 
+    public abstract class ArchitectureData : IArchitectureData 
+    {
+
+        /// <summary>
+        /// 個別建築種類
+        /// </summary>
+        public PieceLand.PieceLandData LandData { get { return landData; } set { landData = value; } }
+        /// <summary>
+        /// 建築的類型
+        /// </summary>
+        protected PieceLand.PieceLandData landData;
+
+
+        /// <summary>
+        /// 個別建築種類
+        /// </summary>
+        public ArchitectureKind Kind { get { return kind; } set { kind = value; } }
+        /// <summary>
+        /// 建築的類型
+        /// </summary>
+        protected ArchitectureKind kind;
+
+        /// <summary>
+        /// 個別建築種類
+        /// </summary>
+        public byte Level { get { return level; } set { level = value; } }
+        /// <summary>
+        /// 等級
+        /// </summary>
+        protected  byte level=0;
+
+    }
+
 
     public interface IArchitectureData 
     {
@@ -204,6 +238,8 @@ namespace PlantPlanet.Game
         /// 個別建築種類
         /// </summary>
         public byte Level { get; set; }
+
+        
     };
 
 }//-------namespace 

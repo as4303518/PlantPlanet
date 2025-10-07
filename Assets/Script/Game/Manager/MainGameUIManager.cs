@@ -235,10 +235,11 @@ namespace PlantPlanet.Game
             {
                 BuildingUnderConstruction build = (BuildingUnderConstruction)arch;
                 data.calc = build.calcTime;
-                data.workerCount = () => build.workerList.Count;
+                data.workerCount = () => build.workerDataList.Count;
                 data.buildMaxPopulation = build.maxPopulationCount;
                 data.addBuildWorkerCb = () => build.AddWorker(_land.aData);
                 data.reduceBuildWorkerCb = build.DisChargeWorker;
+                data.landData=_land.aData;
 
             }
             else
@@ -280,7 +281,7 @@ namespace PlantPlanet.Game
         /// </summary>
         /// <param name="condition"></param>
         /// <returns></returns>
-        public async UniTask OpenLevelPopup<D,T>(Architecture<D,T> arch) where D : IArchitectureData where T : IArchitectureFunc
+        public async UniTask OpenLevelPopup<D,T>(Architecture<D,T> arch) where D : ArchitectureData where T : IArchitectureFunc
         {
 
             if (arch.Kind.MaxLevel()<= arch.Level)

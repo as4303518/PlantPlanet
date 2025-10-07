@@ -6,7 +6,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using UnityEngine;
 
 namespace PlantPlanet.Game
 {
@@ -83,59 +82,32 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 生產建築數據加載
         /// </summary>
-        public class ProductionArchData :IArchitectureData
+        public class ProductionArchData : ArchitectureData
         {
-            /// <summary>
-            /// 個別建築種類
-            /// </summary>
-            public PieceLand.PieceLandData LandData { get { return landData; } set { landData = value; } }
-            /// <summary>
-            /// 建築的類型
-            /// </summary>
-            private PieceLand.PieceLandData landData;
-
-
-            /// <summary>
-            /// 個別建築種類
-            /// </summary>
-            public ArchitectureKind Kind { get { return kind; } set { kind = value; } }
-            /// <summary>
-            /// 建築的類型
-            /// </summary>
-            private ArchitectureKind kind;
-
-            /// <summary>
-            /// 個別建築種類
-            /// </summary>
-            public byte Level { get { return level; } set { level = value; } }
-            /// <summary>
-            /// 等級
-            /// </summary>
-            private byte level;
 
             /// <summary>
             /// 當前存貨數量
             /// (留存的資源，合成用，否則材料成功採集或合成的話，一定得放回倉庫，所有生產，
             /// 除了自己生產自己放以外,都必須放回倉庫)
             /// </summary>
-            public List<VolumeAndCount> InventoryQuantity;
+            public List<VolumeAndCount> InventoryQuantity=new List<VolumeAndCount>();
 
             /// <summary>
             /// 普通生產紀錄哪些人在甚麼崗位 ex: {2 4 4 }兩個人在排序4的崗位
             /// 農莊與農場 紀錄正在生產幾號商品 ex: 田地{2 4 4} 假如一個2是小麥，4是番茄，那就是一個小麥跟兩個番茄
             /// </summary>
-            public List<WorkerStateData> workerDataList;
+            public List<WorkerStateData> workerDataList=new List<WorkerStateData>();
 
             /// <summary>
             /// 儲存材料到本地
             /// </summary>
-            public bool saveIngredientBool;
+            public bool saveIngredientBool=false;
             /// <summary>
             /// 撤回物品
             /// 所有設置清理的工作者會撤回這棟建築的物品
             /// 去火箭上做設置
             /// </summary>
-            public bool transportedIngredientBool ;
+            public bool transportedIngredientBool =false;
 
 
 
@@ -161,16 +133,26 @@ namespace PlantPlanet.Game
             /// </summary>
             public Action openArchFunctionBtnList;
 
-           /* /// <summary>
-            /// 開啟生產建築彈窗
+            /// <summary>
+            /// 對應的土地
             /// </summary>
-            public Func<ProductionArch,UniTask> OpenArchProductionPopup;*/
+            private bool tweenIn;
+            /// <summary>
+            /// 顯示土地
+            /// </summary>
+            public bool TweenIn { get { return tweenIn; } }
+
+            /* /// <summary>
+             /// 開啟生產建築彈窗
+             /// </summary>
+             public Func<ProductionArch,UniTask> OpenArchProductionPopup;*/
 
 
-            public ProductionArchFunc(PieceLand _land, Action _openArchFunctionBtnList) 
+            public ProductionArchFunc(PieceLand _land, Action _openArchFunctionBtnList,bool _tweenIn=true) 
             { 
                 pieceLand = _land;
                 openArchFunctionBtnList = _openArchFunctionBtnList;
+                tweenIn = _tweenIn;
                 //OpenArchProductionPopup = _OpenArchProductionPopup;
             }
 

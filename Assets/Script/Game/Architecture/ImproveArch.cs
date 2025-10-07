@@ -73,34 +73,8 @@ namespace PlantPlanet.Game
 
         }
 
-        public class ImproveArchData : IArchitectureData 
+        public class ImproveArchData : ArchitectureData
         {
-            /// <summary>
-            /// 個別建築種類
-            /// </summary>
-            public PieceLand.PieceLandData LandData { get { return landData; } set { landData = value; } }
-            /// <summary>
-            /// 建築的類型
-            /// </summary>
-            private PieceLand.PieceLandData landData;
-            /// <summary>
-            /// 個別建築種類
-            /// </summary>
-            public ArchitectureKind Kind { get { return kind; } set { kind = value; } }
-            /// <summary>
-            /// 建築的類型
-            /// </summary>
-            private ArchitectureKind kind;
-
-            /// <summary>
-            /// 個別建築種類
-            /// </summary>
-            public byte Level { get { return level; } set { level = value; } }
-
-            /// <summary>
-            /// 等級
-            /// </summary>
-            private byte level;
 
 
         }
@@ -116,6 +90,16 @@ namespace PlantPlanet.Game
             /// 顯示土地
             /// </summary>
             public PieceLand Land { get { return pieceLand; } }
+
+            /// <summary>
+            /// 對應的土地
+            /// </summary>
+            private bool tweenIn;
+            /// <summary>
+            /// 顯示土地
+            /// </summary>
+            public bool TweenIn { get { return tweenIn; } }
+
             /// <summary>
             /// 開啟鼓舞視窗
             /// </summary>
@@ -126,11 +110,12 @@ namespace PlantPlanet.Game
             /// </summary>
             public Action refreshEffectValue;
 
-            public ImproveArchFunc(PieceLand _land, Action _OpenArchFunctionBtnList, Action _refreshEffectValue)
+            public ImproveArchFunc(PieceLand _land, Action _OpenArchFunctionBtnList, Action _refreshEffectValue,bool _tweenIn=true)
             {
                 pieceLand = _land;
                 OpenArchFunctionBtnList = _OpenArchFunctionBtnList;
                 refreshEffectValue= _refreshEffectValue;
+                tweenIn= _tweenIn;
             }
 
 

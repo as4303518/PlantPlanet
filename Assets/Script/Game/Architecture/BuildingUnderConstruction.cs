@@ -51,7 +51,7 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 建造的工人們
         /// </summary>
-        public List<WorkerStateData> workerList = new List<WorkerStateData>();
+        public List<WorkerStateData> workerDataList = new List<WorkerStateData>();
 
 
         /// <summary>
@@ -157,7 +157,7 @@ namespace PlantPlanet.Game
                     horLoadingBarImg.fillAmount = bar;
 
                 mFunc.calcDateTime.SetRecudeValue =
-                MainGameManager.Instance.aData.morale * Mathf.Clamp(1 + (workerList.Count * 0.25f), 1, maxPopulationCount);
+                MainGameManager.Instance.aData.morale * Mathf.Clamp(1 + (workerDataList.Count * 0.25f), 1, maxPopulationCount);
             },
             ()=> {
                 mainSprRender.gameObject.SetActive(false);
@@ -173,7 +173,7 @@ namespace PlantPlanet.Game
         public void AddWorker(PieceLand.PieceLandData _land) 
         {
            var work=MainGameManager.Instance.workerManager.SetWorkerToWork(_land);
-            if(work!=null)workerList.Add(work);
+            if(work!=null)workerDataList.Add(work);
         }
 
         /// <summary>
@@ -181,9 +181,9 @@ namespace PlantPlanet.Game
         /// </summary>
         public void DisChargeWorker() 
         {
-            if (workerList.Count <= 0) return ;
-            var worker = workerList[workerList.Count-1];
-            workerList.Remove(worker);
+            if (workerDataList.Count <= 0) return ;
+            var worker = workerDataList[workerDataList.Count-1];
+            workerDataList.Remove(worker);
             worker.SetIdleToWorker();
         }
         /// <summary>
@@ -191,9 +191,9 @@ namespace PlantPlanet.Game
         /// </summary>
         private void DisChargeAllWorker()
         {
-            if (workerList.Count <= 0) return;
-            for (int i = 0; i < workerList.Count; i++) workerList[i].SetIdleToWorker();
-            workerList.Clear();
+            if (workerDataList.Count <= 0) return;
+            for (int i = 0; i < workerDataList.Count; i++) workerDataList[i].SetIdleToWorker();
+            workerDataList.Clear();
         }
         public override void OnClickArchitecture()
         {
@@ -216,32 +216,12 @@ namespace PlantPlanet.Game
         }
 
 
-        public class BuildingUnderConstructionData :IArchitectureData
+        public class BuildingUnderConstructionData : ArchitectureData
         {
-            /// <summary>
-            /// 個別建築種類
-            /// </summary>
-            public PieceLand.PieceLandData LandData { get { return landData; } set { landData = value; } }
-            /// <summary>
-            /// 建築的類型
-            /// </summary>
-            private PieceLand.PieceLandData landData;
-            /// <summary>
-            /// 個別建築種類
-            /// </summary>
-            public ArchitectureKind Kind { get { return kind; } set { kind = value; } }
-            /// <summary>
-            /// 建築的類型
-            /// </summary>
-            private ArchitectureKind kind;
-            /// <summary>
-            /// 個別建築種類
-            /// </summary>
-            public byte Level { get { return level; } set { level = value; } }
             /// <summary>
             /// 等級
             /// </summary>
-            private byte level;
+            protected new  byte level=0;
         }
 
         public struct BuildingUnderConstructionFunc

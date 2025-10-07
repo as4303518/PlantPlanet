@@ -87,37 +87,8 @@ namespace PlantPlanet.Game
 
         }
 
-        public struct ConsumeArchData :IArchitectureData
+        public class ConsumeArchData : ArchitectureData
         {
-            /// <summary>
-            /// 個別建築種類
-            /// </summary>
-            public PieceLand.PieceLandData LandData { get { return landData; } set { landData = value; } }
-            /// <summary>
-            /// 建築的類型
-            /// </summary>
-            private PieceLand.PieceLandData landData;
-            /// <summary>
-            /// 個別建築種類
-            /// </summary>
-            public ArchitectureKind Kind { get { return kind; } set { kind = value; } }
-            /// <summary>
-            /// 建築的類型
-            /// </summary>
-            private ArchitectureKind kind;
-
-            /// <summary>
-            /// 個別建築種類
-            /// </summary>
-            public byte Level { get { return level; } set { level = value; } }
-
-            /// <summary>
-            /// 等級
-            /// </summary>
-            private byte level;
-
-
-
         }
 
         public struct ConsumeArchFunc : IArchitectureFunc
@@ -132,12 +103,20 @@ namespace PlantPlanet.Game
             /// </summary>
             public PieceLand Land { get { return pieceLand; } }
 
+            /// <summary>
+            /// 對應的土地
+            /// </summary>
+            private bool tweenIn;
+            /// <summary>
+            /// 顯示土地
+            /// </summary>
+            public bool TweenIn { get { return tweenIn; } }
 
 
-
-            public ConsumeArchFunc(PieceLand _land)
+            public ConsumeArchFunc(PieceLand _land,bool _tweenIn=true)
             {
                 pieceLand = _land;
+                tweenIn = _tweenIn;
             }
 
         }

@@ -3,20 +3,14 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 using Cysharp.Threading.Tasks;
-using PlantPlanet.Support;
 using Common.Support;
-using static PlantPlanet.Game.Planet.PlanetFunc;
 using PlantPlanet.Expansion;
 using System.Linq;
-using DG.Tweening;
 using System.Threading;
 using static PlantPlanet.Game.ImproveArch;
 using PlantPlanet.User;
 using Unity.VisualScripting;
-using PlantPlanet.Common;
-using Newtonsoft.Json;
 using static PlantPlanet.Game.ExtraAddition;
-using static UnityEngine.InputManagerEntry;
 
 namespace PlantPlanet.Game
 {
@@ -201,20 +195,11 @@ namespace PlantPlanet.Game
             
             aData = data;
             this.mFunc = mFunc;
-            UpdateData();
             await UpdateUI();
+            await JudgeState();
             pieceUI.Init(new PieceUIDisplayFunc(aData.angleToZ, mRenderer.sprite)) ;
             State = LandState.None;
             
-        }
-
-        /// <summary>
-        /// 數據更新
-        /// </summary>
-        private void UpdateData()
-        {
-            //var modification = mFunc.landType ;
-           //  landType = (TerrainKind)Enum.Parse(typeof(TerrainKind), Enum.GetNames(typeof(TerrainKind))[modification]);
         }
         /// <summary>
         /// UI更新
@@ -225,9 +210,26 @@ namespace PlantPlanet.Game
         {
             transform.eulerAngles = new Vector3(0, 0, aData.angleToZ);
 
-
             await SetPieceTerrain(aData.landType);
         }
+        /// <summary>
+        /// 判斷土地預設狀態
+        /// </summary>
+        private async UniTask JudgeState() 
+        {
+            switch (aData.archKind) 
+            {
+                case ArchitectureKind.None:
+                    State = LandState.None;
+                    break;
+                default:
+                    await CreateArchitecture(aData.archKind, aData.archData.Level,false);
+                    State = LandState.HaveArchitecture;
+                    break;
+            }
+        
+        }
+
         /// <summary>
         /// 設置當前土地的地形
         /// </summary>
@@ -309,7 +311,10 @@ namespace PlantPlanet.Game
         /// 生成建築
         /// </summary>
         /// <param name="kind"></param>
-        private async UniTask CreateArchitecture(ArchitectureKind kind,byte level) 
+        /// <param name="level"></param>
+        /// <param name="tweenIn">是否讓建築加載動畫(如果是預設 則不用</param>
+        /// <returns></returns>
+        private async UniTask CreateArchitecture(ArchitectureKind kind,byte level,bool tweenIn=true) 
         {
             //根據類型生成建築prefab
             //調整星球大小調整建築大小
@@ -318,38 +323,46 @@ namespace PlantPlanet.Game
 
             pieceUI.ClearPieceDisplayState();
             var type = kind.GetArchitectureType();
-
+            var data = aData.CreateArchitectureData(kind, level);
             switch (type)
             {
                 case ArchitectureType.Production:
                 case ArchitectureType.Fabrication:
 
                     if (ArchitectureFixedData.SpecialProductionArchitecture.Contains(kind))
-                    curArchitectureObj = (Architecture)this.Spawn(PoolObjectType.FarmProductionArch);
+                    {
+                        curArchitectureObj = (Architecture)this.Spawn(PoolObjectType.FarmProductionArch);
+                        curArchitectureObj.transform.SetParentAndInit(architecturePoint);
+                        await curArchitectureObj.GetComponent<FarmProductionArch>()
+                            .Init(data as FarmProductionArch.FarmProductionArchData,
+                            new ProductionArch.ProductionArchFunc(
+                                this,
+                                () => MainGameManager.Instance.GetFocus(this),
+                                tweenIn
+                                )
+                            );
+                    }
                     else
-                    curArchitectureObj =(Architecture)this.Spawn(PoolObjectType.ProductionArch);
+                    {
+                        curArchitectureObj = (Architecture)this.Spawn(PoolObjectType.ProductionArch);
+                        curArchitectureObj.transform.SetParentAndInit(architecturePoint);
+                        await curArchitectureObj.GetComponent<ProductionArch>()
+                            .Init(data as ProductionArch.ProductionArchData,
+                            new ProductionArch.ProductionArchFunc(
+                                this,
+                                () => MainGameManager.Instance.GetFocus(this),
+                                tweenIn
+                                )
+                            );
+                    }
 
-                    curArchitectureObj.transform.SetParentAndInit(architecturePoint);
-                    await curArchitectureObj.GetComponent<ProductionArch>()
-                        .Init(
-                        new ProductionArch.ProductionArchData() {  
-                            Level=level, 
-                            Kind=kind,
-                            LandData=aData
-                        },
-                        new ProductionArch.ProductionArchFunc(this,()=> MainGameManager.Instance.GetFocus(this))
-                        );
                     break;
                 case ArchitectureType.Consume:
                     curArchitectureObj = (Architecture)this.Spawn(PoolObjectType.ConsumeArch);
                     curArchitectureObj.transform.SetParentAndInit(architecturePoint);
                     curArchitectureObj.GetComponent<ConsumeArch>().Init(
-                        new ConsumeArch.ConsumeArchData() { 
-                            Kind=kind,
-                            Level=level,
-                            LandData = aData
-                        },
-                        new ConsumeArch.ConsumeArchFunc(this)
+                        data as ConsumeArch.ConsumeArchData,
+                        new ConsumeArch.ConsumeArchFunc(this, tweenIn)
                         ).Forget();
                     break;
                 case ArchitectureType.ImproveProduct:
@@ -359,15 +372,12 @@ namespace PlantPlanet.Game
                     curArchitectureObj = (Architecture)this.Spawn(PoolObjectType.ImproveArch);
                     curArchitectureObj.transform.SetParentAndInit(architecturePoint);
                     curArchitectureObj.GetComponent<ImproveArch>().Init(
-                        new ImproveArchData() { 
-                            Kind=kind, 
-                            Level=level,
-                            LandData = aData
-                        },
+                        data as ImproveArchData,
                         new ImproveArchFunc(
                         this,
                         () => MainGameManager.Instance.GetFocus(this),
-                        MainGameManager.Instance.RefreshEffectValue
+                        MainGameManager.Instance.RefreshEffectValue,
+                        tweenIn
                         )).Forget();
 
                     break;
@@ -622,7 +632,7 @@ namespace PlantPlanet.Game
             /// 建築的數據
             /// (主要紀錄建築的庫存
             /// </summary>
-            public IArchitectureData archData;
+            public ArchitectureData archData;
 
             #endregion
 
@@ -634,6 +644,85 @@ namespace PlantPlanet.Game
             /// 不適升級建造跟無的話 通常都是建築升級
             /// </summary>
             public bool isLevelUp => archKind !=  ArchitectureKind.None && archKind != ArchitectureKind.BuildingConstruction;
+
+            /// <summary>
+            /// 生成建築
+            /// </summary>
+            /// <param name="kind"></param>
+            /// <param name="level"></param>
+            /// <param name="tweenIn">是否讓建築加載動畫(如果是預設 則不用</param>
+            /// <returns></returns>
+            public ArchitectureData CreateArchitectureData(ArchitectureKind kind, byte level) 
+            {
+
+                var type = kind.GetArchitectureType();
+                ArchitectureData data = null;
+
+                switch (type)
+                {
+                    case ArchitectureType.Production:
+                    case ArchitectureType.Fabrication:
+
+                        if (ArchitectureFixedData.SpecialProductionArchitecture.Contains(kind))
+                        {
+                            data = new FarmProductionArch.FarmProductionArchData()
+                            {
+                                Level = level,
+                                Kind = kind,
+                                LandData = this,
+                                 
+                            };
+                        }
+                        else
+                        {
+                            data = new ProductionArch.ProductionArchData()
+                            {
+                                Level = level,
+                                Kind = kind,
+                                LandData = this,
+                            };
+                        }
+
+                        break;
+                    case ArchitectureType.Consume:
+
+                        data = new ConsumeArch.ConsumeArchData()
+                        {
+                            Kind = kind,
+                            Level = level,
+                            LandData = this,
+                        };
+                        break;
+                    case ArchitectureType.ImproveProduct:
+                    case ArchitectureType.ImproveSpeed:
+                    case ArchitectureType.ImproveMorale:
+                        data = new ImproveArchData()
+                        {
+                            Kind = kind,
+                            Level = level,
+                            LandData = this,
+                        };
+
+                        break;
+                    case ArchitectureType.Store:
+                       // curArchitectureObj = (Architecture)this.Spawn(PoolObjectType.StoreArch);
+                        break;
+                    case ArchitectureType.Decorate:
+                        break;
+                    default:
+                        Debug.Log("規格外的建築=>" + kind);
+                        break;
+                }
+                archKind = kind;
+                archData= data;
+                Debug.Log("生成建築資料=>" + kind.ToString());
+                return data;
+            }
+
+
+
+
+
             /// <summary>
             /// 獲得當前建築的影響值
             /// 因為其他非當前星球的只需要拿全域

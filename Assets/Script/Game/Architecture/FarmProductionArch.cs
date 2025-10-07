@@ -11,33 +11,14 @@ namespace PlantPlanet.Game
 {
     public class FarmProductionArch : ProductionArch
     {
-        /// <summary>
-        /// 生產序列數據
-        /// </summary>
-         public List<FarmProductionArchData> farmProductionArchDatas = new List<FarmProductionArchData>();
+  
+        public List< FarmProductionArchCellData> farmProductionArchDatas => (aData as FarmProductionArchData).farmProductionArchDatas;
 
-        private void Update()
-        {
-            SettingDataCalcReduceValue();
-        }
-
-        /// <summary>
-        /// 實時更新產品生成的減少值
-        /// </summary>
-        private void SettingDataCalcReduceValue()
-        {
-            for (int i = 0; i < farmProductionArchDatas.Count; i++)
-            {
-                var data = farmProductionArchDatas[i];
-                data.SettingCalcReduceValue(MainGameManager.Instance.aData.product);
-                //farmProductionArchDatas[i]
-            }
-        }
         /// <summary>
         /// 刪除生產資料
         /// </summary>
         /// <param name="data"></param>
-        public void RemoveFarmProductionData(FarmProductionArchData data) 
+        public void RemoveFarmProductionData(FarmProductionArchCellData data) 
         { 
             data.StopOperation();
             farmProductionArchDatas.Remove(data);
@@ -57,10 +38,19 @@ namespace PlantPlanet.Game
             base.Dispose();
         }
 
+        public class FarmProductionArchData :ProductionArchData
+        {
+            /// <summary>
+            /// 生產序列數據
+            /// </summary>
+            public List<FarmProductionArchCellData> farmProductionArchDatas = new List<FarmProductionArchCellData>();
+
+        }
+
         /// <summary>
         /// 農場加載情況
         /// </summary>
-        public class FarmProductionArchData 
+        public class FarmProductionArchCellData 
         {
             /// <summary>
             /// 產品生產與消耗資訊
@@ -97,9 +87,6 @@ namespace PlantPlanet.Game
                     {
                         isProductionByProductBool = value;
                     }
-
-                    
-
                 } }
 
             /// <summary>
@@ -113,7 +100,7 @@ namespace PlantPlanet.Game
             public CalculateTime byProductCalc;
 
 
-            public FarmProductionArchData(ProductionAndConsumption _pac) 
+            public FarmProductionArchCellData(ProductionAndConsumption _pac) 
             {
                 pac= _pac;
                 
@@ -135,7 +122,12 @@ namespace PlantPlanet.Game
             {
                 if (pac.productIngredient == null || pac.productIngredient.Count <= 0) return;
 
-                     Productcalc.StartCalc(null,ProductionByProduct).Forget();
+                Productcalc.StartCalc((str, f) => 
+                {
+                    Productcalc.SetRecudeValue = MainGameManager.Instance.aData.product;
+                },
+                ProductionByProduct
+                ).Forget();
 
             }
 
