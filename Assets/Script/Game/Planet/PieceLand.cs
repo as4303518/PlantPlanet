@@ -654,7 +654,6 @@ namespace PlantPlanet.Game
             /// <returns></returns>
             public ArchitectureData CreateArchitectureData(ArchitectureKind kind, byte level) 
             {
-
                 var type = kind.GetArchitectureType();
                 ArchitectureData data = null;
 
@@ -670,7 +669,6 @@ namespace PlantPlanet.Game
                                 Level = level,
                                 Kind = kind,
                                 LandData = this,
-                                 
                             };
                         }
                         else
@@ -685,7 +683,6 @@ namespace PlantPlanet.Game
 
                         break;
                     case ArchitectureType.Consume:
-
                         data = new ConsumeArch.ConsumeArchData()
                         {
                             Kind = kind,
@@ -718,10 +715,6 @@ namespace PlantPlanet.Game
                 Debug.Log("生成建築資料=>" + kind.ToString());
                 return data;
             }
-
-
-
-
 
             /// <summary>
             /// 獲得當前建築的影響值

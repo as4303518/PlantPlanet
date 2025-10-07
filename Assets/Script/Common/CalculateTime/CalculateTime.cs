@@ -18,6 +18,10 @@ namespace Common.Support
         /// <summary>
         /// 完成計時後的事件
         /// </summary>
+        public event Action OnUpdate = null;
+        /// <summary>
+        /// 完成計時後的事件
+        /// </summary>
         public event Action OnComplete = null;
 
         /// <summary>
@@ -84,7 +88,7 @@ namespace Common.Support
         /// <summary>
         /// 暫停重製歸零
         /// </summary>
-        public void ResetToZero()
+        public void StopResetToZero()
         {
             StopCalc();
             curValue = maxValue;
@@ -104,6 +108,7 @@ namespace Common.Support
                 //  Debug.Log("減的秒數=>" + recudeValue * Time.deltaTime);
                 curValue -= recudeValue * Time.deltaTime;
                 OnDisplayProgress?.Invoke(GetDisplayTime(), GetLoadingPercent());
+                OnUpdate?.Invoke();
                 cb?.Invoke(GetDisplayTime(), GetLoadingPercent());
             }
         }
@@ -148,6 +153,7 @@ namespace Common.Support
             StopCalc();
             OnDisplayProgress = null;
             OnComplete = null;
+            OnUpdate = null;
 
         }
     }

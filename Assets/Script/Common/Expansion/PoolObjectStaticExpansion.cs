@@ -41,8 +41,6 @@ namespace Common.Support
                 return;
             }
 
-            Debug.Log("測試1=>"+mPoolObjectType);
-            Debug.Log("測試2=>" +obj.name);
 
               ObjectPoolManager.Instance.ReturnToPool(mPoolObjectType, obj);
 

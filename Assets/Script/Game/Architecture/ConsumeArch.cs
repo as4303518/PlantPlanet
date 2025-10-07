@@ -75,6 +75,7 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         protected virtual async UniTask TweenAnimation() 
         {
+            gameObject.SetActive(true);
             Debug.Log("建築特有動畫");
             await UniTask.Yield();
         }

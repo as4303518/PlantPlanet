@@ -24,8 +24,10 @@ namespace PlantPlanet.Game
             mFunc = t;
             aData = d;
             await LoadMainRenderer();
-            if(t.TweenIn)
-            await OnBuildArchitectureTween();
+            if (t.TweenIn)
+            {
+                await OnBuildArchitectureTween();
+            }
         }
         /// <summary>
         /// 加載建築主視覺

@@ -88,15 +88,12 @@ namespace Common.Support
         /// <param name="obj"></param>
         public void ReturnToPool(PoolObjectType type, PoolObject obj)
         {
-            Debug.Log("測試0");
             if (!poolDictionary.ContainsKey(type))
             {
-                Debug.Log("測試1");
                // Debug.LogWarning($"No pool for type {type}. Destroying object.");
               //  Destroy(obj);
                 return;
             }
-            Debug.Log("測試2");
 
             var poolObj = obj.GetComponent<PoolObject>();
             if (poolObj != null)
@@ -104,7 +101,6 @@ namespace Common.Support
             else
                 obj.gameObject.SetActive(false);
 
-            Debug.Log("測試3");
             obj.transform.SetParent(transform);
             poolDictionary[type].Enqueue(obj);
         }

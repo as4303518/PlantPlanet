@@ -109,7 +109,10 @@ namespace PlantPlanet.Game
                 var ingKind = pac.GetMainProductionProduct();
 
                 if (ingKind.CheckIngredientIsHaveByProduction())
-                byProductCalc = new CalculateTime(ingKind.GetIngredientByProductionInfo().time);
+                {
+                    byProductCalc = new CalculateTime(ingKind.GetIngredientByProductionInfo().time);
+                    byProductCalc.OnUpdate += SetByProductSpeed;
+                }
             }
 
             
@@ -122,21 +125,18 @@ namespace PlantPlanet.Game
             {
                 if (pac.productIngredient == null || pac.productIngredient.Count <= 0) return;
 
-                Productcalc.StartCalc((str, f) => 
-                {
-                    Productcalc.SetRecudeValue = MainGameManager.Instance.aData.product;
-                },
-                ProductionByProduct
-                ).Forget();
+                Productcalc.OnUpdate += SetProductSpeed;
+                Productcalc.StartCalc(null,ProductionByProduct).Forget();
 
             }
+
 
             /// <summary>
             /// 終止生產副產品
             /// </summary>
             private void TerminationProductByProduction() 
             { 
-                byProductCalc?.ResetToZero();
+                byProductCalc?.StopResetToZero();
                 ProductionByProduct();
             }
 
@@ -174,21 +174,37 @@ namespace PlantPlanet.Game
 
 
             }
-
-
-            public void SettingCalcReduceValue(float reduce) 
-            { 
-                Productcalc.SetRecudeValue=reduce;
-                if(isProductionByProductBool)
-                byProductCalc.SetRecudeValue = reduce;
-            
+            /// <summary>
+            /// 設定主產品生產速度
+            /// </summary>
+            private void SetProductSpeed()
+            {
+                Productcalc.SetRecudeValue=MainGameManager.Instance.aData.product;
             }
 
+            /// <summary>
+            /// 設定副產品生產速度
+            /// </summary>
+            private void SetByProductSpeed()
+            {
+                byProductCalc.SetRecudeValue=MainGameManager.Instance.aData.product;
+            }
 
+            /// <summary>
+            /// 處置素質
+            /// </summary>
             public void Dispose() 
             {
-                Productcalc?.ResetToZero();
-                byProductCalc?.ResetToZero();
+                if (Productcalc!=null)
+                {
+                    Productcalc.OnUpdate -= SetProductSpeed;
+                    Productcalc?.StopResetToZero();
+                }
+                if (byProductCalc!=null)
+                {
+                    byProductCalc.OnUpdate -= SetByProductSpeed;
+                    byProductCalc?.StopResetToZero();
+                }
             }
         }
 

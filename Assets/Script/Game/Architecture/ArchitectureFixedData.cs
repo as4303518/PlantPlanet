@@ -430,6 +430,11 @@ namespace PlantPlanet.Game
                         {3,
                             new ConsumeCondition()
                             {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                new VolumeAndCount(){ kind= IngredientKind.Board, count=8 },
+                                new VolumeAndCount(){ kind= IngredientKind.Stone, count=7 }
+                            },
                             productionAndConsumptionList=new List<ProductionAndConsumption>()
                             {
                                 new ProductionAndConsumption(){
@@ -2194,7 +2199,7 @@ namespace PlantPlanet.Game
         /// 是否可以升等
         /// 可以返回true
         /// </summary>
-        public bool CanLevelUp=> !levelUpConsume.Any(v => v.count > MUser.mUserData.GetIngredientCount(v.kind));
+        public bool CanLevelUp => !levelUpConsume.Any(v => v.count > MUser.mUserData.GetIngredientCount(v.kind));
 
 
     }
