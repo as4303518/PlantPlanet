@@ -10,6 +10,9 @@ using PlantPlanet.Common;
 using System;
 using DG.Tweening;
 using Unity.VisualScripting;
+using System.Linq;
+using Newtonsoft.Json;
+using UnityEngine.Rendering;
 
 namespace PlantPlanet.Game
 {
@@ -199,11 +202,11 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 個別建築種類
         /// </summary>
-        public PieceLand.PieceLandData LandData { get { return landData; } set { landData = value; } }
+        public PieceLandData LandData { get { return landData; } set { landData = value; } }
         /// <summary>
         /// 建築的類型
         /// </summary>
-        protected PieceLand.PieceLandData landData;
+        protected PieceLandData landData;
 
 
         /// <summary>
@@ -229,7 +232,7 @@ namespace PlantPlanet.Game
 
     public interface IArchitectureData 
     {
-        public PieceLand.PieceLandData LandData { get; set; }
+        public PieceLandData LandData { get; set; }
 
         /// <summary>
         /// 個別建築種類
@@ -243,5 +246,147 @@ namespace PlantPlanet.Game
 
         
     };
+
+    /// <summary>
+    /// 倉庫數據
+    /// </summary>
+    public class InventoryArchitectureData :ArchitectureData
+    {
+        /// <summary>
+        /// 當前存貨數量(不包含預約的)
+        /// (留存的資源，合成用，否則材料成功採集或合成的話，一定得放回倉庫，所有生產，
+        /// 除了自己生產自己放以外,都必須放回倉庫)
+        /// </summary>
+        public Dictionary<IngredientKind, int> InventoryQuantity = new Dictionary<IngredientKind, int>();
+
+        /// <summary>
+        /// 普通生產紀錄哪些人在甚麼崗位 ex: {2 4 4 }兩個人在排序4的崗位
+        /// 農莊與農場 紀錄正在生產幾號商品 ex: 田地{2 4 4} 假如一個2是小麥，4是番茄，那就是一個小麥跟兩個番茄
+        /// </summary>
+        public List<WorkerStateData> workerDataList = new List<WorkerStateData>();
+        /// <summary>
+        /// 取得道具
+        /// </summary>
+        public void CatchIngredient(VolumeAndCount vac)
+        {
+            CatchIngredient(vac.kind, vac.count);
+        }
+        /// <summary>
+        /// 取得道具
+        /// </summary>
+        public void CatchIngredient(IngredientKind kind, int count) 
+        {
+            if (InventoryQuantity.ContainsKey(kind) && InventoryQuantity[kind]>=count) 
+            {
+                InventoryQuantity[kind] -= count;
+                if (InventoryQuantity[kind]<=0)InventoryQuantity.Remove(kind);
+            }
+            else
+            {
+                Debug.Log("道具" + kind + "不夠=>" + count+"/"+InventoryQuantity[kind]);
+            }
+
+        } 
+        /// <summary>
+        /// 放置材料
+        /// 材料轉移
+        /// </summary>
+        /// <param name="vac"></param>
+        public void PutIngredientToInventory(VolumeAndCount vac)
+        {
+            PutIngredientToInventory(vac.kind, vac.count);
+        }
+        /// <summary>
+        /// 被放置道具
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <param name="count"></param>
+        public void PutIngredientToInventory(IngredientKind kind ,int count) 
+        {
+            if(InventoryQuantity.ContainsKey(kind))
+                InventoryQuantity[kind] += count;
+            else
+                InventoryQuantity.Add(kind, count);
+        }
+        
+
+        /// <summary>
+        /// 判斷是否足夠數量被預約
+        /// </summary>
+        /// <returns></returns>
+        public IngredientEnough JudgeIngredientReverseState(VolumeAndCount vac) 
+        {
+            if (InventoryQuantity.ContainsKey(vac.kind))
+            {
+                var count = InventoryQuantity[vac.kind];
+                if (count >= vac.count)
+                    return IngredientEnough.Enough;
+                else
+                    return IngredientEnough.UnEnoughButHaveIngredient;
+            }
+
+            return  IngredientEnough.UnEnough;
+        }
+
+
+        /// <summary>
+        /// 獲得可用庫存
+        /// 把被預約的替除掉
+        /// </summary>
+        /// <returns></returns>
+        public Dictionary<IngredientKind, int> GetRemainInventoryInStock()
+        {
+            Dictionary<IngredientKind, int> remainInventory = new Dictionary<IngredientKind, int>(InventoryQuantity);
+
+            var _workerDataList = MainGameManager.Instance.workerManager.workerDataList;
+
+            for (int i = 0; i < _workerDataList.Count; i++)
+            {
+                var workerData = _workerDataList[i];
+                if (workerData.requestIngredientDic.ContainsKey(this))
+                {
+                    var ingDic = workerData.requestIngredientDic[this];
+                    for (int a=0;a<ingDic.Count;a++) 
+                    {
+                        var kind = ingDic.Keys.ToArray()[a];
+
+                        if (remainInventory[kind] >= ingDic[kind])
+                            remainInventory[kind] -= ingDic[kind];
+                        else
+                            Debug.LogWarning
+                                (
+                                "資料庫與實際數據發生錯誤 " +kind+
+                                "剩餘庫存=>" + remainInventory[kind] +
+                                "扣除庫存=>" + ingDic[kind]
+                                );
+                    }
+                }
+                else continue;
+            }
+
+
+            return remainInventory;
+        }
+        /// <summary>
+        /// 偵測材料的獲得狀態
+        /// </summary>
+        public enum IngredientEnough 
+        {
+            /// <summary>
+            /// 足夠
+            /// </summary>
+             Enough,
+             /// <summary>
+             /// 不足夠，但有道具
+             /// </summary>
+             UnEnoughButHaveIngredient,
+            /// <summary>
+            /// 不足夠
+            /// </summary>
+            UnEnough,
+
+
+        }
+    }
 
 }//-------namespace 

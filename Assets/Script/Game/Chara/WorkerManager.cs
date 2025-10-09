@@ -54,7 +54,7 @@ namespace PlantPlanet.Game
             { 
                 WorkerStateData data= new WorkerStateData();
                 workerDataList.Add(data);
-                list.Add(CreateWorker(data, worker => workerList.Add(worker)));
+                list.Add(CreateWorker(data));
             }
             await UniTask .WhenAll(list);
         }
@@ -63,13 +63,12 @@ namespace PlantPlanet.Game
         /// 設置數據為顯示
         /// </summary>
         /// <returns></returns>
-        private async UniTask CreateWorker(WorkerStateData data, Action<Worker> skinCB=null)
+        private async UniTask CreateWorker(WorkerStateData data)
         {
             Worker work = (Worker)this.Spawn(PoolObjectType.Worker);
             work.transform.SetParent(charaCreateParent);
             await work.Init(data);
             workerList.Add(work);
-            skinCB?.Invoke(work);
 
         }
         /// <summary>
@@ -77,7 +76,7 @@ namespace PlantPlanet.Game
         /// 設置離地點最近的工作者去工作
         /// </summary>
         /// <returns></returns>
-        public WorkerStateData SetWorkerToWorker(PieceLand.PieceLandData land,ProductionAndConsumption pac)
+        public WorkerStateData SetWorkerToWorker(PieceLandData land,ProductionAndConsumption pac)
         {
             var workData = FindNearWorkerOfIdle(land);
             if (workData == null) return null;
@@ -94,7 +93,7 @@ namespace PlantPlanet.Game
         /// 設置離地點最近的工作者去工作
         /// </summary>
         /// <returns></returns>
-        public WorkerStateData SetWorkerToWork(PieceLand.PieceLandData land, WorkerState workerState= WorkerState.GoToDestination)
+        public WorkerStateData SetWorkerToWork(PieceLandData land, WorkerState workerState= WorkerState.GoToDestination)
         {
             var workData = FindNearWorkerOfIdle(land);
             if (workData == null) return null;
@@ -111,7 +110,7 @@ namespace PlantPlanet.Game
         /// </summary>
         /// <param name="land"></param>
         /// <returns></returns>
-        private WorkerStateData FindNearWorkerOfIdle(PieceLand.PieceLandData land) 
+        private WorkerStateData FindNearWorkerOfIdle(PieceLandData land) 
         {
             if(!workerDataList.Any(v=>v.CurState== WorkerState.Idle))return null;
 

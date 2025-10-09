@@ -170,7 +170,7 @@ namespace PlantPlanet.Game
         /// 增加建造人數
         /// </summary>
         /// <param name="_land"></param>
-        public void AddWorker(PieceLand.PieceLandData _land) 
+        public void AddWorker(PieceLandData _land) 
         {
            var work=MainGameManager.Instance.workerManager.SetWorkerToWork(_land);
             if(work!=null)workerDataList.Add(work);

@@ -49,7 +49,7 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 星球列表
         /// </summary>
-        public List<Planet.PlanetData> planetDataList = new List<Planet.PlanetData>();
+        public List<PlanetData> planetDataList = new List<PlanetData>();
         /// <summary>
         /// 攝影機旋轉視角的角度 
         /// 顯示土地UI正確角度用
@@ -99,7 +99,7 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 隨機生成星球數據(指定地形)
         /// </summary>
-        private Planet.PlanetData CreatePlanetData(Planet.PlanetSize size, params TerrainKind[] terrains)
+        private PlanetData CreatePlanetData(Planet.PlanetSize size, params TerrainKind[] terrains)
         {
             if (terrains.Contains(TerrainKind.All)) 
             {
@@ -110,7 +110,7 @@ namespace PlantPlanet.Game
             }
 
 
-            var planetData = new Planet.PlanetData
+            var planetData = new PlanetData
             (
                (uint)planetDataList.Count,
                size,
@@ -126,9 +126,9 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 生成星球數據
         /// </summary>
-        private Planet.PlanetData CreatePlanetData(Planet.PlanetSize size, List<PieceLand.PieceLandData> pieceDatas) 
+        private PlanetData CreatePlanetData(Planet.PlanetSize size, List<PieceLandData> pieceDatas) 
         {
-            var planetData = new Planet.PlanetData
+            var planetData = new PlanetData
                 (
                    (uint)planetDataList.Count,
                    size,

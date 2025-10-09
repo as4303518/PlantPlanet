@@ -94,7 +94,7 @@ namespace PlantPlanet.Game
         /// (含不同星球的全域點
         /// </summary>
         /// <returns></returns>
-        private List<EffectAdditionValue> GetEffectValueOfAll(Planet.PlanetData planetData) 
+        private List<EffectAdditionValue> GetEffectValueOfAll(PlanetData planetData) 
         {
 
             List<EffectAdditionValue> list = new List<EffectAdditionValue>();
@@ -127,7 +127,7 @@ namespace PlantPlanet.Game
         /// <param name="kind"></param>
         /// <param name="level"></param>
         /// <returns></returns>
-        public List<float> GetEffectTotalValue(PieceLand.PieceLandData land, ArchitectureKind kind, byte level)
+        public List<float> GetEffectTotalValue(PieceLandData land, ArchitectureKind kind, byte level)
         {
 
             bool judge = kind.GetArchitectureType() switch
@@ -179,7 +179,7 @@ namespace PlantPlanet.Game
         /// <param name="land"></param>
         /// <param name="extra"></param>
         /// <returns></returns>
-        private bool ExtraAdditionPass(PieceLand.PieceLandData land,ExtraAddition extra) 
+        private bool ExtraAdditionPass(PieceLandData land,ExtraAddition extra) 
         {
 
             bool isArchType = extra.conditionArchTypeArr != null && extra.conditionArchTypeArr.Length > 0;
@@ -334,17 +334,17 @@ namespace PlantPlanet.Game
 
 
         /// <summary>
-        /// 士氣
+        /// 士氣，角色休息(搬運量)
         /// </summary>
         public float morale;
 
         /// <summary>
-        /// 產能
+        /// 產能(生產速度)
         /// </summary>
         public float product;
 
         /// <summary>
-        /// 速度(顯示在遊戲裡給玩家看得)
+        /// 走路速度(顯示在遊戲裡給玩家看得)
         /// </summary>
         public float speed;
 

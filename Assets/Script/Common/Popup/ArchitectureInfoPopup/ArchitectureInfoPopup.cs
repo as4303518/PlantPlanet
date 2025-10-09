@@ -514,7 +514,7 @@ namespace PlantPlanet.Game
             /// 點選的土地
             ///  含建築 種類 等級 土地種類  跟土地的判斷等
             /// </summary>
-            public PieceLand.PieceLandData landData;
+            public PieceLandData landData;
             /// <summary>
             /// 資料中的建築
             /// </summary>

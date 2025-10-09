@@ -35,8 +35,9 @@ namespace PlantPlanet.Game
         {   
             aData = _data;
             aData.skin = this;
-            await _data.Init();
+            _data.Init();
             SubscriptionEvent();
+            await UniTask.Yield();
             
         }
 
