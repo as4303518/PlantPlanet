@@ -140,7 +140,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6024f82d85f23464cba4c0700a8deada, type: 3}
+  m_Sprite: {fileID: 21300000, guid: bf17b42a02f12cc46b2d15f0c579a46b, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -408,7 +408,7 @@ MonoBehaviour:
       m_Calls: []
   againClickTime: 1
   btnText: {fileID: 0}
-  btnImg: {fileID: 0}
+  btnImg: {fileID: 3930855237482496337}
 --- !u!1 &7669456600212628075
 GameObject:
   m_ObjectHideFlags: 0

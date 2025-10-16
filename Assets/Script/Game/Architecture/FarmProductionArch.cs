@@ -149,13 +149,13 @@ namespace PlantPlanet.Game
             {
                 if (!isProductionByProductBool) 
                 {
-                    MUser.mUserData.DepositIngredient(pac);
+                    MUser.mUserData.SaveIngredientToInventory(pac);
                     Productcalc.ReStartCalc(null, ProductionByProduct).Forget();
                 }
                 else
                 {
                     byProductCalc.ReStartCalc(null,()=> {
-                        MUser.mUserData.DepositIngredient(pac.GetMainProductionProduct().GetByProduction(),1);
+                        MUser.mUserData.SaveIngredientToInventory(pac.GetMainProductionProduct().GetByProduction(),1);
                         ProductionByProduct();
                     }).Forget();
                 }
@@ -168,7 +168,7 @@ namespace PlantPlanet.Game
                 //如果主產品已經生好 獲得獎勵
                 if (Productcalc.GetLoadingPercent()>1) 
                 {
-                    MUser.mUserData.DepositIngredient(pac);
+                    MUser.mUserData.SaveIngredientToInventory(pac);
                 }
                 Dispose();
 
@@ -179,7 +179,7 @@ namespace PlantPlanet.Game
             /// </summary>
             private void SetProductSpeed()
             {
-                Productcalc.SetRecudeValue=MainGameManager.Instance.aData.product;
+                Productcalc.SetRecudeValue=MainGameManager.Product;
             }
 
             /// <summary>
@@ -187,7 +187,7 @@ namespace PlantPlanet.Game
             /// </summary>
             private void SetByProductSpeed()
             {
-                byProductCalc.SetRecudeValue=MainGameManager.Instance.aData.product;
+                byProductCalc.SetRecudeValue=MainGameManager.Product;
             }
 
             /// <summary>

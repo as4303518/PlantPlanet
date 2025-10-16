@@ -25,6 +25,14 @@ namespace PlantPlanet.Game
         /// 遊戲執行所需參數
         /// </summary>
         public MainGameExecuteParam Param { get { return param; } }
+
+
+        public static float Product=>Instance.aData.product;
+
+        public static float Morale => Instance.aData.morale;
+
+        public static float Speed => Instance.aData.speed;
+
         /// <summary>
         /// 玩家遊戲內相關數值
         /// </summary>

@@ -76,7 +76,7 @@ namespace Common.Support
         /// <summary>
         ///    開始時間(返回當前時間字串)
         /// </summary>
-        public async UniTask StartCalc(Action<string,float> keepCb,Action complete=null)
+        public async UniTask StartCalc(Action<string,float> keepCb=null,Action complete=null)
         {
             token?.Cancel();
             token = new CancellationTokenSource();
@@ -101,8 +101,6 @@ namespace Common.Support
         {
             while (curValue >= 0)
             {
-                // var time = Time.deltaTime;
-                // await UniTask.WaitForSeconds(time, cancellationToken: token.Token);
                 await UniTask.Yield(token.Token);
                 //  Debug.Log("當前數值=>" + curValue);
                 //  Debug.Log("減的秒數=>" + recudeValue * Time.deltaTime);
@@ -118,9 +116,6 @@ namespace Common.Support
         /// <returns></returns>
         public float GetLoadingPercent()
         {
-            /*Debug.Log("最大=>"+maxValue);
-            Debug.Log("當前=>"+curValue);
-            Debug.Log("減=>"+recudeValue);*/
             return (maxValue - curValue) / maxValue;
         }
 

@@ -13,6 +13,7 @@ using Unity.VisualScripting;
 using System.Linq;
 using Newtonsoft.Json;
 using UnityEngine.Rendering;
+using PlantPlanet.User;
 
 namespace PlantPlanet.Game
 {
@@ -250,43 +251,89 @@ namespace PlantPlanet.Game
     /// <summary>
     /// 倉庫數據
     /// </summary>
-    public class InventoryArchitectureData :ArchitectureData
+    public abstract class InventoryArchitectureData :ArchitectureData
     {
         /// <summary>
-        /// 當前存貨數量(不包含預約的)
-        /// (留存的資源，合成用，否則材料成功採集或合成的話，一定得放回倉庫，所有生產，
-        /// 除了自己生產自己放以外,都必須放回倉庫)
+        /// 倉庫系統
         /// </summary>
-        public Dictionary<IngredientKind, int> InventoryQuantity = new Dictionary<IngredientKind, int>();
+        public abstract Inventory Inventory { get; }
 
+        public virtual Dictionary<IngredientKind, int> InventoryQuantity => Inventory.InventoryQuantity;
         /// <summary>
         /// 普通生產紀錄哪些人在甚麼崗位 ex: {2 4 4 }兩個人在排序4的崗位
         /// 農莊與農場 紀錄正在生產幾號商品 ex: 田地{2 4 4} 假如一個2是小麥，4是番茄，那就是一個小麥跟兩個番茄
         /// </summary>
         public List<WorkerStateData> workerDataList = new List<WorkerStateData>();
         /// <summary>
-        /// 取得道具
+        ///  倉庫上鎖
+        /// </summary>
+        public readonly object _lock = new object();
+
+      /*  /// <summary>
+        /// 生產出成品
+        /// </summary>
+        public void ProductAndConsume(ProductionAndConsumption pac) 
+        {
+            CatchIngredient(pac);
+            PutIngredientToInventory(pac);
+        }
+        
+        /// <summary>
+        /// 拿出道具
+        /// </summary>
+        /// <param name="pac"></param>
+        public void CatchIngredient(ProductionAndConsumption pac) 
+        {
+            if (pac.consumeExchange != null)
+                for (int i = 0; i < pac.consumeExchange.Count; i++) 
+            {
+                var consumeVac= pac.consumeExchange[i];
+                CatchIngredient(consumeVac);
+            }
+        }
+
+        /// <summary>
+        /// 拿出道具
         /// </summary>
         public void CatchIngredient(VolumeAndCount vac)
         {
             CatchIngredient(vac.kind, vac.count);
         }
         /// <summary>
-        /// 取得道具
+        /// 拿出道具
         /// </summary>
-        public void CatchIngredient(IngredientKind kind, int count) 
+        public virtual void CatchIngredient(IngredientKind kind, int count) 
         {
-            if (InventoryQuantity.ContainsKey(kind) && InventoryQuantity[kind]>=count) 
+            lock (_lock)
             {
-                InventoryQuantity[kind] -= count;
-                if (InventoryQuantity[kind]<=0)InventoryQuantity.Remove(kind);
+                if (InventoryQuantity.ContainsKey(kind) && InventoryQuantity[kind] >= count)
+                {
+                    InventoryQuantity[kind] -= count;
+                    if (InventoryQuantity[kind] <= 0) InventoryQuantity.Remove(kind);
+                }
+                else
+                {
+                    Debug.LogError("道具" + kind + "不夠=>" + count + "/" + InventoryQuantity[kind]);
+                }
+                OnInventoryUpdate?.Invoke(InventoryQuantity);
             }
-            else
-            {
-                Debug.Log("道具" + kind + "不夠=>" + count+"/"+InventoryQuantity[kind]);
-            }
+        }
 
-        } 
+  
+
+        /// <summary>
+        /// 放置材料
+        /// 材料轉移
+        /// </summary>
+        /// <param name="vac"></param>
+        public void PutIngredientToInventory(ProductionAndConsumption pac)
+        {
+            for (int i = 0; i < pac.productIngredient.Count; i++)
+            {
+                var vac = pac.productIngredient[i];
+                PutIngredientToInventory(vac.kind, vac.count);
+            }
+        }
         /// <summary>
         /// 放置材料
         /// 材料轉移
@@ -301,25 +348,30 @@ namespace PlantPlanet.Game
         /// </summary>
         /// <param name="kind"></param>
         /// <param name="count"></param>
-        public void PutIngredientToInventory(IngredientKind kind ,int count) 
+        public virtual void PutIngredientToInventory(IngredientKind kind ,int count) 
         {
             if(InventoryQuantity.ContainsKey(kind))
                 InventoryQuantity[kind] += count;
             else
                 InventoryQuantity.Add(kind, count);
-        }
-        
 
+            OnInventoryUpdate?.Invoke(InventoryQuantity);
+        }
+
+        */
         /// <summary>
         /// 判斷是否足夠數量被預約
         /// </summary>
+        /// <param name="vac"></param>
+        /// <param name="catchCount">獲得數量</param>
         /// <returns></returns>
-        public IngredientEnough JudgeIngredientReverseState(VolumeAndCount vac) 
+        public IngredientEnough JudgeIngredientReverseState(IngredientKind kind,int catchCount) 
         {
-            if (InventoryQuantity.ContainsKey(vac.kind))
+            var stock = GetRemainInventoryInStock();
+            if (stock.ContainsKey(kind))
             {
-                var count = InventoryQuantity[vac.kind];
-                if (count >= vac.count)
+                var count = stock[kind];
+                if (count >= catchCount)
                     return IngredientEnough.Enough;
                 else
                     return IngredientEnough.UnEnoughButHaveIngredient;
@@ -330,36 +382,32 @@ namespace PlantPlanet.Game
 
 
         /// <summary>
-        /// 獲得可用庫存
+        /// 獲得實際可用庫存
         /// 把被預約的替除掉
         /// </summary>
         /// <returns></returns>
-        public Dictionary<IngredientKind, int> GetRemainInventoryInStock()
+        private Dictionary<IngredientKind, int> GetRemainInventoryInStock()
         {
-            Dictionary<IngredientKind, int> remainInventory = new Dictionary<IngredientKind, int>(InventoryQuantity);
+            Dictionary<IngredientKind, int> remainInventory = new Dictionary<IngredientKind, int>(Inventory.InventoryQuantity);
 
-            var _workerDataList = MainGameManager.Instance.workerManager.workerDataList;
+            var _workerDataList = MainGameManager.workerDataList;
 
             for (int i = 0; i < _workerDataList.Count; i++)
             {
                 var workerData = _workerDataList[i];
-                if (workerData.requestIngredientDic.ContainsKey(this))
+                if (workerData.tarLandData==landData)
                 {
-                    var ingDic = workerData.requestIngredientDic[this];
-                    for (int a=0;a<ingDic.Count;a++) 
-                    {
-                        var kind = ingDic.Keys.ToArray()[a];
+                    var vac = workerData.curVac;
+                    if (remainInventory[vac.kind] >= vac.count)
+                        remainInventory[vac.kind]-=vac.count;
+                    else
+                        Debug.LogWarning
+                        (
+                        "資料庫與實際數據發生錯誤 " + kind +
+                        "剩餘庫存=>" + remainInventory[vac.kind] +
+                        "扣除庫存=>" +vac.count
+                        );
 
-                        if (remainInventory[kind] >= ingDic[kind])
-                            remainInventory[kind] -= ingDic[kind];
-                        else
-                            Debug.LogWarning
-                                (
-                                "資料庫與實際數據發生錯誤 " +kind+
-                                "剩餘庫存=>" + remainInventory[kind] +
-                                "扣除庫存=>" + ingDic[kind]
-                                );
-                    }
                 }
                 else continue;
             }
@@ -367,6 +415,12 @@ namespace PlantPlanet.Game
 
             return remainInventory;
         }
+
+
+
+
+
+
         /// <summary>
         /// 偵測材料的獲得狀態
         /// </summary>
@@ -388,5 +442,6 @@ namespace PlantPlanet.Game
 
         }
     }
+
 
 }//-------namespace 

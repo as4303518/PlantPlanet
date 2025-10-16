@@ -21,30 +21,6 @@ namespace PlantPlanet.Game
     public class FarmProductionPopup : ArchProductionPopup<FarmProductionPopupFunc>
     {
 
-        [Header("ToggleGroup")]
-        /// <summary>
-        /// 開關選擇群組
-        /// (是否儲存在本地，材料運回倉庫
-        /// </summary>
-        [SerializeField]
-        private CustomButton toggleGroupBtn;
-        /// <summary>
-        /// 選擇群組  (背景關閉)
-        /// </summary>
-        [SerializeField]
-        private CustomButton toggleGroupFilterBtn;
-        /// <summary>
-        /// 切換建築狀態的群組 控制 active
-        /// </summary>
-        [SerializeField]
-        private RectTransform toggleRectGroup;
-
-        /// <summary>
-        /// 切換建築狀態的背景圖
-        /// </summary>
-        [SerializeField]
-        private RectTransform toggleRectBackground;
-
 
         [Header("Field Change")]
         /// <summary>
@@ -302,24 +278,6 @@ namespace PlantPlanet.Game
         }
 
         /// <summary>
-        /// 開啟建築設定菜單按鈕
-        /// </summary>
-        /// <returns></returns>
-        private async UniTask SwitchMenuBtn()
-        {
-            if (toggleRectGroup.gameObject.activeSelf)
-            {
-               // toggleGroupFilterBtn.gameObject.SetActive(false);
-                toggleRectGroup.gameObject.SetActive(false);
-            }
-            else
-            {
-                toggleRectGroup.gameObject.SetActive(true);
-                await ToggleGroupTweenIn();
-            }
-
-        }
-        /// <summary>
         /// 按下加按鈕
         /// </summary>
         private void OnClickAddBtn() 
@@ -469,13 +427,6 @@ namespace PlantPlanet.Game
         protected override void Dispose()
         {
             farmProductionCellParent.EveryChild<FarmProductionCell>(c =>c.Dispose());
-        }
-
-        private async UniTask ToggleGroupTweenIn()
-        {
-            toggleRectBackground.localScale = new Vector3(0.7f, 0.7f, 0.7f);
-            await toggleRectBackground.DOScale(1, 0.3f);
-            //toggleGroupFilterBtn.gameObject.SetActive(true);
         }
 
 

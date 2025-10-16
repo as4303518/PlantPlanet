@@ -54,7 +54,57 @@ namespace PlantPlanet.Game
             { 
                 WorkerStateData data= new WorkerStateData();
                 workerDataList.Add(data);
+                data.Init();
                 list.Add(CreateWorker(data));
+            }
+            await UniTask .WhenAll(list);
+        }
+        /// <summary>
+        /// 安排閒置的工作者工作
+        /// 設置離地點最近的工作者去工作
+        /// </summary>
+        /// <returns></returns>
+        public WorkerStateData SetWorkerToWorker(PieceLandData land,ProductionAndConsumption pac)
+        {
+            var workData = FindNearWorkerOfIdle(land);
+            if (workData == null) return null;
+            workData.SetProposeToWorker(land,pac);//獲得工作
+          /*  if (workData.skin == null)
+            {
+                CreateWorker(workData).Forget();
+            }*/
+            //給工人工作=>
+            return workData;
+        }
+        /// <summary>
+        /// 安排閒置的工作者工作
+        /// 設置離地點最近的工作者去工作
+        /// </summary>
+        /// <returns></returns>
+        public WorkerStateData SetWorkerToWork(PieceLandData land, WorkerState workerState= WorkerState.GoToDestination)
+        {
+            var workData = FindNearWorkerOfIdle(land);
+            if (workData == null) return null;
+            workData.SetProposeToWorker(land,workerState);//獲得工作
+            //給工人工作=>
+            return workData;
+        }
+        /// <summary>
+        /// 生成所有當前星球的角色
+        /// </summary>
+        /// <returns></returns>
+        private async UniTask CreateWorkerAtCurPlanet() 
+        {
+            List<UniTask> list=new List<UniTask>();
+            for (int i=0;i<workerDataList.Count;i++) 
+            {
+                var data =workerDataList[i];
+
+                if (data.curPlanetData == MainGameManager.Instance.curPlanet.aData) 
+                {
+                    list.Add(CreateWorker(data));
+                }
+            
             }
             await UniTask .WhenAll(list);
         }
@@ -69,41 +119,6 @@ namespace PlantPlanet.Game
             work.transform.SetParent(charaCreateParent);
             await work.Init(data);
             workerList.Add(work);
-
-        }
-        /// <summary>
-        /// 安排閒置的工作者工作
-        /// 設置離地點最近的工作者去工作
-        /// </summary>
-        /// <returns></returns>
-        public WorkerStateData SetWorkerToWorker(PieceLandData land,ProductionAndConsumption pac)
-        {
-            var workData = FindNearWorkerOfIdle(land);
-            if (workData == null) return null;
-            workData.SetProposeToWorker(land,pac);//獲得工作
-            if (workData.skin == null)
-            {
-                CreateWorker(workData).Forget();
-            }
-            //給工人工作=>
-            return workData;
-        }
-        /// <summary>
-        /// 安排閒置的工作者工作
-        /// 設置離地點最近的工作者去工作
-        /// </summary>
-        /// <returns></returns>
-        public WorkerStateData SetWorkerToWork(PieceLandData land, WorkerState workerState= WorkerState.GoToDestination)
-        {
-            var workData = FindNearWorkerOfIdle(land);
-            if (workData == null) return null;
-            workData.SetProposeToWorker(land,workerState);//獲得工作
-            if (workData.skin == null) 
-            {
-                CreateWorker(workData).Forget();
-            }
-            //給工人工作=>
-            return workData;
         }
         /// <summary>
         /// 找最近的閒置工人

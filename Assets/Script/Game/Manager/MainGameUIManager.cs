@@ -96,7 +96,7 @@ namespace PlantPlanet.Game
                 await spPopup.Init(
                new ArchitectureListPopupFunc()
                {
-                   unlockArchitectureList = MUser.mUserData.researchRoomUnlockArchitectureKind,
+                   unlockArchitectureList = MUser.mUserData.researchRoomUnlockArchitectureKind.ToArray(),
                    appearArchitectureList = MainGameManager.Instance.Param.canBuildingArchitecture.ToArray(),
                    gameMode = MUser.curMode,
                    land = _land,

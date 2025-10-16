@@ -1,18 +1,67 @@
+using PlantPlanet.User;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class StoreArch : MonoBehaviour
+namespace PlantPlanet.Game
 {
-    // Start is called before the first frame update
-    void Start()
+    /// <summary>
+    /// 倉庫建築
+    /// </summary>
+    public class StoreArch : Architecture<ArchitectureData, StoreArch.StoreArchFunc>
     {
-        
-    }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+
+
+        protected override void Dispose()
+        {
+        }
+
+        public struct StoreArchFunc : IArchitectureFunc
+        {
+            /// <summary>
+            /// 對應的土地
+            /// </summary>
+            private PieceLand pieceLand;
+            /// <summary>
+            /// 顯示土地
+            /// </summary>
+            public PieceLand Land { get { return pieceLand; } }
+
+            /// <summary>
+            /// 對應的土地
+            /// </summary>
+            private bool tweenIn;
+            /// <summary>
+            /// 顯示土地
+            /// </summary>
+            public bool TweenIn { get { return tweenIn; } }
+
+
+
+
+        }
+
+        public class StoreArchData :InventoryArchitectureData
+        {
+            public override Inventory Inventory { get { return MUser.mUserData; } }
+
+            /// <summary>
+            /// 繼承指定倉庫
+            /// </summary>
+            public override Dictionary<IngredientKind, int> InventoryQuantity => MUser.mUserData.InventoryQuantity;
+
+
+          /*  public override void PutIngredientToInventory(IngredientKind kind, int count)
+            {
+                MUser.mUserData.SaveIngredientToInventory(kind,count);
+            }*/
+
+
+        }
+
+
+
+
     }
 }

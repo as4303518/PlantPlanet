@@ -36,6 +36,8 @@ namespace PlantPlanet.Game
             ButtonDispose();
             OnCLickReserveProductBtn(mFunc.reserveProductBool);
             OnCLickTransportedProductBtn(mFunc.transportedProductBool);
+            toggleGroupBtn.onClick.AddListener(() => SwitchMenuBtn().Forget());
+            toggleGroupFilterBtn.onClick.AddListener(() => SwitchMenuBtn().Forget());
             reserveProductsBtn.onClick.AddListener(() => OnCLickReserveProductBtn(!mFunc.reserveProductBool));
             transportedProductsBtn.onClick.AddListener(() => OnCLickTransportedProductBtn(!mFunc.transportedProductBool));
             filterBtn.onClick.AddListener(() => OnClickCloseBtn().Forget());
@@ -107,10 +109,6 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         private async UniTask UpdateDispatchPersonnelText()
         {
-            Debug.Log("測試1=>"+ WorkerMaxCount());
-            Debug.Log("測試2=>" + mFunc);
-            Debug.Log("測試3=>" + mFunc.workerDataList.Count);
-            Debug.Log("測試4=>" + MainGameManager.Instance.workerManager.GetWorkerStateCount(WorkerState.Idle));
             await UICodeName.DispatchPersonnel.eTranslate(
                     str => dispatchPersonnelText.text = str + WorkerMaxCount() +
                     "/" + mFunc.workerDataList.Count +
@@ -196,6 +194,8 @@ namespace PlantPlanet.Game
 
         protected override void ButtonDispose()
         {
+            toggleGroupFilterBtn.onClick.RemoveAllListeners();
+            toggleGroupBtn.onClick.RemoveAllListeners();
             reserveProductsBtn.onClick.RemoveAllListeners();
             transportedProductsBtn.onClick.RemoveAllListeners();
             filterBtn.onClick.RemoveAllListeners();

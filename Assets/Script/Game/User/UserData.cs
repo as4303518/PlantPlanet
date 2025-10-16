@@ -2,22 +2,30 @@
 using System.Collections.Generic;
 using UnityEngine;
 using PlantPlanet.Game;
+using System;
 
 namespace PlantPlanet.User
 {
     /// <summary>
     /// 角色庫存資料
     /// </summary>
-    public struct UserData 
+    public class UserData :Inventory
     {
         /// <summary>
         /// 物件倉庫(大倉庫)
         /// </summary>
-        private Dictionary<GameMode, Dictionary<IngredientKind, uint>> depositary;
+        private Dictionary<GameMode, Dictionary<IngredientKind, int>> depositary = new Dictionary<GameMode, Dictionary<IngredientKind, int>>();
+        /// <summary>
+        /// 倉庫調用(查看數據用)
+        /// </summary>
+        protected override Dictionary<IngredientKind, int> inventoryQuantity => depositary[MUser.curMode];
+
+
+
         /// <summary>
         /// 研究室(藍圖解鎖狀況)
         /// </summary>
-        public ArchitectureKind[] researchRoomUnlockArchitectureKind;
+        public List< ArchitectureKind> researchRoomUnlockArchitectureKind;
 
         //農場星球DataList(自己各個星球的Data)
 
@@ -39,183 +47,16 @@ namespace PlantPlanet.User
         #endregion
 
 
-        /// <summary>
-        /// 獲得材料數量
-        /// </summary>
-        /// <param name="kind"></param>
-        /// <returns></returns>
-        public uint GetIngredientCount(IngredientKind kind) 
-        {
-            if (depositary[MUser.curMode].ContainsKey(kind))
-                return depositary[MUser.curMode][kind];
-            else
-            return 0;
-        }
+    
 
-        /// <summary>
-        /// 確認材料是否足夠
-        /// </summary>
-        /// <param name="kind"></param>
-        /// <returns></returns>
-        public bool ConfirmIngredientCountSufficient(VolumeAndCount vac)
-        {
-            return ConfirmIngredientCountSufficient(vac.kind, vac.count);
-        }
 
-        /// <summary>
-        /// 確認材料是否足夠
-        /// </summary>
-        /// <param name="kind"></param>
-        /// <returns></returns>
-        public bool ConfirmIngredientCountSufficient(IngredientKind kind,int count)
+            //玩家設定的資料
+            /// <summary>
+            /// 假資料
+            /// </summary>
+            public void SetFakeData()
         {
-            if (depositary[MUser.curMode].ContainsKey(kind))
-                return depositary[MUser.curMode][kind]>=count;
-            else
-                return false;
-        }
-        /// <summary>
-        /// 生產pac的條件
-        /// </summary>
-        /// <returns></returns>
-        public bool ProductPacCondition(ProductionAndConsumption pac)
-        {
-            return ProductPacCondition(pac.consumeExchange);
-        }
-        /// <summary>
-        /// 生產pac的條件
-        /// </summary>
-        /// <returns></returns>
-        public bool ProductPacCondition(List<VolumeAndCount> vacList)
-        {
-            if (vacList != null && vacList.Count > 0)
-            {
-                for (int i = 0; i < vacList.Count; i++)
-                {
-                    var consume = vacList[i];
-                    if (!ConfirmIngredientCountSufficient(consume))
-                    {
-                        Debug.Log("材料不足=>" + consume.kind);
-                        return false;
-                    }
-                }
-                //到這裡代表材料充足
-                TakeOutIngredient(vacList);
-            }
-            return true;
-        }
-
-        /// <summary>
-        /// 存入材料入材料庫
-        /// </summary>
-        /// <param name="kind"></param>
-        /// <returns></returns>
-        public void DepositIngredient(ProductionAndConsumption pac)
-        {
-            for (int i = 0; i < pac.productIngredient.Count; i++)
-            {
-                var vac = pac.productIngredient[i];
-                DepositIngredient(vac);
-            }
-        }
-
-        /// <summary>
-        /// 存入材料入材料庫
-        /// </summary>
-        /// <param name="kind"></param>
-        /// <returns></returns>
-        public void DepositIngredient(params VolumeAndCount[] vacArr)
-        {
-            for (int i = 0; i < vacArr.Length; i++)
-            { 
-                var vac=vacArr[i];
-                DepositIngredient(vac.kind, (uint)vac.count);
-            }
-        }
-
-        /// <summary>
-        /// 存入材料入材料庫
-        /// </summary>
-        /// <param name="kind"></param>
-        /// <returns></returns>
-        public void DepositIngredient(IngredientKind kind,uint count)
-        {
-            IngredientKind saveKind = kind;
-            if (kind.CheckIngredientIsHaveByProduction()) 
-            {
-                saveKind= kind.GetIngredientByProductionInfo().mainIngredient;
-            }
-
-            Debug.Log("存入材料=>"+ saveKind + "數量=>" +count);
-
-            if (depositary[MUser.curMode].ContainsKey(saveKind))
-                 depositary[MUser.curMode][saveKind] += count;
-            else
-                depositary[MUser.curMode].Add(saveKind, count);
-        }
-
-        /// <summary>
-        /// 取出材料
-        /// </summary>
-        /// <param name="kind"></param>
-        /// <returns></returns>
-        private void TakeOutIngredient(ProductionAndConsumption pac)
-        {
-            for (int i=0;i<pac.consumeExchange.Count;i++)
-            {
-                var vac = pac.consumeExchange[i];
-                TakeOutIngredient(vac.kind, (uint)vac.count);
-            }
-        }
-        /// <summary>
-        /// 取出材料
-        /// </summary>
-        /// <param name="kind"></param>
-        /// <returns></returns>
-        private void TakeOutIngredient(List<VolumeAndCount> vacList)
-        {
-            for (int i = 0; i < vacList.Count; i++)
-            {
-                var vac = vacList[i];
-                TakeOutIngredient(vac.kind, (uint)vac.count);
-            }
-        }
-
-        /// <summary>
-        /// 取出材料
-        /// </summary>
-        /// <param name="kind"></param>
-        /// <returns></returns>
-        private void TakeOutIngredient(VolumeAndCount vac)
-        {
-             TakeOutIngredient(vac.kind, (uint)vac.count);
-        }
-        /// <summary>
-        /// 取出材料
-        /// </summary>
-        /// <param name="kind"></param>
-        /// <returns></returns>
-        private bool TakeOutIngredient(IngredientKind kind, uint count)
-        {
-            if (depositary[MUser.curMode].ContainsKey(kind) && depositary[MUser.curMode][kind] >= count)
-            {
-                depositary[MUser.curMode][kind] -= count;
-                return true;
-            }
-            else 
-            {
-                Debug.Log("材料不足");
-                return false;
-            }
-        }
-
-        //玩家設定的資料
-        /// <summary>
-        /// 假資料
-        /// </summary>
-        public void SetFakeData()
-        {
-            researchRoomUnlockArchitectureKind = new ArchitectureKind[]
+            researchRoomUnlockArchitectureKind = new List<ArchitectureKind> 
             {
                 ArchitectureKind.Sawmill,
                 ArchitectureKind.Quarry,
@@ -226,19 +67,221 @@ namespace PlantPlanet.User
                 ArchitectureKind.AmusementPark,
                 ArchitectureKind.Nightclub,
             };
-            depositary = new Dictionary<GameMode, Dictionary<IngredientKind, uint>>()
+            depositary = new Dictionary<GameMode, Dictionary<IngredientKind, int>>()
             {
-                { GameMode.Task,new Dictionary<IngredientKind, uint>(){ } },
-                { GameMode.HomeLand,new Dictionary<IngredientKind, uint>(){ } }
+                { GameMode.Task,new Dictionary<IngredientKind, int>(){ } },
+                { GameMode.HomeLand,new Dictionary<IngredientKind, int>(){ } }
             };
 
-            DepositIngredient(IngredientKind.Board, 20);
-            DepositIngredient(IngredientKind.Wood, 20);
-            DepositIngredient(IngredientKind.LaminateBoard, 20);
-            DepositIngredient(IngredientKind.Slate, 20);
-            DepositIngredient(IngredientKind.Stone, 20);
+            SaveIngredientToInventory(IngredientKind.Board, 20);
+            SaveIngredientToInventory(IngredientKind.Wood, 20);
+            SaveIngredientToInventory(IngredientKind.LaminateBoard, 20);
+            SaveIngredientToInventory(IngredientKind.Slate, 20);
+            SaveIngredientToInventory(IngredientKind.Stone, 20);
         }
 
 
+
+
     }
-}
+
+    /// <summary>
+    /// 倉庫取用系統
+    /// </summary>
+    public abstract class Inventory 
+    {
+
+        public event Action<Dictionary<IngredientKind, int>> OnInventoryUpdate = null;
+
+
+        /// <summary>
+        /// 物件倉庫(大倉庫)
+        /// </summary>
+        protected abstract Dictionary<IngredientKind, int> inventoryQuantity { get; }
+
+        /// <summary>
+        /// 物件倉庫(大倉庫)
+        /// </summary>
+        public  Dictionary<IngredientKind, int> InventoryQuantity { get 
+        {
+                lock (_lock) 
+                {
+                    return inventoryQuantity;
+                }
+            }
+        }
+        /// <summary>
+        /// 鎖
+        /// </summary>
+        public static object _lock = new object();
+
+        /// <summary>
+        /// 獲得材料數量
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <returns></returns>
+        public int GetIngredientCount(IngredientKind kind)
+        {
+            if (inventoryQuantity.ContainsKey(kind))
+                return inventoryQuantity[kind];
+            else
+                return 0;
+        }
+
+        /// <summary>
+        /// 生產出成品
+        /// </summary>
+        public void ProductAndConsume(ProductionAndConsumption pac)
+        {
+            CatchIngredientToIngredient(pac);
+            SaveIngredientToInventory(pac);
+        }
+        /// <summary>
+        /// 存入材料入材料庫
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <returns></returns>
+        public void SaveIngredientToInventory(ProductionAndConsumption pac)
+        {
+            for (int i = 0; i < pac.productIngredient.Count; i++)
+            {
+                var vac = pac.productIngredient[i];
+                SaveIngredientToInventory(vac);
+            }
+        }
+
+        /// <summary>
+        /// 存入材料入材料庫
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <returns></returns>
+        public void SaveIngredientToInventory(params VolumeAndCount[] vacArr)
+        {
+            for (int i = 0; i < vacArr.Length; i++)
+            {
+                var vac = vacArr[i];
+                SaveIngredientToInventory(vac.kind, vac.count);
+            }
+        }
+
+        /// <summary>
+        /// 存入材料入材料庫
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <returns></returns>
+        public void SaveIngredientToInventory(IngredientKind kind, int count)
+        {
+            lock (_lock)
+            {
+                IngredientKind saveKind = kind;
+                if (kind.CheckIngredientIsHaveByProduction())
+                {
+                    saveKind = kind.GetIngredientByProductionInfo().mainIngredient;
+                }
+
+                Debug.Log("存入材料=>" + saveKind + "數量=>" + count);
+
+                if (inventoryQuantity.ContainsKey(saveKind))
+                {
+                    if (inventoryQuantity[saveKind] < int.MaxValue)
+                        inventoryQuantity[saveKind] += count;
+                }
+                else
+                    inventoryQuantity.Add(saveKind, count);
+            }
+        }
+
+        /// <summary>
+        /// 取出材料
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <returns></returns>
+        public bool CatchIngredientToIngredient(ProductionAndConsumption pac)
+        {
+            return CatchIngredientToIngredient(pac.consumeExchange);
+        }
+        /// <summary>
+        /// 取出材料
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <returns></returns>
+        public bool CatchIngredientToIngredient(List<VolumeAndCount> vacList)
+        {
+            bool state = true;
+            for (int i = 0; i < vacList.Count; i++)
+            {
+                var vac = vacList[i];
+                if (!HaveIngredientBool(vac.kind, vac.count))//先確認 避免有材料拿了中間才發現失敗又不能退回去
+                {
+                    return false;
+                }
+            }
+
+            for (int i = 0; i < vacList.Count; i++)
+            {
+                var vac = vacList[i];
+                if (!CatchIngredientToIngredient(vac.kind, vac.count))
+                {
+                    state = false;
+                }
+            }
+            return state;
+        }
+
+        /// <summary>
+        /// 取出材料
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <returns></returns>
+        public bool CatchIngredientToIngredient(VolumeAndCount vac)
+        {
+            return CatchIngredientToIngredient(vac.kind, vac.count);
+        }
+        /// <summary>
+        /// 取出材料
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <returns></returns>
+       public bool CatchIngredientToIngredient(IngredientKind kind, int count)
+        {
+            lock (_lock)
+            {
+                if (HaveIngredientBool(kind, count))
+                {
+                    inventoryQuantity[kind] -= count;
+                    OnInventoryUpdate?.Invoke(inventoryQuantity);
+                    return true;
+                }
+                else
+                {
+                    Debug.Log("材料不足");
+                    return false;
+                }
+            }
+        }
+        /// <summary>
+        /// 確認材料是否足夠
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <param name="count"></param>
+        /// <returns></returns>
+        private bool HaveIngredientBool(VolumeAndCount vac)
+        {
+            return HaveIngredientBool(vac.kind, vac.count);
+        }
+        /// <summary>
+        /// 確認材料是否足夠
+        /// </summary>
+        /// <param name="kind"></param>
+        /// <param name="count"></param>
+        /// <returns></returns>
+        private bool HaveIngredientBool(IngredientKind kind, int count)
+        {
+            if (inventoryQuantity.ContainsKey(kind))
+                return inventoryQuantity[kind] >= count;
+            else
+                return false;
+        }
+    }
+
+}//----------namespace

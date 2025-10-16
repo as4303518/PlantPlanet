@@ -98,7 +98,69 @@ namespace PlantPlanet.Game
             /// </summary>
             public bool transportedIngredientBool =false;
 
+            /// <summary>
+            /// 倉庫系統
+            /// </summary>
+            private Inventory inventory;
+            /// <summary>
+            /// 倉庫系統拾取
+            /// </summary>
+            public override Inventory Inventory { get { return inventory; } }
 
+            /// <summary>
+            /// 道具狀態
+            /// </summary>
+            public List<StoreCell.StoreCellData> ingredientStateList = new List<StoreCell.StoreCellData>();
+
+
+            /// <summary>
+            /// 設置材料狀態(鎖住移出或不鎖住)
+            /// </summary>
+            private void SetIngredientLockState(IngredientKind kind, bool _switch)
+            {
+                var index = ingredientStateList.FindIndex(v => v.kind == kind);
+                //如果index是空的  返回-1
+                if (index >= 0)
+                {
+                    var newVal = ingredientStateList[index];
+                    newVal.isLock = _switch;
+                    ingredientStateList[index] = newVal;
+                }
+                else
+                {
+                    ingredientStateList.Add(new StoreCell.StoreCellData()
+                    {
+                        kind = kind,
+                        isLock = _switch,
+                        canTransport = true
+                    });
+                }
+
+
+            }
+            /// <summary>
+            /// 設置材料狀態(鎖住移出或不鎖住)
+            /// </summary>
+            private void SetIngredientTransportState(IngredientKind kind, bool _switch)
+            {
+                var index = ingredientStateList.FindIndex(v => v.kind == kind);
+                //如果index是空的  返回-1
+                if (index >= 0)
+                {
+                    var newVal = ingredientStateList[index];
+                    newVal.canTransport = _switch;
+                    ingredientStateList[index] = newVal;
+                }
+                else
+                {
+                    ingredientStateList.Add(new StoreCell.StoreCellData()
+                    {
+                        kind = kind,
+                        isLock = true,
+                        canTransport = _switch
+                    });
+                }
+            }
 
 
         }

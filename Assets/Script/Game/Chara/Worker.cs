@@ -35,9 +35,9 @@ namespace PlantPlanet.Game
         {   
             aData = _data;
             aData.skin = this;
-            _data.Init();
             SubscriptionEvent();
             await UniTask.Yield();
+            //生成皮膚
             
         }
 
@@ -80,19 +80,26 @@ namespace PlantPlanet.Game
             {
                 case WorkerState.None:
                     break;
-                case WorkerState.WithdrawIngredient:
-                    break;
-                case WorkerState.Working:
+                case WorkerState.JudgeWork:
                     break;
                 case WorkerState.RunToGetThing:
                     break;
-                case WorkerState.PlaceToThing:
+                case WorkerState.PutToThing:
                     break;
                 case WorkerState.GoToDestination:
                     break;
             }
         
         
+        }
+        /// <summary>
+        /// 設定角色角度
+        /// </summary>
+        /// <param name="posZ"></param>
+        private void SetPosZ(float posZ) 
+        {
+            Debug.Log("顯示z軸=>"+posZ);
+            charaFoot.localEulerAngles = new Vector3(0, 0, aData.zPos);
         }
 
         /// <summary>
@@ -110,6 +117,7 @@ namespace PlantPlanet.Game
         private void SubscriptionEvent() 
         {
             aData.OnStateChange += StateSetting;
+            move.OnCharaAngleCb += SetPosZ;
         }
         /// <summary>
         /// 取消訂閱(與狀態切換數據脫離
@@ -117,6 +125,7 @@ namespace PlantPlanet.Game
         private void DeSubscription()
         {
             aData.OnStateChange -= StateSetting;
+            move.OnCharaAngleCb -= SetPosZ;
         }
 
 

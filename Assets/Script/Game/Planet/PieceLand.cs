@@ -569,7 +569,7 @@ namespace PlantPlanet.Game
         /// <param name="requestIngredient"></param>
         private void StopBuild()
         {
-            MUser.mUserData.DepositIngredient(curBuildingUnderConstructionObj.RequestIngredient.ToArray());
+            MUser.mUserData.SaveIngredientToInventory(curBuildingUnderConstructionObj.RequestIngredient.ToArray());
             ClearCurBuildArchitecture();
             MainGameManager.Instance.GetFocus(null);
             if (curArchitectureObj==null)

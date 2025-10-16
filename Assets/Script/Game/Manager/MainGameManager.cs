@@ -31,6 +31,9 @@ namespace PlantPlanet.Game
 
         public PieceLand focusLand => focusManager.land;
 
+        public static List<WorkerStateData> workerDataList => Instance.workerManager.workerDataList;
+
+
         /// <summary>
         /// 整個遊戲執行的母物件
         /// </summary>

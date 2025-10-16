@@ -15,6 +15,9 @@ namespace PlantPlanet.Game
         [SerializeField]
         protected CharaSkin skin;
 
+        [SerializeField]
+        protected Transform charaFoot;
+
 
         [SerializeField]
         public abstract Move move { get; }

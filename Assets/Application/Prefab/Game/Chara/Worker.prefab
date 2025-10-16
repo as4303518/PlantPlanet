@@ -78,6 +78,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   skin: {fileID: 0}
+  charaFoot: {fileID: 6854551833021066289}
 --- !u!1 &7117465274278797874
 GameObject:
   m_ObjectHideFlags: 0
