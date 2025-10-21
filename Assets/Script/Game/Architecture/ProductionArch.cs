@@ -12,9 +12,17 @@ namespace PlantPlanet.Game
 {
     public class ProductionArch : Architecture<ProductionArch.ProductionArchData, ProductionArch.ProductionArchFunc>
     {
+        /// <summary>
+        /// 設定是否將製作完成的材料儲存在這棟建築物品的bool
+        /// </summary>
+        /// <param name="_switch"></param>
+        public Action<bool> SetSaveIngredient=> aData.SetSaveIngredientAtAll;
 
-
-        
+        /// <summary>
+        /// 設定是否將製作完成的材料儲存在這棟建築物品的bool
+        /// </summary>
+        /// <param name="_switch"></param>
+        public Action<bool> SetTransportedIngredient => aData.SetTransportedIngredientAtAll;
 
         /// <summary>
         /// 初始化
@@ -35,25 +43,6 @@ namespace PlantPlanet.Game
         }
 
         /// <summary>
-        /// 設定是否將製作完成的材料儲存在這棟建築物品的bool
-        /// </summary>
-        /// <param name="_switch"></param>
-        public void SetSaveIngredient(bool _switch) 
-        { 
-            aData.saveIngredientBool = _switch;
-        }
-
-        /// <summary>
-        /// 設定是否運輸這棟建築物品的bool
-        /// </summary>
-        /// <param name="_switch"></param>
-        public void SetTransportedIngredient(bool _switch)
-        {
-            
-            aData.transportedIngredientBool = _switch;
-        }
-
-        /// <summary>
         /// 刪除建築
         /// </summary>
         public void OnClickDestoryArchitecture()
@@ -68,17 +57,8 @@ namespace PlantPlanet.Game
 
         protected override void Dispose()
         {
-            aData.InventoryQuantity.Clear();
-
-            if(aData.workerDataList != null)
-                for (int i = 0; i < aData.workerDataList.Count; i++)
-                    aData.workerDataList[i].SetIdleToWorker();
-
-            aData.workerDataList.Clear();
-            aData.saveIngredientBool = false;
-            aData.transportedIngredientBool= false;
             //workerList. MainGameManager.Instance.workerManager.SetWorkerToIdleState
-
+            aData.Dispose();
         }
 
         /// <summary>
@@ -86,17 +66,6 @@ namespace PlantPlanet.Game
         /// </summary>
         public class ProductionArchData : InventoryArchitectureData
         {
-
-            /// <summary>
-            /// 儲存材料到本地
-            /// </summary>
-            public bool saveIngredientBool=false;
-            /// <summary>
-            /// 撤回物品
-            /// 所有設置清理的工作者會撤回這棟建築的物品
-            /// 去火箭上做設置
-            /// </summary>
-            public bool transportedIngredientBool =false;
 
             /// <summary>
             /// 倉庫系統
@@ -107,11 +76,44 @@ namespace PlantPlanet.Game
             /// </summary>
             public override Inventory Inventory { get { return inventory; } }
 
-            /// <summary>
-            /// 道具狀態
-            /// </summary>
-            public List<StoreCell.StoreCellData> ingredientStateList = new List<StoreCell.StoreCellData>();
 
+            /// <summary>
+            /// 獲得所有的倉庫數據
+            /// </summary>
+            private void GetIngredientStoreCellDataAtAll() 
+            {
+                //   kind.GetArchitectureProduceList
+                ingredientStateList.Clear();
+
+
+            }
+            /// <summary>
+            /// 統一設定所有材料儲存在這棟建築物品的bool
+            /// </summary>
+            /// <param name="_switch"></param>
+            public void SetSaveIngredientAtAll(bool _switch)
+            {
+                for (int i = 0; i < ingredientStateList.Count; i++)
+                {
+                    var data= ingredientStateList[i];
+                    data.isLock = _switch;
+                    ingredientStateList[i] = data;
+                }
+            }
+
+            /// <summary>
+            /// 統一設定所有材料是否運輸這棟建築物品的bool
+            /// </summary>
+            /// <param name="_switch"></param>
+            public void SetTransportedIngredientAtAll(bool _switch)
+            {
+                for (int i = 0; i < ingredientStateList.Count; i++)
+                {
+                    var data = ingredientStateList[i];
+                    data.canTransport= _switch;
+                    ingredientStateList[i] = data;
+                }
+            }
 
             /// <summary>
             /// 設置材料狀態(鎖住移出或不鎖住)
@@ -161,7 +163,21 @@ namespace PlantPlanet.Game
                     });
                 }
             }
+            /// <summary>
+            /// 處置
+            /// </summary>
+            public void Dispose() 
+            {
 
+                InventoryQuantity.Clear();
+
+                if (workerDataList != null)
+                    for (int i = 0; i < workerDataList.Count; i++)
+                        workerDataList[i].SetIdleToWorker();
+
+                workerDataList.Clear();
+                ingredientStateList.Clear();
+            }
 
         }
 

@@ -37,6 +37,86 @@ namespace PlantPlanet.Game
         public static Dictionary<ArchitectureKind, ArchitectureInfo> staticArchitectureDictionary = new Dictionary<ArchitectureKind, ArchitectureInfo>()
         {
 
+            { ArchitectureKind.House, 
+                new ArchitectureInfo( )
+            {
+            type= ArchitectureType.Store,
+            canBuildTerrain= new List<TerrainKind>(){ TerrainKind.All },
+            buildAndExchangeCondition=new Dictionary<GameMode, Dictionary<byte, ConsumeCondition>>()
+            {
+                { GameMode.Task,new Dictionary<byte, ConsumeCondition>(){
+                        {1,new ConsumeCondition()
+                            {
+                            buildTime=10,
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                  new VolumeAndCount(IngredientKind.Stone, 20), new VolumeAndCount(IngredientKind.Wood, 20)
+                            },
+                        }
+                        },//-----1
+                        {2,
+                            new ConsumeCondition()
+                            {
+                             buildTime =1,
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                  new VolumeAndCount(IngredientKind.LaminateBoard, 5), new VolumeAndCount(IngredientKind.Slate, 5)
+                            }
+                            }
+                        },//-----2
+                        {3,
+                            new ConsumeCondition()
+                            {
+                             buildTime =20,
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                  new VolumeAndCount(IngredientKind.LaminateBoard, 20), new VolumeAndCount(IngredientKind.Slate, 20)
+                            }
+                        }
+                        },
+                            {4,
+                            new ConsumeCondition()
+                            {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                  new VolumeAndCount(IngredientKind.LaminateBoard, 20), new VolumeAndCount(IngredientKind.Slate, 20)
+                            }
+                        }
+                        }
+                }
+                },//------task mode
+                {GameMode.HomeLand,new Dictionary<byte, ConsumeCondition>(){
+                        {1, new ConsumeCondition()
+                            {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                  new VolumeAndCount(IngredientKind.Stone, 20), new VolumeAndCount(IngredientKind.Wood, 20)
+                            }
+                        }
+                     },
+                        {2,new ConsumeCondition()
+                            {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                  new VolumeAndCount(IngredientKind.Stone, 30), new VolumeAndCount(IngredientKind.Slate, 3)
+                            }
+                        }
+                        },//-----2
+                         
+                        {3,new ConsumeCondition()
+                            {
+                            levelUpConsume=new List<VolumeAndCount>()
+                            {
+                                  new VolumeAndCount(IngredientKind.LaminateBoard, 20), new VolumeAndCount(IngredientKind.Slate, 20)
+                            }
+                            }
+                        }
+                }
+                }//------GameMode.HomeLand
+            }
+            }
+            },//-------ArchitectureKind.House 家(火箭)
+
             { ArchitectureKind.Sawmill,
                 new ArchitectureInfo( )
             {
@@ -2134,6 +2214,47 @@ namespace PlantPlanet.Game
             return buildAndExchangeCondition[mode].Count;
         }
 
+        /// <summary>
+        /// 建築材料對應的功能
+        /// </summary>
+        /// <param name="archInfo"></param>
+        /// <returns></returns>
+        public List<(ArchitectureType, IngredientKind)> GetArchitectureIngredientFunction()
+        {
+            HashSet<(ArchitectureType, IngredientKind)> ingreds = new HashSet<(ArchitectureType, IngredientKind)>();
+
+            if (type == ArchitectureType.Fabrication || type == ArchitectureType.Production)
+            {
+                foreach (var consume in buildAndExchangeCondition[MUser.curMode].Values)
+
+                    if (consume.productionAndConsumptionList != null)
+                        foreach (var pac in consume.productionAndConsumptionList)
+                        {
+                            foreach (var ing in pac.productIngredient.TidyListOutPutIngredientArr())
+                                ingreds.Add((ArchitectureType.Production, ing));
+
+                            if (pac.consumeExchange != null)
+                                foreach (var ing in pac.consumeExchange.TidyListOutPutIngredientArr())
+                                    ingreds.Add((ArchitectureType.Consume, ing));
+                        }
+            }
+            else
+            {
+                ingreds.Add((type, IngredientKind.None));
+            }
+            var ingredLIst = ingreds.ToList();
+
+            ingredLIst.Sort(
+                (v1, v2) => {
+                    if (v1.Item1 == ArchitectureType.Consume)
+                        return 1;
+                    return -1;
+                });
+            return ingredLIst;
+        }
+
+
+
         /*public static bool operator !=(ArchitectureInfo a, ArchitectureInfo b)
         {
             return !(a == b);
@@ -2643,7 +2764,7 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 火箭，民防，倉庫(儲存)
         /// </summary>
-        Housing,
+        House,
         /// <summary>
         /// 伐木場(生產)
         /// </summary>

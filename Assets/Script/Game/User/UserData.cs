@@ -47,9 +47,6 @@ namespace PlantPlanet.User
         #endregion
 
 
-    
-
-
             //玩家設定的資料
             /// <summary>
             /// 假資料
@@ -80,10 +77,10 @@ namespace PlantPlanet.User
             SaveIngredientToInventory(IngredientKind.Stone, 20);
         }
 
-
-
-
     }
+
+
+
 
     /// <summary>
     /// 倉庫取用系統

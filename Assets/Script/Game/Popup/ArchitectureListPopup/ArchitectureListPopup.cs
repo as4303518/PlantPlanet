@@ -241,7 +241,7 @@ namespace PlantPlanet.Game
             tasks.Clear();
 
             //顯示建築材料
-            var ingreds = GetArchitectureIngredientFunction(archInfo);
+            var ingreds = archInfo.GetArchitectureIngredientFunction();
 
             foreach (var ingred in ingreds) 
             {
@@ -360,44 +360,6 @@ namespace PlantPlanet.Game
                     countCalc = countText,
                     textColor = Color.white
                 });
-        }
-        /// <summary>
-        /// 建築材料對應的功能
-        /// </summary>
-        /// <param name="archInfo"></param>
-        /// <returns></returns>
-        private List<(ArchitectureType,IngredientKind)> GetArchitectureIngredientFunction(ArchitectureInfo archInfo )
-        {
-            HashSet<(ArchitectureType, IngredientKind)> ingreds = new HashSet<(ArchitectureType, IngredientKind)>();
-
-            if (archInfo.type == ArchitectureType.Fabrication || archInfo.type == ArchitectureType.Production)
-            {
-                foreach (var consume in archInfo.buildAndExchangeCondition[mFunc.gameMode].Values)
-
-                    if(consume.productionAndConsumptionList!=null)
-                    foreach (var pac in consume.productionAndConsumptionList)
-                    {
-                        foreach (var ing in pac.productIngredient.TidyListOutPutIngredientArr())
-                         ingreds.Add((ArchitectureType.Production, ing));
-
-                        if(pac.consumeExchange!=null)
-                        foreach (var ing in pac.consumeExchange.TidyListOutPutIngredientArr())
-                        ingreds.Add((ArchitectureType.Consume, ing));
-                    }
-            }
-            else
-            {
-                ingreds.Add((archInfo.type,  IngredientKind.None));
-            }
-            var ingredLIst = ingreds.ToList();
-
-            ingredLIst.Sort(
-                (v1, v2) => {
-                    if (v1.Item1== ArchitectureType.Consume) 
-                    return 1;
-                    return -1;
-                });
-            return ingredLIst;
         }
 
         /// <summary>

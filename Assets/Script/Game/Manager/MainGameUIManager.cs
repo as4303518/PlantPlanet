@@ -108,7 +108,7 @@ namespace PlantPlanet.Game
         #region OpenArchitectureFuncPopup 建築功能相關彈窗
 
         /// <summary>
-        /// 根據建築開啟對應的彈窗
+        /// 根據建築開啟對應的功能彈窗
         /// </summary>
         /// <param name="arch"></param>
         /// <returns></returns>
@@ -127,25 +127,14 @@ namespace PlantPlanet.Game
                         await OpenFarmProductionPopup(arch.GetComponent<FarmProductionArch>());
                     }
                     break;
-                case ArchitectureType.Consume:
-                    Debug.Log("無法點擊");
-                    break;
-                case ArchitectureType.ImproveProduct:
-                case ArchitectureType.ImproveSpeed:
-                case ArchitectureType.ImproveMorale:
-                    Debug.Log("說明功能");
-                    break;
                 case ArchitectureType.Sale:
 
                     break;
                 case ArchitectureType.Store:
                     Debug.Log("等worker完成才做");
                     break;
-                case ArchitectureType.Decorate:
-
-                    break;
                 default:
-
+                    Debug.Log("Unexpected state");
                     break;
 
             }
@@ -165,22 +154,16 @@ namespace PlantPlanet.Game
                 async () =>
                 {
                     await spPopup.Init(
-            new ArchitectureProductionPopup.ArchitectureProductionPopupFunc()
-            {
-                kind = arch.Kind,
-                level = arch.Level,
-                reserveProductBool = data.saveIngredientBool,
-                transportedProductBool = data.transportedIngredientBool,
-                workerDataList = data.workerDataList,
-                SetWorkerToJobPositions = pac => MainGameManager.Instance.workerManager.SetWorkerToWorker(arch.aData.LandData, pac),
-                SetWorkerToIdle = worker => worker.SetIdleToWorker(),
-                openInfoPopup = PopupManager.Instance.OpenConsumeInfoPopup,
-                destoryArchitecturePopup = arch.OnClickDestoryArchitecture,
-                openLevelUpPopup = () => OpenLevelPopup(arch),
-                reserveProductCb = arch.SetSaveIngredient,
-                transportedProductCb = arch.SetTransportedIngredient
-
-            });
+                     arch.aData,
+                    new ArchitectureProductionPopup.ArchitectureProductionPopupFunc()
+                    {
+                        SetWorkerToJobPositions = pac => MainGameManager.Instance.workerManager.SetWorkerToWorker(arch.aData.LandData, pac),
+                        SetWorkerToIdle = worker => worker.SetIdleToWorker(),
+                        openInfoPopup = PopupManager.Instance.OpenConsumeInfoPopup,
+                        destoryArchitecturePopup = arch.OnClickDestoryArchitecture,
+                        openLevelUpPopup = () => OpenLevelPopup(arch),
+                
+                    });
                 });
         }
         /// <summary>
@@ -194,22 +177,15 @@ namespace PlantPlanet.Game
                 async () =>
                 {
                     await spPopup.Init(
+                    arch.aData,
                     new FarmProductionPopup.FarmProductionPopupFunc()
                     {
-                        kind = arch.Kind,
-                        level = arch.Level,
-                        reserveProductBool = arch.aData.saveIngredientBool,
-                        transportedProductBool = arch.aData.transportedIngredientBool,
-                        dataList = arch.farmProductionArchDatas,
-                        workerList = arch.aData.workerDataList,
                         SetWorkerToJobPositions = state => MainGameManager.Instance.workerManager.SetWorkerToWork(arch.aData.LandData, state),
                         SetWorkerToIdle = worker => worker.SetIdleToWorker(),
                         openInfoPopup = PopupManager.Instance.OpenConsumeInfoPopup,
                         destoryArchitecturePopup = arch.OnClickDestoryArchitecture,
                         openLevelUpPopup = () => OpenLevelPopup(arch),
-                        reserveProductCb = arch.SetSaveIngredient,
-                        transportedProductCb = arch.SetTransportedIngredient,
-                        removeFarmDataCb = arch.RemoveFarmProductionData
+
                     }); });
 
         }

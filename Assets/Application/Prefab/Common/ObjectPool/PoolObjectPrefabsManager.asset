@@ -24,7 +24,7 @@ MonoBehaviour:
   FarmProductionArchPrefab: {fileID: 2970872916219627679, guid: f7d887b11d74a5147883d8e1457e1548, type: 3}
   ConsumeArchPrefab: {fileID: 1901035057129314155, guid: 42d222c0f4a5ac3418196399569e329c, type: 3}
   ImproveArchPrefab: {fileID: 5669526534468486549, guid: fa4ebf9615226674580b6cdc845851ad, type: 3}
-  StoreArchPrefab: {fileID: 0}
+  StoreArchPrefab: {fileID: 9082908357152971763, guid: 02664b01819d8084499519d26bf5e7fc, type: 3}
   IngredientCell_50Prefab: {fileID: 6553156194900140548, guid: f8fef2b5cdf7ddb4fbf1041c26ac0ad1, type: 3}
   IngredientCell_100Prefab: {fileID: 8630442254034033549, guid: d1af7345a2033cc4e9f10b7e61461b31, type: 3}
   IngredientCellBackground60Prefab: {fileID: 345706125896661947, guid: d1a91bbd048e14f4cb5ff9163cb13763, type: 3}

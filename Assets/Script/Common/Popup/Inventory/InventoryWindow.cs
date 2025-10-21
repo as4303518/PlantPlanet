@@ -33,6 +33,12 @@ namespace PlantPlanet.Game
         private RectTransform ingredientCellContent;
 
         /// <summary>
+        /// 菜單按鈕
+        /// </summary>
+        [SerializeField]
+        private CustomButton emnuToggleBtn;
+
+        /// <summary>
         /// 設定全體cell 上鎖
         /// </summary>
         [SerializeField]
@@ -67,7 +73,7 @@ namespace PlantPlanet.Game
         public async UniTask Init(InventoryWindowFunc _func) 
         {
             mFunc = _func;
-            await CreateCell();
+            await UpdateUI();
         }
 
         private async UniTask UpdateUI()
@@ -81,7 +87,10 @@ namespace PlantPlanet.Game
 
         }
 
-
+        /// <summary>
+        /// 生成cell物件
+        /// </summary>
+        /// <returns></returns>
         private async UniTask CreateCell() 
         {
             List<UniTask> list = new List<UniTask>();
@@ -98,8 +107,8 @@ namespace PlantPlanet.Game
               list.Add(  sp.GetComponent<StoreCell>().Init(
                     new StoreCell.StoreCellFunc()
                     {
-                        setLockCb = b => { mFunc.setIngredientLockState(data.kind, b);},
-                        setTransportCb = b => { mFunc.setIngredientTransportState(data.kind, b); },
+                        setLockCb = b => { mFunc.setIngredientLockStateCB(data.kind, b);},
+                        setTransportCb = b => { mFunc.setIngredientTransportStateCB(data.kind, b); },
                         invArchData= mFunc.invArchData
                     },
                     data
@@ -109,6 +118,17 @@ namespace PlantPlanet.Game
             ingredientCellContent.SetActiveChildObj(true);
 
         }
+        /// <summary>
+        /// 處置
+        /// </summary>
+        private void Dispose() 
+        {
+            ingredientCellContent.EveryChild<StoreCell>(e => e.Dispose());
+
+
+        }
+
+
         /// <summary>
         /// 篩選材料顯示
         /// </summary>
@@ -146,11 +166,13 @@ namespace PlantPlanet.Game
             /// <summary>
             /// 設置材料上鎖狀態
             /// </summary>
-            public Action<IngredientKind, bool> setIngredientLockState;
+            public Action<IngredientKind, bool> setIngredientLockStateCB;
             /// <summary>
             /// 設置材料搬運狀態
             /// </summary>
-            public Action<IngredientKind, bool> setIngredientTransportState;
+            public Action<IngredientKind, bool> setIngredientTransportStateCB;
+
+
 
         }
 

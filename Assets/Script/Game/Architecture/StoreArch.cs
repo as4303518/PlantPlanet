@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using PlantPlanet.User;
 using System.Collections;
 using System.Collections.Generic;
@@ -37,7 +38,11 @@ namespace PlantPlanet.Game
             /// </summary>
             public bool TweenIn { get { return tweenIn; } }
 
-
+            public StoreArchFunc(PieceLand _land, bool _tweenIn = true)
+            {
+                pieceLand = _land;
+                tweenIn = _tweenIn;
+            }
 
 
         }

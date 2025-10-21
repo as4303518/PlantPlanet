@@ -104,7 +104,9 @@ namespace PlantPlanet.Game
 
         public void Dispose()
         {
+            ButtonDispose();
             mFunc.invArchData.Inventory.OnInventoryUpdate -= UpdateCountState;
+            gameObject.SetActive(false);
         }
 
         private void ButtonDispose() 

@@ -110,7 +110,12 @@ namespace PlantPlanet.Game
 
                     break;
                 case ArchitectureType.Store:
-                    // curArchitectureObj = (Architecture)this.Spawn(PoolObjectType.StoreArch);
+                    data = new StoreArch.StoreArchData()
+                    {
+                        Kind = kind,
+                        Level = level,
+                        LandData = this,
+                    };
                     break;
                 case ArchitectureType.Decorate:
                     break;

@@ -10,7 +10,7 @@ namespace PlantPlanet.Game
     /// <summary>
     /// 普通製造與生產建築
     /// </summary>
-    public class ArchitectureProductionPopup : ArchProductionPopup<ArchitectureProductionPopupFunc>
+    public class ArchitectureProductionPopup : ArchProductionPopup<ProductionArch.ProductionArchData, ArchitectureProductionPopupFunc>
     {
         /// <summary>
         /// 工人派遣cell 母物件
@@ -24,25 +24,42 @@ namespace PlantPlanet.Game
         [SerializeField]
         private GameObject workerDispatchcellPrefab;
 
+        /// <summary>
+        /// 倉庫材料視窗
+        /// </summary>
+        [SerializeField]
+        private CustomButton InventoryWindowBtn;
+
+        /// <summary>
+        /// 倉庫材料視窗
+        /// </summary>
+        [SerializeField]
+        private InventoryWindow inventoryWindow;
 
 
-        public override async UniTask Init(ArchitectureProductionPopupFunc _func)
+        /// <summary>
+        /// 建築數據
+        /// </summary>
+        public ProductionArch.ProductionArchData archData;
+
+        public override async UniTask Init(ProductionArch.ProductionArchData _data,ArchitectureProductionPopupFunc _func)
         {
-            await base.Init(_func);
+            await base.Init(_data,_func);
         }
 
         protected override void SetButtonSetting()
         {
             ButtonDispose();
-            OnCLickReserveProductBtn(mFunc.reserveProductBool);
-            OnCLickTransportedProductBtn(mFunc.transportedProductBool);
+            //OnCLickReserveProductBtn(mFunc.reserveProductBool);
+           // OnCLickTransportedProductBtn(mFunc.transportedProductBool);
             toggleGroupBtn.onClick.AddListener(() => SwitchMenuBtn().Forget());
             toggleGroupFilterBtn.onClick.AddListener(() => SwitchMenuBtn().Forget());
-            reserveProductsBtn.onClick.AddListener(() => OnCLickReserveProductBtn(!mFunc.reserveProductBool));
-            transportedProductsBtn.onClick.AddListener(() => OnCLickTransportedProductBtn(!mFunc.transportedProductBool));
+           // reserveProductsBtn.onClick.AddListener(() => OnCLickReserveProductBtn(!mFunc.reserveProductBool));
+         //   transportedProductsBtn.onClick.AddListener(() => OnCLickTransportedProductBtn(!mFunc.transportedProductBool));
             filterBtn.onClick.AddListener(() => OnClickCloseBtn().Forget());
             levelUpBtn.onClick.AddListener( OnClickLevelUpBtn);
             destoryBtn.onClick.AddListener( OnClickDestoryBtn);
+            InventoryWindowBtn.onClick.AddListener(OnClickInventoryWindow);
         }
 
         protected override async UniTask UpdateUI()
@@ -50,7 +67,7 @@ namespace PlantPlanet.Game
             List<UniTask> list = new List<UniTask>();
 
             list.Add(UICodeName.ArchitectureProductionPopup.eTranslate(str => titleText.text = str));
-            list.Add(mFunc.kind.eTranslate(str => archNameText.text = str));
+            list.Add(aData.Kind.eTranslate(str => archNameText.text = str));
             list.Add(UICodeName.ReserveProducts.eTranslate(str => reserveProductsText.text = str));
             list.Add(UICodeName.TransportedProducts.eTranslate(str => transportedProductsText.text = str));
             list.Add(UpdateDispatchPersonnelText());
@@ -58,7 +75,7 @@ namespace PlantPlanet.Game
            // list.Add(UICodeName.LevelUp.eTranslate(str => levelUpBtn.SetChildBtnText(str)));
             list.Add(levelUpBtn.JudgeCondition(new ConditionCustomButton.ConditionCustomButtonFunc
             (
-            () => mFunc.level < mFunc.kind.MaxLevel(),
+            () => aData.Level < aData.Kind.MaxLevel(),
             "BlueSquare",
             UICodeName.LevelUp,
             "DarkGarySquare",
@@ -66,7 +83,7 @@ namespace PlantPlanet.Game
             )));
             list.Add(UICodeName.Destory.eTranslate(str => destoryBtn.SetChildBtnText(str)));
             list.Add(UpdateCell());
-            levelText.text = "LV: " + mFunc.level;
+            levelText.text = "LV: " + aData.Level;
             //設置中間的cell
             await UniTask.WhenAll(list);
 
@@ -77,7 +94,7 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         private async UniTask UpdateCell()
         {
-            var fixedData = mFunc.kind.GetArchitectureProduceList(mFunc.level);
+            var fixedData = aData.Kind.GetArchitectureProduceList(aData.Level);
             for (byte i = 0; i < fixedData.Count; i++)
             {
                 var data=fixedData[i];
@@ -93,7 +110,7 @@ namespace PlantPlanet.Game
                 await sp.GetComponent<ArchProductionCell>().Init(new ArchProductionCell.ArchPorductionCellFunc()
                 {
                     curNum = i,
-                    taskPosArr = mFunc.workerDataList,
+                    taskPosArr = aData.workerDataList,
                     SetWorkerToJobPositions = OnClickCellAddBtn,
                     SetWorkerToIdle = OnClickCellReduceBtn,
                     openInfoPopup = () => OnClickInfoBtn(data),
@@ -111,7 +128,7 @@ namespace PlantPlanet.Game
         {
             await UICodeName.DispatchPersonnel.eTranslate(
                     str => dispatchPersonnelText.text = str + WorkerMaxCount() +
-                    "/" + mFunc.workerDataList.Count +
+                    "/" + aData.workerDataList.Count +
                     "(" + MainGameManager.Instance.workerManager.GetWorkerStateCount(WorkerState.Idle)+ ")");
         }
 
@@ -121,9 +138,9 @@ namespace PlantPlanet.Game
         private void OnClickCellAddBtn(ProductionAndConsumption pac)
         {
             //已達到可工作的最大人數或閒置人數少於等於0
-            if (WorkerMaxCount() <= mFunc.workerDataList.Count||
+            if (WorkerMaxCount() <= aData.workerDataList.Count||
                 !MainGameManager.Instance.workerManager.CanDispatchWorker) return;
-            mFunc.workerDataList.Add(mFunc.SetWorkerToJobPositions(pac));
+            aData.workerDataList.Add(mFunc.SetWorkerToJobPositions(pac));
             UpdateDispatchPersonnelText().Forget();
         }
         /// <summary>
@@ -131,11 +148,11 @@ namespace PlantPlanet.Game
         /// </summary>
         private void OnClickCellReduceBtn( ProductionAndConsumption condition)
         {
-            if (mFunc.workerDataList.StatisticsCountToSamePac(condition) <= 0) return;
+            if (aData.workerDataList.StatisticsCountToSamePac(condition) <= 0) return;
 
-            var worker = mFunc.workerDataList.AssignToChara(condition);
+            var worker = aData.workerDataList.AssignToChara(condition);
             mFunc.SetWorkerToIdle(worker);
-            mFunc.workerDataList.Remove(worker);
+            aData.workerDataList.Remove(worker);
             UpdateDispatchPersonnelText().Forget();
         }
         /// <summary>
@@ -145,7 +162,7 @@ namespace PlantPlanet.Game
         {
             mFunc.openInfoPopup(condition).Forget();
         }
-        /// <summary>
+     /*   /// <summary>
         /// 點擊保留生產物件的按鈕
         /// </summary>
         private void OnCLickReserveProductBtn(bool reserveBool)
@@ -164,7 +181,20 @@ namespace PlantPlanet.Game
             string reserveBtnPath = mFunc.transportedProductBool ? "OnBtn" : "OffBtn";
             transportedProductsBtn.SetBtnImg(reserveBtnPath).Forget();
             mFunc.transportedProductCb(transportedBool);
+        }*/
+        /// <summary>
+        /// 開啟倉庫視窗
+        /// </summary>
+        private void OnClickInventoryWindow() 
+        {
+            inventoryWindow.Init(new InventoryWindow.InventoryWindowFunc() 
+            { 
+             
+            }).Forget();
+            inventoryWindow.gameObject.SetActive(true);
         }
+
+
         /// <summary>
         /// 點擊升級按鈕(開啟升級確認彈窗)
         /// </summary>
@@ -210,44 +240,12 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         protected byte WorkerMaxCount()
         {
-            return (byte)(1 + Mathf.FloorToInt((mFunc.level - 1) / 3));
+            return (byte)(1 + Mathf.FloorToInt((aData.Level - 1) / 3));
         }
         #endregion
         public struct ArchitectureProductionPopupFunc
         {
-            /// <summary>
-            /// 建築種類
-            /// </summary>
-            public ArchitectureKind kind;
-            /// <summary>
-            /// 等級
-            /// </summary>
-            public byte level;
-            /// <summary>
-            /// 是否保留產品
-            /// </summary>
-            public bool reserveProductBool;
 
-            /// <summary>
-            /// 產品運回倉庫
-            /// </summary>
-            public bool transportedProductBool;
-
-            /// <summary>
-            /// 普通生產紀錄哪些人在甚麼崗位 
-            /// </summary>
-            public List<WorkerStateData> workerDataList;
-
-            /// <summary>
-            /// 回傳工作崗位
-            /// 保留產品bool紀錄,第一時間回傳
-            /// </summary>
-            public Action<bool> reserveProductCb;
-
-            /// <summary>
-            /// 產品運回倉庫 回調
-            /// </summary>
-            public Action<bool> transportedProductCb;
 
             /// <summary>
             /// 開啟資訊彈窗
@@ -259,11 +257,10 @@ namespace PlantPlanet.Game
             /// 升級要重新載入這個視窗，因為等級，跟顯示欄位都有變化
             /// </summary>
             public Func<UniTask> openLevelUpPopup;
-
             /// <summary>
-            /// 設置工作者到對應的工作崗位 
+            /// 設定工作
             /// </summary>
-            public Func< ProductionAndConsumption,WorkerStateData> SetWorkerToJobPositions;
+            public Func<ProductionAndConsumption, WorkerStateData> SetWorkerToJobPositions;
 
             /// <summary>
             /// 設置工作者休息閒置

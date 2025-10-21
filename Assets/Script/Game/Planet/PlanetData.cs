@@ -69,7 +69,7 @@ namespace PlantPlanet.Game
 
             for (int i = 0; i < (int)size; i++)
             {
-                var ran = UnityEngine.Random.Range(0, terrains.Length);
+                var ran = Random.Range(0, terrains.Length);
                 var terrainKind = terrains[ran];
 
                 datas.Add(new PieceLandData()
@@ -77,13 +77,30 @@ namespace PlantPlanet.Game
                     planetData = this,
                     angleToZ = i * Radian,
                     landType = terrainKind,
-                    radian = Radian
+                    radian = Radian,
+                     
                 });
             }
+
+            FakeData(datas[0]);
+
             return datas;
         }
+        /// <summary>
+        /// 作假資料
+        /// </summary>
+        /// <param name="data"></param>
+        private void FakeData(PieceLandData data) 
+        {
+            data.archKind = ArchitectureKind.House;
 
-
+            data.archData = new StoreArch.StoreArchData() 
+            {
+             LandData= data,
+             Kind = ArchitectureKind.House,
+             Level = 1
+            };
+        }
 
 
 

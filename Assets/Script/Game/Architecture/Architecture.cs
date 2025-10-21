@@ -32,6 +32,10 @@ namespace PlantPlanet.Game
             {
                 await OnBuildArchitectureTween();
             }
+            else
+            {
+                gameObject.SetActive(true);
+            }
         }
         /// <summary>
         /// 加載建築主視覺
@@ -269,96 +273,101 @@ namespace PlantPlanet.Game
         /// </summary>
         public readonly object _lock = new object();
 
-      /*  /// <summary>
-        /// 生產出成品
-        /// </summary>
-        public void ProductAndConsume(ProductionAndConsumption pac) 
-        {
-            CatchIngredient(pac);
-            PutIngredientToInventory(pac);
-        }
-        
         /// <summary>
-        /// 拿出道具
+        /// 道具狀態
         /// </summary>
-        /// <param name="pac"></param>
-        public void CatchIngredient(ProductionAndConsumption pac) 
-        {
-            if (pac.consumeExchange != null)
-                for (int i = 0; i < pac.consumeExchange.Count; i++) 
-            {
-                var consumeVac= pac.consumeExchange[i];
-                CatchIngredient(consumeVac);
-            }
-        }
+        public List<StoreCell.StoreCellData> ingredientStateList = new List<StoreCell.StoreCellData>();
 
-        /// <summary>
-        /// 拿出道具
-        /// </summary>
-        public void CatchIngredient(VolumeAndCount vac)
-        {
-            CatchIngredient(vac.kind, vac.count);
-        }
-        /// <summary>
-        /// 拿出道具
-        /// </summary>
-        public virtual void CatchIngredient(IngredientKind kind, int count) 
-        {
-            lock (_lock)
-            {
-                if (InventoryQuantity.ContainsKey(kind) && InventoryQuantity[kind] >= count)
-                {
-                    InventoryQuantity[kind] -= count;
-                    if (InventoryQuantity[kind] <= 0) InventoryQuantity.Remove(kind);
-                }
-                else
-                {
-                    Debug.LogError("道具" + kind + "不夠=>" + count + "/" + InventoryQuantity[kind]);
-                }
-                OnInventoryUpdate?.Invoke(InventoryQuantity);
-            }
-        }
+        /*  /// <summary>
+          /// 生產出成品
+          /// </summary>
+          public void ProductAndConsume(ProductionAndConsumption pac) 
+          {
+              CatchIngredient(pac);
+              PutIngredientToInventory(pac);
+          }
 
-  
+          /// <summary>
+          /// 拿出道具
+          /// </summary>
+          /// <param name="pac"></param>
+          public void CatchIngredient(ProductionAndConsumption pac) 
+          {
+              if (pac.consumeExchange != null)
+                  for (int i = 0; i < pac.consumeExchange.Count; i++) 
+              {
+                  var consumeVac= pac.consumeExchange[i];
+                  CatchIngredient(consumeVac);
+              }
+          }
 
-        /// <summary>
-        /// 放置材料
-        /// 材料轉移
-        /// </summary>
-        /// <param name="vac"></param>
-        public void PutIngredientToInventory(ProductionAndConsumption pac)
-        {
-            for (int i = 0; i < pac.productIngredient.Count; i++)
-            {
-                var vac = pac.productIngredient[i];
-                PutIngredientToInventory(vac.kind, vac.count);
-            }
-        }
-        /// <summary>
-        /// 放置材料
-        /// 材料轉移
-        /// </summary>
-        /// <param name="vac"></param>
-        public void PutIngredientToInventory(VolumeAndCount vac)
-        {
-            PutIngredientToInventory(vac.kind, vac.count);
-        }
-        /// <summary>
-        /// 被放置道具
-        /// </summary>
-        /// <param name="kind"></param>
-        /// <param name="count"></param>
-        public virtual void PutIngredientToInventory(IngredientKind kind ,int count) 
-        {
-            if(InventoryQuantity.ContainsKey(kind))
-                InventoryQuantity[kind] += count;
-            else
-                InventoryQuantity.Add(kind, count);
+          /// <summary>
+          /// 拿出道具
+          /// </summary>
+          public void CatchIngredient(VolumeAndCount vac)
+          {
+              CatchIngredient(vac.kind, vac.count);
+          }
+          /// <summary>
+          /// 拿出道具
+          /// </summary>
+          public virtual void CatchIngredient(IngredientKind kind, int count) 
+          {
+              lock (_lock)
+              {
+                  if (InventoryQuantity.ContainsKey(kind) && InventoryQuantity[kind] >= count)
+                  {
+                      InventoryQuantity[kind] -= count;
+                      if (InventoryQuantity[kind] <= 0) InventoryQuantity.Remove(kind);
+                  }
+                  else
+                  {
+                      Debug.LogError("道具" + kind + "不夠=>" + count + "/" + InventoryQuantity[kind]);
+                  }
+                  OnInventoryUpdate?.Invoke(InventoryQuantity);
+              }
+          }
 
-            OnInventoryUpdate?.Invoke(InventoryQuantity);
-        }
 
-        */
+
+          /// <summary>
+          /// 放置材料
+          /// 材料轉移
+          /// </summary>
+          /// <param name="vac"></param>
+          public void PutIngredientToInventory(ProductionAndConsumption pac)
+          {
+              for (int i = 0; i < pac.productIngredient.Count; i++)
+              {
+                  var vac = pac.productIngredient[i];
+                  PutIngredientToInventory(vac.kind, vac.count);
+              }
+          }
+          /// <summary>
+          /// 放置材料
+          /// 材料轉移
+          /// </summary>
+          /// <param name="vac"></param>
+          public void PutIngredientToInventory(VolumeAndCount vac)
+          {
+              PutIngredientToInventory(vac.kind, vac.count);
+          }
+          /// <summary>
+          /// 被放置道具
+          /// </summary>
+          /// <param name="kind"></param>
+          /// <param name="count"></param>
+          public virtual void PutIngredientToInventory(IngredientKind kind ,int count) 
+          {
+              if(InventoryQuantity.ContainsKey(kind))
+                  InventoryQuantity[kind] += count;
+              else
+                  InventoryQuantity.Add(kind, count);
+
+              OnInventoryUpdate?.Invoke(InventoryQuantity);
+          }
+
+          */
         /// <summary>
         /// 判斷是否足夠數量被預約
         /// </summary>

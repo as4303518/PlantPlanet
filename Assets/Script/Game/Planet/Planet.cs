@@ -53,51 +53,8 @@ namespace PlantPlanet.Game
             await CreatePiece();
         }
 
-
-        /* /// <summary>
-         /// 生成土地
-         /// </summary>
-         /// <returns></returns>
-         public async UniTask CreatePiece()
-         {
-             List<UniTask> list= new List<UniTask>();
-
-             for (int i=0;i<Size;i++) 
-             { 
-                int mAngle=Radian * i;
-
-                 PoolObject sp = this.Spawn(PoolObjectType.Piece_);
-                 sp.transform.SetParentAndInit(transform);
-                 PieceLand pl = sp.GetComponent<PieceLand>();
-                 var terrainRange = UnityEngine.Random.Range(2, 7);
-
-                 var pieceData = new PieceLandData()
-                 {
-                     landType = (TerrainKind)Enum.ToObject(typeof(TerrainKind), terrainRange),
-                     angleToZ = mAngle,
-                     radian = Radian,
-                 };
-
-                 list.Add( pl.Init
-                 (
-                     pieceData,
-                     new PieceLand.PieceLandFunc
-                     (
-                         mFunc.OpenCreateArchitectureListPopup,
-                         mFunc.OpenCorrespondArchitecturePopup,
-                         mFunc.OpenArchInfoPopup
-                     ))
-                 );
-
-                 aData.landDataList.Add(pieceData);
-                 pieceLIst.Add(pl);
-             }
-
-             await UniTask.WhenAll(list);
-         }*/
-
         /// <summary>
-        /// 生成土地
+        /// 生成土地UI
         /// </summary>
         /// <returns></returns>
         public async UniTask CreatePiece()

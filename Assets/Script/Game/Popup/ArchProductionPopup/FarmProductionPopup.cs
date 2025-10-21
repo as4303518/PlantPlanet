@@ -18,7 +18,7 @@ namespace PlantPlanet.Game
     /// 農場建築
     /// (偏生產特殊)
     /// </summary>
-    public class FarmProductionPopup : ArchProductionPopup<FarmProductionPopupFunc>
+    public class FarmProductionPopup : ArchProductionPopup<FarmProductionArchData,FarmProductionPopupFunc>
     {
 
 
@@ -86,9 +86,9 @@ namespace PlantPlanet.Game
 
         #endregion
 
-        public override async UniTask Init(FarmProductionPopupFunc _func)
+        public override async UniTask Init(FarmProductionArchData _data,FarmProductionPopupFunc _func)
         {
-            await base.Init(_func);
+            await base.Init(_data,_func);
 
 
 
@@ -97,12 +97,12 @@ namespace PlantPlanet.Game
         {
 
             ButtonDispose();
-            OnCLickReserveProductBtn(mFunc.reserveProductBool);
-            OnCLickTransportedProductBtn(mFunc.transportedProductBool);
+         //   OnCLickReserveProductBtn(mFunc.reserveProductBool);
+          //  OnCLickTransportedProductBtn(mFunc.transportedProductBool);
             toggleGroupBtn.onClick.AddListener(() => SwitchMenuBtn().Forget());
             toggleGroupFilterBtn.onClick.AddListener(() => SwitchMenuBtn().Forget());
-            reserveProductsBtn.onClick.AddListener(() => OnCLickReserveProductBtn(!mFunc.reserveProductBool));
-            transportedProductsBtn.onClick.AddListener(() => OnCLickTransportedProductBtn(!mFunc.transportedProductBool));
+         //   reserveProductsBtn.onClick.AddListener(() => OnCLickReserveProductBtn(!mFunc.reserveProductBool));
+           // transportedProductsBtn.onClick.AddListener(() => OnCLickTransportedProductBtn(!mFunc.transportedProductBool));
             filterBtn.onClick.AddListener(() => OnClickCloseBtn().Forget());
             levelUpBtn.onClick.AddListener(OnClickLevelUpBtn);
             destoryBtn.onClick.AddListener(OnClickDestoryBtn);
@@ -120,12 +120,12 @@ namespace PlantPlanet.Game
             List<UniTask> list = new List<UniTask>();
             chooseProductKindWindow.SetActive(false);
             list.Add(UICodeName.ArchitectureProductionPopup.eTranslate(str => titleText.text = str));
-            list.Add(mFunc.kind.eTranslate(str => archNameText.text = str));
+            list.Add(aData.Kind.eTranslate(str => archNameText.text = str));
             list.Add(UICodeName.ReserveProducts.eTranslate(str => reserveProductsText.text = str));
             list.Add(UICodeName.TransportedProducts.eTranslate(str => transportedProductsText.text = str));
             list.Add(levelUpBtn.JudgeCondition(new ConditionCustomButton.ConditionCustomButtonFunc
             (
-            () => mFunc.level < mFunc.kind.MaxLevel(),
+            () => aData.Level< aData.Kind.MaxLevel(),
             "BlueSquare",
             UICodeName.LevelUp,
             "DarkGarySquare",
@@ -133,7 +133,7 @@ namespace PlantPlanet.Game
             )));
             list.Add(UICodeName.Destory.eTranslate(str => destoryBtn.SetChildBtnText(str)));
             list.Add(UpdateCell());
-            levelText.text = "LV: " + mFunc.level;
+            levelText.text = "LV: " + aData.Level;
             list.Add(UpdateDispatchPersonnelText());
             list.Add(UpdateRemainFieldText());
             //設置中間的cell
@@ -146,10 +146,10 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         private async UniTask UpdateDispatchPersonnelText()
         {
-            displayPopulationText.text = mFunc.workerList.Count+"";
+            displayPopulationText.text = aData.workerDataList.Count+"";
             await UICodeName.DispatchPersonnel.eTranslate(
                     str => dispatchPersonnelText.text = str + WorkerMaxCount() +
-                    "/" + mFunc.workerList.Count +
+                    "/" + aData.workerDataList.Count +
                     "(" + MainGameManager.Instance.workerManager.GetWorkerStateCount( WorkerState.Idle) + ")");
         }
         /// <summary>
@@ -159,7 +159,7 @@ namespace PlantPlanet.Game
         private async UniTask UpdateRemainFieldText()
         {
             //剩餘欄位
-            var diffValue = FieldMaxCount() - mFunc.dataList.Count;
+            var diffValue = FieldMaxCount() - aData.farmProductionArchDatas.Count;
 
             //已達滿員
             if (diffValue<=0)
@@ -202,9 +202,9 @@ namespace PlantPlanet.Game
         {
             List<UniTask> list = new List<UniTask>();
             var childs = farmProductionCellParent.GetComponentsInChildren<FarmProductionCell>(true);
-            for (int i = 0; i < mFunc.dataList.Count; i++)
+            for (int i = 0; i < aData.farmProductionArchDatas.Count; i++)
             {
-                var data = mFunc.dataList[i];
+                var data = aData.farmProductionArchDatas[i];
                 
                 GameObject sp = null;
 
@@ -230,7 +230,7 @@ namespace PlantPlanet.Game
         {
             var data = new FarmProductionArchCellData(_pac);
             GameObject sp = null;
-            mFunc.dataList.Add(data);
+            aData.farmProductionArchDatas.Add(data);
             sp = farmProductionCellParent.GetComponentsInChildren<FarmProductionCell>(true)?.FirstOrDefault(v=>!v.gameObject.activeInHierarchy)?.gameObject??null;
             
             sp = sp != null ? sp : Instantiate(farmPorductionCellPrefab);
@@ -260,7 +260,7 @@ namespace PlantPlanet.Game
                          infoCb = () => mFunc.openInfoPopup(data.pac).Forget(),
                          removeCb = () =>
                          {
-                             mFunc.removeFarmDataCb(data);
+                             aData.RemoveFarmProductionData(data);
                              UpdateRemainFieldText().Forget();
                          }
                      });
@@ -271,7 +271,7 @@ namespace PlantPlanet.Game
         private void SetAddFieldBtnState()
         {
             addFieldBtn.transform.SetAsLastSibling();
-            if (mFunc.workerList.Count * 2 <= mFunc.dataList.Count)
+            if (aData.workerDataList.Count * 2 <= aData.farmProductionArchDatas.Count)
                 addFieldBtn.gameObject.SetActive(false);
             else
                 addFieldBtn.gameObject.SetActive(true);
@@ -282,10 +282,10 @@ namespace PlantPlanet.Game
         /// </summary>
         private void OnClickAddBtn() 
         {
-            if (WorkerMaxCount() <= mFunc.workerList.Count ||
+            if (WorkerMaxCount() <= aData.workerDataList.Count ||
              !MainGameManager.Instance.workerManager.CanDispatchWorker) return;
 
-            mFunc.workerList.Add( mFunc.SetWorkerToJobPositions(WorkerState.GoToDestination));
+            aData.workerDataList.Add( mFunc.SetWorkerToJobPositions(WorkerState.GoToDestination));
             UpdateDispatchPersonnelText().Forget();
             UpdateRemainFieldText().Forget();
         }
@@ -294,20 +294,20 @@ namespace PlantPlanet.Game
         /// </summary>
         private void OnClickReduceBtn()
         {
-            if (mFunc.workerList.Count <= 0) 
+            if (aData.workerDataList.Count <= 0) 
             {
                 Debug.Log("並無人員在該建築崗位上工作");
                 return;
             }
-            if (mFunc.dataList.Count>=mFunc.workerList.Count*2-1)
+            if (aData.farmProductionArchDatas.Count>=aData.workerDataList.Count*2-1)
             {
                 Debug.Log("需要先將工作項目消除到想對應工作人員的數量");
                 return;
             }
 
-            var worker = mFunc.workerList[0];
+            var worker = aData.workerDataList[0];
             mFunc.SetWorkerToIdle(worker);
-            mFunc.workerList.Remove(worker);
+            aData.workerDataList.Remove(worker);
             UpdateDispatchPersonnelText().Forget();
             UpdateRemainFieldText().Forget();
         }
@@ -320,7 +320,7 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         private async UniTask OnClickChooseProductWindow()
         {
-            var pacList = mFunc.kind.GetArchitectureProduceList(mFunc.level);
+            var pacList = aData.Kind.GetArchitectureProduceList(aData.Level);
             chooseProductKindWindow.SetActive(true);
             await chooseProductKindWindow.GetComponent<ChooseProductKindWindow>().Init(
                 new ChooseProductKindWindow.ChooseProductKindWindowFunc()
@@ -330,7 +330,7 @@ namespace PlantPlanet.Game
                 });
         }
 
-        /// <summary>
+       /* /// <summary>
         /// 點擊保留生產物件的按鈕
         /// </summary>
         private void OnCLickReserveProductBtn(bool reserveBool)
@@ -349,7 +349,7 @@ namespace PlantPlanet.Game
             string reserveBtnPath = mFunc.transportedProductBool ? "OnBtn" : "OffBtn";
             transportedProductsBtn.SetBtnImg(reserveBtnPath).Forget();
             mFunc.transportedProductCb(transportedBool);
-        }
+        }*/
         /// <summary>
         /// 點擊升級按鈕(開啟升級確認彈窗)
         /// </summary>
@@ -375,16 +375,16 @@ namespace PlantPlanet.Game
             /// 再來按照有沒有生產副產品去排
             var cellArr=farmProductionCellParent.GetComponentsInChildren<FarmProductionCell>();
             cellArr = cellArr.OrderBy(v => !v.GetData.IsProductionByProductBool).OrderBy(v => v.GetData.pac).ToArray();
-            //mFunc.dataList=mFunc.dataList.OrderBy(v => v.pac).ToList();
-            mFunc.dataList.Clear();
+            //aData.farmProductionArchDatas=aData.farmProductionArchDatas.OrderBy(v => v.pac).ToList();
+            aData.farmProductionArchDatas.Clear();
             for (int i=0;i<cellArr.Length;i++)
             {
                 var cell=cellArr[i];
-                mFunc.dataList.Add(cell.GetData);
+                aData.farmProductionArchDatas.Add(cell.GetData);
                 cell.transform.SetSiblingIndex(i);
             }
 
-          //  mFunc.dataList
+          //  aData.farmProductionArchDatas
             Debug.Log("重新整理");
         }
 
@@ -395,7 +395,7 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         protected byte WorkerMaxCount()
         {
-            return (byte)(1 + Mathf.FloorToInt((mFunc.level - 1) / 2));
+            return (byte)(1 + Mathf.FloorToInt((aData.Level - 1) / 2));
         }
 
         /// <summary>
@@ -404,7 +404,7 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         protected byte FieldMaxCount()
         {
-            return (byte)(mFunc.workerList.Count * 2);
+            return (byte)(aData.workerDataList.Count * 2);
         }
         #endregion
 
@@ -438,7 +438,7 @@ namespace PlantPlanet.Game
         /// </summary>
         public struct FarmProductionPopupFunc
         {
-            /// <summary>
+           /* /// <summary>
             /// 建築種類
             /// </summary>
             public ArchitectureKind kind;
@@ -447,14 +447,9 @@ namespace PlantPlanet.Game
             /// </summary>
             public byte level;
             /// <summary>
-            /// 是否保留產品
+            /// 道具狀態
             /// </summary>
-            public bool reserveProductBool;
-
-            /// <summary>
-            /// 產品運回倉庫
-            /// </summary>
-            public bool transportedProductBool;
+            public List<StoreCell.StoreCellData> ingredientStateList ;
 
             /// <summary>
             /// 普通生產紀錄哪些人在甚麼崗位 
@@ -466,19 +461,20 @@ namespace PlantPlanet.Game
             public List<FarmProductionArchCellData> dataList;
 
             /// <summary>
-            /// 回傳工作崗位
-            /// 保留產品bool紀錄,第一時間回傳
+            /// 設置所有的道具儲存狀態
             /// </summary>
-            public Action<bool> reserveProductCb;
+            public Action<bool> SetIngredientSaveStateAtAll;
+
+
+            /// <summary>
+            /// 設置所有的道具搬運狀態
+            /// </summary>
+            public Action<bool> SetTransportedIngredientAtAll;
 
             /// <summary>
             /// 產品運回倉庫 回調
             /// </summary>
-            public Action<bool> transportedProductCb;
-            /// <summary>
-            /// 產品運回倉庫 回調
-            /// </summary>
-            public Action<FarmProductionArchCellData> removeFarmDataCb;
+            public Action<FarmProductionArchCellData> removeFarmDataCb;*/
             /// <summary>
             /// 開啟資訊彈窗
             /// </summary>

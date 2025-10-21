@@ -11,7 +11,7 @@ using UnityEngine.UIElements;
 
 namespace PlantPlanet.Game
 {
-    public abstract class ArchProductionPopup<T> :BasePopup
+    public abstract class ArchProductionPopup<D,T> :BasePopup
     {
         #region UI
 
@@ -103,14 +103,16 @@ namespace PlantPlanet.Game
 
         #endregion
 
+        protected D aData;
 
         protected T mFunc;
         /// <summary>
         /// 初始化
         /// </summary>
         /// <returns></returns>
-        public virtual async UniTask Init(T t)
+        public virtual async UniTask Init(D _data,T t)
         {
+            aData = _data;
             mFunc = t;
             await UpdateUI();
             SetButtonSetting();

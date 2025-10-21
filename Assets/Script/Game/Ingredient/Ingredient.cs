@@ -97,7 +97,7 @@ namespace PlantPlanet.Game
         /// </summary>
         /// <param name="kind"></param>
         /// <returns></returns>
-        public static IngredientFixedData GetDcitionaryData(this IngredientKind kind)
+        public static IngredientFixedData GetFixedData(this IngredientKind kind)
         {
             try
             {
@@ -256,9 +256,11 @@ namespace PlantPlanet.Game
 
         }
 
-
-
     }
+
+
+
+
 
     #region Ingredient Enum 
     /// <summary>

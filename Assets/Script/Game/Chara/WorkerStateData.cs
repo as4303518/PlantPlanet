@@ -410,7 +410,7 @@ namespace PlantPlanet.Game
         private void RunToGetThing()
         {
             if (workContent == WorkContent.WithdrawIngredient)
-                tarLandData = FindNearStock().LandData;
+                tarLandData = FindNearStoreData().LandData;
             else
                 tarLandData = data.workPlaceData;
 
@@ -484,7 +484,7 @@ namespace PlantPlanet.Game
         /// </summary>
         /// <param name="vac"></param>
         /// <returns></returns>
-        private StoreArch.StoreArchData FindNearStock()
+        private StoreArch.StoreArchData FindNearStoreData()
         {
             var archArr = curPlanetData.landDataList.Select(land => land.archData)?.OfType<StoreArch.StoreArchData>().ToArray();
             var tarArch=(StoreArch.StoreArchData)this.GetAngleDifferenceWorker(archArr);

@@ -5,36 +5,22 @@ using PlantPlanet.User;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static PlantPlanet.Game.FarmProductionArch;
 
 
 namespace PlantPlanet.Game
 {
     public class FarmProductionArch : ProductionArch
     {
-  
-        public List< FarmProductionArchCellData> farmProductionArchDatas => (aData as FarmProductionArchData).farmProductionArchDatas;
 
-        /// <summary>
-        /// 刪除生產資料
-        /// </summary>
-        /// <param name="data"></param>
-        public void RemoveFarmProductionData(FarmProductionArchCellData data) 
-        { 
-            data.StopOperation();
-            farmProductionArchDatas.Remove(data);
-        }
-        /// <summary>
-        /// 移除所有資料
-        /// </summary>
-        private void RemoveFarmProductionDataAtAll() 
-        { 
-            for(int i=0;i<farmProductionArchDatas.Count;i++) RemoveFarmProductionData(farmProductionArchDatas[i]);
-            farmProductionArchDatas.Clear();
-        }
+        public new FarmProductionArchData aData => base.aData as FarmProductionArchData;
+  
+       // public List< FarmProductionArchCellData> farmProductionArchDatas => aData .farmProductionArchDatas;
+
 
         protected override void Dispose()
         {
-            RemoveFarmProductionDataAtAll();
+            aData.RemoveFarmProductionDataAtAll();
             base.Dispose();
         }
 
@@ -45,13 +31,39 @@ namespace PlantPlanet.Game
             /// </summary>
             public List<FarmProductionArchCellData> farmProductionArchDatas = new List<FarmProductionArchCellData>();
 
+            /// <summary>
+            /// 刪除生產資料
+            /// </summary>
+            /// <param name="data"></param>
+            public void RemoveFarmProductionData(FarmProductionArchCellData data)
+            {
+                data.StopOperation();
+                farmProductionArchDatas.Remove(data);
+            }
+            /// <summary>
+            /// 移除所有資料
+            /// </summary>
+            public void RemoveFarmProductionDataAtAll()
+            {
+                for (int i = 0; i < farmProductionArchDatas.Count; i++) RemoveFarmProductionData(farmProductionArchDatas[i]);
+                farmProductionArchDatas.Clear();
+            }
+
         }
 
         /// <summary>
         /// 農場加載情況
         /// </summary>
-        public class FarmProductionArchCellData 
+        public class FarmProductionArchCellData : InventoryArchitectureData
         {
+            /// <summary>
+            /// 倉庫系統
+            /// </summary>
+            private Inventory inventory;
+            /// <summary>
+            /// 倉庫系統拾取
+            /// </summary>
+            public override Inventory Inventory { get { return inventory; } }
             /// <summary>
             /// 產品生產與消耗資訊
             /// </summary>
@@ -63,7 +75,6 @@ namespace PlantPlanet.Game
             /// </summary>
             public bool haveProductionByProductBool=> pac.GetMainProductionProduct().CheckIngredientIsHaveByProduction();
 
-             
 
             /// <summary>
             /// 是否生產副產品
@@ -189,7 +200,6 @@ namespace PlantPlanet.Game
             {
                 byProductCalc.SetRecudeValue=MainGameManager.Product;
             }
-
             /// <summary>
             /// 處置素質
             /// </summary>

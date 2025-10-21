@@ -192,13 +192,12 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         public async UniTask Init(PieceLandData data,PieceLandFunc mFunc)
         {
-            
+            State = LandState.None;
             aData = data;
             this.mFunc = mFunc;
             await UpdateUI();
             await JudgeState();
             pieceUI.Init(new PieceUIDisplayFunc(aData.angleToZ, mRenderer.sprite)) ;
-            State = LandState.None;
             
         }
         /// <summary>
@@ -223,6 +222,7 @@ namespace PlantPlanet.Game
                     State = LandState.None;
                     break;
                 default:
+                    Debug.Log("有建築=>"+aData.archKind);
                     await CreateArchitecture(aData.archKind, aData.archData.Level,false);
                     State = LandState.HaveArchitecture;
                     break;
@@ -383,6 +383,12 @@ namespace PlantPlanet.Game
                     break;
                 case ArchitectureType.Store:
                     curArchitectureObj = (Architecture)this.Spawn(PoolObjectType.StoreArch);
+                    curArchitectureObj.transform.SetParentAndInit(architecturePoint);
+
+                    curArchitectureObj.GetComponent<StoreArch>().Init(
+                    data as StoreArch.StoreArchData,
+                    new StoreArch.StoreArchFunc(this,tweenIn)).Forget();
+
                     break;
                 case ArchitectureType.Decorate:
                     break;
@@ -400,7 +406,7 @@ namespace PlantPlanet.Game
 
         #endregion
 
-        #region 設定土地狀態遷換後的按鈕
+        #region 設定土地狀態切換後的按鈕
 
         /// <summary>
         /// 當前建築的升級
@@ -486,60 +492,6 @@ namespace PlantPlanet.Game
         }
 
         #endregion
-
-      /*  /// <summary>
-        /// 獲得當前建築的影響值
-        /// 因為其他非當前星球的只需要拿全域
-        /// </summary>
-        public EffectAdditionValue[] GetCurArchEffectValue(bool justGlobal=false) 
-        {
-            if (curArchitectureObj == null) return null;
-            if (curArchitectureObj.Kind.GetArchitectureType() switch
-            {
-                ArchitectureType.ImproveProduct => true,
-                ArchitectureType.ImproveMorale => true,
-                ArchitectureType.ImproveSpeed => true,
-                _ => false
-            })
-                return !justGlobal?
-                    GetEffectValueArray(curArchitectureObj.Kind,curArchitectureObj.Level) :
-                    GetEffectValueArray(curArchitectureObj.Kind, curArchitectureObj.Level).
-                    Where(v=>v.global==true).ToArray();
-            else
-                return null;
-        }
-       
-        /// <summary>
-        /// 獲得所有相應加成的數值
-        /// 寫在這裡也可以方便預演(未蓋建築前先看數值)
-        /// </summary>
-        /// <returns></returns>
-        public EffectAdditionValue[] GetEffectValueArray(ArchitectureKind kind,byte level)
-        {
-            var effects = kind.GetInfo().extraAdditions;
-         //   var valueList = mFunc.GetEffectTotalValue(mFunc.Land, Kind, mFunc.level);
-            var valueList = MainGameManager.Instance.GetEffectTotalValue(this,kind,level);
-
-            EffectAdditionValue[] arr = new EffectAdditionValue[effects.Length];
-            for (int i = 0; i < arr.Length; i++)
-            {
-
-                arr[i] = new EffectAdditionValue()
-                {
-                    global = effects[i].addStyle switch
-                    {
-                        additionStyle.Global => true,
-                        additionStyle.GlobalLand => true,
-                        additionStyle.GlobalArchType => true,
-                        _ => false
-                    },
-                    addType = effects[i].addType,
-                    value = valueList[i]
-                };
-            }
-
-            return arr;
-        }*/
 
         /// <summary>
         /// 開啟UI
