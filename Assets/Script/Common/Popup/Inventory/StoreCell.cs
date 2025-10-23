@@ -45,7 +45,7 @@ namespace PlantPlanet.Game
         private StoreCellFunc mFunc;
 
 
-        public async UniTask Init(StoreCellFunc _func,StoreCellData _data) 
+        public async UniTask Init(StoreCellData _data,StoreCellFunc _func) 
         {
             aData = _data;
             mFunc = _func;
@@ -56,7 +56,7 @@ namespace PlantPlanet.Game
         {
             List<UniTask> list = new List<UniTask>();
 
-            mFunc.invArchData.Inventory.OnInventoryUpdate += UpdateCountState;
+            //invArchData.Inventory.OnInventoryUpdate += UpdateCountState;
 
             list.Add(ingredientCell.Init(new IngredientCell.IngredientCellFunc() { IngredKind=aData.kind }));
             
@@ -77,7 +77,7 @@ namespace PlantPlanet.Game
         /// 更新數量顯示
         /// </summary>
         /// <param name="store"></param>
-        private void UpdateCountState(Dictionary<IngredientKind, int> store) 
+        public void UpdateCountState(Dictionary<IngredientKind, int> store) 
         {
 
             if (store.ContainsKey(aData.kind))
@@ -93,19 +93,19 @@ namespace PlantPlanet.Game
         {
             var spr = _switch ? "GreenSquare" : "PinkSquare";
             lockBtn.SetBtnImg(spr).Forget();
-            mFunc.setLockCb(_switch);
+            mFunc.setLockCb(aData.kind,_switch);
         }
         private void SetTransportState(bool _switch)
         {
             var spr = _switch ? "GreenSquare" : "PinkSquare";
             lockBtn.SetBtnImg(spr).Forget();
-            mFunc.setTransportCb(_switch);
+            mFunc.setTransportCb(aData.kind, _switch);
         }
 
         public void Dispose()
         {
             ButtonDispose();
-            mFunc.invArchData.Inventory.OnInventoryUpdate -= UpdateCountState;
+           // mFunc.invArchData.Inventory.OnInventoryUpdate -= UpdateCountState;
             gameObject.SetActive(false);
         }
 
@@ -121,15 +121,11 @@ namespace PlantPlanet.Game
             /// <summary>
             /// 設置上鎖狀態
             /// </summary>
-            public Action<bool> setLockCb;
+            public Action<IngredientKind,bool> setLockCb;
             /// <summary>
             /// 設置搬運狀態
             /// </summary>
-            public Action<bool> setTransportCb;
-            /// <summary>
-            /// 倉庫建築數據
-            /// </summary>
-            public InventoryArchitectureData invArchData;
+            public Action<IngredientKind,bool> setTransportCb;
 
         }
         /// <summary>

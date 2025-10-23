@@ -25,7 +25,7 @@ namespace PlantPlanet.Game
         private GameObject workerDispatchcellPrefab;
 
         /// <summary>
-        /// 倉庫材料視窗
+        /// 倉庫材料按鈕
         /// </summary>
         [SerializeField]
         private CustomButton InventoryWindowBtn;
@@ -187,10 +187,7 @@ namespace PlantPlanet.Game
         /// </summary>
         private void OnClickInventoryWindow() 
         {
-            inventoryWindow.Init(new InventoryWindow.InventoryWindowFunc() 
-            { 
-             
-            }).Forget();
+            inventoryWindow.Init(aData).Forget();
             inventoryWindow.gameObject.SetActive(true);
         }
 
@@ -242,6 +239,10 @@ namespace PlantPlanet.Game
         {
             return (byte)(1 + Mathf.FloorToInt((aData.Level - 1) / 3));
         }
+
+
+
+
         #endregion
         public struct ArchitectureProductionPopupFunc
         {

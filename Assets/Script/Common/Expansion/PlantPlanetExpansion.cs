@@ -4,6 +4,7 @@ using PlantPlanet.Support;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace PlantPlanet.Expansion
@@ -19,18 +20,18 @@ namespace PlantPlanet.Expansion
         /// </summary>
         /// <param name="_list"></param>
         /// <returns></returns>
-        public static IngredientKind[] TidyListOutPutIngredientArr(this List<VolumeAndCount> _list)
+        public static IEnumerable< IngredientKind> TidyUseIngredientAtAll(this List<VolumeAndCount> _list)
         {
             //Debug.Log("測試=>"+JsonConvert.SerializeObject(_list));
-            List<IngredientKind> ingreds = new List<IngredientKind>();
+            HashSet<IngredientKind> ingreds = new HashSet<IngredientKind>();
 
             foreach (var list in _list)
             {
                 if (!ingreds.Contains(list.kind)) ingreds.Add(list.kind);
             }
-            return ingreds.ToArray();
+            return ingreds;
         }
-
+        
         /// <summary>
         /// 透過 kind 獲得對應的 functionIcon
         /// </summary>

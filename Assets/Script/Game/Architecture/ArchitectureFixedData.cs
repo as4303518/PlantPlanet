@@ -4,11 +4,8 @@ using UnityEngine;
 using System;
 using System.Linq;
 using PlantPlanet.User;
-using System.Numerics;
 using Newtonsoft.Json;
 using Unity.VisualScripting;
-using UnityEngine.SocialPlatforms;
-using static UnityEngine.InputManagerEntry;
 using Cysharp.Threading.Tasks;
 using System.Text;
 using Common.Support;
@@ -2213,6 +2210,24 @@ namespace PlantPlanet.Game
         {
             return buildAndExchangeCondition[mode].Count;
         }
+        /// <summary>
+        /// 獲得會出現的材料陣列
+        /// </summary>
+        /// <returns></returns>
+        public List<IngredientKind> TidyUseIngredientAtAll() 
+        {
+            HashSet<IngredientKind> list=new HashSet<IngredientKind>();
+            var curConsumeCondition = buildAndExchangeCondition[MUser.curMode];
+
+
+            for (int i = 0; i < curConsumeCondition.Count; i++) 
+            {
+                var condition = curConsumeCondition.Values.ToArray()[i];
+                list.AddRange(condition.TidyUseIngredientAtAll());
+            }
+        
+            return list.ToList();
+        }
 
         /// <summary>
         /// 建築材料對應的功能
@@ -2230,11 +2245,11 @@ namespace PlantPlanet.Game
                     if (consume.productionAndConsumptionList != null)
                         foreach (var pac in consume.productionAndConsumptionList)
                         {
-                            foreach (var ing in pac.productIngredient.TidyListOutPutIngredientArr())
+                            foreach (var ing in pac.productIngredient.TidyUseIngredientAtAll())
                                 ingreds.Add((ArchitectureType.Production, ing));
 
                             if (pac.consumeExchange != null)
-                                foreach (var ing in pac.consumeExchange.TidyListOutPutIngredientArr())
+                                foreach (var ing in pac.consumeExchange.TidyUseIngredientAtAll())
                                     ingreds.Add((ArchitectureType.Consume, ing));
                         }
             }
@@ -2321,6 +2336,20 @@ namespace PlantPlanet.Game
         /// 可以返回true
         /// </summary>
         public bool CanLevelUp => !levelUpConsume.Any(v => v.count > MUser.mUserData.GetIngredientCount(v.kind));
+        /// <summary>
+        /// 整理這棟建築這個等級的所有使用的材料
+        /// </summary>
+        /// <returns></returns>
+        public IEnumerable<IngredientKind> TidyUseIngredientAtAll()
+        {
+            HashSet<IngredientKind> list=new HashSet<IngredientKind>();
+
+            if (productionAndConsumptionList != null && productionAndConsumptionList.Count > 0)
+                for (int i = 0; i < productionAndConsumptionList.Count; i++) 
+                    list.AddRange(productionAndConsumptionList[i].TidyUseIngredientAtAll());
+
+            return list;
+        }
 
 
     }
@@ -2366,7 +2395,10 @@ namespace PlantPlanet.Game
                 kind = productIngredient[0].kind;
             return kind;
         }
-
+        /// <summary>
+        /// 主要生產或消耗的材料
+        /// </summary>
+        /// <returns></returns>
         public IngredientKind GetMainProduct() 
         {
             IngredientKind kind = IngredientKind.None;
@@ -2375,6 +2407,18 @@ namespace PlantPlanet.Game
             else
                 kind = productIngredient[0].kind;
             return kind;
+        }
+
+        /// <summary>
+        /// 整理pac所有使用的材料
+        /// </summary>
+        /// <returns></returns>
+        public IEnumerable<IngredientKind> TidyUseIngredientAtAll() 
+        {
+            HashSet<IngredientKind>list= new HashSet<IngredientKind>();
+            list.AddRange(productIngredient.TidyUseIngredientAtAll());
+            list.AddRange(consumeExchange.TidyUseIngredientAtAll());
+            return list;
         }
 
         /// <summary>

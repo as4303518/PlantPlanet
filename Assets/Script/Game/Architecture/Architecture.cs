@@ -9,10 +9,7 @@ using UnityEngine.UI;
 using PlantPlanet.Common;
 using System;
 using DG.Tweening;
-using Unity.VisualScripting;
 using System.Linq;
-using Newtonsoft.Json;
-using UnityEngine.Rendering;
 using PlantPlanet.User;
 
 namespace PlantPlanet.Game
@@ -276,7 +273,125 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 道具狀態
         /// </summary>
-        public List<StoreCell.StoreCellData> ingredientStateList = new List<StoreCell.StoreCellData>();
+        public Dictionary<IngredientKind,StoreCell.StoreCellData> ingredientStateList =new Dictionary<IngredientKind, StoreCell.StoreCellData>();
+        /// <summary>
+        /// 初始化
+        /// </summary>
+        public void Init() 
+        {
+            ingredientStateList=ConvertStoreCellData();
+        }
+        /// <summary>
+        /// 獲得所有的倉庫數據
+        /// </summary>
+        private void GetIngredientStoreCellDataAtAll()
+        {
+            //   kind.GetArchitectureProduceList
+            ingredientStateList.Clear();
+
+
+        }
+        /// <summary>
+        /// 統一設定所有材料儲存在這棟建築物品的bool
+        /// </summary>
+        /// <param name="_switch"></param>
+        public void SetSaveIngredientAtAll(bool _switch)
+        {
+            var ingreds = ingredientStateList.Select(v => v.Key).ToArray();
+
+            for (int i = 0; i < ingredientStateList.Count; i++)
+            {
+                var kind = ingreds[i];
+                var data = ingredientStateList[kind];
+                data.isLock = _switch;
+                ingredientStateList[kind] = data;
+            }
+        }
+
+        /// <summary>
+        /// 統一設定所有材料是否運輸這棟建築物品的bool
+        /// </summary>
+        /// <param name="_switch"></param>
+        public void SetTransportedIngredientAtAll(bool _switch)
+        {
+            var ingreds=ingredientStateList.Select(v => v.Key).ToArray();
+
+            for (int i = 0; i < ingredientStateList.Count; i++)
+            {
+                var kind = ingreds[i];
+                var data = ingredientStateList[kind];
+                data.canTransport = _switch;
+                ingredientStateList[kind] = data;
+            }
+        }
+
+        /// <summary>
+        /// 設置材料狀態(鎖住移出或不鎖住)
+        /// </summary>
+        public void SetIngredientLockState(IngredientKind kind, bool _switch)
+        {
+            if (ingredientStateList.ContainsKey(kind))
+            {
+
+                var newVal = ingredientStateList[kind];
+                newVal.isLock = _switch;
+                ingredientStateList[kind] = newVal;
+            }
+            else
+            {
+                ingredientStateList.Add(kind,
+                    new StoreCell.StoreCellData()
+                    {
+                        kind = kind,
+                        isLock = _switch,
+                        canTransport = true
+                    });
+            }
+
+
+        }
+        /// <summary>
+        /// 設置材料狀態(鎖住移出或不鎖住)
+        /// </summary>
+        public void SetIngredientTransportState(IngredientKind kind, bool _switch)
+        {
+            //如果index是空的  返回-1
+            if (ingredientStateList.ContainsKey(kind))
+            {
+
+                var newVal = ingredientStateList[kind];
+                newVal.canTransport = _switch;
+                ingredientStateList[kind] = newVal;
+            }
+            else
+            {
+                ingredientStateList.Add(kind,
+                    new StoreCell.StoreCellData()
+                {
+                    kind = kind,
+                    isLock = true,
+                    canTransport = _switch
+                });
+            }
+        }
+
+        /// <summary>
+        /// 獲得倉庫所有道具顯示狀態
+        /// </summary>
+        private Dictionary<IngredientKind, StoreCell.StoreCellData> ConvertStoreCellData() 
+        {
+            Dictionary<IngredientKind, StoreCell.StoreCellData> list =new Dictionary<IngredientKind, StoreCell.StoreCellData>();
+            var ingreds = kind.GetInfo().TidyUseIngredientAtAll();
+            for (int i = 0; i < ingreds.Count; i++) 
+            {
+                list.Add(ingreds[i],new StoreCell.StoreCellData() 
+                {
+                 kind= ingreds[i]
+                });
+            }
+            return list;
+
+        }
 
         /*  /// <summary>
           /// 生產出成品

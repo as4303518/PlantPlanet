@@ -3,6 +3,7 @@ using Cysharp.Threading.Tasks;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -65,21 +66,24 @@ namespace PlantPlanet.Game
         /// </summary>
         [SerializeField]
         private GameObject cellPrefab;
+        /// <summary>
+        /// 建築數據
+        /// </summary>
+        private InventoryArchitectureData archData;
 
-        private InventoryWindowFunc mFunc;
         #endregion
 
 
-        public async UniTask Init(InventoryWindowFunc _func) 
+        public async UniTask Init(InventoryArchitectureData _data) 
         {
-            mFunc = _func;
+            archData= _data;
             await UpdateUI();
         }
 
         private async UniTask UpdateUI()
         {
             List<UniTask>list=new List<UniTask>();
-            list.Add(mFunc.invArchData.Kind.eTranslate(str => archNameText.text = str));
+            list.Add(archData.Kind.eTranslate(str => archNameText.text = str));
             list.Add(CreateCell());
             //設置篩選功能的文字
             
@@ -94,9 +98,10 @@ namespace PlantPlanet.Game
         private async UniTask CreateCell() 
         {
             List<UniTask> list = new List<UniTask>();
-            for (int i = 0; i < mFunc.ingredientStateList.Count; i++) 
+            var kindList = archData.ingredientStateList.Keys.ToArray();
+            for (int i = 0; i < archData.ingredientStateList.Count; i++) 
             {
-                var data=mFunc.ingredientStateList[i];
+                var data=archData.ingredientStateList[kindList[i]];
                 GameObject sp=null;
                 if (i<ingredientCellContent.childCount)
                     sp=ingredientCellContent.GetChild(i).gameObject;
@@ -104,15 +109,15 @@ namespace PlantPlanet.Game
                     sp = Instantiate(cellPrefab);
                 sp.transform.SetParentAndInit(ingredientCellContent);
 
-              list.Add(  sp.GetComponent<StoreCell>().Init(
-                    new StoreCell.StoreCellFunc()
-                    {
-                        setLockCb = b => { mFunc.setIngredientLockStateCB(data.kind, b);},
-                        setTransportCb = b => { mFunc.setIngredientTransportStateCB(data.kind, b); },
-                        invArchData= mFunc.invArchData
-                    },
-                    data
-                    ));
+                list.Add(sp.GetComponent<StoreCell>().Init(
+                      data,
+                      new StoreCell.StoreCellFunc()
+                      {
+                          setLockCb = archData.SetIngredientLockState,
+                          setTransportCb = archData.SetIngredientTransportState,
+                      }
+                      ));
+                archData.Inventory.OnInventoryUpdate += sp.GetComponent<StoreCell>().UpdateCountState;
             }
             await UniTask.WhenAll(list);
             ingredientCellContent.SetActiveChildObj(true);
@@ -123,7 +128,12 @@ namespace PlantPlanet.Game
         /// </summary>
         private void Dispose() 
         {
-            ingredientCellContent.EveryChild<StoreCell>(e => e.Dispose());
+            ingredientCellContent.EveryChild<StoreCell>(
+                e => 
+            { 
+                e.Dispose();
+                archData.Inventory.OnInventoryUpdate -=e.UpdateCountState;
+            });
 
 
         }
@@ -150,30 +160,6 @@ namespace PlantPlanet.Game
             /// 材料等級從小到大
             /// </summary>
             IngredientLevelFromSmallToLarge,
-        }
-
-
-        public struct InventoryWindowFunc 
-        {
-            /// <summary>
-            /// 倉庫庫存狀態顯示
-            /// </summary>
-            public List<StoreCell.StoreCellData> ingredientStateList;
-            /// <summary>
-            /// 倉庫建築數據(放回調用
-            /// </summary>
-            public InventoryArchitectureData invArchData;
-            /// <summary>
-            /// 設置材料上鎖狀態
-            /// </summary>
-            public Action<IngredientKind, bool> setIngredientLockStateCB;
-            /// <summary>
-            /// 設置材料搬運狀態
-            /// </summary>
-            public Action<IngredientKind, bool> setIngredientTransportStateCB;
-
-
-
         }
 
     }//-----------class
