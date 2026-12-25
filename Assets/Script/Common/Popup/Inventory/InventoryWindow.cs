@@ -124,6 +124,24 @@ namespace PlantPlanet.Game
 
         }
         /// <summary>
+        /// 設置所有道具的鎖定狀態
+        /// </summary>
+        /// <param name="_switch"></param>
+        private void SetLockIngredientAtAll(bool _switch) 
+        {
+            archData.SetLockIngredientAtAll(_switch);
+            ingredientCellContent.EveryChild<StoreCell>(c => c.SetLockState(_switch));
+        }
+        /// <summary>
+        /// 設定所有道具的
+        /// </summary>
+        /// <param name="_switch"></param>
+        private void SetTransportIngredientAtAll(bool _switch)
+        {
+            archData.SetLockIngredientAtAll(_switch);
+            ingredientCellContent.EveryChild<StoreCell>(c => c.SetLockState(_switch));
+        }
+        /// <summary>
         /// 處置
         /// </summary>
         private void Dispose() 

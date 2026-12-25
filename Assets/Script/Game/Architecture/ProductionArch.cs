@@ -12,17 +12,6 @@ namespace PlantPlanet.Game
 {
     public class ProductionArch : Architecture<ProductionArch.ProductionArchData, ProductionArch.ProductionArchFunc>
     {
-        /// <summary>
-        /// 設定是否將製作完成的材料儲存在這棟建築物品的bool
-        /// </summary>
-        /// <param name="_switch"></param>
-        public Action<bool> SetSaveIngredient=> aData.SetSaveIngredientAtAll;
-
-        /// <summary>
-        /// 設定是否將製作完成的材料儲存在這棟建築物品的bool
-        /// </summary>
-        /// <param name="_switch"></param>
-        public Action<bool> SetTransportedIngredient => aData.SetTransportedIngredientAtAll;
 
         /// <summary>
         /// 初始化

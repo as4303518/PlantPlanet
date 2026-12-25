@@ -89,13 +89,13 @@ namespace PlantPlanet.Game
         /// 設置材料上鎖狀態按鈕
         /// </summary>
         /// <param name="_switch"></param>
-        private void SetLockState(bool _switch) 
+        public void SetLockState(bool _switch) 
         {
             var spr = _switch ? "GreenSquare" : "PinkSquare";
             lockBtn.SetBtnImg(spr).Forget();
             mFunc.setLockCb(aData.kind,_switch);
         }
-        private void SetTransportState(bool _switch)
+        public void SetTransportState(bool _switch)
         {
             var spr = _switch ? "GreenSquare" : "PinkSquare";
             lockBtn.SetBtnImg(spr).Forget();

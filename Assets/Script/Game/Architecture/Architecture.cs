@@ -295,7 +295,7 @@ namespace PlantPlanet.Game
         /// 統一設定所有材料儲存在這棟建築物品的bool
         /// </summary>
         /// <param name="_switch"></param>
-        public void SetSaveIngredientAtAll(bool _switch)
+        public void SetLockIngredientAtAll(bool _switch)
         {
             var ingreds = ingredientStateList.Select(v => v.Key).ToArray();
 

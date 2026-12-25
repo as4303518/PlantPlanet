@@ -3022,6 +3022,7 @@ MonoBehaviour:
   archNameText: {fileID: 4646046591115822904}
   filterDropDown: {fileID: 1585350535652125159}
   ingredientCellContent: {fileID: 7140887019358739920}
+  emnuToggleBtn: {fileID: 0}
   lockAtAllBtn: {fileID: 0}
   unLockAtAllBtn: {fileID: 0}
   transportAllBtn: {fileID: 0}
