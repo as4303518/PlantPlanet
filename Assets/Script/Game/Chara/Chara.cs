@@ -19,7 +19,6 @@ namespace PlantPlanet.Game
         protected Transform charaFoot;
 
 
-        [SerializeField]
         public abstract Move move { get; }
 
 
