@@ -6,3 +6,11 @@ UserSettings/
 Assembly-CSharp-firstpass.csproj
 Assembly-CSharp.csproj
 obj/
+
+# Generated IDE files
+/.vs/
+/*.csproj
+/*.sln
+
+# Local Codex configuration contains machine-specific paths
+/.codex/config.toml
