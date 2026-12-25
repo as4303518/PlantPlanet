@@ -51,18 +51,22 @@ namespace Common.Support
             }
 
             ///unity bug 沒這樣寫他不會設定 canvas.overrideSorting = true; 其他都可以正常運作,推測是跟渲染的順序有關
-            async UniTask AlterToTure()
+            async UniTask AlterToTure(CancellationToken token)
             {
-                while (!canvas.overrideSorting)
+                const int maxAttempts = 60;
+                for (int i = 0; i < maxAttempts && canvas != null && !canvas.overrideSorting; i++)
                 {
                     canvas.overrideSorting = true;
-                    await UniTask.Yield();
+                    bool canceled = await UniTask.Yield(PlayerLoopTiming.Update, token).SuppressCancellationThrow();
+                    if (canceled)
+                    {
+                        return;
+                    }
                 }
-
             }
 
             //mono.StartCoroutine(AlterToTure());
-            AlterToTure().Forget() ;
+            AlterToTure(obj.GetCancellationTokenOnDestroy()).Forget();
 
             if (!string.IsNullOrWhiteSpace(orderName)) 
             {
@@ -105,7 +109,7 @@ namespace Common.Support
             await UniTask.WaitForSeconds(delay,cancellationToken:token);
             canvasGroup.DOKill();
             await canvasGroup.DOFade(value, duration)
-            .OnComplete(() => { cb(); }).WithCancellation(token);
+            .OnComplete(() => { cb?.Invoke(); }).WithCancellation(token);
         }
 
         /// <summary>

@@ -59,7 +59,7 @@ namespace PlantPlanet.Game
             filterBtn.onClick.AddListener(() => OnClickCloseBtn().Forget());
             levelUpBtn.onClick.AddListener( OnClickLevelUpBtn);
             destoryBtn.onClick.AddListener( OnClickDestoryBtn);
-            InventoryWindowBtn.onClick.AddListener(OnClickInventoryWindow);
+            InventoryWindowBtn?.onClick.AddListener(OnClickInventoryWindow);
         }
 
         protected override async UniTask UpdateUI()

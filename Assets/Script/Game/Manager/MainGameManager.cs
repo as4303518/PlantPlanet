@@ -83,7 +83,6 @@ namespace PlantPlanet.Game
         private async UniTask CreatePlant()
         {
             var data = CreatePlanetData(Planet.PlanetSize.PieceOf8, TerrainKind.Snow,TerrainKind.Grass);
-            planetDataList.Add(data);
 
             curPlanet =this.Spawn(PoolObjectType.Planet).GetComponent<Planet>();
             curPlanet.transform.SetParentAndInit(gameParent);

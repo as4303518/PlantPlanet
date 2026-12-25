@@ -119,7 +119,7 @@ namespace PlantPlanet.Game
                 if (planet.num == planetData.num) continue;
                 for (int a = 0; a < planet.Size; a++) 
                 {
-                    var piece = planet.landDataList[i];
+                    var piece = planet.landDataList[a];
                     if (piece.GetCurArchEffectValue() != null)
                     list.AddRange(piece.GetCurArchEffectValue(true).ToList());
                 }
