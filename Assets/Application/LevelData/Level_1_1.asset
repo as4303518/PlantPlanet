@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92391c84cb3a65949831712bce73da05, type: 3}
+  m_Name: Level_1_1
+  m_EditorClassIdentifier: Assembly-CSharp::PlantPlanet.Level.LevelConfig
+  levelId: 1-1
+  displayName: "\u68EE\u6797\u521D\u63A2"
+  story: "\u7C73\u5229\u7684\u98DB\u8239\u589C\u843D\u5728\u7FE0\u7DA0\u661F\u7403\uFF01\u5148\u5EFA\u9020\u4F10\u6728\u5834\u63A1\u96C6\u539F\u6728\uFF0C\u6307\u6D3E\u642C\u904B\u5DE5\u904B\u56DE\u4E3B\u5009\u5EAB\uFF0C\u518D\u5347\u7D1A\u4F10\u6728\u5834\u5C07\u539F\u6728\u5408\u6210\u6728\u677F\u3002"
+  difficulty: 1
+  planetSize: 8
+  lands:
+  - terrain: 2
+    prebuilt: 2
+    prebuiltLevel: 1
+  - terrain: 4
+    prebuilt: 0
+    prebuiltLevel: 1
+  - terrain: 2
+    prebuilt: 0
+    prebuiltLevel: 1
+  - terrain: 3
+    prebuilt: 0
+    prebuiltLevel: 1
+  - terrain: 4
+    prebuilt: 0
+    prebuiltLevel: 1
+  - terrain: 2
+    prebuilt: 0
+    prebuiltLevel: 1
+  - terrain: 3
+    prebuilt: 0
+    prebuiltLevel: 1
+  - terrain: 6
+    prebuilt: 0
+    prebuiltLevel: 1
+  initialWorkers: 3
+  canAddPopulation: 1
+  initialStorage:
+  - item: 1
+    amount: 12
+  - item: 8
+    amount: 12
+  - item: 47
+    amount: 5
+  baseMorale: 0
+  allowedBuildings: 03000000040000001700000005000000i
+  objectiveMode: 0
+  objectives:
+  - type: 0
+    item: 1
+    amount: 6
+    building: 0
+    customLabel: 
+  - type: 2
+    item: 0
+    amount: 2
+    building: 3
+    customLabel: 
+  - type: 1
+    item: 2
+    amount: 2
+    building: 0
+    customLabel: 
+  timeLimitSeconds: 0
+  rewards:
+  - "\u5BB6\u5712\u85CD\u5716\uFF1A\u4F10\u6728\u5834"
+  - "\u89E3\u9396\u95DC\u5361 1-2"

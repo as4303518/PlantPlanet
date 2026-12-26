@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5512d7ff580da842a8ce53185fd6e79, type: 3}
+  m_Name: IngredientCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::PlantPlanet.Level.IngredientCatalog
+  items:
+  - kind: 1
+    displayName: "\u539F\u6728"
+    icon: {fileID: 21300000, guid: 0b23ae9c3e8766842a8460c99e6d82f8, type: 3}
+    isFood: 0
+    staminaRestore: 0
+    moraleBonus: 0
+  - kind: 2
+    displayName: "\u6728\u677F"
+    icon: {fileID: 21300000, guid: 99769f92c2d67eb4aa122350239b0a8d, type: 3}
+    isFood: 0
+    staminaRestore: 0
+    moraleBonus: 0
+  - kind: 3
+    displayName: "\u5F37\u5316\u6728\u677F"
+    icon: {fileID: 21300000, guid: 39a717da14dbca641905c9dbd30a5c39, type: 3}
+    isFood: 0
+    staminaRestore: 0
+    moraleBonus: 0
+  - kind: 8
+    displayName: "\u539F\u77F3"
+    icon: {fileID: 21300000, guid: 3fdd6ead2c541714cb10f2756a65d69d, type: 3}
+    isFood: 0
+    staminaRestore: 0
+    moraleBonus: 0
+  - kind: 9
+    displayName: "\u77F3\u677F"
+    icon: {fileID: 21300000, guid: bac0035063bc28340890377d4065067a, type: 3}
+    isFood: 0
+    staminaRestore: 0
+    moraleBonus: 0
+  - kind: 11
+    displayName: "\u9285\u7926"
+    icon: {fileID: 21300000, guid: 68806119fe57f734697fde6e999edaac, type: 3}
+    isFood: 0
+    staminaRestore: 0
+    moraleBonus: 0
+  - kind: 12
+    displayName: "\u9285\u689D"
+    icon: {fileID: 21300000, guid: 17e429fe014095948915b722d74ff1b2, type: 3}
+    isFood: 0
+    staminaRestore: 0
+    moraleBonus: 0
+  - kind: 18
+    displayName: "\u9285\u7DDA"
+    icon: {fileID: 21300000, guid: 87a10600e9a1ce142a378393e184f9d6, type: 3}
+    isFood: 0
+    staminaRestore: 0
+    moraleBonus: 0
+  - kind: 19
+    displayName: "\u5C0F\u9EA5"
+    icon: {fileID: 21300000, guid: ce22ae2da584c6942be12f62ace36a02, type: 3}
+    isFood: 0
+    staminaRestore: 0
+    moraleBonus: 0
+  - kind: 22
+    displayName: "\u860B\u679C"
+    icon: {fileID: 21300000, guid: 898d10c527584054c8c4961f51f3dbfb, type: 3}
+    isFood: 1
+    staminaRestore: 30
+    moraleBonus: 0
+  - kind: 47
+    displayName: "\u9EB5\u5305"
+    icon: {fileID: 21300000, guid: 681d64568a6523f41bfcfc1badecf590, type: 3}
+    isFood: 1
+    staminaRestore: 50
+    moraleBonus: 5
+  - kind: 44
+    displayName: "\u860B\u679C\u6D3E"
+    icon: {fileID: 21300000, guid: cf6758f204b842b4e850f3307fbe8c85, type: 3}
+    isFood: 1
+    staminaRestore: 75
+    moraleBonus: 20

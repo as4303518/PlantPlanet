@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4736b5ef4df1d924da3ba83ac63164b7, type: 3}
+  m_Name: LevelBalance
+  m_EditorClassIdentifier: Assembly-CSharp::PlantPlanet.Level.LevelBalance
+  workerMoveSpeed: 55
+  carryCapacity: 5
+  pickupDuration: 0.35
+  inputBufferCycles: 2
+  maxStamina: 100
+  staminaDrainPerSecond: 0.5
+  minEfficiency: 0.5
+  fullEfficiencyStamina: 50
+  eatDuration: 1.2
+  defaultMinStamina: 30
+  moraleBonusPerPoint: 0.01
+  personalMoraleDecayPerMinute: 3
+  personalMoraleCap: 50
+  storageCapPerItem: 9999

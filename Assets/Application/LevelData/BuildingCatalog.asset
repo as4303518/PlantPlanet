@@ -1,0 +1,387 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1aaaec376dbeeef41bb63a746dbad9cb, type: 3}
+  m_Name: BuildingCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::PlantPlanet.Level.BuildingCatalog
+  buildings:
+  - kind: 2
+    displayName: "\u706B\u7BAD\u4E3B\u5009\u5EAB"
+    description: "\u5171\u7528\u7269\u8CC7\u4E2D\u5FC3\uFF0C\u53EF\u6307\u6D3E\u642C\u904B\u5DE5\u3001\u8A2D\u5B9A\u81EA\u52D5\u4F9B\u9910\uFF1B\u5347\u7D1A\u7ACB\u5373\u589E\u52A0\u5DE5\u4EBA\u3002"
+    sprite: {fileID: 21300000, guid: e606d63d4a33bac40bfba40aa1315ebd, type: 3}
+    role: 0
+    isMainWarehouse: 1
+    buildableTerrain: 01000000i
+    levels:
+    - buildTime: 0
+      cost: []
+      workerSlots: 0
+      populationGain: 0
+      morale: 0
+      recipes: []
+    - buildTime: 5
+      cost:
+      - item: 1
+        amount: 8
+      - item: 8
+        amount: 8
+      workerSlots: 1
+      populationGain: 1
+      morale: 0
+      recipes: []
+    - buildTime: 8
+      cost:
+      - item: 2
+        amount: 6
+      - item: 9
+        amount: 6
+      workerSlots: 1
+      populationGain: 1
+      morale: 0
+      recipes: []
+  - kind: 3
+    displayName: "\u4F10\u6728\u5834"
+    description: "Lv1 \u63A1\u96C6\u539F\u6728\uFF1BLv2 \u89E3\u9396\u539F\u6728\u5408\u6210\u6728\u677F\uFF1BLv3 \u89E3\u9396\u5F37\u5316\u6728\u677F\u3002"
+    sprite: {fileID: 21300000, guid: 5e491ea842675c043998728839f3c4b3, type: 3}
+    role: 1
+    isMainWarehouse: 0
+    buildableTerrain: 0400000002000000i
+    levels:
+    - buildTime: 3
+      cost:
+      - item: 1
+        amount: 5
+      - item: 8
+        amount: 5
+      workerSlots: 2
+      populationGain: 0
+      morale: 0
+      recipes:
+      - inputs: []
+        outputs:
+        - item: 1
+          amount: 2
+        duration: 3.5
+    - buildTime: 4
+      cost:
+      - item: 1
+        amount: 8
+      - item: 8
+        amount: 4
+      workerSlots: 3
+      populationGain: 0
+      morale: 0
+      recipes:
+      - inputs: []
+        outputs:
+        - item: 1
+          amount: 2
+        duration: 3
+      - inputs:
+        - item: 1
+          amount: 3
+        outputs:
+        - item: 2
+          amount: 1
+        duration: 4.5
+    - buildTime: 6
+      cost:
+      - item: 2
+        amount: 4
+      - item: 9
+        amount: 2
+      workerSlots: 4
+      populationGain: 0
+      morale: 0
+      recipes:
+      - inputs: []
+        outputs:
+        - item: 1
+          amount: 3
+        duration: 2.5
+      - inputs:
+        - item: 1
+          amount: 3
+        outputs:
+        - item: 2
+          amount: 1
+        duration: 4
+      - inputs:
+        - item: 2
+          amount: 2
+        - item: 9
+          amount: 1
+        outputs:
+        - item: 3
+          amount: 1
+        duration: 5.5
+  - kind: 4
+    displayName: "\u63A1\u77F3\u5834"
+    description: "Lv1 \u63A1\u96C6\u539F\u77F3\uFF1BLv2 \u89E3\u9396\u539F\u77F3\u52A0\u5DE5\u70BA\u77F3\u677F\u3002"
+    sprite: {fileID: 21300000, guid: 80ed2578f07cde74f94adea578a83884, type: 3}
+    role: 1
+    isMainWarehouse: 0
+    buildableTerrain: 0300000005000000i
+    levels:
+    - buildTime: 3
+      cost:
+      - item: 1
+        amount: 6
+      workerSlots: 2
+      populationGain: 0
+      morale: 0
+      recipes:
+      - inputs: []
+        outputs:
+        - item: 8
+          amount: 2
+        duration: 3.5
+    - buildTime: 4
+      cost:
+      - item: 1
+        amount: 6
+      - item: 8
+        amount: 6
+      workerSlots: 3
+      populationGain: 0
+      morale: 0
+      recipes:
+      - inputs: []
+        outputs:
+        - item: 8
+          amount: 2
+        duration: 3
+      - inputs:
+        - item: 8
+          amount: 3
+        outputs:
+        - item: 9
+          amount: 1
+        duration: 4.5
+  - kind: 6
+    displayName: "\u7530\u5730"
+    description: "\u7A2E\u690D\u5C0F\u9EA5\u8207\u860B\u679C\uFF0C\u4F9B\u61C9\u9910\u5EF3\u88FD\u4F5C\u6599\u7406\u3002"
+    sprite: {fileID: 21300000, guid: 3639825c1b753384290e1697dbec191d, type: 3}
+    role: 1
+    isMainWarehouse: 0
+    buildableTerrain: 02000000i
+    levels:
+    - buildTime: 3
+      cost:
+      - item: 1
+        amount: 4
+      workerSlots: 2
+      populationGain: 0
+      morale: 0
+      recipes:
+      - inputs: []
+        outputs:
+        - item: 19
+          amount: 2
+        duration: 4
+      - inputs: []
+        outputs:
+        - item: 22
+          amount: 1
+        duration: 4.5
+    - buildTime: 5
+      cost:
+      - item: 2
+        amount: 3
+      - item: 8
+        amount: 4
+      workerSlots: 3
+      populationGain: 0
+      morale: 0
+      recipes:
+      - inputs: []
+        outputs:
+        - item: 19
+          amount: 3
+        duration: 3.5
+      - inputs: []
+        outputs:
+        - item: 22
+          amount: 2
+        duration: 4
+  - kind: 13
+    displayName: "\u9910\u5EF3"
+    description: "\u88FD\u4F5C\u9EB5\u5305\u8207\u860B\u679C\u6D3E\uFF0C\u4F9B\u5009\u5EAB\u81EA\u52D5\u88DC\u5145\u5DE5\u4EBA\u7684\u9AD4\u529B\u8207\u500B\u4EBA\u58EB\u6C23\u3002"
+    sprite: {fileID: 21300000, guid: ea5ab6b15c60a744fb4e83ee2336b754, type: 3}
+    role: 1
+    isMainWarehouse: 0
+    buildableTerrain: 01000000i
+    levels:
+    - buildTime: 4
+      cost:
+      - item: 1
+        amount: 6
+      - item: 8
+        amount: 4
+      workerSlots: 2
+      populationGain: 0
+      morale: 0
+      recipes:
+      - inputs:
+        - item: 19
+          amount: 2
+        outputs:
+        - item: 47
+          amount: 1
+        duration: 4.5
+    - buildTime: 5
+      cost:
+      - item: 2
+        amount: 4
+      - item: 9
+        amount: 2
+      workerSlots: 3
+      populationGain: 0
+      morale: 0
+      recipes:
+      - inputs:
+        - item: 19
+          amount: 2
+        outputs:
+        - item: 47
+          amount: 1
+        duration: 4
+      - inputs:
+        - item: 19
+          amount: 2
+        - item: 22
+          amount: 2
+        outputs:
+        - item: 44
+          amount: 1
+        duration: 5.5
+  - kind: 10
+    displayName: "\u5408\u6210\u53F0"
+    description: "Lv1 \u63D0\u7149\u9285\u7926\uFF1BLv2 \u5408\u6210\u9285\u689D\uFF1BLv3 \u5408\u6210\u9285\u7DDA\u3002"
+    sprite: {fileID: 21300000, guid: c37ffc73b1fcc8a4c84d5671be1c272c, type: 3}
+    role: 1
+    isMainWarehouse: 0
+    buildableTerrain: 030000000200000005000000i
+    levels:
+    - buildTime: 4
+      cost:
+      - item: 2
+        amount: 4
+      - item: 9
+        amount: 4
+      workerSlots: 2
+      populationGain: 0
+      morale: 0
+      recipes:
+      - inputs: []
+        outputs:
+        - item: 11
+          amount: 2
+        duration: 4
+    - buildTime: 5
+      cost:
+      - item: 2
+        amount: 4
+      - item: 11
+        amount: 4
+      workerSlots: 3
+      populationGain: 0
+      morale: 0
+      recipes:
+      - inputs: []
+        outputs:
+        - item: 11
+          amount: 2
+        duration: 3.5
+      - inputs:
+        - item: 11
+          amount: 3
+        outputs:
+        - item: 12
+          amount: 1
+        duration: 4.5
+    - buildTime: 6
+      cost:
+      - item: 3
+        amount: 3
+      - item: 12
+        amount: 2
+      workerSlots: 4
+      populationGain: 0
+      morale: 0
+      recipes:
+      - inputs: []
+        outputs:
+        - item: 11
+          amount: 2
+        duration: 3
+      - inputs:
+        - item: 11
+          amount: 3
+        outputs:
+        - item: 12
+          amount: 1
+        duration: 4
+      - inputs:
+        - item: 12
+          amount: 1
+        - item: 2
+          amount: 2
+        outputs:
+        - item: 18
+          amount: 2
+        duration: 5
+  - kind: 23
+    displayName: "\u6B4C\u821E\u5EF3"
+    description: "\u6301\u7E8C\u63D0\u5347\u5168\u661F\u7403\u58EB\u6C23\uFF0C\u52A0\u5FEB\u6240\u6709\u5DE5\u4EBA\u7684\u63A1\u96C6\u3001\u5408\u6210\u8207\u642C\u904B\u901F\u5EA6\u3002"
+    sprite: {fileID: 21300000, guid: f8829f26dc239fb4ba974974114c0a3f, type: 3}
+    role: 2
+    isMainWarehouse: 0
+    buildableTerrain: 01000000i
+    levels:
+    - buildTime: 4
+      cost:
+      - item: 1
+        amount: 6
+      - item: 8
+        amount: 6
+      workerSlots: 1
+      populationGain: 0
+      morale: 20
+      recipes: []
+    - buildTime: 6
+      cost:
+      - item: 2
+        amount: 4
+      - item: 9
+        amount: 4
+      workerSlots: 1
+      populationGain: 0
+      morale: 40
+      recipes: []
+  - kind: 5
+    displayName: "\u5009\u5EAB"
+    description: "\u8207\u4E3B\u5009\u5EAB\u5171\u4EAB\u7269\u8CC7\uFF0C\u53EF\u7E2E\u77ED\u9644\u8FD1\u5EFA\u7BC9\u7684\u642C\u904B\u8DDD\u96E2\u3002"
+    sprite: {fileID: 21300000, guid: 6ff9ae8ccfc0bb640a0d0a6f9f255a6e, type: 3}
+    role: 0
+    isMainWarehouse: 0
+    buildableTerrain: 01000000i
+    levels:
+    - buildTime: 3
+      cost:
+      - item: 1
+        amount: 6
+      - item: 8
+        amount: 6
+      workerSlots: 1
+      populationGain: 0
+      morale: 0
+      recipes: []

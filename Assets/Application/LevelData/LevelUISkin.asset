@@ -1,0 +1,94 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7acb20bf883ed94981ab26d0c6481e6, type: 3}
+  m_Name: LevelUISkin
+  m_EditorClassIdentifier: Assembly-CSharp::PlantPlanet.Level.LevelUISkin
+  font: {fileID: 11400000, guid: c9cfc740c9cb85d4d9f63c37ee390222, type: 2}
+  panel: {fileID: 21300000, guid: 571daa608229c454da3a1f8ba2ac3d9a, type: 3}
+  buttonPrimary: {fileID: 21300000, guid: 9fd8e9266cb62f444bd409baad3fb2ce, type: 3}
+  buttonSecondary: {fileID: 21300000, guid: e26ff61a71f50814e8604e629cf09270, type: 3}
+  buttonDanger: {fileID: 21300000, guid: 0f24665e6f3342548951abed5e28a721, type: 3}
+  buttonNeutral: {fileID: 21300000, guid: c1a4479d76ba58548a73761534a4758b, type: 3}
+  slot: {fileID: 21300000, guid: 85add3a4769222a4ca8a311f7f29c07d, type: 3}
+  barBackground: {fileID: 21300000, guid: e4538bb0c457bef43b8dd61f009048fc, type: 3}
+  barFill: {fileID: 21300000, guid: 59a8547818bf356468813362a29fb3c9, type: 3}
+  slicedPixelsPerUnit: 5
+  terrainSprites:
+  - terrain: 2
+    radian: 45
+    sprite: {fileID: 21300000, guid: 05f4ac836a40c5e4babd185848c216da, type: 3}
+  - terrain: 2
+    radian: 36
+    sprite: {fileID: 21300000, guid: 0f4018c831f0bdd4f9168787be6052ff, type: 3}
+  - terrain: 2
+    radian: 30
+    sprite: {fileID: 21300000, guid: 625e200d887c25b4e9d3a37df694d972, type: 3}
+  - terrain: 2
+    radian: 24
+    sprite: {fileID: 21300000, guid: 6d8227fc28f4f2a4d9698632bd105190, type: 3}
+  - terrain: 3
+    radian: 45
+    sprite: {fileID: 21300000, guid: f9b885263dde971418f7594f2da74a41, type: 3}
+  - terrain: 3
+    radian: 36
+    sprite: {fileID: 21300000, guid: f8cee74b8d5c3864c9c880f10f67ea9c, type: 3}
+  - terrain: 3
+    radian: 30
+    sprite: {fileID: 21300000, guid: a667f3a1d3b87484099978c660980ddd, type: 3}
+  - terrain: 3
+    radian: 24
+    sprite: {fileID: 21300000, guid: 4518f053416e7854a8c014cda8228421, type: 3}
+  - terrain: 4
+    radian: 45
+    sprite: {fileID: 21300000, guid: e83319e2dee2e8e4ab94e0b1f3bb2411, type: 3}
+  - terrain: 4
+    radian: 36
+    sprite: {fileID: 21300000, guid: 871e0b64b3b93c048959d0bb2aa6845f, type: 3}
+  - terrain: 4
+    radian: 30
+    sprite: {fileID: 21300000, guid: 765c6a0170d2ed44485bb1d0e87d6f7b, type: 3}
+  - terrain: 4
+    radian: 24
+    sprite: {fileID: 21300000, guid: 850d305032423d646b766784a018db9d, type: 3}
+  - terrain: 5
+    radian: 45
+    sprite: {fileID: 21300000, guid: e6c4a89d13f33b944a47008ef8a48092, type: 3}
+  - terrain: 5
+    radian: 36
+    sprite: {fileID: 21300000, guid: eabad58144813524eaa59f841282e944, type: 3}
+  - terrain: 5
+    radian: 30
+    sprite: {fileID: 21300000, guid: 0a394be0cc7e0f44d9e77d792f92e471, type: 3}
+  - terrain: 5
+    radian: 24
+    sprite: {fileID: 21300000, guid: b5427b1072ce3d04a8590882b48587db, type: 3}
+  - terrain: 6
+    radian: 45
+    sprite: {fileID: 21300000, guid: af136dcbf3674c44bb2075929a1234e1, type: 3}
+  - terrain: 6
+    radian: 36
+    sprite: {fileID: 21300000, guid: df214da7bf8913947ac7e66f65eb41da, type: 3}
+  - terrain: 6
+    radian: 30
+    sprite: {fileID: 21300000, guid: 6411e45bdfa288747be635164d32651c, type: 3}
+  - terrain: 6
+    radian: 24
+    sprite: {fileID: 21300000, guid: bfa6d814588b9364389e6fec85a267ec, type: 3}
+  planetOutline: {fileID: 21300000, guid: c54537890687ced4298b3d2fc34620d2, type: 3}
+  workerSprite: {fileID: 21300000, guid: bf17b42a02f12cc46b2d15f0c579a46b, type: 3}
+  constructionSprite: {fileID: 21300000, guid: 6ff9ae8ccfc0bb640a0d0a6f9f255a6e, type: 3}
+  backgroundColor: {r: 0.47, g: 0.76, b: 0.73, a: 1}
+  textDark: {r: 0.25, g: 0.17, b: 0.1, a: 1}
+  textLight: {r: 1, g: 1, b: 1, a: 1}
+  positive: {r: 0.23, g: 0.62, b: 0.28, a: 1}
+  negative: {r: 0.85, g: 0.25, b: 0.2, a: 1}
+  panelTint: {r: 1, g: 1, b: 1, a: 1}
