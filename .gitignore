@@ -15,6 +15,5 @@ obj/
 # Local Codex configuration contains machine-specific paths
 /.codex/config.toml
 
-# Local AI collaboration files
-/AGENTS.md
+# Local AI feedback
 /AIFeedback/
