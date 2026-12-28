@@ -1,114 +1,69 @@
 using System;
 using System.Collections.Generic;
+using DG.Tweening;
 using PlantPlanet.Game;
-using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
 
 namespace PlantPlanet.Level
 {
     /// <summary>
-    /// 關卡星球的 2D 世界視圖
-    /// 負責顯示圓形星球土地、建築、施工進度、移動中的工人、漂浮產出提示，以及拖曳旋轉／縮放／點擊土地
+    /// 關卡星球的 2D 世界視圖：
+    /// 負責土地、建築、施工進度與工人的表現層同步，
+    /// 並將攝影機縮放慣性、建築彈出動畫與漂浮文字分別委派給專屬模組
     /// </summary>
     public class PlanetView : MonoBehaviour
     {
-        /// <summary>星球顯示使用的世界座標半徑。</summary>
         private const float PlanetRadius = 2.05f;
-        /// <summary>建築顯示位置與星球中心的距離。</summary>
         private const float BuildingOffset = 2.00f;
-        /// <summary>工人顯示位置與星球中心的距離。</summary>
         private const float WorkerRadius = 2.22f;
 
-        /// <summary>目前連接的關卡模擬資料。</summary>
         private LevelSession session;
-        /// <summary>目前關卡使用的資料庫。</summary>
         private LevelGameDatabase db;
-        /// <summary>用來轉換輸入座標的攝影機。</summary>
         private Camera cam;
 
-        /// <summary>星球世界顯示物件的根 Transform。</summary>
         private Transform planetRoot;
-        /// <summary>星球外框的圖片元件。</summary>
-        private SpriteRenderer outlineRenderer;
-        /// <summary>依土地索引排列的顯示物件。</summary>
         private readonly List<LandVisual> landVisuals = new List<LandVisual>();
-        /// <summary>依工人識別碼查找顯示物件。</summary>
         private readonly Dictionary<int, WorkerVisual> workerVisuals = new Dictionary<int, WorkerVisual>();
-        /// <summary>目前正在播放的漂浮產出文字。</summary>
-        private readonly List<FloatingText> floatingTexts = new List<FloatingText>();
+        private readonly PlanetCameraController cameraController = new PlanetCameraController();
+        private readonly PlanetFloatingTextLayer floatingTexts = new PlanetFloatingTextLayer();
 
-        /// <summary>目前選取的土地索引，負值代表未選取。</summary>
         private int selectedLandIndex = -1;
-        /// <summary>星球目前繞 Z 軸旋轉的角度。</summary>
-        private float planetRotationZ;
-        /// <summary>是否正在拖曳星球。</summary>
-        private bool dragging;
-        /// <summary>開始拖曳時的螢幕座標。</summary>
-        private Vector3 dragStartScreen;
-        /// <summary>上一幀記錄的滑鼠螢幕座標。</summary>
-        private Vector3 lastMouseScreen;
-        /// <summary>本次按下滑鼠時是否位於介面上。</summary>
-        private bool pointerStartedOverUI;
 
         /// <summary>通知介面使用者選取的土地索引。</summary>
         public event Action<int> OnLandSelected;
-
-        /// <summary>單塊土地對應的場景顯示物件。</summary>
-        private class LandVisual
-        {
-            /// <summary>此顯示物件對應的土地。</summary>
-            public LandSlot slot;
-            /// <summary>此顯示物件的根 Transform。</summary>
-            public Transform root;
-            /// <summary>土地地形的圖片元件。</summary>
-            public SpriteRenderer terrainSr;
-            /// <summary>土地建築的圖片元件。</summary>
-            public SpriteRenderer buildingSr;
-            /// <summary>施工進度顯示物件的根節點。</summary>
-            public GameObject progressRoot;
-            /// <summary>施工進度條填滿部分的 Transform。</summary>
-            public Transform progressFill;
-            /// <summary>土地上的狀態標記文字。</summary>
-            public TextMeshPro badgeText;
-            /// <summary>土地選取時顯示的高亮物件。</summary>
-            public GameObject highlightObj;
-        }
-
-        /// <summary>工人資料與其場景顯示物件的對應。</summary>
-        private class WorkerVisual
-        {
-            /// <summary>此顯示物件對應的工人資料。</summary>
-            public WorkerUnit unit;
-            /// <summary>此顯示物件的根 Transform。</summary>
-            public Transform root;
-            /// <summary>工人本體的圖片元件。</summary>
-            public SpriteRenderer bodySr;
-            /// <summary>工人攜帶材料的圖片元件。</summary>
-            public SpriteRenderer carrySr;
-        }
-
-        /// <summary>短暫漂浮文字的顯示與動畫資料。</summary>
-        private class FloatingText
-        {
-            /// <summary>漂浮文字的 TextMesh Pro 元件。</summary>
-            public TextMeshPro tmp;
-            /// <summary>漂浮文字已顯示的秒數。</summary>
-            public float elapsed;
-            /// <summary>漂浮文字的顯示秒數。</summary>
-            public float duration;
-            /// <summary>漂浮文字每秒移動的方向與距離。</summary>
-            public Vector3 velocity;
-        }
+        /// <summary>通知介面使用者點擊了星球以外的空白區域。</summary>
+        public event Action OnEmptySpaceClicked;
 
         /// <summary>目前選取的土地索引，負值代表未選取。</summary>
         public int SelectedLandIndex => selectedLandIndex;
+        /// <summary>星球攝影機與拖曳慣性控制器。</summary>
+        public PlanetCameraController CameraController => cameraController;
+
+        private class LandVisual
+        {
+            public LandSlot slot;
+            public SpriteRenderer terrainSr;
+            public SpriteRenderer buildingSr;
+            public SpriteRenderer highlightFlashSr;
+            public Sequence buildSeq;
+            public bool hadBuilding;
+            public int lastLevel;
+            public bool wasUnderConstruction;
+            public GameObject progressRoot;
+            public Transform progressFill;
+            public GameObject highlightObj;
+        }
+
+        private class WorkerVisual
+        {
+            public WorkerUnit unit;
+            public Transform root;
+            public SpriteRenderer bodySr;
+            public SpriteRenderer carrySr;
+        }
 
         /// <summary>連接模擬資料與攝影機，建立星球顯示並訂閱事件。</summary>
-        /// <param name="newSession">要連接的關卡模擬資料。</param>
-        /// <param name="database">提供關卡、建築、材料與介面資料的資料庫。</param>
-        /// <param name="mainCamera">用於顯示與選取星球的攝影機。</param>
-        public void Bind(LevelSession newSession, LevelGameDatabase database, Camera mainCamera)
+        public void Bind(LevelSession newSession, LevelGameDatabase database, Camera mainCamera, LevelHUD levelHud = null)
         {
             Clear();
             session = newSession;
@@ -116,23 +71,20 @@ namespace PlantPlanet.Level
             cam = mainCamera;
 
             if (cam != null && db != null && db.skin != null)
-            {
                 cam.backgroundColor = db.skin.backgroundColor;
-                cam.orthographicSize = cam.aspect < 0.85f ? 5.6f : 4.2f;
-            }
 
-            planetRotationZ = 0f;
             selectedLandIndex = -1;
 
             var rootGo = new GameObject("PlanetRoot");
             rootGo.transform.SetParent(transform, false);
-            float yOffset = (cam != null && cam.aspect < 0.85f) ? 0.55f : -0.35f;
-            rootGo.transform.localPosition = new Vector3(0f, yOffset, 0f);
+            rootGo.transform.localPosition = Vector3.zero;
             planetRoot = rootGo.transform;
 
             if (session == null) return;
 
             BuildPlanetVisuals();
+            cameraController.Bind(cam, planetRoot, levelHud, session.Lands.Count, TryPickLand);
+
             session.OnLandChanged += HandleLandChanged;
             session.OnWorkerAdded += HandleWorkerAdded;
             session.OnProduced += HandleProduced;
@@ -150,17 +102,22 @@ namespace PlantPlanet.Level
             }
             if (planetRoot != null)
             {
+                for (int i = 0; i < landVisuals.Count; i++)
+                {
+                    var lv = landVisuals[i];
+                    PlanetBuildingAnimator.Kill(lv.buildingSr, lv.highlightFlashSr, lv.buildSeq);
+                }
                 Destroy(planetRoot.gameObject);
                 planetRoot = null;
             }
             landVisuals.Clear();
             workerVisuals.Clear();
             floatingTexts.Clear();
+            cameraController.Reset();
             selectedLandIndex = -1;
         }
 
         /// <summary>設定選取土地並更新高亮顯示。</summary>
-        /// <param name="index">關卡在清單中的索引。</param>
         public void SelectLand(int index)
         {
             selectedLandIndex = index;
@@ -172,20 +129,18 @@ namespace PlantPlanet.Level
             }
         }
 
-        /// <summary>依模擬土地與工人資料建立星球顯示物件。</summary>
         private void BuildPlanetVisuals()
         {
             int radian = Mathf.RoundToInt(360f / session.Lands.Count);
 
-            // 外框圓環
             if (db.skin != null && db.skin.planetOutline != null)
             {
                 var ringGo = new GameObject("PlanetOutline");
                 ringGo.transform.SetParent(planetRoot, false);
                 ringGo.transform.localPosition = new Vector3(0f, 0f, -0.02f);
-                outlineRenderer = ringGo.AddComponent<SpriteRenderer>();
-                outlineRenderer.sprite = db.skin.planetOutline;
-                outlineRenderer.sortingOrder = 2;
+                var outlineSr = ringGo.AddComponent<SpriteRenderer>();
+                outlineSr.sprite = db.skin.planetOutline;
+                outlineSr.sortingOrder = 2;
                 float size = db.skin.planetOutline.bounds.size.x;
                 if (size > 0.01f)
                 {
@@ -194,25 +149,17 @@ namespace PlantPlanet.Level
                 }
             }
 
-            // 土地扇形
             for (int i = 0; i < session.Lands.Count; i++)
             {
-                var slot = session.Lands[i];
-                var lv = CreateLandVisual(slot, radian);
+                var lv = CreateLandVisual(session.Lands[i], radian);
                 landVisuals.Add(lv);
-                RefreshLandVisual(lv);
+                RefreshLandVisual(lv, false);
             }
 
-            // 工人
             foreach (var w in session.Workers)
-            {
                 CreateWorkerVisual(w);
-            }
         }
 
-        /// <summary>建立指定土地的地形、建築與進度顯示物件。</summary>
-        /// <param name="slot">變更或產出材料的土地資料。</param>
-        /// <param name="radian">單塊土地的角度，單位為度。</param>
         private LandVisual CreateLandVisual(LandSlot slot, int radian)
         {
             var go = new GameObject("Land_" + slot.Index);
@@ -225,7 +172,6 @@ namespace PlantPlanet.Level
             terrainSr.sprite = db.skin != null ? db.skin.GetTerrainSprite(slot.Terrain, radian) : null;
             terrainSr.sortingOrder = 1;
 
-            // 選取標記（土地外緣的小亮點）
             var hlGo = new GameObject("Highlight");
             hlGo.transform.SetParent(go.transform, false);
             hlGo.transform.localPosition = new Vector3(0f, PlanetRadius * 0.84f, -0.05f);
@@ -236,16 +182,31 @@ namespace PlantPlanet.Level
             FitSpriteScale(hlGo.transform, hlSr.sprite, 0.28f);
             hlGo.SetActive(false);
 
-            // 建築圖示
             var bGo = new GameObject("Building");
             bGo.transform.SetParent(go.transform, false);
             bGo.transform.localPosition = new Vector3(0f, BuildingOffset, -0.1f);
             var bSr = bGo.AddComponent<SpriteRenderer>();
             bSr.sortingOrder = 4;
+            var flashSr = PlanetBuildingAnimator.CreateFlashOverlay(bGo.transform, 5);
 
-            // 施工進度條
+            var (progRoot, fillPivot) = CreateProgressBar(go.transform);
+
+            return new LandVisual
+            {
+                slot = slot,
+                terrainSr = terrainSr,
+                buildingSr = bSr,
+                highlightFlashSr = flashSr,
+                progressRoot = progRoot,
+                progressFill = fillPivot,
+                highlightObj = hlGo,
+            };
+        }
+
+        private static (GameObject root, Transform fillPivot) CreateProgressBar(Transform landRoot)
+        {
             var progRoot = new GameObject("BuildProgress");
-            progRoot.transform.SetParent(go.transform, false);
+            progRoot.transform.SetParent(landRoot, false);
             progRoot.transform.localPosition = new Vector3(0f, BuildingOffset + 0.95f, -0.2f);
 
             var bgGo = new GameObject("Bg");
@@ -259,6 +220,7 @@ namespace PlantPlanet.Level
             var fillPivot = new GameObject("FillPivot");
             fillPivot.transform.SetParent(progRoot.transform, false);
             fillPivot.transform.localPosition = new Vector3(-0.45f, 0f, -0.01f);
+
             var fillGo = new GameObject("Fill");
             fillGo.transform.SetParent(fillPivot.transform, false);
             fillGo.transform.localPosition = new Vector3(0.45f, 0f, 0f);
@@ -267,63 +229,51 @@ namespace PlantPlanet.Level
             fillSr.color = new Color(0.35f, 0.85f, 0.35f, 1f);
             fillSr.sortingOrder = 9;
             fillGo.transform.localScale = new Vector3(0.9f, 0.10f, 1f);
+
             progRoot.SetActive(false);
-
-            // 等級／狀態文字
-            var badgeGo = new GameObject("Badge");
-            badgeGo.transform.SetParent(go.transform, false);
-            badgeGo.transform.localPosition = new Vector3(0f, PlanetRadius * 0.62f, -0.15f);
-            var tmp = badgeGo.AddComponent<TextMeshPro>();
-            if (db.skin != null && db.skin.font != null) tmp.font = db.skin.font;
-            tmp.fontSize = 2.0f;
-            tmp.alignment = TextAlignmentOptions.Center;
-            tmp.color = new Color(0.2f, 0.14f, 0.08f, 1f);
-            tmp.sortingOrder = 7;
-
-            return new LandVisual
-            {
-                slot = slot,
-                root = go.transform,
-                terrainSr = terrainSr,
-                buildingSr = bSr,
-                progressRoot = progRoot,
-                progressFill = fillPivot.transform,
-                badgeText = tmp,
-                highlightObj = hlGo,
-            };
+            return (progRoot, fillPivot.transform);
         }
 
-        /// <summary>依土地上的建築與施工狀態更新顯示。</summary>
-        /// <param name="lv">要填入的關卡設定。</param>
-        private void RefreshLandVisual(LandVisual lv)
+        private void RefreshLandVisual(LandVisual lv, bool animate = true)
         {
             var b = lv.slot.Building;
             if (b == null)
             {
+                PlanetBuildingAnimator.Kill(lv.buildingSr, lv.highlightFlashSr, lv.buildSeq);
+                lv.buildSeq = null;
                 lv.buildingSr.sprite = null;
                 lv.progressRoot.SetActive(false);
-                lv.badgeText.text = TerrainLabel(lv.slot.Terrain);
+                lv.hadBuilding = false;
+                lv.lastLevel = 0;
+                lv.wasUnderConstruction = false;
                 return;
             }
 
+            bool newlyPlaced = !lv.hadBuilding;
+            bool finishedBuildOrUpgrade = (lv.wasUnderConstruction && !b.UnderConstruction) || b.Level > lv.lastLevel;
+
             lv.buildingSr.sprite = b.Def.sprite != null ? b.Def.sprite : (db.skin != null ? db.skin.constructionSprite : null);
             lv.buildingSr.color = b.IsOperational ? Color.white : new Color(1f, 1f, 1f, 0.55f);
-            lv.buildingSr.transform.localScale = Vector3.one * 0.95f;
 
             lv.progressRoot.SetActive(b.UnderConstruction);
             if (b.UnderConstruction)
-            {
                 lv.progressFill.localScale = new Vector3(Mathf.Clamp01(b.BuildProgress01), 1f, 1f);
-                lv.badgeText.text = b.IsUpgrading ? ("升級中 Lv" + b.TargetLevel) : "建造中";
-            }
-            else
+
+            if (animate && (newlyPlaced || finishedBuildOrUpgrade))
             {
-                lv.badgeText.text = b.Def.displayName + " Lv" + b.Level;
+                bool withFlash = finishedBuildOrUpgrade || (newlyPlaced && !b.UnderConstruction);
+                lv.buildSeq = PlanetBuildingAnimator.PlayBuildPop(lv.buildingSr, lv.highlightFlashSr, lv.buildSeq, withFlash);
             }
+            else if (lv.buildSeq == null || !lv.buildSeq.IsActive())
+            {
+                lv.buildingSr.transform.localScale = Vector3.one * PlanetBuildingAnimator.BaseBuildingScale;
+            }
+
+            lv.hadBuilding = true;
+            lv.lastLevel = b.Level;
+            lv.wasUnderConstruction = b.UnderConstruction;
         }
 
-        /// <summary>建立工人本體與攜帶物品的顯示物件。</summary>
-        /// <param name="w">要更新或查詢的工人資料。</param>
         private void CreateWorkerVisual(WorkerUnit w)
         {
             if (workerVisuals.ContainsKey(w.Id)) return;
@@ -346,35 +296,24 @@ namespace PlantPlanet.Level
             carrySr.sortingOrder = 11;
             carryGo.transform.localScale = Vector3.one * 0.04f;
 
-            var wv = new WorkerVisual
-            {
-                unit = w,
-                root = go.transform,
-                bodySr = bodySr,
-                carrySr = carrySr,
-            };
+            var wv = new WorkerVisual { unit = w, root = go.transform, bodySr = bodySr, carrySr = carrySr };
             workerVisuals[w.Id] = wv;
             UpdateWorkerVisual(wv);
         }
 
-        /// <summary>依工人位置、行動與攜帶材料更新外觀。</summary>
-        /// <param name="wv">工人與其顯示物件的對應資料。</param>
         private void UpdateWorkerVisual(WorkerVisual wv)
         {
             var w = wv.unit;
             wv.root.localEulerAngles = new Vector3(0f, 0f, w.Angle);
 
-            Color c;
             if (w.Activity == WorkerActivity.Eating || w.Activity == WorkerActivity.GoingToEat)
-                c = new Color(1f, 0.55f, 0.72f, 1f);
+                wv.bodySr.color = new Color(1f, 0.55f, 0.72f, 1f);
             else if (w.Role == WorkerRole.Producer)
-                c = w.Activity == WorkerActivity.WaitingInputs ? new Color(0.95f, 0.45f, 0.35f, 1f) : new Color(0.35f, 0.85f, 0.42f, 1f);
+                wv.bodySr.color = w.Activity == WorkerActivity.WaitingInputs ? new Color(0.95f, 0.45f, 0.35f, 1f) : new Color(0.35f, 0.85f, 0.42f, 1f);
             else if (w.Role == WorkerRole.Hauler)
-                c = new Color(1f, 0.78f, 0.22f, 1f);
+                wv.bodySr.color = new Color(1f, 0.78f, 0.22f, 1f);
             else
-                c = new Color(0.95f, 0.95f, 0.95f, 1f);
-
-            wv.bodySr.color = c;
+                wv.bodySr.color = new Color(0.95f, 0.95f, 0.95f, 1f);
 
             if (w.IsCarrying && db != null && db.ingredients != null)
             {
@@ -388,152 +327,53 @@ namespace PlantPlanet.Level
             }
         }
 
-        /// <summary>收到土地變更事件時更新對應的顯示。</summary>
-        /// <param name="slot">變更或產出材料的土地資料。</param>
         private void HandleLandChanged(LandSlot slot)
         {
             if (slot.Index >= 0 && slot.Index < landVisuals.Count)
-                RefreshLandVisual(landVisuals[slot.Index]);
+                RefreshLandVisual(landVisuals[slot.Index], true);
         }
 
-        /// <summary>收到新增工人事件時建立工人顯示物件。</summary>
-        /// <param name="w">要更新或查詢的工人資料。</param>
         private void HandleWorkerAdded(WorkerUnit w)
         {
             CreateWorkerVisual(w);
         }
 
-        /// <summary>在產出土地上顯示短暫的材料數量文字。</summary>
-        /// <param name="slot">產出材料的建築所在土地。</param>
-        /// <param name="item">剛產出的材料種類。</param>
-        /// <param name="amount">剛產出的材料數量。</param>
         private void HandleProduced(LandSlot slot, IngredientKind item, int amount)
         {
-            if (planetRoot == null) return;
-            var go = new GameObject("Float_" + item);
-            go.transform.SetParent(planetRoot, false);
-            float rad = (slot.Angle + 90f) * Mathf.Deg2Rad;
-            Vector3 dir = new Vector3(Mathf.Cos(rad), Mathf.Sin(rad), 0f);
-            go.transform.localPosition = dir * (BuildingOffset + 0.75f) + new Vector3(0f, 0f, -0.35f);
-            go.transform.localEulerAngles = new Vector3(0f, 0f, -planetRotationZ);
-
-            var tmp = go.AddComponent<TextMeshPro>();
-            if (db.skin != null && db.skin.font != null) tmp.font = db.skin.font;
-            tmp.text = "+" + amount + " " + db.ingredients.DisplayName(item);
-            tmp.fontSize = 2.4f;
-            tmp.alignment = TextAlignmentOptions.Center;
-            tmp.color = new Color(1f, 0.96f, 0.65f, 1f);
-            tmp.sortingOrder = 15;
-
-            floatingTexts.Add(new FloatingText
-            {
-                tmp = tmp,
-                elapsed = 0f,
-                duration = 1.1f,
-                velocity = dir * 0.75f,
-            });
+            string label = "+" + amount + " " + db.ingredients.DisplayName(item);
+            floatingTexts.Spawn(planetRoot, db.skin, slot.Angle, BuildingOffset + 0.75f, cameraController.RotationZ, label);
         }
 
-        /// <summary>更新工人、施工進度與漂浮文字的顯示。</summary>
         private void Update()
         {
             if (session == null || planetRoot == null) return;
 
-            HandleInput();
+            cameraController.Tick();
 
-            // 更新施工進度條
             for (int i = 0; i < landVisuals.Count; i++)
             {
-                var lv = landVisuals[i];
-                var b = lv.slot.Building;
+                var b = landVisuals[i].slot.Building;
                 if (b != null && b.UnderConstruction)
-                {
-                    lv.progressFill.localScale = new Vector3(Mathf.Clamp01(b.BuildProgress01), 1f, 1f);
-                }
+                    landVisuals[i].progressFill.localScale = new Vector3(Mathf.Clamp01(b.BuildProgress01), 1f, 1f);
             }
 
-            // 更新工人位置與狀態色
             foreach (var pair in workerVisuals)
-            {
                 UpdateWorkerVisual(pair.Value);
-            }
 
-            // 更新漂浮文字
-            for (int i = floatingTexts.Count - 1; i >= 0; i--)
-            {
-                var ft = floatingTexts[i];
-                ft.elapsed += Time.deltaTime;
-                if (ft.elapsed >= ft.duration)
-                {
-                    Destroy(ft.tmp.gameObject);
-                    floatingTexts.RemoveAt(i);
-                    continue;
-                }
-                ft.tmp.transform.localPosition += ft.velocity * Time.deltaTime;
-                ft.tmp.transform.localEulerAngles = new Vector3(0f, 0f, -planetRotationZ);
-                var col = ft.tmp.color;
-                col.a = 1f - (ft.elapsed / ft.duration);
-                ft.tmp.color = col;
-            }
+            floatingTexts.Tick(Time.deltaTime, cameraController.RotationZ);
         }
 
-        /// <summary>處理星球旋轉、縮放與土地點選。</summary>
-        private void HandleInput()
-        {
-            if (cam == null) return;
-
-            bool overUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
-
-            // 滾輪縮放
-            if (!overUI)
-            {
-                float scroll = Input.mouseScrollDelta.y;
-                if (Mathf.Abs(scroll) > 0.01f)
-                {
-                    cam.orthographicSize = Mathf.Clamp(cam.orthographicSize - scroll * 0.35f, 2.8f, 6.0f);
-                }
-            }
-
-            if (Input.GetMouseButtonDown(0))
-            {
-                pointerStartedOverUI = overUI;
-                if (!pointerStartedOverUI)
-                {
-                    dragging = true;
-                    dragStartScreen = Input.mousePosition;
-                    lastMouseScreen = Input.mousePosition;
-                }
-            }
-            else if (Input.GetMouseButton(0) && dragging)
-            {
-                Vector3 delta = Input.mousePosition - lastMouseScreen;
-                lastMouseScreen = Input.mousePosition;
-                if (Mathf.Abs(delta.x) > 0.01f)
-                {
-                    planetRotationZ -= delta.x * 0.25f;
-                    planetRoot.localEulerAngles = new Vector3(0f, 0f, planetRotationZ);
-                }
-            }
-            else if (Input.GetMouseButtonUp(0) && dragging)
-            {
-                dragging = false;
-                if (!pointerStartedOverUI && Vector3.Distance(dragStartScreen, Input.mousePosition) < 12f)
-                {
-                    TryPickLand(Input.mousePosition);
-                }
-            }
-        }
-
-        /// <summary>將螢幕位置轉為星球座標，選取最接近的土地。</summary>
-        /// <param name="screenPos">螢幕座標，用於判斷選取的土地。</param>
         private void TryPickLand(Vector3 screenPos)
         {
             Vector3 world = cam.ScreenToWorldPoint(screenPos);
             Vector2 local = planetRoot.InverseTransformPoint(world);
             float dist = local.magnitude;
-            if (dist < 0.2f || dist > BuildingOffset + 1.2f) return;
+            if (dist < 0.2f || dist > BuildingOffset + 1.2f)
+            {
+                if (OnEmptySpaceClicked != null) OnEmptySpaceClicked();
+                return;
+            }
 
-            // 0 度在 +Y，逆時針增加
             float angle = Mathf.Atan2(-local.x, local.y) * Mathf.Rad2Deg;
             if (angle < 0f) angle += 360f;
 
@@ -554,7 +394,6 @@ namespace PlantPlanet.Level
         }
 
         /// <summary>將地形種類轉為中文顯示名稱。</summary>
-        /// <param name="terrain">要轉為中文名稱的地形種類。</param>
         public static string TerrainLabel(TerrainKind terrain)
         {
             switch (terrain)
@@ -568,10 +407,6 @@ namespace PlantPlanet.Level
             }
         }
 
-        /// <summary>依圖片原始寬度縮放物件至指定世界寬度。</summary>
-        /// <param name="t">要縮放的物件 Transform。</param>
-        /// <param name="spr">要依尺寸縮放的圖片。</param>
-        /// <param name="targetWorldWidth">圖片顯示後的世界座標寬度。</param>
         private static void FitSpriteScale(Transform t, Sprite spr, float targetWorldWidth)
         {
             if (t == null || spr == null) return;
@@ -583,9 +418,7 @@ namespace PlantPlanet.Level
             }
         }
 
-        /// <summary>供純色圖形重用的 Sprite 快取。</summary>
         private static Sprite solidSprite;
-        /// <summary>建立供顯示物件使用的純色 Sprite。</summary>
         private static Sprite CreateSolidSprite()
         {
             if (solidSprite != null) return solidSprite;

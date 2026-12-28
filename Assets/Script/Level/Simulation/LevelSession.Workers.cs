@@ -222,7 +222,7 @@ namespace PlantPlanet.Level
         /// <param name="w">要更新或查詢的工人資料。</param>
         private bool ShouldGoEat(WorkerUnit w)
         {
-            if (w.Stamina >= Food.MinStamina) return false;
+            if (w.Stamina > Food.MinStamina) return false;
             if (Food.Supplied.Count == 0) return false;
             if (NearestStorageBuilding(w.Angle) == null) return false;
             return PickFood(w.Stamina) != IngredientKind.None;
@@ -360,12 +360,18 @@ namespace PlantPlanet.Level
                 var full = available.Where(d => d.staminaRestore >= missing).ToList();
                 if (full.Count > 0)
                 {
-                    return full.OrderBy(d => Mathf.Abs(d.staminaRestore - missing)).ThenBy(d => d.kind).First().kind;
+                    return full.OrderBy(d => Mathf.Abs(d.staminaRestore - missing))
+                        .ThenByDescending(d => d.staminaRestore)
+                        .ThenBy(d => d.kind)
+                        .First().kind;
                 }
                 return available.OrderByDescending(d => d.staminaRestore).ThenBy(d => d.kind).First().kind;
             }
 
-            return available.OrderBy(d => Mathf.Abs(d.staminaRestore - missing)).ThenBy(d => d.kind).First().kind;
+            return available.OrderBy(d => Mathf.Abs(d.staminaRestore - missing))
+                .ThenByDescending(d => d.staminaRestore)
+                .ThenBy(d => d.kind)
+                .First().kind;
         }
 
         #endregion

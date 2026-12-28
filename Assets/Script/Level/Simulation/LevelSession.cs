@@ -66,14 +66,41 @@ namespace PlantPlanet.Level
             if (OnChanged != null) OnChanged();
         }
 
-        /// <summary>設定進食體力門檻並通知監聽者。</summary>
-        /// <param name="value">新的進食門檻體力。</param>
+        /// <summary>設定開始進食門檻並通知監聽者（不可高於吃飽目標）。</summary>
+        /// <param name="value">新的開始進食體力門檻。</param>
         /// <param name="maxStamina">體力上限。</param>
         public void SetMinStamina(float value, float maxStamina)
         {
-            float clamped = Mathf.Clamp(value, 0f, maxStamina);
+            float upper = Mathf.Clamp(EatUntil, 0f, maxStamina);
+            float clamped = Mathf.Clamp(value, 0f, upper);
             if (Mathf.Approximately(MinStamina, clamped)) return;
             MinStamina = clamped;
+            if (OnChanged != null) OnChanged();
+        }
+
+        /// <summary>設定吃飽目標體力並通知監聽者（不可低於開始進食門檻）。</summary>
+        /// <param name="value">新的吃飽目標體力。</param>
+        /// <param name="maxStamina">體力上限。</param>
+        public void SetEatUntil(float value, float maxStamina)
+        {
+            float lower = Mathf.Clamp(MinStamina, 0f, maxStamina);
+            float clamped = Mathf.Clamp(value, lower, maxStamina);
+            if (Mathf.Approximately(EatUntil, clamped)) return;
+            EatUntil = clamped;
+            if (OnChanged != null) OnChanged();
+        }
+
+        /// <summary>同時設定開始進食門檻與吃飽目標，確保開始進食門檻不高於吃飽目標。</summary>
+        /// <param name="minStamina">新的開始進食體力門檻。</param>
+        /// <param name="eatUntil">新的吃飽目標體力。</param>
+        /// <param name="maxStamina">體力上限。</param>
+        public void SetStaminaThresholds(float minStamina, float eatUntil, float maxStamina)
+        {
+            float clampedMin = Mathf.Clamp(minStamina, 0f, maxStamina);
+            float clampedEat = Mathf.Clamp(eatUntil, clampedMin, maxStamina);
+            if (Mathf.Approximately(MinStamina, clampedMin) && Mathf.Approximately(EatUntil, clampedEat)) return;
+            MinStamina = clampedMin;
+            EatUntil = clampedEat;
             if (OnChanged != null) OnChanged();
         }
 
@@ -151,7 +178,8 @@ namespace PlantPlanet.Level
             CreateLands();
             MainStorage.AddAll(config.initialStorage);
 
-            Food.MinStamina = Balance.defaultMinStamina;
+            Food.MinStamina = Mathf.Clamp(Balance.defaultMinStamina, 0f, Balance.maxStamina);
+            Food.EatUntil = Mathf.Clamp(Mathf.Max(Balance.defaultEatUntil, Food.MinStamina), 0f, Balance.maxStamina);
             foreach (var def in Ingredients.items)
                 if (def != null && def.isFood) Food.Supplied.Add(def.kind);
 

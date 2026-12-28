@@ -79,8 +79,9 @@ namespace PlantPlanet.Level
             Session.OnOutcome += HandleOutcome;
             Session.OnLandChanged += HandleLandChanged;
 
-            planetView.Bind(Session, database, mainCamera);
             hud.ShowInGame();
+            Canvas.ForceUpdateCanvases();
+            planetView.Bind(Session, database, mainCamera, hud);
         }
 
         /// <summary>使用目前關卡設定重新開始。</summary>
@@ -193,6 +194,8 @@ namespace PlantPlanet.Level
             }
             planetView.OnLandSelected -= HandleLandSelected;
             planetView.OnLandSelected += HandleLandSelected;
+            planetView.OnEmptySpaceClicked -= HandleEmptySpaceClicked;
+            planetView.OnEmptySpaceClicked += HandleEmptySpaceClicked;
         }
 
         /// <summary>確保關卡介面物件存在。</summary>
@@ -208,6 +211,13 @@ namespace PlantPlanet.Level
         private void HandleLandSelected(int landIndex)
         {
             hud.OpenLandInspector(landIndex);
+        }
+
+        /// <summary>點擊星球外部空白區時，依設定自動關閉下方資訊面板。</summary>
+        private void HandleEmptySpaceClicked()
+        {
+            if (hud != null && hud.closePopupOnClickOutside)
+                hud.CloseInspector();
         }
     }
 }

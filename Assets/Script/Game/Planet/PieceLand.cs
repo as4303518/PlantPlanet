@@ -117,6 +117,7 @@ namespace PlantPlanet.Game
             displayStr = UICodeName.None,
             btnSprPath = "FunctionBtn",
             OnClickCb = () => mFunc.OpenCorrespondArchitecturePopup(curArchitectureObj).Forget()
+            
         };
 
         /// <summary>

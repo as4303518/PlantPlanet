@@ -39,8 +39,11 @@ namespace PlantPlanet.Level
         [Tooltip("進食一次所需時間（秒）")]
         public float eatDuration = 1.5f;
         /// <summary>工人進食的預設最低體力門檻。</summary>
-        [Tooltip("預設的最低體力要求（低於此值會去倉庫進食）")]
+        [Tooltip("預設的最低體力要求（低於或等於此值會去倉庫進食）")]
         public float defaultMinStamina = 30f;
+        /// <summary>工人開始進食後的預設吃飽目標體力。</summary>
+        [Tooltip("預設的吃飽目標體力（開始進食後吃到此值以上才繼續工作）")]
+        public float defaultEatUntil = 75f;
 
         /// <summary>每點士氣提供的效率加成倍率。</summary>
         [Header("士氣（星球共享，只影響關卡星球）")]
