@@ -16,6 +16,7 @@ namespace PlantPlanet.Game
 
         protected override void Dispose()
         {
+            base.Dispose();
         }
 
         public struct StoreArchFunc : IArchitectureFunc

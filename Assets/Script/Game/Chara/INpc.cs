@@ -9,16 +9,16 @@ namespace PlantPlanet.Game
     }
 
     /// <summary>
-    /// npc triggerÃþ«¬
+    /// npc triggerï¿½ï¿½ï¿½ï¿½
     /// </summary>
     public enum NpcWalkType
     {
         /// <summary>
-        /// ÂIÀ»¶i¤J¹ï¸Ü
+        /// ï¿½Iï¿½ï¿½ï¿½iï¿½Jï¿½ï¿½ï¿½
         /// </summary>
         TouchInDialog,
         /// <summary>
-        /// ÂIÀ»Åã¥Ü¹ï¸Ü®Ø
+        /// ï¿½Iï¿½ï¿½ï¿½ï¿½Ü¹ï¿½Ü®ï¿½
         /// </summary>
         TouchDisplayDialogBox
 

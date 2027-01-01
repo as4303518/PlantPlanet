@@ -13,58 +13,56 @@ MonoBehaviour:
   m_Name: TemporaryPack
   m_EditorClassIdentifier: 
   m_GroupName: TemporaryPack
-  m_Data:
-    m_SerializedData: []
   m_GUID: 5396442377616c441a30cc7ad8e3dbbf
   m_SerializeEntries:
-  - m_GUID: 2751f33d45fb6a441ae8fb4ffff08df7
-    m_Address: Assets/Application/Image/SpriteAtlas
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 5a5658daaeeb6394eacd4ae51041cbdd
-    m_Address: Assets/Application/Image/Common
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 0ba3c48d1f3bae846a8b5e5802ab6e45
     m_Address: Assets/Application/Image/Popup
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 6e1155ee21f25da429a23053ec8f6e33
-    m_Address: Assets/Application/Image/Piece
+    m_FolderGuid: 
+  - m_GUID: 2751f33d45fb6a441ae8fb4ffff08df7
+    m_Address: Assets/Application/Image/SpriteAtlas
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 337782d6dcb7e9b49a065e2b407b7975
-    m_Address: Assets/Application/Material
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: f3c9a04b0883e024ea82aa95290d8452
-    m_Address: Assets/Application/Prefab
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 5ef4613b59d5963449e7b833f137042e
-    m_Address: Assets/Scenes
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 5bd3be816383b3d42b34e4bfb820007a
-    m_Address: Assets/Application/Csv
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 2d9c59055d4aab14496ea38bf344ee69
     m_Address: Assets/Application/Image/Architecture
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 337782d6dcb7e9b49a065e2b407b7975
+    m_Address: Assets/Application/Material
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5a5658daaeeb6394eacd4ae51041cbdd
+    m_Address: Assets/Application/Image/Common
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5ef4613b59d5963449e7b833f137042e
+    m_Address: Assets/Scenes
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6e1155ee21f25da429a23053ec8f6e33
+    m_Address: Assets/Application/Image/Piece
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: 3a7bb406ece62c342a60f70353ef5e2e, type: 2}
   m_SchemaSet:
     m_Schemas:
     - {fileID: 11400000, guid: be1d70ebe06088a49b5d33110e0f180a, type: 2}
     - {fileID: 11400000, guid: c09ca9507af0a8640a4cf613032b185f, type: 2}
+    m_SchemaDisplayOrder: []
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

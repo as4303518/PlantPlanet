@@ -50,7 +50,17 @@ namespace PlantPlanet.Game
         {
             aData= data;
             mFunc = _mfunc;
+            gameObject.SetActive(true);
             await CreatePiece();
+        }
+
+        protected override void Dispose()
+        {
+            for (int i = pieceLIst.Count - 1; i >= 0; i--)
+            {
+                pieceLIst[i]?.ReturnToPool();
+            }
+            pieceLIst.Clear();
         }
 
         /// <summary>

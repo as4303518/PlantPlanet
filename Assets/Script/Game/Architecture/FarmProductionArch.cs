@@ -20,7 +20,7 @@ namespace PlantPlanet.Game
 
         protected override void Dispose()
         {
-            aData.RemoveFarmProductionDataAtAll();
+            aData?.RemoveFarmProductionDataAtAll();
             base.Dispose();
         }
 
@@ -45,7 +45,8 @@ namespace PlantPlanet.Game
             /// </summary>
             public void RemoveFarmProductionDataAtAll()
             {
-                for (int i = 0; i < farmProductionArchDatas.Count; i++) RemoveFarmProductionData(farmProductionArchDatas[i]);
+                for (int i = farmProductionArchDatas.Count - 1; i >= 0; i--)
+                    farmProductionArchDatas[i].StopOperation();
                 farmProductionArchDatas.Clear();
             }
 

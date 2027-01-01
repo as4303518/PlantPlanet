@@ -15,66 +15,50 @@ namespace Common.Support
         /// <summary>
         /// 返回物件池
         /// </summary>
-        /// <param name="type"></param>
         /// <param name="obj"></param>
         public static void ReturnToPool(this PoolObject obj)
         {
-            string[] enumArr = Enum.GetNames(typeof(PoolObjectType));
-            PoolObjectType mPoolObjectType = PoolObjectType.None;
+            if (obj == null) return;
 
-            for (int i = 0; i < enumArr.Length; i++)
+            if (obj.PoolType == PoolObjectType.None)
             {
-                var tarEnum = enumArr[i];
-                if (obj.name.Length < tarEnum.Length) continue;
-                /*Debug.Log("測試1=>" + tarEnum);
-                Debug.Log("測試2=>"+ obj.name.Substring(0, tarEnum.Length));*/
-                if (obj.name.Substring(0, tarEnum.Length) == tarEnum)
-                {
-                    mPoolObjectType = (PoolObjectType)Enum.Parse(typeof(PoolObjectType), tarEnum);
-                    break;
-                }
-            }
-
-            if (mPoolObjectType == PoolObjectType.None)
-            {
-                Debug.LogError("Cant Find ObjPoolType=>" + obj.name);
+                Debug.LogError("PoolObject 未設定 PoolType（可能非由物件池生成）=>" + obj.name);
                 return;
             }
 
+            if (ObjectPoolManager.Instance == null) return;
 
-              ObjectPoolManager.Instance.ReturnToPool(mPoolObjectType, obj);
-
-
+            ObjectPoolManager.Instance.ReturnToPool(obj.PoolType, obj);
         }
 
         /// <summary>
-        /// 返回物件池
+        /// 將直接子物件中的 PoolObject 返回物件池（包含隱藏中的子物件，不誤抓自身與多層孫物件）
         /// </summary>
-        /// <param name="type"></param>
-        /// <param name="obj"></param>
+        /// <param name="parent"></param>
         public static void AllChildsReturnToPool(this Transform parent)
         {
-            if (parent.childCount <= 0) return;
+            if (parent == null || parent.childCount <= 0) return;
 
-            var list=parent.GetComponentsInChildren<PoolObject>();
-            for (int i=0;i<list.Length;i++) 
+            for (int i = parent.childCount - 1; i >= 0; i--)
             {
-                var obj = list[i];
-                obj.ReturnToPool();
+                if (parent.GetChild(i).TryGetComponent<PoolObject>(out var poolObj))
+                {
+                    poolObj.ReturnToPool();
+                }
             }
-
         }
 
         /// <summary>
         /// 生成
         /// </summary>
-        /// <param name="type"></param>
         /// <param name="obj"></param>
-        public static PoolObject Spawn(this MonoBehaviour obj, PoolObjectType tarObjEnum)
+        /// <param name="tarObjEnum"></param>
+        /// <param name="active"></param>
+        public static PoolObject Spawn(this MonoBehaviour obj, PoolObjectType tarObjEnum, bool active = false)
         {
             try
             {
-                return ObjectPoolManager.Instance.Spawn(tarObjEnum);
+                return ObjectPoolManager.Instance.Spawn(tarObjEnum, active);
             }
             catch (Exception e)
             {

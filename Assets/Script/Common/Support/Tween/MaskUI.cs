@@ -1,7 +1,9 @@
  using Common.Support;
 using Cysharp.Threading.Tasks;
+using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -24,6 +26,7 @@ namespace Common.Support {
         private Image maskImg;
 
         private MaskUIFunc mFunc;
+        private CancellationTokenSource fadeToken;
 
         public void Init(MaskUIFunc _func)
         {
@@ -47,14 +50,46 @@ namespace Common.Support {
             uint fadeVal = 0;//淡入淡出決定值
             if(mFunc.fadeOut)fadeVal = 1;
 
+            CancelFadeToken();
+            fadeToken = new CancellationTokenSource();
             maskImg.gameObject.SetUICanvasGroup(fadeVal);
-            maskImg.gameObject.eSetUICanvasGroup(
-                1-fadeVal,
-                cb:()=>
-                {
-                    this.ReturnToPool();
-                },
-                duration: mFunc.dur).Forget();
+            RunFadeAsync(1 - fadeVal, fadeToken.Token).Forget();
+        }
+
+        private async UniTaskVoid RunFadeAsync(float targetAlpha, CancellationToken token)
+        {
+            bool canceled = await maskImg.gameObject
+                .eSetUICanvasGroup(targetAlpha, duration: mFunc.dur, token: token)
+                .SuppressCancellationThrow();
+
+            if (!canceled && this != null && !IsInPool)
+            {
+                this.ReturnToPool();
+            }
+        }
+
+        private void CancelFadeToken()
+        {
+            if (fadeToken != null)
+            {
+                fadeToken.Cancel();
+                fadeToken.Dispose();
+                fadeToken = null;
+            }
+        }
+
+        protected override void Dispose()
+        {
+            CancelFadeToken();
+            if (maskImg != null && maskImg.TryGetComponent<CanvasGroup>(out var cg))
+            {
+                cg.DOKill();
+            }
+        }
+
+        private void OnDestroy()
+        {
+            CancelFadeToken();
         }
 
 

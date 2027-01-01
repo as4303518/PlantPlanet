@@ -136,7 +136,17 @@ namespace PlantPlanet.Game
 
         public abstract byte Level { get; }
 
-        protected abstract void Dispose();
+        protected override void Dispose()
+        {
+            if (tweenToken != null)
+            {
+                tweenToken.Cancel();
+                tweenToken.Dispose();
+                tweenToken = null;
+            }
+            if (archBtn != null)
+                archBtn.onClick.RemoveAllListeners();
+        }
 
 
         /// <summary>
@@ -153,7 +163,7 @@ namespace PlantPlanet.Game
         }
         protected void StopTween()
         {
-            tweenToken.Cancel();
+            tweenToken?.Cancel();
         }
         /// <summary>
         /// 建立建築時的tween
@@ -163,6 +173,8 @@ namespace PlantPlanet.Game
         public virtual async UniTask OnBuildArchitectureTween()
         {
             gameObject.SetActive(true);
+            tweenToken?.Cancel();
+            tweenToken?.Dispose();
             tweenToken = new CancellationTokenSource();
             //transform.tScale(Vector3.one).Forget();
             transform.localScale = Vector3.zero;
@@ -180,6 +192,8 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         public virtual async UniTask OnDestoryArchitectureTween()
         {
+            tweenToken?.Cancel();
+            tweenToken?.Dispose();
             tweenToken = new CancellationTokenSource();
             var sp = this.Spawn(PoolObjectType.MaskObj);
 

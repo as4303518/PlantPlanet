@@ -20,6 +20,10 @@ namespace Common.Support
         [Header("Pool Settings")]
         private Dictionary<PoolObjectType, Queue<PoolObject>> poolDictionary;
         /// <summary>
+        /// Prefab 快取表（啟動時建立一次，避免執行期重複反射）
+        /// </summary>
+        private Dictionary<PoolObjectType, PoolObject> prefabLookup;
+        /// <summary>
         /// 根據string來釋放poolDictionary對應的gameobject
         /// </summary>
         private Dictionary<PoolObjectClearKind, PoolObjectType[]> disuseObjectPool;
@@ -34,15 +38,39 @@ namespace Common.Support
 
         protected override void Init()
         {
-
             poolDictionary = new Dictionary<PoolObjectType, Queue<PoolObject>>();
+            prefabLookup = new Dictionary<PoolObjectType, PoolObject>();
 
-            disuseObjectPool= new Dictionary<PoolObjectClearKind, PoolObjectType[]>() 
+            disuseObjectPool = new Dictionary<PoolObjectClearKind, PoolObjectType[]>()
             {
-                {  PoolObjectClearKind.Game,new PoolObjectType[]{ PoolObjectType.Piece_} }
+                { PoolObjectClearKind.Game, new PoolObjectType[] { PoolObjectType.Piece_ } }
             };
 
+            BuildPrefabLookup();
             //InitializePools();
+        }
+
+        private void BuildPrefabLookup()
+        {
+            if (prefabManager == null)
+            {
+                Debug.LogError("[ObjectPoolManager] prefabManager 未指派！");
+                return;
+            }
+
+            var prefabType = prefabManager.GetType();
+            foreach (PoolObjectType type in Enum.GetValues(typeof(PoolObjectType)))
+            {
+                if (type == PoolObjectType.None) continue;
+
+                var field = prefabType.GetField(type.ToString() + "Prefab", DefaultBindingFlags);
+                if (field == null) continue;
+
+                if (field.GetValue(prefabManager) is PoolObject prefab && prefab != null)
+                {
+                    prefabLookup[type] = prefab;
+                }
+            }
         }
         #region public function
         void InitializePools()
@@ -63,23 +91,41 @@ namespace Common.Support
             }*/
         }
 
-        public PoolObject Spawn(PoolObjectType type)
+        public PoolObject Spawn(PoolObjectType type, bool active = false)
         {
-            if (!poolDictionary.ContainsKey(type))
+            if (type == PoolObjectType.None)
             {
-                poolDictionary.Add(type, new Queue<PoolObject>());
-            }
-            if (poolDictionary[type].Count == 0)
-            {
-                var tarSp = prefabManager.GetType().GetField(type.ToString() + "Prefab", DefaultBindingFlags).GetValue(prefabManager) as PoolObject;
-                PoolObject newObj = Instantiate(tarSp).GetComponent<PoolObject>();
-                //newObj.SetActive(false);
-                poolDictionary[type].Enqueue(newObj);
+                Debug.LogError("[ObjectPoolManager] 無法生成 PoolObjectType.None");
+                return null;
             }
 
-            PoolObject obj = poolDictionary[type].Dequeue();
+            if (!poolDictionary.TryGetValue(type, out var queue))
+            {
+                queue = new Queue<PoolObject>();
+                poolDictionary.Add(type, queue);
+            }
 
-            return obj;
+            while (queue.Count > 0)
+            {
+                PoolObject pooledObj = queue.Dequeue();
+                if (pooledObj == null) continue;
+
+                pooledObj.IsInPool = false;
+                pooledObj.gameObject.SetActive(active);
+                return pooledObj;
+            }
+
+            if (!prefabLookup.TryGetValue(type, out var tarSp) || tarSp == null)
+            {
+                Debug.LogError($"[ObjectPoolManager] 找不到 {type} 對應的 Prefab（請檢查 PoolObjectPrefabsManager）");
+                return null;
+            }
+
+            PoolObject newObj = Instantiate(tarSp);
+            newObj.PoolType = type;
+            newObj.IsInPool = false;
+            newObj.gameObject.SetActive(active);
+            return newObj;
         }
         /// <summary>
         /// 返回物件池
@@ -88,21 +134,26 @@ namespace Common.Support
         /// <param name="obj"></param>
         public void ReturnToPool(PoolObjectType type, PoolObject obj)
         {
-            if (!poolDictionary.ContainsKey(type))
+            if (obj == null) return;
+            if (obj.IsInPool) return;
+
+            if (type == PoolObjectType.None)
             {
-               // Debug.LogWarning($"No pool for type {type}. Destroying object.");
-              //  Destroy(obj);
+                Debug.LogError($"[ObjectPoolManager] 歸還物件失敗，PoolObjectType 為 None => {obj.name}");
                 return;
             }
 
-            var poolObj = obj.GetComponent<PoolObject>();
-            if (poolObj != null)
-                poolObj.EndState();
-            else
-                obj.gameObject.SetActive(false);
+            if (!poolDictionary.TryGetValue(type, out var queue))
+            {
+                queue = new Queue<PoolObject>();
+                poolDictionary.Add(type, queue);
+            }
 
-            obj.transform.SetParent(transform);
-            poolDictionary[type].Enqueue(obj);
+            obj.PoolType = type;
+            obj.IsInPool = true;
+            obj.EndState();
+            obj.transform.SetParent(transform, false);
+            queue.Enqueue(obj);
         }
 
         /// <summary>
@@ -110,26 +161,23 @@ namespace Common.Support
         /// </summary>
         /// <param name="kind"></param>
         /// <returns></returns>
-        public async UniTask ClearPool(PoolObjectClearKind kind ) 
+        public async UniTask ClearPool(PoolObjectClearKind kind)
         {
+            if (!disuseObjectPool.TryGetValue(kind, out var objArray)) return;
 
-            var objArray = disuseObjectPool[kind];
             List<UniTask> tasks = new List<UniTask>();
-            for (int i=0;i<objArray.Length;i++)
+            for (int i = 0; i < objArray.Length; i++)
             {
-                var tarObjType=objArray[i];
-                var tarEnumObj=poolDictionary[tarObjType];
+                var tarObjType = objArray[i];
+                if (!poolDictionary.TryGetValue(tarObjType, out var tarEnumObj)) continue;
 
-                for (int a = 0; a < tarEnumObj.Count; a++)
+                while (tarEnumObj.Count > 0)
                 {
-                    var tarObj=tarEnumObj.Dequeue();
+                    var tarObj = tarEnumObj.Dequeue();
+                    if (tarObj == null) continue;
 
-                    if(tarObj.GetComponent<PoolObject>())
-                    tasks.Add(tarObj.GetComponent<PoolObject>().Release());
-                    else
-                    Destroy(tarObj);
+                    tasks.Add(tarObj.Release());
                 }
-                    poolDictionary[tarObjType].Clear();
             }
 
             await UniTask.WhenAll(tasks);

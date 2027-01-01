@@ -6,7 +6,7 @@ UserSettings/
 Assembly-CSharp-firstpass.csproj
 Assembly-CSharp.csproj
 obj/
-
+AIFeedback/
 # Generated IDE files
 /.vs/
 /*.csproj

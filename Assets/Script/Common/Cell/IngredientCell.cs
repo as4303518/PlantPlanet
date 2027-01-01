@@ -56,6 +56,12 @@ namespace PlantPlanet.Game
             introduceInfoBtn.onClick.AddListener(OnClickIntroduceBtn);
         }
 
+        protected override void Dispose()
+        {
+            if (introduceInfoBtn != null)
+                introduceInfoBtn.onClick.RemoveAllListeners();
+        }
+
         /// <summary>
         /// 點擊素材
         /// </summary>

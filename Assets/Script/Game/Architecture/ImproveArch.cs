@@ -26,6 +26,7 @@ namespace PlantPlanet.Game
 
         private void SetButtonSetting()
         {
+            archBtn.onClick.RemoveAllListeners();
             archBtn.onClick.AddListener(() => mFunc.OpenArchFunctionBtnList());
         }
 
@@ -68,6 +69,7 @@ namespace PlantPlanet.Game
         }
         protected override void Dispose()
         {
+            base.Dispose();
             //因為建築還未刪，這時候跑加成數據刷新 也只會把沒刪掉的建築算進去
             //mFunc.refreshEffectValue();
 

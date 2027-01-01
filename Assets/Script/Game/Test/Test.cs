@@ -22,10 +22,7 @@ public class Test : MonoBehaviour
 
     public async UniTask TestA()
     {
-        tokenSource?.Cancel();
-        tokenSource = new CancellationTokenSource();
-        await graphic.tMaskHardHighLight(token: tokenSource);
-
+        
        /* if (spriteRenderer != null)
         {
             float width = spriteRenderer.sprite.rect.width / spriteRenderer.sprite.pixelsPerUnit;
@@ -42,7 +39,7 @@ public class Test : MonoBehaviour
                    coinIcon.transform.localScale = Vector3.one;
                });*/
 
-        
+
 
 
     }

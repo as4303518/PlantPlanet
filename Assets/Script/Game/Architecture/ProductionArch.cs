@@ -28,6 +28,7 @@ namespace PlantPlanet.Game
         /// </summary>
         private void SetButtonSetting() 
         {
+            archBtn.onClick.RemoveAllListeners();
             archBtn.onClick.AddListener(()=>mFunc.openArchFunctionBtnList());
         }
 
@@ -47,7 +48,8 @@ namespace PlantPlanet.Game
         protected override void Dispose()
         {
             //workerList. MainGameManager.Instance.workerManager.SetWorkerToIdleState
-            aData.Dispose();
+            base.Dispose();
+            aData?.Dispose();
         }
 
         /// <summary>
@@ -72,15 +74,16 @@ namespace PlantPlanet.Game
             /// </summary>
             public void Dispose() 
             {
-
-                InventoryQuantity.Clear();
+                Inventory?.InventoryQuantity?.Clear();
 
                 if (workerDataList != null)
+                {
                     for (int i = 0; i < workerDataList.Count; i++)
                         workerDataList[i].SetIdleToWorker();
+                    workerDataList.Clear();
+                }
 
-                workerDataList.Clear();
-                ingredientStateList.Clear();
+                ingredientStateList?.Clear();
             }
 
         }

@@ -51,29 +51,6 @@ namespace Common.Support
         }
 
         /// <summary>
-        /// 反光效果
-        /// </summary>
-        /// <returns></returns>
-        public static async UniTask tMaskHardHighLight(
-            this SpriteRenderer render, float dur = 1, int _frequency = -1,
-            Action cb = null, CancellationTokenSource token = null)
-        {
-            var style = MaskObj.MaskObjStyle.HardHighlight;
-            var sp = ObjectPoolManager.Instance.Spawn(PoolObjectType.MaskObj);
-            await sp.GetComponent<MaskObj>().Init(
-                new MaskObj.MaskObjFunc() 
-            {
-                    render=render,
-                    style=style,
-                     dur=dur,
-                     frequency=_frequency,
-                     token = token
-            });
-            // await UniTask.WaitForSeconds(dur,cancellationToken:token.Token);
-            cb?.Invoke();
-        }
-
-        /// <summary>
         /// 溶解效果
         /// </summary>
         /// <returns></returns>
@@ -126,46 +103,6 @@ namespace Common.Support
                whiteImg.SetCanvasGroup(1);
                await whiteImg.eSetCanvasGroup(0, duration: dur);
                Object.Destroy(whiteMask);*/
-        }
-        /// <summary>
-        /// 反光效果
-        /// </summary>
-        /// <returns></returns>
-        public static async UniTask tMaskHardHighLight(
-            this MaskableGraphic graphic, float dur = -1, int _frequency = -1,
-            Action<List<UnityEngine.Object>> recycle=null,Action cb = null, CancellationTokenSource token = null)
-        {
-            List<UnityEngine.Object> list = new List<UnityEngine.Object>();
-
-            Mask mask = null;
-            if (!graphic.TryGetComponent(out mask))
-            {
-                mask = graphic.AddComponent<Mask>();
-                list.Add(mask);
-            }
-
-            var whiteLine = new GameObject("MaskWhiteLine", typeof(RectTransform), typeof(Image));
-            list.Add(whiteLine);
-            whiteLine.transform.SetParentAndInit(graphic.transform);
-            var rect=whiteLine.GetComponent<RectTransform>();
-            var tarRect=graphic.GetComponent<RectTransform>();
-
-            rect.eulerAngles = new Vector3(0, 0, -30);
-            rect.sizeDelta = new Vector2(30, tarRect.rect.height+ 50);
-            float xPos = tarRect.rect.width / 2 + 50;
-            rect.anchoredPosition = new Vector2(-xPos, 0);
-
-            recycle?.Invoke(list);//如果動畫遭到中斷，要把新增的compenment刪除
-
-            if (dur < 0) dur = xPos / 500+0.3f;
-
-            await rect.DOAnchorPosX(xPos, dur)
-                .SetEase( Ease.InCirc)
-                .SetLoops(_frequency)
-                .WithCancellation(token.Token);
-
-            // await UniTask.WaitForSeconds(dur,cancellationToken:token.Token);
-            cb?.Invoke();
         }
         /// <summary>
         /// 放大或縮小

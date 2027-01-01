@@ -203,12 +203,13 @@ namespace PlantPlanet.Game
 
         public override void DestoryArchitecture()
         {
-            Dispose();
+            this.ReturnToPool();
         }
         protected override void Dispose()
         {
+            base.Dispose();
             mFunc.calcDateTime?.StopCalc();
-            this.ReturnToPool();
+            DisChargeAllWorker();
         }
         private void ButtonDispose() 
         {

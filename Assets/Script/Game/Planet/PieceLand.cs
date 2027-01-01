@@ -198,7 +198,7 @@ namespace PlantPlanet.Game
             await UpdateUI();
             await JudgeState();
             pieceUI.Init(new PieceUIDisplayFunc(aData.angleToZ, mRenderer.sprite)) ;
-            
+            gameObject.SetActive(true);
         }
         /// <summary>
         /// UI更新
@@ -544,6 +544,21 @@ namespace PlantPlanet.Game
         {
             curBuildingUnderConstructionObj?.DestoryArchitecture();
             curBuildingUnderConstructionObj = null;
+        }
+
+        protected override void Dispose()
+        {
+            if (tweenToken != null)
+            {
+                tweenToken.Cancel();
+                tweenToken.Dispose();
+                tweenToken = null;
+            }
+            isFocus = false;
+            ClearCurArchitecture();
+            ClearCurBuildArchitecture();
+            pieceUI?.CloseFunctionBtn();
+            pieceUI?.ClearPieceDisplayState();
         }
 
 

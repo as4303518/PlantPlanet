@@ -82,10 +82,7 @@ namespace PlantPlanet.Game
 
         protected override void Dispose()
         {
-            Debug.Log("There is currently no object that needs to be disposed of");
-            
-
-
+            base.Dispose();
         }
 
         public class ConsumeArchData : ArchitectureData

@@ -1,6 +1,7 @@
 using Common.Support;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
+using System.Threading;
 using TMPro;
 using UnityEngine;
 
@@ -20,6 +21,7 @@ namespace PlantPlanet.Common
         private TextMeshProUGUI displayText;
 
         private TipTextFunc mFunc;
+        private CancellationTokenSource lifeToken;
         public  void  Init(TipTextFunc _func) 
         {
             Format();
@@ -35,7 +37,17 @@ namespace PlantPlanet.Common
             if (mFunc.tipStyle != TipStyle.None) SetStyle();
             if(mFunc.distance>0) TweenMoveUI().Forget();
             if(mFunc.whetherToScale)  TweenScaleUI().Forget();
-            this.WaitSecond(mFunc.duration>1? mFunc.duration : 1, () => { this.ReturnToPool(); }).Forget();
+            lifeToken = new CancellationTokenSource();
+            WaitAndReturnAsync(mFunc.duration > 1 ? mFunc.duration : 1, lifeToken.Token).Forget();
+        }
+
+        private async UniTaskVoid WaitAndReturnAsync(float duration, CancellationToken token)
+        {
+            bool canceled = await UniTask.WaitForSeconds(duration, cancellationToken: token).SuppressCancellationThrow();
+            if (!canceled && this != null && !IsInPool)
+            {
+                this.ReturnToPool();
+            }
         }
         /// <summary>
         /// 設定設定style
@@ -106,17 +118,23 @@ namespace PlantPlanet.Common
         }
 
         /// <summary>
-        /// 設定結束後的狀態
+        /// 歸還物件池時清理計時器與動畫
         /// </summary>
-        public override void EndState()
+        protected override void Dispose()
         {
-            gameObject.SetActive(false);
+            Format();
         }
         /// <summary>
         /// 格式化
         /// </summary>
         public void Format()
         {
+            if (lifeToken != null)
+            {
+                lifeToken.Cancel();
+                lifeToken.Dispose();
+                lifeToken = null;
+            }
             moveToken?.Kill();
             moveToken = null;
             scaleToken?.Kill();

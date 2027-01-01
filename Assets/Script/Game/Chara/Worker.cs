@@ -32,10 +32,12 @@ namespace PlantPlanet.Game
         /// <param name="_data"></param>
         /// <returns></returns>
         public async UniTask Init(WorkerStateData _data)
-        {   
+        {
+            DeSubscription();
             aData = _data;
             aData.skin = this;
             SubscriptionEvent();
+            gameObject.SetActive(true);
             await UniTask.Yield();
             //生成皮膚
             
@@ -106,10 +108,14 @@ namespace PlantPlanet.Game
         /// 處置格式化
         /// 方便下一個worker匯入
         /// </summary>
-        protected void Dispose() 
+        protected override void Dispose() 
         {
-            DeSubscription();
-            aData = null;
+            if (aData != null)
+            {
+                DeSubscription();
+                if (aData.skin == this) aData.skin = null;
+                aData = null;
+            }
         }
         /// <summary>
         /// 訂閱事件
@@ -124,8 +130,9 @@ namespace PlantPlanet.Game
         /// </summary>
         private void DeSubscription()
         {
+            if (aData == null) return;
             aData.OnStateChange -= StateSetting;
-            move.OnCharaAngleCb -= SetPosZ;
+            if (move != null) move.OnCharaAngleCb -= SetPosZ;
         }
 
 

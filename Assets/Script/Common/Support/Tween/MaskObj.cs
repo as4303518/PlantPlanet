@@ -33,6 +33,7 @@ public class MaskObj : PoolObject
     #endregion
 
     private MaskObjFunc mFunc;
+    private Tween activeTween;
 
     public async UniTask Init(MaskObjFunc _func) 
     { 
@@ -49,16 +50,18 @@ public class MaskObj : PoolObject
         gameObject.SetActive(true);
         
 
+        var ct = mFunc.token != null ? mFunc.token.Token : CancellationToken.None;
+
         switch (mFunc.style) 
         {
             case MaskObjStyle.WhiteHighlight:
-                await WhiteHighlight();
+                await WhiteHighlight(ct);
                 break;
             case MaskObjStyle.Dissolve:
-                await Dissolve(mFunc.specifySprite,mFunc.fadeOut,mFunc.dur,mFunc.token.Token);
+                await Dissolve(mFunc.specifySprite, mFunc.fadeOut, mFunc.dur, ct);
                 break;
             case MaskObjStyle.HardHighlight:
-                await HardHighlight();
+                await HardHighlight(ct);
                 break;
         }
 
@@ -81,19 +84,29 @@ public class MaskObj : PoolObject
     /// <summary>
     /// 反白
     /// </summary>
-    private async UniTask WhiteHighlight() 
+    private async UniTask WhiteHighlight(CancellationToken token) 
     {
-        mSpr.maskInteraction = SpriteMaskInteraction.None;
-        string path = "Color/SetMaskColor.mat";
-        await LoadAssetManager.LoadAsset<Material>(ResourcesPath.MaterialPath + path, res =>mSpr.material=res);
-        mSpr.material.SetColor("Color", Color.white);
-        //加載材質
-        uint fadeVal = 0;//淡入淡出決定值
-        if (mFunc.fadeOut) fadeVal = 1;
-        mSpr.color = new Color(1, 1, 1, fadeVal);
-        await mSpr.DOColor(new Color(1, 1, 1, 1 - fadeVal), mFunc.dur)
-            .OnComplete(() => this.ReturnToPool())
-            .WithCancellation(mFunc.token.Token);
+        try
+        {
+            mSpr.maskInteraction = SpriteMaskInteraction.None;
+            string path = "Color/SetMaskColor.mat";
+            await LoadAssetManager.LoadAsset<Material>(ResourcesPath.MaterialPath + path, res => mSpr.material = res);
+            if (token.IsCancellationRequested || this == null) return;
+
+            mSpr.material.SetColor("Color", Color.white);
+            //加載材質
+            uint fadeVal = 0;//淡入淡出決定值
+            if (mFunc.fadeOut) fadeVal = 1;
+            mSpr.color = new Color(1, 1, 1, fadeVal);
+            activeTween?.Kill();
+            activeTween = mSpr.DOColor(new Color(1, 1, 1, 1 - fadeVal), mFunc.dur);
+            await activeTween.WithCancellation(token).SuppressCancellationThrow();
+        }
+        finally
+        {
+            if (this != null && !IsInPool)
+                this.ReturnToPool();
+        }
     }
 
 
@@ -102,49 +115,77 @@ public class MaskObj : PoolObject
     /// 溶解
     /// </summary>
     /// <returns></returns>
-    private async UniTask Dissolve(Sprite specifySpr,bool fadeOut,float dur,CancellationToken token)
+    private async UniTask Dissolve(Sprite specifySpr, bool fadeOut, float dur, CancellationToken token)
     {
-        mSpr.maskInteraction = SpriteMaskInteraction.None;
+        try
+        {
+            mSpr.maskInteraction = SpriteMaskInteraction.None;
 
-        mSpr.sprite=specifySpr;
-        string path = "Dissolve/DissolveShadowMat.mat";
-        await LoadAssetManager.LoadAsset<Material>(ResourcesPath.MaterialPath + path, res => mSpr.material = res);
+            mSpr.sprite = specifySpr;
+            string path = "Dissolve/DissolveShadowMat.mat";
+            await LoadAssetManager.LoadAsset<Material>(ResourcesPath.MaterialPath + path, res => mSpr.material = res);
+            if (token.IsCancellationRequested || this == null) return;
 
-        mSpr.material.SetColor("_Color", Color.white*7);
-        
-        uint fadeVal = 0;//淡入淡出決定值
-        if (fadeOut) fadeVal = 1;
-        mSpr.material.SetFloat("_Fade", fadeVal);
-        await mSpr.material.DOFloat(1 - fadeVal, "_Fade", dur)
-            .OnComplete(() => this.ReturnToPool())
-            .WithCancellation(token);
+            mSpr.material.SetColor("_Color", Color.white * 7);
+
+            uint fadeVal = 0;//淡入淡出決定值
+            if (fadeOut) fadeVal = 1;
+            mSpr.material.SetFloat("_Fade", fadeVal);
+            activeTween?.Kill();
+            activeTween = mSpr.material.DOFloat(1 - fadeVal, "_Fade", dur);
+            await activeTween.WithCancellation(token).SuppressCancellationThrow();
+        }
+        finally
+        {
+            if (this != null && !IsInPool)
+                this.ReturnToPool();
+        }
     }
     /// <summary>
     /// 反光
     /// </summary>
     /// <returns></returns>
-    private async UniTask HardHighlight() 
+    private async UniTask HardHighlight(CancellationToken token) 
     {
+        try
+        {
+            mSpr.sprite = null;
+            mSprMask.sprite = mFunc.render.sprite;
+            var lineSpr = whiteLine.GetComponent<SpriteRenderer>();
+            SetOrderDisplayThanMainSpr(lineSpr, 1);
+            var bond = mSprMask.bounds.size;
+            lineSpr.transform.localPosition = new Vector3(-(bond.x / 2) - 1, 0, 0);
+            whiteLine.gameObject.SetActive(true);
 
-        mSpr.sprite = null;
-        mSprMask.sprite = mFunc.render.sprite;
-        var lineSpr = whiteLine.GetComponent<SpriteRenderer>();
-        SetOrderDisplayThanMainSpr(lineSpr, 1);
-        var bond = mSprMask.bounds.size;
-        lineSpr.transform.localPosition= new Vector3(-(bond.x/2)-1, 0, 0);
-        whiteLine.gameObject.SetActive(true);
+            activeTween?.Kill();
+            if (mFunc.dur > 0)
+            {
+                activeTween = whiteLine.DOLocalMoveX(bond.x, mFunc.dur)
+                    .SetLoops(mFunc.frequency)
+                    .SetEase(Ease.InCirc);
+                await activeTween.WithCancellation(token).SuppressCancellationThrow();
+            }
+            else if (mFunc.dur < 0)
+            {
+                activeTween = whiteLine.DOLocalMoveX(bond.x, -mFunc.dur)
+                    .SetLoops(-1, LoopType.Restart)
+                    .SetEase(Ease.InCirc);
+                await activeTween.WithCancellation(token).SuppressCancellationThrow();
+            }
+        }
+        finally
+        {
+            if (this != null && !IsInPool)
+                this.ReturnToPool();
+        }
+    }
 
-        if (mFunc.dur > 0)
-            await whiteLine.DOLocalMoveX(bond.x , mFunc.dur)
-                .SetLoops(mFunc.frequency)
-                .SetEase(Ease.InCirc)
-                .WithCancellation(mFunc.token.Token);
-        else if (mFunc.dur< 0)
-            await whiteLine .DOLocalMoveX(bond.x, mFunc.dur )
-                .SetLoops(-1, LoopType.Restart)
-                .SetEase(Ease.InCirc)
-                .WithCancellation(mFunc.token.Token);
-
+    protected override void Dispose()
+    {
+        activeTween?.Kill();
+        activeTween = null;
+        if (whiteLine != null)
+            whiteLine.gameObject.SetActive(false);
     }
     /// <summary>
     /// 設置比主顯示圖片的圖層層級前面還是後面
