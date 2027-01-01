@@ -35,9 +35,8 @@ namespace PlantPlanet.Game
         {
             DeSubscription();
             aData = _data;
-            aData.skin = this;
             SubscriptionEvent();
-            gameObject.SetActive(true);
+            gameObject.SetActive(aData.IsVisible);
             await UniTask.Yield();
             //生成皮膚
             
@@ -105,6 +104,15 @@ namespace PlantPlanet.Game
         }
 
         /// <summary>
+        /// 依 Model 狀態切換角色顯示/隱藏
+        /// </summary>
+        private void SetVisible(bool visible)
+        {
+            if (this != null && gameObject != null)
+                gameObject.SetActive(visible);
+        }
+
+        /// <summary>
         /// 處置格式化
         /// 方便下一個worker匯入
         /// </summary>
@@ -113,7 +121,6 @@ namespace PlantPlanet.Game
             if (aData != null)
             {
                 DeSubscription();
-                if (aData.skin == this) aData.skin = null;
                 aData = null;
             }
         }
@@ -123,6 +130,7 @@ namespace PlantPlanet.Game
         private void SubscriptionEvent() 
         {
             aData.OnStateChange += StateSetting;
+            aData.OnVisibleChange += SetVisible;
             move.OnCharaAngleCb += SetPosZ;
         }
         /// <summary>
@@ -132,6 +140,7 @@ namespace PlantPlanet.Game
         {
             if (aData == null) return;
             aData.OnStateChange -= StateSetting;
+            aData.OnVisibleChange -= SetVisible;
             if (move != null) move.OnCharaAngleCb -= SetPosZ;
         }
 

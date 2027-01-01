@@ -48,26 +48,5 @@ namespace PlantPlanet.Game
 
         }
 
-        public class StoreArchData :InventoryArchitectureData
-        {
-            public override Inventory Inventory { get { return MUser.mUserData; } }
-
-            /// <summary>
-            /// 繼承指定倉庫
-            /// </summary>
-            public override Dictionary<IngredientKind, int> InventoryQuantity => MUser.mUserData.InventoryQuantity;
-
-
-          /*  public override void PutIngredientToInventory(IngredientKind kind, int count)
-            {
-                MUser.mUserData.SaveIngredientToInventory(kind,count);
-            }*/
-
-
-        }
-
-
-
-
     }
 }

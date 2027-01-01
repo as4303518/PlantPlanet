@@ -216,15 +216,6 @@ namespace PlantPlanet.Game
             archBtn.onClick.RemoveAllListeners();
         }
 
-
-        public class BuildingUnderConstructionData : ArchitectureData
-        {
-            /// <summary>
-            /// 等級
-            /// </summary>
-            protected new  byte level=0;
-        }
-
         public struct BuildingUnderConstructionFunc
         {
             /// <summary>

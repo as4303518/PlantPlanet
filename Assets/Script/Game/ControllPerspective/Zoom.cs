@@ -1,18 +1,13 @@
-using Cysharp.Threading.Tasks;
-using System.Collections;
-using System.Collections.Generic;
-using System.Threading;
 using UnityEngine;
 
 public class Zoom : MonoBehaviour
 {
-
-
-    [SerializeField]
     /// <summary>
-    /// 滑鼠滾輪的值
+    /// 縮放比例（0 = 最遠, 1 = 最近）
     /// </summary>
-    public float zoomValue=1;
+    [SerializeField]
+    public float zoomValue = 1f;
+
     [SerializeField]
     private Camera cam = null;
 
@@ -23,81 +18,127 @@ public class Zoom : MonoBehaviour
     private float cameraInitialVexYZoom = -2.5f;
 
     /// <summary>
+    /// 基礎近距離 orthographicSize
+    /// </summary>
+    [SerializeField]
+    private float baseOrthographicSize = 2f;
+
+    /// <summary>
     /// 最高增加上限
     /// </summary>
     [SerializeField]
-    private float cameraOrthographicZoom=2.5f;
+    private float cameraOrthographicZoom = 2.5f;
+
     /// <summary>
-    /// 高度
+    /// 高度變化幅度
     /// </summary>
     [SerializeField]
-    private float cameraVexYZoom=2.1f;
+    private float cameraVexYZoom = 2.1f;
+
+    /// <summary>
+    /// 設計基準寬高比（原本 1080x1920 = 0.5625；在 390x844 更瘦長螢幕上會自動放大 orthographicSize 保持水平可視寬度一致）
+    /// </summary>
+    [SerializeField]
+    private float referenceAspect = 1080f / 1920f;
+
+    [SerializeField]
+    private float touchZoomSpeed = 0.002f;
 
     public bool canMove = true;
 
-    private CancellationTokenSource zoomToken= new CancellationTokenSource();
+    private float lastAppliedAspect = -1f;
+    private float lastAppliedZoom = -1f;
+
+    private void Start()
+    {
+        Init();
+    }
 
     public void Init()
     {
-       // DetectScaleState(zoomToken.Token).Forget();
+        if (cam == null) cam = Camera.main;
+        ApplyCameraState(force: true);
     }
 
     private void Update()
     {
+        if (cam == null) return;
+
+        // 螢幕解析度或比例改變時（例如切到 390x844），自動重新套用攝影機補償
+        if (!Mathf.Approximately(cam.aspect, lastAppliedAspect))
+        {
+            ApplyCameraState(force: true);
+        }
+
         if (!canMove) return;
         DetectScaleState();
     }
 
     /// <summary>
-    /// �����Y�񪬺A
+    /// 偵測縮放輸入（支援編輯器/PC 滾輪與手機雙指縮放）
     /// </summary>
     private void DetectScaleState()
     {
+        bool changed = false;
 
 #if UNITY_ANDROID || UNITY_IOS
-            if (Input.touchCount == 2)
+        if (Input.touchCount == 2)
+        {
+            Touch touch0 = Input.GetTouch(0);
+            Touch touch1 = Input.GetTouch(1);
+
+            Vector2 touch0Prev = touch0.position - touch0.deltaPosition;
+            Vector2 touch1Prev = touch1.position - touch1.deltaPosition;
+
+            float prevMagnitude = (touch0Prev - touch1Prev).magnitude;
+            float curMagnitude = (touch0.position - touch1.position).magnitude;
+            float delta = curMagnitude - prevMagnitude;
+
+            if (!Mathf.Approximately(delta, 0f))
             {
-                Touch touch0 = Input.GetTouch(0);
-                Touch touch1 = Input.GetTouch(1);
-
-                // ��e�����m
-                Vector2 touch0Cur = touch0.position;
-                Vector2 touch1Cur = touch1.position;
-
-                // �e�@�V����m
-                Vector2 touch0Prev = touch0.position - touch0.deltaPosition;
-                Vector2 touch1Prev = touch1.position - touch1.deltaPosition;
-
-                // �e��Z��
-                float prevMagnitude = (touch0Prev - touch1Prev).magnitude;
-                float curMagnitude = (touch0Cur - touch1Cur).magnitude;
-
-                float delta = curMagnitude - prevMagnitude;
-
-                // ���ܬ۾��Y��
-                //  cam.orthographicSize -= delta * zoomSpeed;
-                //   cam.orthographicSize = Mathf.Clamp(cam.orthographicSize, minZoom, maxZoom);
+                zoomValue = Mathf.Clamp01(zoomValue + delta * touchZoomSpeed);
+                changed = true;
             }
-#endif
-#if UNITY_EDITOR
-            float scroll = Input.GetAxis("Mouse ScrollWheel");
-            zoomValue += scroll;
-            zoomValue = Mathf.Clamp01(zoomValue);
-            SetCameraStateFromZoomValue(zoomValue);
+        }
 #endif
 
+#if UNITY_EDITOR || UNITY_STANDALONE
+        float scroll = Input.GetAxis("Mouse ScrollWheel");
+        if (!Mathf.Approximately(scroll, 0f))
+        {
+            zoomValue = Mathf.Clamp01(zoomValue + scroll);
+            changed = true;
+        }
+#endif
+
+        if (changed)
+        {
+            ApplyCameraState(force: false);
+        }
     }
+
+    private void ApplyCameraState(bool force)
+    {
+        if (cam == null) return;
+        if (!force && Mathf.Approximately(zoomValue, lastAppliedZoom) && Mathf.Approximately(cam.aspect, lastAppliedAspect))
+            return;
+
+        SetCameraStateFromZoomValue(zoomValue);
+        lastAppliedZoom = zoomValue;
+        lastAppliedAspect = cam.aspect;
+    }
+
     /// <summary>
-    /// 設置zoom值反饋到攝影機的設定上
+    /// 設置 zoom 值並依螢幕寬高比自動補償 orthographicSize（避免 390x844 瘦長螢幕左右裁切星球）
     /// </summary>
     private void SetCameraStateFromZoomValue(float zoom)
     {
-        cam.transform.localPosition = new Vector3(0, cameraInitialVexYZoom+zoom *cameraVexYZoom, cam.transform.position.z);
-        cam.orthographicSize =2+ (1-zoom)*cameraOrthographicZoom;
+        float aspectScale = (cam.aspect > 0f && cam.aspect < referenceAspect)
+            ? referenceAspect / cam.aspect
+            : 1f;
 
+        var localPos = cam.transform.localPosition;
+        cam.transform.localPosition = new Vector3(localPos.x, cameraInitialVexYZoom + zoom * cameraVexYZoom, localPos.z);
+        cam.orthographicSize = (baseOrthographicSize + (1f - zoom) * cameraOrthographicZoom) * aspectScale;
     }
-
-
-
-
 }

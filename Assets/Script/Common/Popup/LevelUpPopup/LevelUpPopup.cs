@@ -1,25 +1,31 @@
 using Common.Support;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
-using Newtonsoft.Json;
 using PlantPlanet.Common;
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.InteropServices;
 using System.Threading;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using static PlantPlanet.Game.PacCell;
-
 
 namespace PlantPlanet.Game
 {
-
-    public class LevelUpPopup:BasePopup
+    /// <summary>
+    /// 建築升級彈窗（純 View 樣板）：
+    /// - 只負責多語言渲染、Addressables 載圖、物件池子元件、DOTween 動畫與事件轉發
+    /// - 所有升級判斷與資訊組裝均由 LevelUpController 處理
+    /// </summary>
+    public class LevelUpPopup : BasePopup
     {
+        #region View Events
+
+        public event Action OnConfirmClicked;
+        public event Action<ProductionAndConsumption> OnInfoPacClicked;
+        public event Action OnClosed;
+
+        #endregion
+
         #region Common
         /// <summary>
         /// 標題文字
@@ -58,9 +64,7 @@ namespace PlantPlanet.Game
         /// </summary>
         [SerializeField]
         private CustomButton CancelBtn;
-
         #endregion
-
 
         #region ConsumePage
         [Header("consumePage")]
@@ -82,7 +86,7 @@ namespace PlantPlanet.Game
         [SerializeField]
         private TextMeshProUGUI upgradeLevelUpText;
         /// <summary>
-        /// 升級能力功能 母物件
+        /// 升級材料滾動容器
         /// </summary>
         [SerializeField]
         private ScrollRect levelUpConsumeCellScrollRect;
@@ -92,12 +96,10 @@ namespace PlantPlanet.Game
         [SerializeField]
         private Transform levelUpConsumeCellParent;
         /// <summary>
-        /// 升級後等級
-        /// (多語言用
+        /// 消耗標題文字（多語言）
         /// </summary>
         [SerializeField]
         private TextMeshProUGUI consumeTitleText;
-
         #endregion
 
         #region InfoPage
@@ -108,19 +110,18 @@ namespace PlantPlanet.Game
         [SerializeField]
         private Transform infoPage;
         /// <summary>
-        /// 升級能力功能 母物件
+        /// 升級能力功能滾動容器
         /// </summary>
         [SerializeField]
         private ScrollRect levelUpPacCellScrollRect;
         /// <summary>
-        /// 升級能力功能 母物件
+        /// 升級能力功能母物件
         /// </summary>
         [SerializeField]
         private Transform levelUpPacCellParent;
-
         #endregion
 
-        #region tween
+        #region Tween
         [Header("Tween")]
         /// <summary>
         /// tab滑動板塊
@@ -133,10 +134,13 @@ namespace PlantPlanet.Game
         /// </summary>
         [SerializeField]
         private RectTransform arrowHole;
-        #endregion
-        #region data  &  prefab
-        [Header("prefab")]
 
+        private CancellationTokenSource tabSwitchToken;
+        private CancellationTokenSource levelArrowTweenToken;
+        #endregion
+
+        #region Prefab & Runtime State
+        [Header("prefab")]
         /// <summary>
         /// 消耗細項cell
         /// </summary>
@@ -149,493 +153,285 @@ namespace PlantPlanet.Game
         [SerializeField]
         private GameObject infoPacCellPrefab;
 
-        /// <summary>
-        /// data
-        /// </summary>
-        private LevelUpPopupFunc mFunc;
+        private readonly List<LevelUpConsumeCell> activeConsumeCells = new List<LevelUpConsumeCell>();
+        private CancellationTokenSource lifecycleCts;
+        private bool isDisposed;
         #endregion
 
-
-
-        public async UniTask Init(LevelUpPopupFunc _func) 
+        /// <summary>
+        /// 依 Controller 組裝好的 ViewData 進行完整非同步渲染
+        /// </summary>
+        public async UniTask RenderAsync(LevelUpViewData viewData)
         {
-            mFunc=_func;
-            await UpdateUI();
+            CancelLifecycleCts();
+            lifecycleCts = new CancellationTokenSource();
+            var ct = lifecycleCts.Token;
+            isDisposed = false;
+
+            curLevelText.text = "LV:" + viewData.CurLevel;
+            upgradeLevelUpText.text = "LV:" + viewData.NextLevel;
+
+            var tasks = new List<UniTask>
+            {
+                BindLocalizedTextsAsync(viewData, ct),
+                BuildConsumePageAsync(viewData, ct),
+                BuildInfoPageAsync(viewData, ct)
+            };
+
+            await UniTask.WhenAll(tasks);
+
+            if (ct.IsCancellationRequested || this == null) return;
+
             SetButtonSetting();
             OnClickConsumeTab();
         }
 
-
-        private async UniTask UpdateUI()
-        { 
-            List<UniTask>list=new List<UniTask>();
-            list.Add(UICodeName.LevelUpPopup.eTranslate(str => titleText.text = str));
-           list.Add( UICodeName.Consume.eTranslate(str => { consumeTabText.text = str; }));
-            list.Add(UICodeName.Info.eTranslate(str => infoTabText.text = str));
-            list.Add(UICodeName.ConsumeIngredients.eTranslate(str => { consumeTitleText.text = str; }));
-            list.Add(UICodeName.Cancel.eTranslate(str => CancelBtn.SetChildBtnText(str) ));
-            list.Add(levelUpConfirmBtn.JudgeCondition(new ConditionCustomButton.ConditionCustomButtonFunc
-            (
-            () => mFunc.curLevel< mFunc.kind.MaxLevel(),
-            "BlueSquare",
-            UICodeName.LevelUp,
-            "DarkGarySquare",
-             UICodeName.AchieveMaxLevel
-            )));
-            curLevelText.text = "LV:" + mFunc.curLevel;
-            upgradeLevelUpText.text = "LV:" + (mFunc.curLevel+1);
-
-            list.Add(SetConsumePage());
-            list.Add(SetInfoPage());
-            await UniTask.WhenAll(list);
-        }
-
-        private void SetButtonSetting() 
-        {
-            ButtonDispose();
-            filterBtn.onClick.AddListener(()=>OnClickCloseBtn().Forget());
-            CancelBtn.onClick.AddListener(()=>OnClickCloseBtn().Forget());
-            infoTab.onClick.AddListener(OnClickInfoTab);
-            consumeTab.onClick.AddListener(OnClickConsumeTab);
-
-            levelUpConfirmBtn.onClick.AddListener(OnLevelUpBtn);
-        }
         /// <summary>
-        /// 設定ConsumePage頁面
+        /// 由 Controller 在庫存變更時推播刷新各消耗項目顯示
         /// </summary>
-        private async UniTask SetConsumePage() 
+        public void RefreshConsumeCounts(Func<IngredientKind, int> getPossessCount)
         {
-            List<UniTask> list=new List<UniTask>();
-            List<GameObject> activeList=new List<GameObject>();
-            var condition = mFunc.kind.GetArchitectureConsumeInfo((byte)(mFunc.curLevel+1));
+            if (getPossessCount == null) return;
 
-            if(condition.levelUpConsume!=null)
-            for (int i=0;i<condition.levelUpConsume.Count;i++) 
+            for (int i = 0; i < activeConsumeCells.Count; i++)
             {
-                GameObject cell = null;
-                if (i < levelUpConsumeCellParent.childCount)
-                    cell = levelUpConsumeCellParent.GetChild(i).gameObject;
-                else
-                    cell = Instantiate(levelUpConsumeCellPrefab);
+                var cell = activeConsumeCells[i];
+                if (cell != null)
+                    cell.UpdateCountDisplay(getPossessCount(cell.Kind));
+            }
+        }
 
-                activeList.Add(cell);
-                cell.transform.SetParentAndInit(levelUpConsumeCellParent);
-              list.Add(  cell.GetComponent<LevelUpConsumeCell>().Init(condition.levelUpConsume[i]));
+        /// <summary>
+        /// 對材料不足的項目播放抖動提示
+        /// </summary>
+        public void PlayInsufficientShake(HashSet<IngredientKind> insufficientKinds)
+        {
+            if (insufficientKinds == null || insufficientKinds.Count == 0) return;
 
+            for (int i = 0; i < activeConsumeCells.Count; i++)
+            {
+                var cell = activeConsumeCells[i];
+                if (cell != null && insufficientKinds.Contains(cell.Kind))
+                    cell.ConsumeTextTween().Forget();
+            }
+        }
+
+        #region Rendering Helpers
+
+        private async UniTask BindLocalizedTextsAsync(LevelUpViewData viewData, CancellationToken ct)
+        {
+            var tasks = new List<UniTask>
+            {
+                UICodeName.LevelUpPopup.eTranslate(str => { if (!ct.IsCancellationRequested && titleText != null) titleText.text = str; }),
+                UICodeName.Consume.eTranslate(str => { if (!ct.IsCancellationRequested && consumeTabText != null) consumeTabText.text = str; }),
+                UICodeName.Info.eTranslate(str => { if (!ct.IsCancellationRequested && infoTabText != null) infoTabText.text = str; }),
+                UICodeName.ConsumeIngredients.eTranslate(str => { if (!ct.IsCancellationRequested && consumeTitleText != null) consumeTitleText.text = str; }),
+                UICodeName.Cancel.eTranslate(str => { if (!ct.IsCancellationRequested && CancelBtn != null) CancelBtn.SetChildBtnText(str); }),
+                levelUpConfirmBtn.JudgeCondition(new ConditionCustomButton.ConditionCustomButtonFunc(
+                    () => viewData.CanUpgradeByLevel,
+                    "BlueSquare",
+                    UICodeName.LevelUp,
+                    "DarkGarySquare",
+                    UICodeName.AchieveMaxLevel))
+            };
+
+            await UniTask.WhenAll(tasks);
+        }
+
+        private async UniTask BuildConsumePageAsync(LevelUpViewData viewData, CancellationToken ct)
+        {
+            activeConsumeCells.Clear();
+            var tasks = new List<UniTask>();
+            var activeObjects = new List<GameObject>();
+
+            if (viewData.ConsumeItems != null)
+            {
+                for (int i = 0; i < viewData.ConsumeItems.Count; i++)
+                {
+                    var item = viewData.ConsumeItems[i];
+                    GameObject cellObj = i < levelUpConsumeCellParent.childCount
+                        ? levelUpConsumeCellParent.GetChild(i).gameObject
+                        : Instantiate(levelUpConsumeCellPrefab);
+
+                    cellObj.transform.SetParentAndInit(levelUpConsumeCellParent);
+                    var cell = cellObj.GetComponent<LevelUpConsumeCell>();
+                    activeConsumeCells.Add(cell);
+                    activeObjects.Add(cellObj);
+                    tasks.Add(cell.Init(item.Requirement, item.PossessCount, ct));
+                }
             }
 
             LevelArrowTween();
-            await UniTask.WhenAll(list);
-            for (int i = 0; i < activeList.Count; i++) activeList[i].SetActive(true);
-           // levelUpConsumeCellParent.SetActiveChildObj(true);
+            await UniTask.WhenAll(tasks);
+
+            if (ct.IsCancellationRequested || this == null) return;
+
+            for (int i = 0; i < activeObjects.Count; i++)
+                activeObjects[i].SetActive(true);
         }
 
-        /// <summary>
-        /// 設定info頁面
-        /// </summary>
-        private async UniTask SetInfoPage()
+        private async UniTask BuildInfoPageAsync(LevelUpViewData viewData, CancellationToken ct)
         {
-            switch (mFunc.kind.GetArchitectureType())
+            if (viewData.InfoGroups == null || viewData.InfoGroups.Count == 0)
             {
-                case ArchitectureType.Production:
-                case ArchitectureType.Fabrication:
-                    await ProductionArchInfo();
-                    break;
-                case ArchitectureType.ImproveMorale:
-                case ArchitectureType.ImproveProduct:
-                case ArchitectureType.ImproveSpeed:
-
-                    break;
-            
+                infoPage.gameObject.SetActive(false);
+                return;
             }
-        }
-        #region 生產類型的資訊卡
-        /// <summary>
-        /// 占用的子物件
-        /// 計算cell用(優化用
-        /// </summary>
-        private int isGetChild = 0;
-        /// <summary>
-        /// 生產條件建築資訊
-        /// </summary>
-        /// <returns></returns>
-        private async UniTask ProductionArchInfo() 
-        {
-            //必須開啟 LayoutRebuilder.ForceRebuildLayoutImmediate(PacCellListBackgroundParent)才會有作用;
-            infoPage.gameObject.SetActive(true); 
-            List<UniTask> list = new List<UniTask>();
-             isGetChild = 0;
 
-            list.Add(CreatePopuplationCellInfo());
-            list.Add(CreateProductionCellInfo());
+            // 必須開啟 LayoutRebuilder.ForceRebuildLayoutImmediate 才會生效
+            infoPage.gameObject.SetActive(true);
 
-          //  levelUpPacCellParent.SetActiveChildObj(true);
-            await UniTask.WhenAll(list);
-            infoPage.gameObject.SetActive(false);
-
-        }
-        /// <summary>
-        /// 生產人口與欄位增加的資訊cell
-        /// </summary>
-        /// <returns></returns>
-        private async UniTask CreatePopuplationCellInfo() 
-        {
-            var otherStyle = GetPopulationStyle();
-            if (otherStyle.Count > 0)
+            var tasks = new List<UniTask>(viewData.InfoGroups.Count);
+            for (int i = 0; i < viewData.InfoGroups.Count; i++)
             {
-
-                GameObject sp = null;
-                if (levelUpPacCellParent.childCount > 0)
-                    sp = levelUpPacCellParent.GetChild(0).gameObject;
-                else
-                    sp = Instantiate(infoPacCellPrefab);
-
-                isGetChild += 1;
-
-                sp.transform.SetParentAndInit(levelUpPacCellParent);
-                sp.SetActive(true);
-                await sp.GetComponent<LevelUpInfoPacCell>().Init(new LevelUpInfoPacCell.LevelUpInfoPacCellFunc()
-                {
-                    mStyleList = otherStyle,
-                    InfoPopupCb = null,
-                    tidyContentRect = TidyContentRect
-
-                });
-            }}
-
-        /// <summary>
-        /// 生產欄位的資訊cell
-        /// </summary>
-        /// <returns></returns>
-        private async UniTask CreateProductionCellInfo()
-        {
-            List<UniTask> list = new List<UniTask>();
-
-            var levelUpProduction = mFunc.kind.GetArchitectureConsumeInfo((byte)(mFunc.curLevel + 1));
-            for (int i = 0; i < levelUpProduction.productionAndConsumptionList.Count; i++)
-            {
-                var pac = levelUpProduction.productionAndConsumptionList[i];
-                GameObject sp = null;
-
-                if (levelUpPacCellParent.childCount > (i + isGetChild))
-                    sp = levelUpPacCellParent.GetChild((i + isGetChild)).gameObject;
-                else
-                    sp = Instantiate(infoPacCellPrefab);
+                var group = viewData.InfoGroups[i];
+                GameObject sp = i < levelUpPacCellParent.childCount
+                    ? levelUpPacCellParent.GetChild(i).gameObject
+                    : Instantiate(infoPacCellPrefab);
 
                 sp.transform.SetParentAndInit(levelUpPacCellParent);
                 sp.SetActive(true);
 
-                list.Add(sp.GetComponent<LevelUpInfoPacCell>().Init(new LevelUpInfoPacCell.LevelUpInfoPacCellFunc()
+                Action infoPopupCb = null;
+                if (group.TargetPac.HasValue)
                 {
-                    mStyleList = GetProductionStyle(pac),
-                    InfoPopupCb = () => mFunc.InfoPopupCb(pac).Forget(),
-                    tidyContentRect = TidyContentRect
-                }));
-            }
-            await UniTask.WhenAll(list);
-        }
-
-        /// <summary>
-        /// 檢查是否有人口與欄位或者特效變化
-        /// </summary>
-        /// <param name="pac"></param>
-        /// <returns></returns>
-        private List<PacCellFunc> GetPopulationStyle()
-        {
-            List<PacCellFunc> pacCellList = new List<PacCellFunc>();
-
-            var originePop = mFunc.kind.GetArchitecturePopulationFormLevelOfKind(mFunc.curLevel);
-            var newPop = mFunc.kind.GetArchitecturePopulationFormLevelOfKind((byte)(mFunc.curLevel + 1));
-
-            if (originePop < newPop)
-            {
-                if (ArchitectureFixedData.SpecialProductionArchitecture.Contains(mFunc.kind))
-                    pacCellList.Add(new PacCellFunc()
-                    {
-                        mStyle = LevelUpInfoPacCell.ProductionStyle.AddField,
-                        curCount = originePop,
-                        newCount = newPop
-                    });
-                else
-                    pacCellList.Add(new PacCellFunc()
-                    {
-                        mStyle = LevelUpInfoPacCell.ProductionStyle.Population,
-                        curCount = originePop,
-                        newCount = newPop
-                    });
-            }
-
-            var archInfo = mFunc.kind.GetInfo();
-
-            return pacCellList;
-        }
-        /// <summary>
-        /// 獲得產能建築的生產條件變化
-        /// </summary>
-        /// <param name="pac"></param>
-        /// <returns></returns>
-        private List<PacCellFunc> GetProductionStyle(ProductionAndConsumption pac)
-        {
-            List<PacCellFunc> pacCellList = new List<PacCellFunc>();
-            var accumulateCondition = mFunc.kind.GetArchitectureProduceList(mFunc.curLevel);
-
-            if (!accumulateCondition.Contains(pac))
-            {
-                pacCellList.Add(new PacCellFunc()
-                {
-                    mStyle = LevelUpInfoPacCell.ProductionStyle.NewProductionCondition,
-                    newPac = pac
-                });
-            }
-            else
-            {
-                var condition = accumulateCondition.First(c => c == pac);
-
-                if (pac.consumeTime < condition.consumeTime)
-                {
-                    IngredientKind mKind = pac.GetMainProduct();
-
-
-                    pacCellList.Add(new PacCellFunc()
-                    {
-                        mStyle = LevelUpInfoPacCell.ProductionStyle.ProductionReduceOfTime,
-                        kind = mKind,
-                        newCount = pac.consumeTime,
-                        curCount = condition.consumeTime
-                    });
+                    var targetPac = group.TargetPac.Value;
+                    infoPopupCb = () => OnInfoPacClicked?.Invoke(targetPac);
                 }
 
-                if (pac.productIngredient != null)
-                    for (int i = 0; i < pac.productIngredient.Count; i++)
-                    {
-                        var vac = pac.productIngredient[i];
-                        var conditionKind = condition.productIngredient.First(c => vac.kind == c.kind);
-                        if (conditionKind.count < vac.count)
-                            pacCellList.Add(new PacCellFunc()
-                            {
-                                mStyle = LevelUpInfoPacCell.ProductionStyle.ProductionAdd,
-                                kind = vac.kind,
-                                newCount = vac.count,
-                                curCount = conditionKind.count
-                            });
-                    }
-                if (pac.consumeExchange != null)
-                    for (int i = 0; i < pac.consumeExchange.Count; i++)
-                    {
-                        var vac = pac.consumeExchange[i];
-                        var conditionKind = condition.consumeExchange.First(c => vac.kind == c.kind);
-                        if (conditionKind.count > vac.count)
-                            pacCellList.Add(new PacCellFunc()
-                            {
-                                mStyle = LevelUpInfoPacCell.ProductionStyle.ProductionConsumeReduce,
-                                kind = vac.kind,
-                                newCount = vac.count,
-                                curCount = conditionKind.count
-                            });
-                    }
-
-            }
-            
-
-            return pacCellList;
-
-        }
-
-
-        #endregion
-
-        #region 效果類型的資訊卡
-
-        private async UniTask CreateEffectCellInfo()
-        {
-            List<UniTask> list = new List<UniTask>();
-            var effcetCellList = GetEffectStyle();
-            for (int i = 0; i < effcetCellList.Count; i++)
-            {
-                var cellData = effcetCellList[i];
-                GameObject sp = null;
-                if (levelUpPacCellParent.childCount > (i + isGetChild))
-                    sp = levelUpPacCellParent.GetChild((i + isGetChild)).gameObject;
-                else
-                    sp = Instantiate(infoPacCellPrefab);
-
-                sp.transform.SetParentAndInit(levelUpPacCellParent);
-                sp.SetActive(true);
-
-                list.Add(sp.GetComponent<LevelUpInfoPacCell>().Init(new LevelUpInfoPacCell.LevelUpInfoPacCellFunc()
+                tasks.Add(sp.GetComponent<LevelUpInfoPacCell>().Init(new LevelUpInfoPacCell.LevelUpInfoPacCellFunc()
                 {
-                    mStyleList = new List<PacCellFunc>() { cellData},
-                    InfoPopupCb = null,
+                    mStyleList = group.StyleList,
+                    InfoPopupCb = infoPopupCb,
                     tidyContentRect = TidyContentRect
                 }));
-
-                await UniTask.WhenAll(list);
-            }
-        }
-
-
-        private List<PacCellFunc> GetEffectStyle()
-        {
-            List<PacCellFunc> pacCellList = new List<PacCellFunc>();
-            var extraDataList = mFunc.kind.GetInfo().extraAdditions;
-            if (extraDataList == null) return pacCellList;
-
-            var origineValueList = mFunc.kind.GetArchitectureEffectTotalFormLevelOfKind(mFunc.curLevel);
-            var newValueList = mFunc.kind.GetArchitectureEffectTotalFormLevelOfKind((byte)(mFunc.curLevel+1));
-
-            for (int i=0;i<extraDataList.Length;i++)
-            {
-                var newVal = newValueList[i];
-                var curVal=origineValueList[i];
-                if (curVal>= newVal) continue;
-
-                var extraData=extraDataList[i];
-                pacCellList.Add(new PacCellFunc() 
-                {
-                 mStyle= LevelUpInfoPacCell.ProductionStyle.AddEffecience,
-                  addStyle= extraData.addStyle,
-                  typeName= extraData.addType,
-                  newCount=newVal,
-                  curCount=curVal,
-                });
             }
 
-            return pacCellList;
+            await UniTask.WhenAll(tasks);
+
+            if (ct.IsCancellationRequested || this == null) return;
+
+            infoPage.gameObject.SetActive(false);
         }
 
         #endregion
-        /// <summary>
-        /// 點擊消耗tab
-        /// </summary>
+
+        #region UI Input & Tabs
+
+        private void SetButtonSetting()
+        {
+            ButtonDispose();
+            filterBtn.onClick.AddListener(() => OnClickCloseBtn().Forget());
+            CancelBtn.onClick.AddListener(() => OnClickCloseBtn().Forget());
+            infoTab.onClick.AddListener(OnClickInfoTab);
+            consumeTab.onClick.AddListener(OnClickConsumeTab);
+            levelUpConfirmBtn.onClick.AddListener(() => OnConfirmClicked?.Invoke());
+        }
+
         private void OnClickConsumeTab()
-        { 
+        {
             consumePage.gameObject.SetActive(true);
             infoPage.gameObject.SetActive(false);
             levelUpConsumeCellScrollRect.verticalNormalizedPosition = 1;
             SwitchTabTween(consumeTab.transform);
         }
-        /// <summary>
-        /// 點擊資訊tab
-        /// </summary>
+
         private void OnClickInfoTab()
         {
             consumePage.gameObject.SetActive(false);
             infoPage.gameObject.SetActive(true);
             levelUpPacCellScrollRect.verticalNormalizedPosition = 1;
             SwitchTabTween(infoTab.transform);
-
-        }
-        /// <summary>
-        /// 升級按鈕
-        /// </summary>
-        private void OnLevelUpBtn()
-        {
-            var condition = mFunc.kind.GetArchitectureConsumeInfo((byte)(mFunc.curLevel + 1));
-            if (condition.CanLevelUp)
-            {
-                mFunc.levelUpCb();
-                Dispose();
-                PopupManager.Instance.CloseAllPopup().Forget();
-            }
-            else
-            {
-                levelUpConsumeCellParent.EveryChild<LevelUpConsumeCell>(c => 
-                {
-                    if(c.isCountInsufficient)
-                    c.ConsumeTextTween().Forget();
-                });
-            }
         }
 
-        /// <summary>
-        /// 重新整理cell content 以符合該有的高度
-        /// </summary>
-        private void TidyContentRect() 
+        private void TidyContentRect()
         {
-            LayoutRebuilder.ForceRebuildLayoutImmediate(levelUpConsumeCellParent.GetComponent<RectTransform>());
+            if (levelUpConsumeCellParent != null)
+                LayoutRebuilder.ForceRebuildLayoutImmediate(levelUpConsumeCellParent.GetComponent<RectTransform>());
         }
+
+        #endregion
+
+        #region Tween & Cleanup
+
+        private void SwitchTabTween(Transform tarPos)
+        {
+            CancelToken(ref tabSwitchToken);
+            tabSwitchToken = new CancellationTokenSource();
+            btnSwitch.DOKill();
+            btnSwitch.DOMove(tarPos.position, 0.25f)
+                .WithCancellation(tabSwitchToken.Token)
+                .SuppressCancellationThrow()
+                .Forget();
+        }
+
+        private void LevelArrowTween()
+        {
+            CancelToken(ref levelArrowTweenToken);
+            levelArrowTweenToken = new CancellationTokenSource();
+            arrowHole.DOKill();
+            arrowHole.anchoredPosition = new Vector2(-250, arrowHole.anchoredPosition.y);
+            arrowHole.DOAnchorPosX(250, 1)
+                .SetLoops(-1, LoopType.Restart)
+                .WithCancellation(levelArrowTweenToken.Token)
+                .SuppressCancellationThrow()
+                .Forget();
+        }
+
         protected override void ButtonDispose()
         {
             filterBtn.onClick.RemoveAllListeners();
             CancelBtn.onClick.RemoveAllListeners();
             levelUpConfirmBtn.onClick.RemoveAllListeners();
             consumeTab.onClick.RemoveAllListeners();
-            infoTab.onClick.RemoveAllListeners();   
+            infoTab.onClick.RemoveAllListeners();
         }
 
         protected override void Dispose()
         {
+            if (isDisposed) return;
+            isDisposed = true;
+
+            CancelLifecycleCts();
+            CancelAllTweens();
+            ButtonDispose();
+
+            activeConsumeCells.Clear();
             levelUpConsumeCellParent.EveryChild<LevelUpConsumeCell>(c => c.OnDispose());
             levelUpPacCellParent.EveryChild<LevelUpInfoPacCell>(c => c.OnDispose());
-            
+
+            OnClosed?.Invoke();
         }
 
-        #region Tween
-        /// <summary>
-        /// tab switch 色塊 token
-        /// </summary>
-        private CancellationTokenSource tabSwitchToken=new CancellationTokenSource();
-        /// <summary>
-        /// 位移tab的背景色塊
-        /// </summary>
-        /// <param name="tarPos"></param>
-        private void SwitchTabTween(Transform tarPos) 
+        private void CancelLifecycleCts()
         {
-            tabSwitchToken?.Cancel();
-            tabSwitchToken = new CancellationTokenSource();
-            
-            btnSwitch.DOMove(tarPos.position, 0.25f).WithCancellation(tabSwitchToken.Token).Forget();
+            CancelToken(ref lifecycleCts);
         }
 
-        /// <summary>
-        /// 綠色箭頭特效token
-        /// </summary>
-        private CancellationTokenSource LevelArrowTweenToken = new CancellationTokenSource();
-        /// <summary>
-        /// 等級綠色箭頭的特效tween
-        /// </summary>
-        private void LevelArrowTween()
+        private void CancelAllTweens()
         {
-            LevelArrowTweenToken?.Cancel();
-            LevelArrowTweenToken = new CancellationTokenSource();
-            arrowHole.anchoredPosition = new Vector2(-250, arrowHole.anchoredPosition.y);
-            arrowHole.DOAnchorPosX(250,1).SetLoops(-1, LoopType.Restart)
-            .WithCancellation(LevelArrowTweenToken.Token).Forget();
+            CancelToken(ref tabSwitchToken);
+            CancelToken(ref levelArrowTweenToken);
+            if (btnSwitch != null) btnSwitch.DOKill();
+            if (arrowHole != null) arrowHole.DOKill();
         }
 
+        private static void CancelToken(ref CancellationTokenSource cts)
+        {
+            if (cts != null)
+            {
+                cts.Cancel();
+                cts.Dispose();
+                cts = null;
+            }
+        }
+
+        private void OnDestroy()
+        {
+            CancelLifecycleCts();
+            CancelAllTweens();
+        }
 
         #endregion
-
-
-        /// <summary>
-        /// LevelUpPopup的傳入資料
-        /// </summary>
-        public struct LevelUpPopupFunc 
-        {
-            /// <summary>
-            /// 當前等級
-            /// </summary>
-            public byte curLevel;
-
-            /// <summary>
-            /// 當前建築
-            /// </summary>
-            public ArchitectureKind kind;
-
-            /// <summary>
-            /// 詳細資訊視窗
-            /// </summary>
-            public Func<ProductionAndConsumption,UniTask> InfoPopupCb;
-
-            /// <summary>
-            /// 確定升級
-            /// </summary>
-            public Action levelUpCb;
-        }
-
-    }//----------class
-
-
-
-
-}//--------namespace
+    }
+}

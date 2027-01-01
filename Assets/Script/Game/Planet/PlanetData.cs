@@ -10,7 +10,7 @@ namespace PlantPlanet.Game
     /// <summary>
     /// 星期數據
     /// </summary>
-    public class PlanetData
+    public class PlanetData : ISaveableModel<PlanetSaveData>
     {
         /// <summary>
         /// 星球編號 方便運算辨識
@@ -94,12 +94,33 @@ namespace PlantPlanet.Game
         {
             data.archKind = ArchitectureKind.House;
 
-            data.archData = new StoreArch.StoreArchData() 
+            data.archData = new StoreArchData() 
             {
              LandData= data,
              Kind = ArchitectureKind.House,
              Level = 1
             };
+        }
+
+        public PlanetSaveData ToSaveData()
+        {
+            var save = new PlanetSaveData
+            {
+                num = num,
+                size = size,
+                lands = new List<PieceLandSaveData>(landDataList != null ? landDataList.Count : 0)
+            };
+
+            if (landDataList != null)
+            {
+                for (int i = 0; i < landDataList.Count; i++)
+                {
+                    if (landDataList[i] != null)
+                        save.lands.Add(landDataList[i].ToSaveData());
+                }
+            }
+
+            return save;
         }
 
 

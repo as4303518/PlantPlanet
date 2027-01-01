@@ -10,7 +10,7 @@ using System.Linq;
 
 namespace PlantPlanet.Game
 {
-    public class ProductionArch : Architecture<ProductionArch.ProductionArchData, ProductionArch.ProductionArchFunc>
+    public class ProductionArch : Architecture<ProductionArchData, ProductionArch.ProductionArchFunc>
     {
 
         /// <summary>
@@ -50,42 +50,6 @@ namespace PlantPlanet.Game
             //workerList. MainGameManager.Instance.workerManager.SetWorkerToIdleState
             base.Dispose();
             aData?.Dispose();
-        }
-
-        /// <summary>
-        /// 生產建築數據加載
-        /// </summary>
-        public class ProductionArchData : InventoryArchitectureData
-        {
-
-            /// <summary>
-            /// 倉庫系統
-            /// </summary>
-            private Inventory inventory;
-            /// <summary>
-            /// 倉庫系統拾取
-            /// </summary>
-            public override Inventory Inventory { get { return inventory; } }
-
-
-         
-            /// <summary>
-            /// 處置
-            /// </summary>
-            public void Dispose() 
-            {
-                Inventory?.InventoryQuantity?.Clear();
-
-                if (workerDataList != null)
-                {
-                    for (int i = 0; i < workerDataList.Count; i++)
-                        workerDataList[i].SetIdleToWorker();
-                    workerDataList.Clear();
-                }
-
-                ingredientStateList?.Clear();
-            }
-
         }
 
         public struct ProductionArchFunc:IArchitectureFunc

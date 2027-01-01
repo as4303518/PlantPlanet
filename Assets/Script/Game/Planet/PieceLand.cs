@@ -282,7 +282,7 @@ namespace PlantPlanet.Game
             curBuildingUnderConstructionObj = sp.GetComponent<BuildingUnderConstruction>();
 
             await sp.GetComponent<BuildingUnderConstruction>() .Init(
-                new BuildingUnderConstruction.BuildingUnderConstructionData() 
+                new BuildingUnderConstructionData() 
                 {
                   Kind= kind,
                   Level=_level
@@ -334,7 +334,7 @@ namespace PlantPlanet.Game
                         curArchitectureObj = (Architecture)this.Spawn(PoolObjectType.FarmProductionArch);
                         curArchitectureObj.transform.SetParentAndInit(architecturePoint);
                         await curArchitectureObj.GetComponent<FarmProductionArch>()
-                            .Init(data as FarmProductionArch.FarmProductionArchData,
+                            .Init(data as FarmProductionArchData,
                             new ProductionArch.ProductionArchFunc(
                                 this,
                                 () => MainGameManager.Instance.GetFocus(this),
@@ -347,7 +347,7 @@ namespace PlantPlanet.Game
                         curArchitectureObj = (Architecture)this.Spawn(PoolObjectType.ProductionArch);
                         curArchitectureObj.transform.SetParentAndInit(architecturePoint);
                         await curArchitectureObj.GetComponent<ProductionArch>()
-                            .Init(data as ProductionArch.ProductionArchData,
+                            .Init(data as ProductionArchData,
                             new ProductionArch.ProductionArchFunc(
                                 this,
                                 () => MainGameManager.Instance.GetFocus(this),
@@ -361,7 +361,7 @@ namespace PlantPlanet.Game
                     curArchitectureObj = (Architecture)this.Spawn(PoolObjectType.ConsumeArch);
                     curArchitectureObj.transform.SetParentAndInit(architecturePoint);
                     curArchitectureObj.GetComponent<ConsumeArch>().Init(
-                        data as ConsumeArch.ConsumeArchData,
+                        data as ConsumeArchData,
                         new ConsumeArch.ConsumeArchFunc(this, tweenIn)
                         ).Forget();
                     break;
@@ -386,7 +386,7 @@ namespace PlantPlanet.Game
                     curArchitectureObj.transform.SetParentAndInit(architecturePoint);
 
                     curArchitectureObj.GetComponent<StoreArch>().Init(
-                    data as StoreArch.StoreArchData,
+                    data as StoreArchData,
                     new StoreArch.StoreArchFunc(this,tweenIn)).Forget();
 
                     break;

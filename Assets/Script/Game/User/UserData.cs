@@ -140,6 +140,7 @@ namespace PlantPlanet.User
         /// <returns></returns>
         public void SaveIngredientToInventory(ProductionAndConsumption pac)
         {
+            if (pac.productIngredient == null) return;
             for (int i = 0; i < pac.productIngredient.Count; i++)
             {
                 var vac = pac.productIngredient[i];
@@ -185,6 +186,8 @@ namespace PlantPlanet.User
                 }
                 else
                     inventoryQuantity.Add(saveKind, count);
+
+                OnInventoryUpdate?.Invoke(inventoryQuantity);
             }
         }
 
@@ -204,6 +207,8 @@ namespace PlantPlanet.User
         /// <returns></returns>
         public bool CatchIngredientToIngredient(List<VolumeAndCount> vacList)
         {
+            if (vacList == null || vacList.Count == 0) return true;
+
             bool state = true;
             for (int i = 0; i < vacList.Count; i++)
             {

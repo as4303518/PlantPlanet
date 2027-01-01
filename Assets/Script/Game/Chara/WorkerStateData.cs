@@ -40,9 +40,18 @@ namespace PlantPlanet.Game
         private int transport =>Mathf.FloorToInt( MainGameManager.Instance.aData.morale);
 
         /// <summary>
-        /// 角色顯示在遊戲中的的實體皮膚
+        /// 角色是否顯示在場景上（由 View 訂閱 OnVisibleChange 響應，Model 不直接持有 View）
         /// </summary>
-        public Worker skin;
+        public event Action<bool> OnVisibleChange = null;
+
+        public bool IsVisible { get; private set; } = true;
+
+        private void SetVisible(bool visible)
+        {
+            if (IsVisible == visible) return;
+            IsVisible = visible;
+            OnVisibleChange?.Invoke(visible);
+        }
 
         /// <summary>
         /// 個人 工作，休息進度
@@ -81,6 +90,7 @@ namespace PlantPlanet.Game
                         break;
                     case WorkerState.Idle:
                         StopChara();
+                        SetVisible(true);
                         //取消動畫
                         //放回材料到原位
                         data = default;
@@ -371,33 +381,27 @@ namespace PlantPlanet.Game
             }
 
             //####非生產型建築(蓋建築)
-            if (data.pac.productIngredient == null || data.pac.productIngredient.Count <= 0) 
+            if (data.pac.productIngredient == null || data.pac.productIngredient.Count <= 0)
             {
                 Debug.Log("蓋建築");
-                skin.gameObject.SetActive(false);
-                //skin?.ReturnToPool();
+                SetVisible(false);
             }
             //####沒有消耗材料的(農場)
-            if ((data.pac.consumeExchange == null || data.pac.consumeExchange.Count <= 0) &&
-                ArchitectureFixedData.SpecialProductionArchitecture.Contains(data.workPlaceData.archKind)) 
+            else if ((data.pac.consumeExchange == null || data.pac.consumeExchange.Count <= 0) &&
+                ArchitectureFixedData.SpecialProductionArchitecture.Contains(data.workPlaceData.archKind))
             {
                 //開始生產道具的步驟
                 Debug.Log("農場 生產材料");
-                skin.gameObject.SetActive(false);
-                //skin?.ReturnToPool();
+                SetVisible(false);
             }
             else
             {
                 Debug.Log(" 生產材料");
-                skin.gameObject.SetActive(false);
-                if (workProcess != null) 
-                {
-                    workProcess?.StopCalc();
-                    workProcess.OnUpdate -= SetProductValue;
-                }
+                SetVisible(false);
+                StopWorkerProcess();
                 workProcess = new CalculateTime(data.pac.consumeTime);
                 workProcess.OnUpdate += SetProductValue;
-                workProcess.StartCalc(complete:CompleteProduct).Forget();
+                workProcess.StartCalc(complete: CompleteProduct).Forget();
             }
             CurState = WorkerState.Working;
 
@@ -434,8 +438,8 @@ namespace PlantPlanet.Game
         {
             requestIngredientDic.Clear();
             data.Product();
-           if(workContent== WorkContent.ProductHaveConsume&&skin!=null)
-                skin.gameObject.SetActive(true);
+            if (workContent == WorkContent.ProductHaveConsume)
+                SetVisible(true);
             CurState = WorkerState.JudgeWork;
             //####運回倉庫?
         }
@@ -446,7 +450,7 @@ namespace PlantPlanet.Game
         /// </summary>
         public void StopChara()
         {
-            workProcess?.StopCalc();
+            StopWorkerProcess();
             move.StopMove();
         }
         #endregion
@@ -484,10 +488,10 @@ namespace PlantPlanet.Game
         /// </summary>
         /// <param name="vac"></param>
         /// <returns></returns>
-        private StoreArch.StoreArchData FindNearStoreData()
+        private StoreArchData FindNearStoreData()
         {
-            var archArr = curPlanetData.landDataList.Select(land => land.archData)?.OfType<StoreArch.StoreArchData>().ToArray();
-            var tarArch=(StoreArch.StoreArchData)this.GetAngleDifferenceWorker(archArr);
+            var archArr = curPlanetData.landDataList.Select(land => land.archData)?.OfType<StoreArchData>().ToArray();
+            var tarArch = (StoreArchData)this.GetAngleDifferenceWorker(archArr);
 
             return tarArch;
         }
@@ -600,10 +604,12 @@ namespace PlantPlanet.Game
         /// </summary>
         private void StopWorkerProcess()
         {
-            workProcess?.StopCalc();
-            workProcess.OnUpdate -= SetProductValue;
-            workProcess = null;
-
+            if (workProcess != null)
+            {
+                workProcess.OnUpdate -= SetProductValue;
+                workProcess.Dispose();
+                workProcess = null;
+            }
         }
         #endregion
 
@@ -657,21 +663,29 @@ namespace PlantPlanet.Game
         /// </summary>
         public void PutIngredientInInventory()
         {
-            for (int i = 0; i < pac.productIngredient.Count; i++) 
+            var inv = (workPlaceData?.archData as InventoryArchitectureData)?.Inventory;
+            if (inv == null || pac.productIngredient == null) return;
+
+            for (int i = 0; i < pac.productIngredient.Count; i++)
             {
                 var vac = pac.productIngredient[i];
-                (workPlaceData.archData as InventoryArchitectureData).Inventory.SaveIngredientToInventory(vac);
+                inv.SaveIngredientToInventory(vac);
             }
-
         }
 
         /// <summary>
         /// 生產
         /// 消耗所需材料瞬間生產對應成品
         /// </summary>
-        public void Product() 
+        public void Product()
         {
-            (workPlaceData.archData as InventoryArchitectureData).Inventory.ProductAndConsume(pac);
+            var inv = (workPlaceData?.archData as InventoryArchitectureData)?.Inventory;
+            if (inv == null)
+            {
+                Debug.LogWarning("[WorkerData] Product 失敗：目標建築沒有可用的 Inventory");
+                return;
+            }
+            inv.ProductAndConsume(pac);
         }
 
     }

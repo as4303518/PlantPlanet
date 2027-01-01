@@ -244,10 +244,10 @@ namespace PlantPlanet.Game
 
             List<UniTask> list = new List<UniTask>();
             ArchitectureInfoCell.ArchitectureInfoCellFunc[] dataList=new ArchitectureInfoCell.ArchitectureInfoCellFunc[0];
-            var Kind=mFunc.arch.Kind== 
+            var Kind = mFunc.arch.Kind ==
                 ArchitectureKind.BuildingConstruction ?
-                mFunc.landData.land.curBuildingUnderConstructionObj.preKind
-                :mFunc.arch.Kind;
+                ((BuildingUnderConstruction)mFunc.arch).preKind
+                : mFunc.arch.Kind;
 
             var extraInfo = Kind.GetArchitectureType() switch
             {
@@ -297,8 +297,12 @@ namespace PlantPlanet.Game
                 case ArchitectureType.ImproveMorale:
                 case ArchitectureType.ImproveSpeed:
                     dataList = new ArchitectureInfoCell.ArchitectureInfoCellFunc[extraInfo.Length];
-                    //var valueList=((ImproveArch)arch).GetEffectValueArray();
-                    var valueList = mFunc.landData.GetEffectValueArray(Kind,mFunc.arch.Level);
+                    var valueList = EffectCalculator.GetEffectValueArray(
+                        mFunc.landData,
+                        Kind,
+                        mFunc.arch.Level,
+                        MainGameManager.Instance.curPlanet.aData,
+                        MainGameManager.Instance.planetDataList);
 
                     for (int i=0;i<extraInfo.Length;i++)
                         list.Add(LoadImproveArch(extraInfo[i], valueList[i].value,data => dataList[i]=data ));

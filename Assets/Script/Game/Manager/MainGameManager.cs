@@ -44,9 +44,9 @@ namespace PlantPlanet.Game
         [SerializeField]
         private MainGameUIManager UIManager = null;
         /// <summary>
-        /// 工作者管理員
+        /// 工作者管理員（掛載於同物件或由 Inspector 指派，不可對 MonoBehaviour 使用 new）
         /// </summary>
-        public WorkerManager workerManager = new WorkerManager();
+        public WorkerManager workerManager = null;
 
         #region data
         /// <summary>
@@ -68,6 +68,7 @@ namespace PlantPlanet.Game
             FakeParamData();
             UIManager.Init();
             focusManager.Init();
+            if (workerManager == null) workerManager = GetComponent<WorkerManager>();
             workerManager.Init(
                 new WorkerManager.WorkerManagerFunc()
             {

@@ -1,28 +1,27 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using System;
-using Cysharp.Threading.Tasks;
+﻿using System;
 using Common.Support;
+using Cysharp.Threading.Tasks;
+using UnityEngine;
 
-
-namespace PlantPlanet.Game { 
-
-    public class Move 
+namespace PlantPlanet.Game
+{
+    public class Move : IDisposable
     {
-
         /// <summary>
         /// 角色在星球上的位置(角色在z軸的位置)
         /// </summary>
         public float zPos = 0;
+
         /// <summary>
         /// 走路狀態
         /// </summary>
         public MoveType moveType = MoveType.Idle;
+
         /// <summary>
-        /// 回傳角度 回調
+        /// 回傳角度回調
         /// </summary>
         public Action<float> OnCharaAngleCb = null;
+
         /// <summary>
         /// 移動計算
         /// </summary>
@@ -31,170 +30,160 @@ namespace PlantPlanet.Game {
         #region Public Func
 
         /// <summary>
-        /// 移動角色至指定位置
+        /// 移動角色至指定位置（僅在確實抵達時觸發 cb，被中斷或無路可走時不觸發）
         /// </summary>
-        /// <param name="angle"></param>
-        /// <returns></returns>
-        public async UniTask MoveChara(float angle,Action cb=null)
+        public async UniTask MoveChara(float angle, Action cb = null)
         {
-            //根據角度位置計算向左向右
-            //之後根據自己位置計算加減一格的星球土地是否能通過
             var direction = JudgeMoveDirection(angle);
+            bool completed = false;
 
-            if (!PlanetDataCalc.MoveHinder(direction, zPos, angle)) 
+            if (!PlanetDataCalc.MoveHinder(direction, zPos, angle))
             {
-                await NormalMoveToTargetAngle(angle);
-            }
-            else//計算反向是否有路
-            {
-                switch (direction) {
-
-                    case CharaDirection.Right:
-                        if (!PlanetDataCalc.MoveHinder(CharaDirection.Left,  zPos,angle)) 
-                        {
-                            await ReverseMoveToTargetAngle(angle);
-                        }
-                        else
-                        {
-                            direction = CharaDirection.None;
-                        }
-                        break;
-
-                    case CharaDirection.Left:
-                        if (!PlanetDataCalc.MoveHinder(CharaDirection.Right,  zPos, angle))
-                        {
-                            await ReverseMoveToTargetAngle(angle);
-                        }
-                        else
-                        {
-                            direction = CharaDirection.None;
-                        }
-                        break;
-                }
-            }
-            cb?.Invoke();
-
-        }
-        /// <summary>
-        /// 判斷角色的移動方向
-        /// </summary>
-        /// <param name="angle"></param>
-        /// <returns></returns>
-        private CharaDirection JudgeMoveDirection(float angle)
-        {
-            return MathAngle.JudgeMoveDirection( zPos, angle);
-        }
-        /// <summary>
-        /// 設置角色移動到星球的角度
-        /// </summary>
-        /// <param name="_targetAngle"></param>
-        /// <returns></returns>
-        private async UniTask NormalMoveToTargetAngle(float _targetAngle)
-        {
-            if (moveType == MoveType.Idle)
-            {
-                moveType = MoveType.Move;
-                await MoveToAngle(_targetAngle);
-                moveType = MoveType.Idle;
+                completed = await NormalMoveToTargetAngle(angle);
             }
             else
             {
-                Debug.Log("移動中 無法變更位置");
-            }
-        }
-        /// <summary>
-        /// 設置角色移動到星球的角度(繞遠路版 
-        /// </summary>
-        /// <param name="_targetAngle"></param>
-        /// <returns></returns>
-        private async UniTask ReverseMoveToTargetAngle(float _targetAngle)
-        {
-            if (moveType == MoveType.Idle)
-            {
-                moveType = MoveType.Move;
-                float resverseAngle = 0;
-
-
-                // -710-510   150
-
-                switch (JudgeMoveDirection(_targetAngle)) {
+                switch (direction)
+                {
+                    case CharaDirection.Right:
+                        if (!PlanetDataCalc.MoveHinder(CharaDirection.Left, zPos, angle))
+                            completed = await ReverseMoveToTargetAngle(angle);
+                        break;
 
                     case CharaDirection.Left:
+                        if (!PlanetDataCalc.MoveHinder(CharaDirection.Right, zPos, angle))
+                            completed = await ReverseMoveToTargetAngle(angle);
+                        break;
+                }
+            }
+
+            if (completed)
+                cb?.Invoke();
+        }
+
+        private CharaDirection JudgeMoveDirection(float angle)
+        {
+            return MathAngle.JudgeMoveDirection(zPos, angle);
+        }
+
+        /// <summary>
+        /// 設置角色移動到星球的角度
+        /// </summary>
+        private async UniTask<bool> NormalMoveToTargetAngle(float _targetAngle)
+        {
+            if (moveType != MoveType.Idle)
+            {
+                Debug.Log("移動中 無法變更位置");
+                return false;
+            }
+
+            moveType = MoveType.Move;
+            try
+            {
+                return await MoveToAngle(_targetAngle);
+            }
+            finally
+            {
+                moveType = MoveType.Idle;
+            }
+        }
+
+        /// <summary>
+        /// 設置角色移動到星球的角度（繞遠路版）
+        /// </summary>
+        private async UniTask<bool> ReverseMoveToTargetAngle(float _targetAngle)
+        {
+            if (moveType != MoveType.Idle)
+            {
+                Debug.Log("移動中 無法變更位置");
+                return false;
+            }
+
+            moveType = MoveType.Move;
+            try
+            {
+                float reverseAngle = 0f;
+                switch (JudgeMoveDirection(_targetAngle))
+                {
+                    case CharaDirection.Left:
                         Debug.Log("左邊比較近 所以往右");
-                        resverseAngle =  zPos - 179;
+                        reverseAngle = zPos - 179f;
                         break;
 
                     case CharaDirection.Right:
                         Debug.Log("右邊比較近 所以往左");
-                        resverseAngle =  zPos + 179;
+                        reverseAngle = zPos + 179f;
                         break;
-                
                 }
 
-                await MoveToAngle(resverseAngle);
-                await MoveToAngle(_targetAngle);
+                if (!await MoveToAngle(reverseAngle)) return false;
+                return await MoveToAngle(_targetAngle);
+            }
+            finally
+            {
                 moveType = MoveType.Idle;
             }
-            else
-            {
-                Debug.Log("移動中 無法變更位置");
-            }
         }
-
-
 
         /// <summary>
-        /// 設置角色移動到星球的角度
+        /// 依絕對角度差移動至目標角度（修正負角度差會直接瞬移的 Bug）
         /// </summary>
-        /// <param name="_targetAngle"></param>
-        /// <returns></returns>
-        private async UniTask MoveToAngle(float _targetAngle)
+        private async UniTask<bool> MoveToAngle(float _targetAngle)
         {
-            var dis = Mathf.DeltaAngle( zPos, _targetAngle);
-            if(moveCalc!=null) moveCalc.Dispose();
+            float dis = Mathf.Abs(Mathf.DeltaAngle(zPos, _targetAngle));
+            if (dis <= 0.001f)
+            {
+                zPos = _targetAngle;
+                OnCharaAngleCb?.Invoke(zPos);
+                return true;
+            }
+
+            moveCalc?.Dispose();
             moveCalc = new CalculateTime(dis, MoveSpeed());
 
-            await moveCalc.StartCalc((str, f) =>
+            bool completed = await moveCalc.StartCalc((str, f) =>
             {
-                moveCalc.SetRecudeValue = MoveSpeed();
-                var angleZ = Mathf.MoveTowardsAngle( zPos, _targetAngle, Time.deltaTime * MoveSpeed());
-                zPos = angleZ;
+                float speed = MoveSpeed();
+                moveCalc.SetRecudeValue = speed;
+                zPos = Mathf.MoveTowardsAngle(zPos, _targetAngle, Time.deltaTime * speed);
                 OnCharaAngleCb?.Invoke(zPos);
             });
+
+            if (!completed) return false;
+
+            zPos = _targetAngle;
             OnCharaAngleCb?.Invoke(_targetAngle);
+            return true;
         }
 
-        public void StopMove() 
+        public void StopMove()
         {
             moveCalc?.Dispose();
+            moveCalc = null;
+            moveType = MoveType.Idle;
         }
-
 
         /// <summary>
         /// 角色移動速度
         /// </summary>
-        /// <returns></returns>
-        public float MoveSpeed() 
+        public float MoveSpeed()
         {
-            return MainGameManager.Instance.aData.speed * 10;
+            return MainGameManager.Instance.aData.speed * 10f;
         }
 
         /// <summary>
         /// 處置
         /// </summary>
-        public void Dispose() 
+        public void Dispose()
         {
+            StopMove();
             OnCharaAngleCb = null;
         }
 
         #endregion
 
-
-
         #region Enum
-        /// <summary>
-        /// 角色移動的狀態
-        /// </summary>
+
         public enum MoveType
         {
             Idle,
@@ -202,9 +191,6 @@ namespace PlantPlanet.Game {
             Run
         }
 
-        /// <summary>
-        /// 角色移動方向
-        /// </summary>
         public enum CharaDirection
         {
             None,
@@ -214,7 +200,4 @@ namespace PlantPlanet.Game {
 
         #endregion
     }
-
-
-
-}//--  PlantPlanet.Game
+}

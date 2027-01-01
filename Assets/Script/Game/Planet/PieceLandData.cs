@@ -1,20 +1,15 @@
-using PlantPlanet.Game;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using static PlantPlanet.Game.ExtraAddition;
-using static PlantPlanet.Game.ImproveArch;
 
 namespace PlantPlanet.Game
 {
     /// <summary>
-    /// 土地數據
+    /// 土地數據（純 Model，不持有 View 與 Singleton 參照）
     /// </summary>
-    public class PieceLandData
+    public class PieceLandData : ISaveableModel<PieceLandSaveData>
     {
         #region param 參數類
-        public PieceLand land;
         /// <summary>
         /// 土地種類(含顏色跟enum
         /// </summary>
@@ -72,7 +67,7 @@ namespace PlantPlanet.Game
 
                     if (ArchitectureFixedData.SpecialProductionArchitecture.Contains(kind))
                     {
-                        data = new FarmProductionArch.FarmProductionArchData()
+                        data = new FarmProductionArchData()
                         {
                             Level = level,
                             Kind = kind,
@@ -81,7 +76,7 @@ namespace PlantPlanet.Game
                     }
                     else
                     {
-                        data = new ProductionArch.ProductionArchData()
+                        data = new ProductionArchData()
                         {
                             Level = level,
                             Kind = kind,
@@ -91,7 +86,7 @@ namespace PlantPlanet.Game
 
                     break;
                 case ArchitectureType.Consume:
-                    data = new ConsumeArch.ConsumeArchData()
+                    data = new ConsumeArchData()
                     {
                         Kind = kind,
                         Level = level,
@@ -110,7 +105,7 @@ namespace PlantPlanet.Game
 
                     break;
                 case ArchitectureType.Store:
-                    data = new StoreArch.StoreArchData()
+                    data = new StoreArchData()
                     {
                         Kind = kind,
                         Level = level,
@@ -129,65 +124,46 @@ namespace PlantPlanet.Game
             return data;
         }
 
-        /// <summary>
-        /// 獲得當前建築的影響值
-        /// 因為其他非當前星球的只需要拿全域
-        /// </summary>
-        public EffectAdditionValue[] GetCurArchEffectValue(bool justGlobal = false)
+        public PieceLandSaveData ToSaveData()
         {
-            if (archKind == ArchitectureKind.None) return null;
-            if (archKind.GetArchitectureType() switch
+            var save = new PieceLandSaveData
             {
-                ArchitectureType.ImproveProduct => true,
-                ArchitectureType.ImproveMorale => true,
-                ArchitectureType.ImproveSpeed => true,
-                _ => false
-            })
-                return !justGlobal ?
-                    GetEffectValueArray(archKind, archData.Level) :
-                    GetEffectValueArray(archKind, archData.Level).
-                    Where(v => v.global == true).ToArray();
-            else
-                return null;
-        }
+                landType = landType,
+                angleToZ = angleToZ,
+                radian = radian,
+                archKind = archKind
+            };
 
-        /// <summary>
-        /// 獲得所有相應加成的數值
-        /// 寫在這裡也可以方便預演(未蓋建築前先看數值)
-        /// </summary>
-        /// <returns></returns>
-        public EffectAdditionValue[] GetEffectValueArray(ArchitectureKind kind, byte level)
-        {
-            var effects = kind.GetInfo().extraAdditions;
-            //   var valueList = mFunc.GetEffectTotalValue(mFunc.Land, Kind, mFunc.level);
-            var valueList = MainGameManager.Instance.GetEffectTotalValue(this, kind, level);
-
-            EffectAdditionValue[] arr = new EffectAdditionValue[effects.Length];
-            for (int i = 0; i < arr.Length; i++)
+            if (archData != null)
             {
-
-                arr[i] = new EffectAdditionValue()
+                var archSave = new ArchitectureSaveData
                 {
-                    global = effects[i].addStyle switch
-                    {
-                        additionStyle.Global => true,
-                        additionStyle.GlobalLand => true,
-                        additionStyle.GlobalArchType => true,
-                        _ => false
-                    },
-                    addType = effects[i].addType,
-                    value = valueList[i]
+                    kind = archData.Kind,
+                    level = archData.Level
                 };
+
+                if (archData is FarmProductionArchData farmData && farmData.farmProductionArchDatas != null)
+                {
+                    for (int i = 0; i < farmData.farmProductionArchDatas.Count; i++)
+                    {
+                        if (farmData.farmProductionArchDatas[i] != null)
+                            archSave.farmCells.Add(farmData.farmProductionArchDatas[i].ToSaveData());
+                    }
+                }
+
+                if (archData is InventoryArchitectureData invData && invData.Inventory?.InventoryQuantity != null)
+                {
+                    foreach (var pair in invData.Inventory.InventoryQuantity)
+                    {
+                        archSave.storedIngredients.Add(new IngredientCountSaveData(pair.Key, pair.Value));
+                    }
+                }
+
+                save.archSaveData = archSave;
             }
 
-            return arr;
+            return save;
         }
-
-
-
-
-
-
 
     }//----class
 

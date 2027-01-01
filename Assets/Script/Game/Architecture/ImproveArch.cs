@@ -75,13 +75,6 @@ namespace PlantPlanet.Game
 
         }
 
-        public class ImproveArchData : ArchitectureData
-        {
-
-
-        }
-
-
         public struct ImproveArchFunc : IArchitectureFunc
         {
             /// <summary>
@@ -120,31 +113,6 @@ namespace PlantPlanet.Game
                 tweenIn= _tweenIn;
             }
 
-
-        }
-
-
-
-
-        /// <summary>
-        /// 返回效果的結果
-        /// </summary>
-        public struct EffectAdditionValue 
-        {
-            /// <summary>
-            /// 加成類型
-            /// </summary>
-            public bool global;
-
-            /// <summary>
-            /// 加成類型
-            /// </summary>
-            public ArchitectureType addType;
-
-            /// <summary>
-            /// 總加成值
-            /// </summary>
-            public float value;
 
         }
 

@@ -10,7 +10,7 @@ namespace PlantPlanet.Game
     /// <summary>
     /// 消耗型建築
     /// </summary>
-    public class ConsumeArch : Architecture<ConsumeArch.ConsumeArchData,ConsumeArch.ConsumeArchFunc>
+    public class ConsumeArch : Architecture<ConsumeArchData,ConsumeArch.ConsumeArchFunc>
     {
 
         //進入專屬的建築動畫
@@ -83,10 +83,6 @@ namespace PlantPlanet.Game
         protected override void Dispose()
         {
             base.Dispose();
-        }
-
-        public class ConsumeArchData : ArchitectureData
-        {
         }
 
         public struct ConsumeArchFunc : IArchitectureFunc

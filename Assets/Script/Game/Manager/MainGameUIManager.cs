@@ -57,6 +57,8 @@ namespace PlantPlanet.Game
         [SerializeField]
         private GameObject levelUpPopupPrefab = null;
 
+        private LevelUpController levelUpController = null;
+
         /// <summary>
         /// 進用互動式UI
         /// (ex: 放大縮小， 旋轉視角)
@@ -148,7 +150,7 @@ namespace PlantPlanet.Game
             //檢查是否不是特殊建築
 
             var spPopup = PopupManager.Instance.FindPopupFromPopupParent<ArchitectureProductionPopup>(archProductionPopupPrefab);
-            ProductionArch.ProductionArchData data = arch.aData;
+            ProductionArchData data = arch.aData;
 
             await PopupManager.Instance.OpenPopup(spPopup,
                 async () =>
@@ -253,32 +255,29 @@ namespace PlantPlanet.Game
 
 
         /// <summary>
-        /// 開啟建築等級升級彈窗
+        /// 開啟建築等級升級彈窗（透過 LevelUpController 組裝 MVC 流程）
         /// </summary>
-        /// <param name="condition"></param>
-        /// <returns></returns>
-        public async UniTask OpenLevelPopup<D,T>(Architecture<D,T> arch) where D : ArchitectureData where T : IArchitectureFunc
+        public async UniTask OpenLevelPopup<D, T>(Architecture<D, T> arch) where D : ArchitectureData where T : IArchitectureFunc
         {
-
-            if (arch.Kind.MaxLevel()<= arch.Level)
+            if (arch.Kind.MaxLevel() <= arch.Level)
             {
                 Debug.Log("已經是最大等級");
                 return;
             }
 
-           var spPopup = PopupManager.Instance.FindPopupFromPopupParent<LevelUpPopup>(levelUpPopupPrefab);
+            var spPopup = PopupManager.Instance.FindPopupFromPopupParent<LevelUpPopup>(levelUpPopupPrefab);
 
-            await PopupManager.Instance.OpenPopup(spPopup, async () => 
-            {
-                await spPopup.Init(new LevelUpPopup.LevelUpPopupFunc()
-                {
-                    curLevel = arch.Level,
-                    kind = arch.Kind,
-                    levelUpCb =()=>arch.mFunc.Land.CurArchitectureLevelUp(arch.LevelUp),
-                    InfoPopupCb = PopupManager.Instance.OpenConsumeInfoPopup
-                });
-            });
+            levelUpController?.Dispose();
+            levelUpController = new LevelUpController(
+                arch.Kind,
+                arch.Level,
+                MUser.mUserData,
+                spPopup,
+                onConfirmLevelUp: () => arch.mFunc.Land.CurArchitectureLevelUp(arch.LevelUp),
+                onOpenConsumeInfo: PopupManager.Instance.OpenConsumeInfoPopup,
+                onCloseAllPopups: PopupManager.Instance.CloseAllPopup);
 
+            await PopupManager.Instance.OpenPopup(spPopup, () => levelUpController.OpenAsync());
         }
 
         #endregion
@@ -326,6 +325,8 @@ namespace PlantPlanet.Game
 
         public void OnDisable()
         {
+            levelUpController?.Dispose();
+            levelUpController = null;
             EventCancelSubscription();
         }
         #endregion

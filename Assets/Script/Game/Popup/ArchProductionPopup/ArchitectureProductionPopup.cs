@@ -10,7 +10,7 @@ namespace PlantPlanet.Game
     /// <summary>
     /// 普通製造與生產建築
     /// </summary>
-    public class ArchitectureProductionPopup : ArchProductionPopup<ProductionArch.ProductionArchData, ArchitectureProductionPopupFunc>
+    public class ArchitectureProductionPopup : ArchProductionPopup<ProductionArchData, ArchitectureProductionPopupFunc>
     {
         /// <summary>
         /// 工人派遣cell 母物件
@@ -40,9 +40,9 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 建築數據
         /// </summary>
-        public ProductionArch.ProductionArchData archData;
+        public ProductionArchData archData;
 
-        public override async UniTask Init(ProductionArch.ProductionArchData _data,ArchitectureProductionPopupFunc _func)
+        public override async UniTask Init(ProductionArchData _data,ArchitectureProductionPopupFunc _func)
         {
             await base.Init(_data,_func);
         }

@@ -45,6 +45,12 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
+  - m_GUID: 5bd3be816383b3d42b34e4bfb820007a
+    m_Address: Assets/Application/Csv
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 5ef4613b59d5963449e7b833f137042e
     m_Address: Assets/Scenes
     m_ReadOnly: 0

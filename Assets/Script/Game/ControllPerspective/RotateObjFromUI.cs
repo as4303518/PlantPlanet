@@ -1,131 +1,134 @@
 using Cysharp.Threading.Tasks;
-using DG.Tweening;
-using PlantPlanet.Common;
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
-using UnityEngine.EventSystems;
-using UnityEngine.UI;
-
-
 
 /// <summary>
-/// 指定物件旋轉
+/// 指定物件旋轉（已改用 Screen.height 動態比例，支援 390x844 等任意直屏解析度與觸控/滑鼠輸入）
 /// </summary>
 public class RotateObjFromUI : MonoBehaviour, IDisposable
 {
-
     /// <summary>
     /// 旋轉的物件
     /// </summary>
     [SerializeField]
     private GameObject mRotateObj;
+
     /// <summary>
     /// 攝影機旋轉視角的角度
     /// </summary>
-    public Transform perspectiveObj=>mRotateObj.transform;
+    public Transform perspectiveObj => mRotateObj.transform;
 
     /// <summary>
-    /// 縮放
-    /// 可以測定當前的滑鼠位置是否是讓星球旋轉 反方向 
-    /// (因為zoom變化，讓絕對位置pos 下面越變越顯示越多)
+    /// 縮放（用於計算滑動反轉門檻高度）
     /// </summary>
     [SerializeField]
     private Zoom zoom;
+
     /// <summary>
     /// 旋轉速度
     /// </summary>
     [SerializeField]
-    private float rotateSpeed=10;
+    private float rotateSpeed = 10f;
+
     /// <summary>
-    /// 是否正在慣性定律
+    /// 原本 1440 / 1920 = 0.75，改為螢幕高度比例避免寫死解析度
     /// </summary>
-    private bool detectRotateCameraPerSpective=false;
+    [SerializeField]
+    private float reverseHeightRatio = 0.75f;
+
+    /// <summary>
+    /// 是否正在慣性滑動中
+    /// </summary>
+    private bool detectRotateCameraPerSpective = false;
+
     /// <summary>
     /// 是否可以移動
     /// </summary>
     public bool canMove = true;
 
     #region 紀錄
-    /// <summary>
-    /// 第一次的點
-    /// </summary>
     private Vector2 lastPosition;
-    /// <summary>
-    /// ���j�ɶ�
-    /// </summary>
     private float lastTime;
-    /// <summary>
-    /// 加速度
-    /// </summary>
     private Vector2 velocity;
-    /// <summary>
-    /// 是否觸碰
-    /// </summary>
     private bool isTouching = false;
     #endregion
 
+    private CancellationTokenSource rotatePlanetToken;
+
     /// <summary>
-    /// 物件旋轉taken
+    /// 反方向判定（星球中心以下與以上滑動方向相反）
     /// </summary>
-    private CancellationTokenSource rotatePlanetToken = new CancellationTokenSource();
+    public bool Reverse = false;
+
+    private void Awake()
+    {
+        rotatePlanetToken = new CancellationTokenSource();
+    }
 
     private void Update()
     {
-        if(!canMove)return;
-        TrackMouse();
-        ScrollRectToCameraRotate(rotatePlanetToken.Token).Forget();
+        if (!canMove) return;
+        TrackSlide();
+        if (GetReleasedVelocity().x != 0f && !detectRotateCameraPerSpective && rotatePlanetToken != null)
+        {
+            ScrollRectToCameraRotate(rotatePlanetToken.Token).Forget();
+        }
     }
 
     /// <summary>
-    /// 旋轉物件
+    /// 慣性旋轉物件
     /// </summary>
-    /// <param name="token"></param>
-    /// <returns></returns>
     private async UniTask ScrollRectToCameraRotate(CancellationToken token)
     {
+        if (detectRotateCameraPerSpective) return;
+        detectRotateCameraPerSpective = true;
 
-        if (GetReleasedVelocity().x != 0 && !detectRotateCameraPerSpective)
+        try
         {
-            detectRotateCameraPerSpective = true;
-
-            while (GetReleasedVelocity().x != 0)
+            while (GetReleasedVelocity().x != 0f && mRotateObj != null)
             {
-                velocity *=0.99f ;
-                if (Mathf.Abs( velocity.x) <= 0.01f) velocity = Vector2.zero;
-                mRotateObj.transform.Rotate(new Vector3(0, 0, GetReleasedVelocity().x * Time.deltaTime / 100 * rotateSpeed));
-                await UniTask.Yield(token);
+                velocity *= 0.99f;
+                if (Mathf.Abs(velocity.x) <= 0.01f) velocity = Vector2.zero;
+
+                // 依螢幕寬度正規化角速度，避免在 390px 與 1080px 螢幕上手感差 3 倍
+                float widthNorm = Screen.width > 0 ? 1080f / Screen.width : 1f;
+                mRotateObj.transform.Rotate(new Vector3(0f, 0f, GetReleasedVelocity().x * widthNorm * Time.deltaTime / 100f * rotateSpeed));
+
+                bool canceled = await UniTask.Yield(token).SuppressCancellationThrow();
+                if (canceled) break;
             }
+        }
+        finally
+        {
             detectRotateCameraPerSpective = false;
         }
-        else return;
-
     }
 
-    #region �P�_�ưʤ�k
-    /// <summary>
-    /// 向量滑動分層
-    /// </summary>
+    #region 滑動輸入偵測
+
     private void TrackSlide()
     {
-#if UNITY_STANDALONE
+#if UNITY_EDITOR || UNITY_STANDALONE
         TrackMouse();
-#endif
-
-#if (UNITY_ANDROID || UNITY_IOS)
+#elif UNITY_ANDROID || UNITY_IOS
         TrackTouch();
 #endif
+    }
 
+    private bool ShouldReverse(float screenPosY)
+    {
+        float zoomVal = zoom != null ? zoom.zoomValue : 1f;
+        float thresholdY = Screen.height * reverseHeightRatio * (1f - zoomVal);
+        return screenPosY > thresholdY;
     }
 
     /// <summary>
-    /// 手指向量
+    /// 手指觸控向量
     /// </summary>
     public void TrackTouch()
     {
-        if (Input.touchCount > 0)
+        if (Input.touchCount == 1)
         {
             Touch touch = Input.GetTouch(0);
             switch (touch.phase)
@@ -133,15 +136,19 @@ public class RotateObjFromUI : MonoBehaviour, IDisposable
                 case TouchPhase.Began:
                     isTouching = true;
                     lastPosition = touch.position;
+                    Reverse = ShouldReverse(lastPosition.y);
                     lastTime = Time.unscaledTime;
                     velocity = Vector2.zero;
                     break;
 
                 case TouchPhase.Moved:
+                    if (!isTouching) break;
                     float deltaTime = Time.unscaledTime - lastTime;
-                    if (deltaTime > 0)
+                    if (deltaTime > 0f)
                     {
-                        Vector2 deltaPos = touch.position - lastPosition;
+                        Vector2 deltaPos = Reverse
+                            ? touch.position - lastPosition
+                            : lastPosition - touch.position;
                         velocity = deltaPos / deltaTime;
 
                         lastPosition = touch.position;
@@ -155,12 +162,13 @@ public class RotateObjFromUI : MonoBehaviour, IDisposable
                     break;
             }
         }
+        else if (Input.touchCount > 1)
+        {
+            // 雙指縮放時暫停單指旋轉
+            isTouching = false;
+            velocity = Vector2.zero;
+        }
     }
-    /// <summary>
-    /// 反方向
-    /// 玩家觀感問題，因為星球旋轉會隨著縮放而有位置差異
-    /// </summary>
-    public bool Reverse=false;
 
     /// <summary>
     /// 滑鼠向量
@@ -170,34 +178,22 @@ public class RotateObjFromUI : MonoBehaviour, IDisposable
         if (Input.GetMouseButtonDown(0))
         {
             isTouching = true;
-
             lastPosition = Input.mousePosition;
-            //1440
-            if(lastPosition.y>1440*(1-zoom.zoomValue))
-                Reverse = true;
-            else
-                Reverse=false;
-
+            Reverse = ShouldReverse(lastPosition.y);
             lastTime = Time.unscaledTime;
             velocity = Vector2.zero;
         }
         else if (Input.GetMouseButton(0) && isTouching)
         {
             float deltaTime = Time.unscaledTime - lastTime;
-            if (deltaTime > 0)
+            if (deltaTime > 0f)
             {
                 Vector2 currentPosition = Input.mousePosition;
-
-                Vector2 deltaPos = Vector2.zero;
-
-                if(Reverse)
-                 deltaPos = currentPosition - lastPosition;
-                else
-                    deltaPos = lastPosition-currentPosition;
-
+                Vector2 deltaPos = Reverse
+                    ? currentPosition - lastPosition
+                    : lastPosition - currentPosition;
 
                 velocity = deltaPos / deltaTime;
-
                 lastPosition = currentPosition;
                 lastTime = Time.unscaledTime;
             }
@@ -207,41 +203,31 @@ public class RotateObjFromUI : MonoBehaviour, IDisposable
             isTouching = false;
         }
     }
+
     /// <summary>
-    ///是否獲得移速(限制最大速度)
+    /// 限制最大釋放速度
     /// </summary>
     public Vector2 GetReleasedVelocity()
     {
-        if (Mathf.Abs(velocity.x) > 10000) velocity =new Vector2( Mathf.Clamp(velocity.x, -10000, 10000),0);
+        if (Mathf.Abs(velocity.x) > 10000f)
+            velocity = new Vector2(Mathf.Clamp(velocity.x, -10000f, 10000f), 0f);
         return velocity;
     }
-    #endregion
-    #region �B�~��k
 
-    /*
-    /// <summary>
-    /// ���w�Y�Ө���(�q�`�O���a�I���Y�Ӫ����UI�A���a�n�M�`��Y�ӫؿv�~����)
-    /// </summary>
-    /// <param name="angle"></param>
-    public async UniTask FocusAngle(float angle) 
-    {
-        if (isMoveSpecify&&Mathf.Abs(velocity.x)<5) return;
-        isMoveSpecify = true;
-        velocity = Vector2.zero;
-        await mRotateObj.transform.DOLocalRotate(new Vector3(0, 0, angle), 0.2f).AsyncWaitForCompletion();
-        isMoveSpecify = false;
-        //mRotateObj.transform.localEulerAngles=new Vector3(0,0, angle);
-
-    }
-    */
     #endregion
 
     public void Dispose()
     {
-        rotatePlanetToken.Dispose();
-
+        if (rotatePlanetToken != null)
+        {
+            rotatePlanetToken.Cancel();
+            rotatePlanetToken.Dispose();
+            rotatePlanetToken = null;
+        }
     }
 
-
-
+    private void OnDestroy()
+    {
+        Dispose();
+    }
 }
