@@ -2,7 +2,9 @@ using Common.Support;
 using Cysharp.Threading.Tasks;
 using Newtonsoft.Json;
 using PlantPlanet.Common;
+using PlantPlanet.Expansion;
 using PlantPlanet.User;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -120,7 +122,7 @@ namespace PlantPlanet.Game
             {
                 case ArchitectureType.Production:
                 case ArchitectureType.Fabrication:
-                    if (!ArchitectureFixedData.SpecialProductionArchitecture.Contains(arch.Kind))
+                    if (!PlantPlanet.StaticData.StaticDataStageQuery.IsPlotProduction(arch.Kind))
                     {
                         await OpenArchProductionPopup(arch.GetComponent<ProductionArch>());
                     }
@@ -209,7 +211,7 @@ namespace PlantPlanet.Game
             var workerManager = MainGameManager.Instance.workerManager;
 
 
-            if (arch.Kind == ArchitectureKind.BuildingConstruction) 
+            if (string.Equals(arch.Kind, BuildingSpecialIds.BuildingConstruction, StringComparison.Ordinal)) 
             {
                 BuildingUnderConstruction build = (BuildingUnderConstruction)arch;
                 data.calc = build.calcTime;
@@ -259,7 +261,7 @@ namespace PlantPlanet.Game
         /// </summary>
         public async UniTask OpenLevelPopup<D, T>(Architecture<D, T> arch) where D : ArchitectureData where T : IArchitectureFunc
         {
-            if (arch.Kind.MaxLevel() <= arch.Level)
+            if (PlantPlanet.StaticData.StaticDataStageQuery.GetMaxLevel(arch.Kind) <= arch.Level)
             {
                 Debug.Log("已經是最大等級");
                 return;

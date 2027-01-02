@@ -83,7 +83,7 @@ namespace PlantPlanet.Game
         {
             var mDisplayStr = "";
 
-            if(mFunc.IngredKind== IngredientKind.None)
+            if (string.IsNullOrEmpty(mFunc.IngredKind))
                 mFunc.archType.Translate(str => mDisplayStr = str);
             else
                 mFunc.IngredKind.Translate(str => mDisplayStr = str);
@@ -100,9 +100,9 @@ namespace PlantPlanet.Game
         public struct IngredientCellFunc
         {
             /// <summary>
-            /// 材料圖像
+            /// 物品字串 ID（空字串表示不顯示特定物品）
             /// </summary>
-            public IngredientKind IngredKind;
+            public string IngredKind;
             /// <summary>
             /// 材料狀態介紹圖像
             /// </summary>
@@ -129,7 +129,7 @@ namespace PlantPlanet.Game
             /// </summary>
             public Action onClickCb;
 
-            public IngredientCellFunc(IngredientKind _IngredKind, ArchitectureType _archType= ArchitectureType.None,
+            public IngredientCellFunc(string _IngredKind, ArchitectureType _archType= ArchitectureType.None,
                 int _count=0, IngredientCellCbKind _cbKind= IngredientCellCbKind.None, float _againClickTime=1,
                 Sprite _specifyDisplayImg = null,Action _onClickCb=null
                 )

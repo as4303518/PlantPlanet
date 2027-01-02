@@ -75,7 +75,7 @@ namespace PlantPlanet.Game
            // list.Add(UICodeName.LevelUp.eTranslate(str => levelUpBtn.SetChildBtnText(str)));
             list.Add(levelUpBtn.JudgeCondition(new ConditionCustomButton.ConditionCustomButtonFunc
             (
-            () => aData.Level < aData.Kind.MaxLevel(),
+            () => aData.Level < PlantPlanet.StaticData.StaticDataStageQuery.GetMaxLevel(aData.Kind),
             "BlueSquare",
             UICodeName.LevelUp,
             "DarkGarySquare",
@@ -115,7 +115,7 @@ namespace PlantPlanet.Game
             if (pool == null) return;
             pool.ReturnAllActive();
 
-            var fixedData = aData.Kind.GetArchitectureProduceList(aData.Level);
+            var fixedData = PlantPlanet.StaticData.StaticDataStageQuery.GetCumulativeProductionList(aData.Kind, aData.Level);
             for (byte i = 0; i < fixedData.Count; i++)
             {
                 var data = fixedData[i];
@@ -254,7 +254,7 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         protected byte WorkerMaxCount()
         {
-            return (byte)(1 + Mathf.FloorToInt((aData.Level - 1) / 3));
+            return PlantPlanet.StaticData.StaticDataStageQuery.GetMaxWorkers(aData.Kind, aData.Level);
         }
 
 

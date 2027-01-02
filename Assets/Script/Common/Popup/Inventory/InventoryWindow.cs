@@ -18,7 +18,7 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 顯示道具數量的事件
         /// </summary>
-        public event Action<Dictionary<IngredientKind, int>> OnDisplayItemCount;
+        public event Action<Dictionary<string, int>> OnDisplayItemCount;
 
         [SerializeField]
         private TextMeshProUGUI archNameText;

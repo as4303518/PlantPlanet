@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Common.Support;
 using Cysharp.Threading.Tasks;
+using PlantPlanet.StaticData;
 using PlantPlanet.User;
 
 namespace PlantPlanet.Game
@@ -10,8 +11,8 @@ namespace PlantPlanet.Game
     /// </summary>
     public class ArchitectureInventory : Inventory
     {
-        private readonly Dictionary<IngredientKind, int> _items = new Dictionary<IngredientKind, int>();
-        protected override Dictionary<IngredientKind, int> inventoryQuantity => _items;
+        private readonly Dictionary<string, int> _items = new Dictionary<string, int>(System.StringComparer.Ordinal);
+        protected override Dictionary<string, int> inventoryQuantity => _items;
     }
 
     /// <summary>
@@ -100,7 +101,7 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 檢查是否有副產品
         /// </summary>
-        public bool haveProductionByProductBool => pac.GetMainProductionProduct().CheckIngredientIsHaveByProduction();
+        public bool haveProductionByProductBool => StaticDataStageQuery.HasByproducts(pac.GetMainProductionProduct());
 
         /// <summary>
         /// 是否生產副產品（沒副產品的永遠是false）
@@ -145,9 +146,9 @@ namespace PlantPlanet.Game
 
             var ingKind = pac.GetMainProductionProduct();
 
-            if (ingKind.CheckIngredientIsHaveByProduction())
+            if (StaticDataStageQuery.HasByproducts(ingKind))
             {
-                byProductCalc = new CalculateTime(ingKind.GetIngredientByProductionInfo().time);
+                byProductCalc = new CalculateTime(StaticDataStageQuery.GetByproductIntervalSec(ingKind));
                 byProductCalc.OnUpdate += SetByProductSpeed;
             }
         }
@@ -186,7 +187,7 @@ namespace PlantPlanet.Game
             {
                 byProductCalc.ReStartCalc(null, () =>
                 {
-                    MUser.mUserData.SaveIngredientToInventory(pac.GetMainProductionProduct().GetByProduction(), 1);
+                    MUser.mUserData.SaveIngredientToInventory(StaticDataStageQuery.RollByproductId(pac.GetMainProductionProduct()), 1);
                     ProductionByProduct();
                 }).Forget();
             }

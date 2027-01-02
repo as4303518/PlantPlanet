@@ -182,7 +182,7 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 當前主要顯示的建築(避免重複加載)
         /// </summary>
-        private ArchitectureKind curArchKind= ArchitectureKind.None;
+        private string curArchKind = string.Empty;
 
         #endregion
 
@@ -251,23 +251,21 @@ namespace PlantPlanet.Game
         /// 設置建築至主顯示
         /// </summary>
         /// <returns></returns>
-        private async UniTask SetArchitectureInfo(ArchitectureKind kind)
+        private async UniTask SetArchitectureInfo(string kind)
         {
-            if (curArchKind == kind) return;
+            if (string.Equals(curArchKind, kind, StringComparison.Ordinal)) return;
             curArchKind = kind;
             List<UniTask> tasks=new List<UniTask>();
-            var archInfo=ArchitectureFixedData.staticArchitectureDictionary[kind];
-
-            // TranslateOfCsv.GetSpecifyValueOfCsvFile(kind.ToString(), AssetTextType.NameTable, SettingLanguage.TW, str => { architectureNameText.text = str; });
-            // TranslateOfCsv.GetSpecifyValueOfCsvFile(archInfo.type.ToString(), AssetTextType.NameTable, SettingLanguage.TW, str => { architectureTypeText.text = str; });
+            var archType = PlantPlanet.StaticData.StaticDataStageQuery.GetArchitectureType(kind);
 
             kind.Translate(str=> architectureNameText.text=str);
-            archInfo.type.Translate(str=> architectureTypeText.text=str);
+            archType.Translate(str=> architectureTypeText.text=str);
 
             await LoadArchitectureImg(kind);
             ClearParent();
             //設定  terrain  UI
-            foreach (var terrain in archInfo.canBuildTerrain) 
+            var terrains = PlantPlanet.StaticData.StaticDataStageQuery.GetBuildableTerrains(kind);
+            foreach (var terrain in terrains) 
             {
                 tasks.Add(LoadTerrain(terrain));
             }
@@ -275,7 +273,8 @@ namespace PlantPlanet.Game
             tasks.Clear();
 
             //建設建築消耗的資源
-            foreach (var vol in archInfo.buildAndExchangeCondition[mFunc.gameMode][1].levelUpConsume) 
+            var level1Costs = PlantPlanet.StaticData.StaticDataStageQuery.GetLevelCosts(kind, 1);
+            foreach (var vol in level1Costs) 
             {
                 tasks.Add(LoadArchitectureConsumeRes(vol));
             }
@@ -284,7 +283,7 @@ namespace PlantPlanet.Game
             tasks.Clear();
 
             //顯示建築材料（共用 UI 池 IngredientCell_100）
-            var ingreds = archInfo.GetArchitectureIngredientFunction();
+            var ingreds = PlantPlanet.StaticData.StaticDataStageQuery.GetBuildingIngredientFunctions(kind);
 
             foreach (var ingred in ingreds) 
             {
@@ -365,7 +364,7 @@ namespace PlantPlanet.Game
         /// </summary>
         /// <param name="kind"></param>
         /// <returns></returns>
-        private async UniTask LoadArchitectureImg(ArchitectureKind kind)
+        private async UniTask LoadArchitectureImg(string kind)
         {
             Sprite archSpr = null;
             await kind.GetArchitectureSpr(res => { archSpr = res; });
@@ -435,31 +434,9 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 獲取大致上的材料(簡介建築功能用)
         /// </summary>
-        private IngredientKind[] GetProbablyForKind( ArchitectureKind kind) 
+        private string[] GetProbablyForKind(string kind) 
         { 
-            List<IngredientKind> ingredients = new List<IngredientKind>();
-            var dic = ArchitectureFixedData.staticArchitectureDictionary[kind].buildAndExchangeCondition[mFunc.gameMode];
-
-            for (byte level = 1; level <= dic.Count; level++)
-            {
-                var pac = dic[level].productionAndConsumptionList;
-
-
-                if (pac == null) continue; 
-                foreach (var consume in pac)
-                {
-                    foreach (var product in consume.productIngredient)
-                    {
-                        if (ingredients.Count >= 3) goto Done;
-                        if (!ingredients.Contains(product.kind)) ingredients.Add(product.kind);
-                    }
-                }
-
-
-               // if (ingredients.Count >= 3) break;
-            }
-            Done:
-            return ingredients.ToArray();
+            return PlantPlanet.StaticData.StaticDataStageQuery.GetProducedIngredientsPreview(kind, 3);
         }
         /// <summary>
         /// 按下建築類型分類標籤
@@ -554,8 +531,7 @@ namespace PlantPlanet.Game
         /// </summary>
         private void OnClickComfirmBtn()
         {
-            var fixedData = curArchKind.GetInfo();
-            if (fixedData.canBuildTerrain.Contains( TerrainKind.All)|| fixedData.canBuildTerrain.Contains(mFunc.land.landType))
+            if (PlantPlanet.StaticData.StaticDataStageQuery.CanBuildOn(curArchKind, mFunc.land.landType))
             {
                 mFunc.land.CreateBuildingConstruction(false, curArchKind, 1).Forget();
                 OnClickCloseBtn().Forget();
@@ -583,7 +559,7 @@ namespace PlantPlanet.Game
             switchMoveToken?.Kill();
             switchMoveToken = null;
             ButtonDispose();
-            curArchKind = ArchitectureKind.None;
+            curArchKind = string.Empty;
             ClearParent();
         }
 
@@ -622,13 +598,13 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 玩家解鎖的建築
         /// </summary>
-        public ArchitectureKind[] unlockArchitectureList;
+        public string[] unlockArchitectureList;
         #endregion
         #region Task
         /// <summary>
-        /// 此關卡規定出現的建築
+        /// 此關卡規定出現的建築字串 ID
         /// </summary>
-        public ArchitectureKind[] appearArchitectureList;
+        public string[] appearArchitectureList;
         /// <summary>
         /// 遊戲模式
         /// </summary>

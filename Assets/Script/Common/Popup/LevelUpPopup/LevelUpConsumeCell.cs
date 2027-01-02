@@ -43,7 +43,7 @@ public class LevelUpConsumeCell : MonoBehaviour
 
     private VolumeAndCount data;
 
-    public IngredientKind Kind => data.kind;
+    public string Kind => data.kind;
 
     /// <summary>
     /// 初始化並載入池化材料圖示（支援 CancellationToken，避免載入中途關閉彈窗造成物件池洩漏）

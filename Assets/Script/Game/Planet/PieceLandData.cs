@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using PlantPlanet.Expansion;
 using UnityEngine;
 
 namespace PlantPlanet.Game
@@ -28,9 +29,9 @@ namespace PlantPlanet.Game
         /// </summary>
         public float radian;
         /// <summary>
-        /// 當前的建築
+        /// 當前的建築字串 ID（空字串表示空地）
         /// </summary>
-        public ArchitectureKind archKind;
+        public string archKind = string.Empty;
         /// <summary>
         /// 建築的數據
         /// (主要紀錄建築的庫存
@@ -46,16 +47,14 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 不適升級建造跟無的話 通常都是建築升級
         /// </summary>
-        public bool isLevelUp => archKind != ArchitectureKind.None && archKind != ArchitectureKind.BuildingConstruction;
+        public bool isLevelUp =>
+            !string.IsNullOrEmpty(archKind) &&
+            !string.Equals(archKind, BuildingSpecialIds.BuildingConstruction, System.StringComparison.Ordinal);
 
         /// <summary>
         /// 生成建築
         /// </summary>
-        /// <param name="kind"></param>
-        /// <param name="level"></param>
-        /// <param name="tweenIn">是否讓建築加載動畫(如果是預設 則不用</param>
-        /// <returns></returns>
-        public ArchitectureData CreateArchitectureData(ArchitectureKind kind, byte level)
+        public ArchitectureData CreateArchitectureData(string kind, byte level)
         {
             var type = kind.GetArchitectureType();
             ArchitectureData data = null;
@@ -65,7 +64,7 @@ namespace PlantPlanet.Game
                 case ArchitectureType.Production:
                 case ArchitectureType.Fabrication:
 
-                    if (ArchitectureFixedData.SpecialProductionArchitecture.Contains(kind))
+                    if (PlantPlanet.StaticData.StaticDataStageQuery.IsPlotProduction(kind))
                     {
                         data = new FarmProductionArchData()
                         {

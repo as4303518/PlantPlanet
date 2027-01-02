@@ -2,19 +2,18 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Cysharp.Threading.Tasks;
+using PlantPlanet.StaticData;
 using PlantPlanet.User;
 using static PlantPlanet.Game.PacCell;
 
 namespace PlantPlanet.Game
 {
     /// <summary>
-    /// 建築升級 MVC Controller 樣板（純 C#，不繼承 MonoBehaviour、不直接存取 Singleton）：
-    /// - 負責所有升級規則判斷、升級資訊組裝、庫存事件訂閱
-    /// - View 只負責多語言顯示、Addressables 載圖、動畫、物件池元件與轉發玩家操作事件
+    /// 建築升級 MVC Controller（純 C#，全面使用新版靜態資料字串 ID 與 StaticDataStageQuery）
     /// </summary>
     public sealed class LevelUpController : IDisposable
     {
-        private readonly ArchitectureKind _kind;
+        private readonly string _buildingId;
         private readonly byte _curLevel;
         private readonly Inventory _userInventory;
         private readonly LevelUpPopup _view;
@@ -26,7 +25,7 @@ namespace PlantPlanet.Game
         private bool _isDisposed;
 
         public LevelUpController(
-            ArchitectureKind kind,
+            string buildingId,
             byte curLevel,
             Inventory userInventory,
             LevelUpPopup view,
@@ -34,7 +33,7 @@ namespace PlantPlanet.Game
             Func<ProductionAndConsumption, UniTask> onOpenConsumeInfo,
             Func<UniTask> onCloseAllPopups)
         {
-            _kind = kind;
+            _buildingId = buildingId ?? string.Empty;
             _curLevel = curLevel;
             _userInventory = userInventory;
             _view = view;
@@ -43,9 +42,6 @@ namespace PlantPlanet.Game
             _onCloseAllPopups = onCloseAllPopups;
         }
 
-        /// <summary>
-        /// 組裝顯示資料、綁定事件並驅動 View 非同步渲染
-        /// </summary>
         public async UniTask OpenAsync()
         {
             if (_isDisposed || _view == null) return;
@@ -84,7 +80,7 @@ namespace PlantPlanet.Game
                 _userInventory.OnInventoryUpdate -= HandleInventoryUpdated;
         }
 
-        private void HandleInventoryUpdated(Dictionary<IngredientKind, int> _)
+        private void HandleInventoryUpdated(Dictionary<string, int> _)
         {
             if (_isDisposed || _view == null || _userInventory == null) return;
             _view.RefreshConsumeCounts(_userInventory.GetIngredientCount);
@@ -101,15 +97,14 @@ namespace PlantPlanet.Game
             if (_isDisposed || _view == null) return;
 
             byte nextLevel = (byte)(_curLevel + 1);
-            if (_curLevel >= _kind.MaxLevel()) return;
+            if (_curLevel >= StaticDataStageQuery.GetMaxLevel(_buildingId)) return;
 
-            var condition = _kind.GetArchitectureConsumeInfo(nextLevel);
-            var insufficientKinds = GetInsufficientIngredientKinds(condition.levelUpConsume);
+            var condition = StaticDataStageQuery.GetConsumeCondition(_buildingId, nextLevel);
+            var insufficientKinds = GetInsufficientIngredientIds(condition.levelUpConsume);
 
             if (insufficientKinds.Count == 0)
             {
                 _onConfirmLevelUp?.Invoke();
-                // 統一由 CloseAllPopups -> OnClickCloseBtn -> View.Dispose -> OnClosed 釋放，避免雙重 Dispose
                 _onCloseAllPopups?.Invoke().Forget();
             }
             else
@@ -132,9 +127,9 @@ namespace PlantPlanet.Game
 
         #region Business Rules & ViewData Builders
 
-        private HashSet<IngredientKind> GetInsufficientIngredientKinds(List<VolumeAndCount> requirements)
+        private HashSet<string> GetInsufficientIngredientIds(List<VolumeAndCount> requirements)
         {
-            var insufficient = new HashSet<IngredientKind>();
+            var insufficient = new HashSet<string>(StringComparer.Ordinal);
             if (requirements == null || _userInventory == null) return insufficient;
 
             for (int i = 0; i < requirements.Count; i++)
@@ -152,13 +147,13 @@ namespace PlantPlanet.Game
         private LevelUpViewData BuildViewData()
         {
             byte nextLevel = (byte)(_curLevel + 1);
-            bool canUpgradeByLevel = _curLevel < _kind.MaxLevel();
+            bool canUpgradeByLevel = _curLevel < StaticDataStageQuery.GetMaxLevel(_buildingId);
 
             var consumeItems = BuildConsumeItems(nextLevel);
             var infoGroups = BuildInfoGroups(nextLevel);
 
             return new LevelUpViewData(
-                _kind,
+                _buildingId,
                 _curLevel,
                 nextLevel,
                 canUpgradeByLevel,
@@ -169,7 +164,7 @@ namespace PlantPlanet.Game
         private List<LevelUpConsumeItemViewData> BuildConsumeItems(byte nextLevel)
         {
             var result = new List<LevelUpConsumeItemViewData>();
-            var condition = _kind.GetArchitectureConsumeInfo(nextLevel);
+            var condition = StaticDataStageQuery.GetConsumeCondition(_buildingId, nextLevel);
             if (condition.levelUpConsume == null) return result;
 
             for (int i = 0; i < condition.levelUpConsume.Count; i++)
@@ -185,7 +180,7 @@ namespace PlantPlanet.Game
         private List<LevelUpInfoGroupViewData> BuildInfoGroups(byte nextLevel)
         {
             var groups = new List<LevelUpInfoGroupViewData>();
-            var archType = _kind.GetArchitectureType();
+            var archType = StaticDataStageQuery.GetArchitectureType(_buildingId);
 
             switch (archType)
             {
@@ -195,7 +190,7 @@ namespace PlantPlanet.Game
                     if (popStyles.Count > 0)
                         groups.Add(new LevelUpInfoGroupViewData(popStyles));
 
-                    var levelUpInfo = _kind.GetArchitectureConsumeInfo(nextLevel);
+                    var levelUpInfo = StaticDataStageQuery.GetConsumeCondition(_buildingId, nextLevel);
                     if (levelUpInfo.productionAndConsumptionList != null)
                     {
                         for (int i = 0; i < levelUpInfo.productionAndConsumptionList.Count; i++)
@@ -225,12 +220,12 @@ namespace PlantPlanet.Game
         private List<PacCellFunc> BuildPopulationStyles(byte nextLevel)
         {
             var list = new List<PacCellFunc>();
-            var originePop = _kind.GetArchitecturePopulationFormLevelOfKind(_curLevel);
-            var newPop = _kind.GetArchitecturePopulationFormLevelOfKind(nextLevel);
+            var originePop = StaticDataStageQuery.GetMaxWorkers(_buildingId, _curLevel);
+            var newPop = StaticDataStageQuery.GetMaxWorkers(_buildingId, nextLevel);
 
             if (originePop < newPop)
             {
-                var style = ArchitectureFixedData.SpecialProductionArchitecture.Contains(_kind)
+                var style = StaticDataStageQuery.IsPlotProduction(_buildingId)
                     ? LevelUpInfoPacCell.ProductionStyle.AddField
                     : LevelUpInfoPacCell.ProductionStyle.Population;
 
@@ -248,7 +243,7 @@ namespace PlantPlanet.Game
         private List<PacCellFunc> BuildProductionStyles(ProductionAndConsumption pac)
         {
             var list = new List<PacCellFunc>();
-            var accumulateCondition = _kind.GetArchitectureProduceList(_curLevel);
+            var accumulateCondition = StaticDataStageQuery.GetCumulativeProductionList(_buildingId, _curLevel);
 
             if (!accumulateCondition.Contains(pac))
             {
@@ -278,7 +273,7 @@ namespace PlantPlanet.Game
                 for (int i = 0; i < pac.productIngredient.Count; i++)
                 {
                     var vac = pac.productIngredient[i];
-                    var conditionKind = condition.productIngredient.First(c => vac.kind == c.kind);
+                    var conditionKind = condition.productIngredient.First(c => string.Equals(vac.kind, c.kind, StringComparison.Ordinal));
                     if (conditionKind.count < vac.count)
                     {
                         list.Add(new PacCellFunc()
@@ -297,7 +292,7 @@ namespace PlantPlanet.Game
                 for (int i = 0; i < pac.consumeExchange.Count; i++)
                 {
                     var vac = pac.consumeExchange[i];
-                    var conditionKind = condition.consumeExchange.First(c => vac.kind == c.kind);
+                    var conditionKind = condition.consumeExchange.First(c => string.Equals(vac.kind, c.kind, StringComparison.Ordinal));
                     if (conditionKind.count > vac.count)
                     {
                         list.Add(new PacCellFunc()
@@ -317,24 +312,16 @@ namespace PlantPlanet.Game
         private List<PacCellFunc> BuildEffectStyles(byte nextLevel)
         {
             var list = new List<PacCellFunc>();
-            var extraDataList = _kind.GetInfo().extraAdditions;
-            if (extraDataList == null) return list;
 
-            var origineValueList = _kind.GetArchitectureEffectTotalFormLevelOfKind(_curLevel);
-            var newValueList = _kind.GetArchitectureEffectTotalFormLevelOfKind(nextLevel);
-
-            for (int i = 0; i < extraDataList.Length; i++)
+            if (StaticDataStageQuery.TryGetEffectInfo(_buildingId, _curLevel, out var effectType, out var curVal, out _) &&
+                StaticDataStageQuery.TryGetEffectInfo(_buildingId, nextLevel, out _, out var newVal, out _) &&
+                curVal < newVal)
             {
-                var newVal = newValueList[i];
-                var curVal = origineValueList[i];
-                if (curVal >= newVal) continue;
-
-                var extraData = extraDataList[i];
                 list.Add(new PacCellFunc()
                 {
                     mStyle = LevelUpInfoPacCell.ProductionStyle.AddEffecience,
-                    addStyle = extraData.addStyle,
-                    typeName = extraData.addType,
+                    addStyle = EffectAdditionStyle.CurrentPlanet,
+                    typeName = StaticDataStageQuery.MapEffectTypeToArchitectureType(effectType),
                     newCount = newVal,
                     curCount = curVal
                 });

@@ -128,7 +128,7 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 已獲得或預約的需求道具
         /// </summary>
-        public  Dictionary<IngredientKind, int> requestIngredientDic = new Dictionary<IngredientKind, int>();
+        public Dictionary<string, int> requestIngredientDic = new Dictionary<string, int>(System.StringComparer.Ordinal);
 
 
 
@@ -388,7 +388,7 @@ namespace PlantPlanet.Game
             }
             //####沒有消耗材料的(農場)
             else if ((data.pac.consumeExchange == null || data.pac.consumeExchange.Count <= 0) &&
-                ArchitectureFixedData.SpecialProductionArchitecture.Contains(data.workPlaceData.archKind))
+                PlantPlanet.StaticData.StaticDataStageQuery.IsPlotProduction(data.workPlaceData.archKind))
             {
                 //開始生產道具的步驟
                 Debug.Log("農場 生產材料");

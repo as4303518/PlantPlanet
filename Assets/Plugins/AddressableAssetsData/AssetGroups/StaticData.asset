@@ -1,0 +1,126 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: StaticData
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: StaticData
+  m_GUID: afbce48db2f841a499b101103fb0facb
+  m_SerializeEntries:
+  - m_GUID: 117ffedada6a0e64890de8dbe3b62814
+    m_Address: Assets/Application/Json/StaticData/HomeItem.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - StaticData
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 32479f7581292b442bc4aee93f217e13
+    m_Address: Assets/Application/Json/StaticData/GlobalConfig.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - StaticData
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3aca9898ca816094eb3ede1cae9c1b26
+    m_Address: Assets/Application/Json/StaticData/HomeBuildingLevel.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - StaticData
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3e4477abb363a6149a787fa136c30593
+    m_Address: Assets/Application/Json/StaticData/StageBuilding.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - StaticData
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5c7ab75af7fb0844ab45faaea6b276b7
+    m_Address: Assets/Application/Json/StaticData/Npc.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - StaticData
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5cc296b22246f644f9fca1281f9ebaf6
+    m_Address: Assets/Application/Json/StaticData/StageItem.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - StaticData
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7dcdd67bc4e3452409395d9980739e3d
+    m_Address: Assets/Application/Json/StaticData/Dialogue.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - StaticData
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8c7d1683ce768c64984e7f54acbf9be5
+    m_Address: Assets/Application/Json/StaticData/StageBuildingLevel.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - StaticData
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 98da39f769201a14fb1f99e597847c7b
+    m_Address: Assets/Application/Json/StaticData/StageDesign.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - StaticData
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: c1e22b4397040234d8525e04518aa425
+    m_Address: Assets/Application/Json/StaticData/HomeRecipe.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - StaticData
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: cd7cee173f740604e81593c04c93c98d
+    m_Address: Assets/Application/Json/StaticData/StationPlanet.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - StaticData
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d86b631961ed146429a0d939b512a9f5
+    m_Address: Assets/Application/Json/StaticData/StageRecipe.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - StaticData
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e7aa1b2ff5ba2ef4a9bdfbc3db5294b3
+    m_Address: Assets/Application/Json/StaticData/MissionPlanet.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - StaticData
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: fdbd58ee10fb013419e2c481a1f94f13
+    m_Address: Assets/Application/Json/StaticData/HomeBuilding.json
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - StaticData
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 3a7bb406ece62c342a60f70353ef5e2e, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 711e6ff3a5c035c47bdb4b8884886c23, type: 2}
+    - {fileID: 11400000, guid: 7d60601fa15c81e42b9df518e7d7db1f, type: 2}
+    m_SchemaDisplayOrder:
+    - StaticData_BundledAssetGroupSchema
+    - StaticData_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

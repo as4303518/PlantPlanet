@@ -190,7 +190,7 @@ namespace PlantPlanet.Game
             else
                 introductionParent.gameObject.SetActive(true);
 
-            if (mFunc.arch.Kind == ArchitectureKind.BuildingConstruction) 
+            if (string.Equals(mFunc.arch.Kind, BuildingSpecialIds.BuildingConstruction, StringComparison.Ordinal)) 
             {
                 BuildingUnderConstruction build = (BuildingUnderConstruction)mFunc.arch;
 
@@ -221,7 +221,7 @@ namespace PlantPlanet.Game
 
                     list.Add(levelBtn.JudgeCondition(new ConditionCustomButton.ConditionCustomButtonFunc
                         (
-                        () => mFunc.landData.archData.Level < mFunc.landData.archData.Kind.MaxLevel(),
+                        () => mFunc.landData.archData.Level < PlantPlanet.StaticData.StaticDataStageQuery.GetMaxLevel(mFunc.landData.archData.Kind),
                         "BlueSquare",
                         UICodeName.LevelUp,
                         "DarkGarySquare",
@@ -261,25 +261,17 @@ namespace PlantPlanet.Game
 
             List<UniTask> list = new List<UniTask>();
             ArchitectureInfoCell.ArchitectureInfoCellFunc[] dataList=new ArchitectureInfoCell.ArchitectureInfoCellFunc[0];
-            var Kind = mFunc.arch.Kind ==
-                ArchitectureKind.BuildingConstruction ?
+            var Kind = string.Equals(mFunc.arch.Kind, BuildingSpecialIds.BuildingConstruction, StringComparison.Ordinal) ?
                 ((BuildingUnderConstruction)mFunc.arch).preKind
                 : mFunc.arch.Kind;
-
-            var extraInfo = Kind.GetArchitectureType() switch
-            {
-                ArchitectureType.ImproveMorale => Kind.GetInfo().extraAdditions,
-                ArchitectureType.ImproveSpeed => Kind.GetInfo().extraAdditions,
-                ArchitectureType.ImproveProduct => Kind.GetInfo().extraAdditions,
-                _ =>null
-            };
 
             switch (Kind.GetArchitectureType()) 
             {
                 case ArchitectureType.Production:
                 case ArchitectureType.Fabrication:
                     dataList = new ArchitectureInfoCell.ArchitectureInfoCellFunc[2];
-                    var pacList = Kind.GetArchitectureProduceList(Kind.MaxLevel());
+                    var pacList = PlantPlanet.StaticData.StaticDataStageQuery.GetCumulativeProductionList(
+                        Kind, PlantPlanet.StaticData.StaticDataStageQuery.GetMaxLevel(Kind));
                     list.Add( LoadProductionIngredient(
                          UICodeName.Production,
                         pacList.Select(v => v.productIngredient).ToArray(), 
@@ -313,16 +305,13 @@ namespace PlantPlanet.Game
                 case ArchitectureType.ImproveProduct:
                 case ArchitectureType.ImproveMorale:
                 case ArchitectureType.ImproveSpeed:
-                    dataList = new ArchitectureInfoCell.ArchitectureInfoCellFunc[extraInfo.Length];
-                    var valueList = EffectCalculator.GetEffectValueArray(
-                        mFunc.landData,
-                        Kind,
-                        mFunc.arch.Level,
-                        MainGameManager.Instance.curPlanet.aData,
-                        MainGameManager.Instance.planetDataList);
-
-                    for (int i=0;i<extraInfo.Length;i++)
-                        list.Add(LoadImproveArch(extraInfo[i], valueList[i].value,data => dataList[i]=data ));
+                    if (PlantPlanet.StaticData.StaticDataStageQuery.TryGetEffectInfo(
+                            Kind, mFunc.arch.Level, out var newEffectType, out var newEffectVal, out var newEffectDesc))
+                    {
+                        var legacyAddType = PlantPlanet.StaticData.StaticDataStageQuery.MapEffectTypeToArchitectureType(newEffectType);
+                        dataList = new ArchitectureInfoCell.ArchitectureInfoCellFunc[1];
+                        list.Add(LoadNewEffectArch(legacyAddType, newEffectVal, newEffectDesc, data => dataList[0] = data));
+                    }
                     break;
             }
 
@@ -369,36 +358,30 @@ namespace PlantPlanet.Game
         /// <param name="data"></param>
         /// <param name="cb"></param>
         /// <returns></returns>
-        private async UniTask LoadImproveArch(ExtraAddition data ,float totalValue,Action<ArchitectureInfoCell.ArchitectureInfoCellFunc> cb) 
+        private async UniTask LoadNewEffectArch(
+            ArchitectureType addType,
+            float effectValue,
+            string description,
+            Action<ArchitectureInfoCell.ArchitectureInfoCellFunc> cb)
         {
-            List<UniTask> list=new List<UniTask>();
-            StringBuilder builder = new StringBuilder();
-            string [] strArr=new string[3];
-            string detail = "";
-            string _abbreviation= "";
-
-            list.Add( data.Introduce(mFunc.landData.archData.Level,str=>detail=str));
+            List<UniTask> list = new List<UniTask>();
+            string[] strArr = new string[3];
             strArr[0] = EmjioOfResources.Emjio.Effect.GetIngredientEmjio();
-            list.Add(UICodeName.Total.eTranslate(str => strArr[1] =str));
-            list.Add(data.addType.eTranslate(str => strArr[2] = str));
-
+            list.Add(UICodeName.Total.eTranslate(str => strArr[1] = str));
+            list.Add(addType.eTranslate(str => strArr[2] = str));
             await UniTask.WhenAll(list);
 
-            for(int i=0;i<strArr.Length;i++)builder.Append(strArr[i]);
-            builder.Append(totalValue.ToString().SetColorGradientLabel( ColorGradient.LToDBlueVer));
+            StringBuilder builder = new StringBuilder();
+            for (int i = 0; i < strArr.Length; i++) builder.Append(strArr[i]);
+            builder.Append(effectValue.ToString().SetColorGradientLabel(ColorGradient.LToDBlueVer));
 
-            detail+= "\n\n"+ builder.ToString(); 
-
-            _abbreviation =builder.ToString();
-            //builder.Append()
-            cb(new ArchitectureInfoCell.ArchitectureInfoCellFunc() 
+            string summary = builder.ToString();
+            string detail = string.IsNullOrEmpty(description) ? summary : description + "\n\n" + summary;
+            cb(new ArchitectureInfoCell.ArchitectureInfoCellFunc()
             {
-                 content=detail,
-                  abbreviation=_abbreviation
+                content = detail,
+                abbreviation = summary
             });
-            //詳細的寫在Extraaddition
-        //簡介的寫在這裡
-        
         }
 
         /// <summary>

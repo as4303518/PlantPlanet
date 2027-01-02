@@ -80,7 +80,7 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 準備要蓋的建築
         /// </summary>
-        public ArchitectureKind preKind => mFunc.preBuildArch;
+        public string preKind => mFunc.preBuildArch;
 
     /*    /// <summary>
         /// 建築類型為無
@@ -226,7 +226,7 @@ namespace PlantPlanet.Game
             /// <summary>
             /// 要準備蓋的建築
             /// </summary>
-            public ArchitectureKind preBuildArch;
+            public string preBuildArch;
             /// <summary>
             /// 提升的等級
             /// </summary>

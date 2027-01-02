@@ -16,7 +16,7 @@ namespace PlantPlanet.Game
 
         protected override async UniTask UpdateUI()
         {
-            if (mFunc.IngredKind == IngredientKind.None)
+            if (string.IsNullOrEmpty(mFunc.IngredKind))
             {
                 functionIconImg.gameObject.SetActive(false);
                 //                                                                                       因為材料是主視覺

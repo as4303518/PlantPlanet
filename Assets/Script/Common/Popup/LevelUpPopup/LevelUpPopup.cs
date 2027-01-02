@@ -221,7 +221,7 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 由 Controller 在庫存變更時推播刷新各消耗項目顯示
         /// </summary>
-        public void RefreshConsumeCounts(Func<IngredientKind, int> getPossessCount)
+        public void RefreshConsumeCounts(Func<string, int> getPossessCount)
         {
             if (getPossessCount == null) return;
 
@@ -236,7 +236,7 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 對材料不足的項目播放抖動提示
         /// </summary>
-        public void PlayInsufficientShake(HashSet<IngredientKind> insufficientKinds)
+        public void PlayInsufficientShake(HashSet<string> insufficientKinds)
         {
             if (insufficientKinds == null || insufficientKinds.Count == 0) return;
 

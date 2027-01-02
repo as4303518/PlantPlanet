@@ -77,10 +77,10 @@ namespace PlantPlanet.Game
         /// 更新數量顯示
         /// </summary>
         /// <param name="store"></param>
-        public void UpdateCountState(Dictionary<IngredientKind, int> store) 
+        public void UpdateCountState(Dictionary<string, int> store) 
         {
 
-            if (store.ContainsKey(aData.kind))
+            if (!string.IsNullOrEmpty(aData.kind) && store.ContainsKey(aData.kind))
                 ingredientCountText.text = store[aData.kind].ToString();
             else
                 ingredientCountText.text = "0";
@@ -121,11 +121,11 @@ namespace PlantPlanet.Game
             /// <summary>
             /// 設置上鎖狀態
             /// </summary>
-            public Action<IngredientKind,bool> setLockCb;
+            public Action<string, bool> setLockCb;
             /// <summary>
             /// 設置搬運狀態
             /// </summary>
-            public Action<IngredientKind,bool> setTransportCb;
+            public Action<string, bool> setTransportCb;
 
         }
         /// <summary>
@@ -134,9 +134,9 @@ namespace PlantPlanet.Game
         public struct StoreCellData
         {
             /// <summary>
-            /// 材料種類
+            /// 物品字串 ID
             /// </summary>
-            public IngredientKind kind;
+            public string kind;
             /// <summary>
             /// 是否上鎖
             /// </summary>

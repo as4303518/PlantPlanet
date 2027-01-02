@@ -44,7 +44,7 @@ namespace PlantPlanet.Game
                 countText.gameObject.SetActive(false);
             }
 
-            if (mFunc.IngredKind == IngredientKind.None)
+            if (string.IsNullOrEmpty(mFunc.IngredKind))
             { 
                  if(mFunc.specifyDisplayImg==null)
                     Debug.LogWarning("丟失類型=>" + JsonConvert.SerializeObject(mFunc));

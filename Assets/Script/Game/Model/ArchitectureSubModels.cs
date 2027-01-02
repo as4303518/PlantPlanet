@@ -8,9 +8,6 @@ namespace PlantPlanet.Game
     /// </summary>
     public class BuildingUnderConstructionData : ArchitectureData
     {
-        /// <summary>
-        /// 等級
-        /// </summary>
         protected new byte level = 0;
     }
 
@@ -29,15 +26,12 @@ namespace PlantPlanet.Game
     }
 
     /// <summary>
-    /// 倉庫建築資料
+    /// 倉庫建築資料（指向全域共用主倉庫）
     /// </summary>
     public class StoreArchData : InventoryArchitectureData
     {
         public override Inventory Inventory => MUser.mUserData;
 
-        /// <summary>
-        /// 繼承指定倉庫
-        /// </summary>
-        public override Dictionary<IngredientKind, int> InventoryQuantity => MUser.mUserData.InventoryQuantity;
+        public override Dictionary<string, int> InventoryQuantity => MUser.mUserData.InventoryQuantity;
     }
 }

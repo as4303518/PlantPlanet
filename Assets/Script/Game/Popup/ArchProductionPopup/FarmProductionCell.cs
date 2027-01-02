@@ -80,7 +80,7 @@ namespace PlantPlanet.Game
             byProductProgress.fillAmount = 0;
             OnClickByProductionBtn(mFunc.data.IsProductionByProductBool);
             var kind = mFunc.data.pac.GetMainProductionProduct();
-            byProductBtn.gameObject.SetActive(kind.CheckIngredientIsHaveByProduction());
+            byProductBtn.gameObject.SetActive(PlantPlanet.StaticData.StaticDataStageQuery.HasByproducts(kind));
             await kind.GetIngredientSpr(spr => ingredientImg.sprite = spr);
 
         

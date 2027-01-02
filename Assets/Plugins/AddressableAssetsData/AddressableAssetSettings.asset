@@ -75,6 +75,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 5afa4758f1d05b441b1a778c7332da70, type: 2}
   - {fileID: 11400000, guid: 7430d58f963a50c49bbf39b9fb68b68f, type: 2}
   - {fileID: 11400000, guid: 8306dea9f7baa4a4898908dc4feddfb1, type: 2}
+  - {fileID: 11400000, guid: 0942ff21aff656d489bc78fec27f8a58, type: 2}
   m_BuildSettings:
     m_LogResourceManagerExceptions: 1
     m_BundleBuildPath: Temp/com.unity.addressables/AssetBundles
@@ -114,6 +115,7 @@ MonoBehaviour:
   m_LabelTable:
     m_LabelNames:
     - default
+    - StaticData
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: 1c1fd780d86eb014fba04d3b77b8c57a, type: 2}

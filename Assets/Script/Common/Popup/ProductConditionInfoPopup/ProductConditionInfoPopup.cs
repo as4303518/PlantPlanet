@@ -163,8 +163,7 @@ namespace PlantPlanet.Common
                 {
                     var vac = data.productIngredient[i];
 
-                    if (vac.kind.CheckIngredientIsHaveByProduction()) 
-                        vac.kind = vac.kind.GetIngredientByProductionInfo().mainIngredient;
+                    vac.kind = PlantPlanet.StaticData.StaticDataStageQuery.ResolveStorageItemId(vac.kind);
 
                     var cell = pool.Rent(productionParent, active: true, resetLocalTransform: true);
                     if (cell != null)
@@ -210,12 +209,12 @@ namespace PlantPlanet.Common
             var mainIngredient = data.GetMainProductionProduct();
             List<UniTask> list = new List<UniTask>();
             var pool = GetCellPool();
-            if (pool != null && mainIngredient.CheckIngredientIsHaveByProduction())
+            if (pool != null && PlantPlanet.StaticData.StaticDataStageQuery.HasByproducts(mainIngredient))
             {
                 byProductionGroup.SetActive(true);
                 byProductionParent.gameObject.SetActive(true);
 
-                var byPinfoList = mainIngredient.GetIngredientByProductionInfo();
+                var byPinfoList = PlantPlanet.StaticData.StaticDataStageQuery.GetByproductData(mainIngredient);
                 byProductionClockText.text = byPinfoList.time + "";
 
                 for (int i = 0; i < byPinfoList.kinds.Length; i++)

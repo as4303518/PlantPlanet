@@ -17,79 +17,39 @@ namespace Common.Support
         #region NameTable 名詞
 
         /// <summary>
-        /// 翻譯文字
-        /// 物件  建築  材料 地形  偏單字
+        /// 翻譯文字（支援物件、建築、物品字串 ID，可選擇說明文表）
         /// </summary>
-        /// <param name="str"></param>
-        public static void Translate(this string str, Action<string> cb)
+        public static void Translate(this string str, Action<string> cb, bool isIllustrate = false)
         {
-            TranslateOfCsv.GetSpecifyValueOfCsvFile(str, AssetTextType.NameTable, MUser.MyLanguage, cb);
+            if (string.IsNullOrEmpty(str)) { cb?.Invoke(string.Empty); return; }
+            var table = isIllustrate ? AssetTextType.IllustrateTable : AssetTextType.NameTable;
+            TranslateOfCsv.GetSpecifyValueOfCsvFile(str, table, MUser.MyLanguage, cb);
         }
+
         /// <summary>
-        /// 翻譯文字
-        /// 物件  建築  材料 地形  偏單字
+        /// 翻譯文字（地形名稱）
         /// </summary>
-        /// <param name="str"></param>
-        public static void Translate(this IngredientKind str, Action<string> cb)
-        {
-            TranslateOfCsv.GetSpecifyValueOfCsvFile(str.ToString(), AssetTextType.NameTable, MUser.MyLanguage, cb);
-        }
-        /// <summary>
-        /// 翻譯文字
-        /// 物件  建築  材料 地形  偏單字
-        /// </summary>
-        /// <param name="str"></param>
-        public static void Translate(this ArchitectureKind str, Action<string> cb=null, bool isIllustrate = false)
-        {
-            if (!isIllustrate)
-                 TranslateOfCsv.GetSpecifyValueOfCsvFile(str.ToString(), AssetTextType.NameTable, MUser.MyLanguage, cb);
-            else
-                TranslateOfCsv.GetSpecifyValueOfCsvFile(str.ToString(), AssetTextType.IllustrateTable, MUser.MyLanguage, cb);
-        }
-        /// <summary>
-        /// 翻譯文字
-        /// 物件  建築  材料 地形  偏單字
-        /// </summary>
-        /// <param name="str"></param>
         public static void Translate(this TerrainKind str, Action<string> cb)
         {
             TranslateOfCsv.GetSpecifyValueOfCsvFile(str.ToString(), AssetTextType.NameTable, MUser.MyLanguage, cb);
         }
-        /// <summary>
-        /// 翻譯文字
-        /// </summary>
-        /// <param name="str"></param>
-        public static async UniTask eTranslate(this string str, Action<string> cb)
-        {
-            await TranslateOfCsv.eGetSpecifyValueOfCsvFile(str, AssetTextType.NameTable, MUser.MyLanguage, cb);
-        }
 
         /// <summary>
-        /// 翻譯文字
+        /// 非同步翻譯文字（支援物件、建築、物品字串 ID 及說明／效果文樣式）
         /// </summary>
-        /// <param name="str"></param>
-        public static async UniTask eTranslate(this IngredientKind str, Action<string> cb)
+        public static async UniTask eTranslate(this string str, Action<string> cb, ArchitectureKindArticleStyle style = ArchitectureKindArticleStyle.None)
         {
-            await TranslateOfCsv.eGetSpecifyValueOfCsvFile(str.ToString(), AssetTextType.NameTable, MUser.MyLanguage, cb);
-        }
-
-
-        /// <summary>
-        /// 翻譯文字
-        /// </summary>
-        /// <param name="str"></param>
-        public static async UniTask eTranslate(this ArchitectureKind str,Action<string> cb=null, ArchitectureKindArticleStyle style= ArchitectureKindArticleStyle.None)
-        {
-            switch (style) 
+            if (string.IsNullOrEmpty(str)) { cb?.Invoke(string.Empty); return; }
+            switch (style)
             {
                 case ArchitectureKindArticleStyle.None:
-                    await TranslateOfCsv.eGetSpecifyValueOfCsvFile(str.ToString(), AssetTextType.NameTable, MUser.MyLanguage, cb);
+                    await TranslateOfCsv.eGetSpecifyValueOfCsvFile(str, AssetTextType.NameTable, MUser.MyLanguage, cb);
                     break;
                 case ArchitectureKindArticleStyle.Illustrate:
-                    await TranslateOfCsv.eGetSpecifyValueOfCsvFile(str.ToString(), AssetTextType.IllustrateTable, MUser.MyLanguage, cb);
+                    await TranslateOfCsv.eGetSpecifyValueOfCsvFile(str, AssetTextType.IllustrateTable, MUser.MyLanguage, cb);
                     break;
                 case ArchitectureKindArticleStyle.Effect:
-                    await TranslateOfCsv.eGetSpecifyValueOfCsvFile(str.ToString()+"Effect", AssetTextType.IllustrateTable, MUser.MyLanguage, cb);
+                    await TranslateOfCsv.eGetSpecifyValueOfCsvFile(str + "Effect", AssetTextType.IllustrateTable, MUser.MyLanguage, cb);
                     break;
             }
         }

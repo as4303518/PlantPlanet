@@ -1,0 +1,373 @@
+{
+  "table": "StageBuilding",
+  "version": "2027-01-03T00:01:08+08:00",
+  "rows": [
+    {
+      "buildingId": "House",
+      "category": "House",
+      "subCategory": "MainStorage",
+      "buildableTerrains": [
+        "All"
+      ],
+      "becomeTerrain": "",
+      "buildTimeSec": 0.0,
+      "canDemolish": false,
+      "hasLocalStorage": false,
+      "isPlotProduction": false,
+      "effectType": "None",
+      "description": "主倉庫（火箭／民防倉庫）：關卡共用主倉庫，跨星球共享庫存並為所有耗材製作之唯一供料來源；升級增加人口；具全星單次緊急搬運與供餐設定。"
+    },
+    {
+      "buildingId": "Sawmill",
+      "category": "Production",
+      "subCategory": "NormalProduction",
+      "buildableTerrains": [
+        "All"
+      ],
+      "becomeTerrain": "",
+      "buildTimeSec": 10.0,
+      "canDemolish": true,
+      "hasLocalStorage": true,
+      "isPlotProduction": false,
+      "effectType": "None",
+      "description": "伐木場：生產原木，升級後開放木板與強化木板加工。"
+    },
+    {
+      "buildingId": "Quarry",
+      "category": "Production",
+      "subCategory": "NormalProduction",
+      "buildableTerrains": [
+        "Wild"
+      ],
+      "becomeTerrain": "",
+      "buildTimeSec": 10.0,
+      "canDemolish": true,
+      "hasLocalStorage": true,
+      "isPlotProduction": false,
+      "effectType": "None",
+      "description": "採石場：生產原石，升級後開放石板等加工項目。 建造時間為暫定測試值。"
+    },
+    {
+      "buildingId": "Field",
+      "category": "Production",
+      "subCategory": "PlotProduction",
+      "buildableTerrains": [
+        "Grass"
+      ],
+      "becomeTerrain": "",
+      "buildTimeSec": 12.0,
+      "canDemolish": true,
+      "hasLocalStorage": true,
+      "isPlotProduction": true,
+      "effectType": "None",
+      "description": "田地：欄位型農作建築，依關卡開放種子種植作物。 建造時間為暫定測試值。"
+    },
+    {
+      "buildingId": "Farm",
+      "category": "Production",
+      "subCategory": "PlotProduction",
+      "buildableTerrains": [
+        "Grass"
+      ],
+      "becomeTerrain": "",
+      "buildTimeSec": 12.0,
+      "canDemolish": true,
+      "hasLocalStorage": true,
+      "isPlotProduction": true,
+      "effectType": "None",
+      "description": "農場：欄位型畜牧建築，飼養動物產出肉類與機率副產品（蛋、奶等）。 建造時間為暫定測試值。"
+    },
+    {
+      "buildingId": "MiningField",
+      "category": "Production",
+      "subCategory": "NormalProduction",
+      "buildableTerrains": [
+        "RockyGround"
+      ],
+      "becomeTerrain": "",
+      "buildTimeSec": 10.0,
+      "canDemolish": true,
+      "hasLocalStorage": true,
+      "isPlotProduction": false,
+      "effectType": "None",
+      "description": "採礦場：開採銅、鐵、鑽石等礦物資源。 建造時間為暫定測試值。"
+    },
+    {
+      "buildingId": "SynthesisTable",
+      "category": "Production",
+      "subCategory": "NormalProduction",
+      "buildableTerrains": [
+        "Wild",
+        "Grass"
+      ],
+      "becomeTerrain": "",
+      "buildTimeSec": 10.0,
+      "canDemolish": true,
+      "hasLocalStorage": true,
+      "isPlotProduction": false,
+      "effectType": "None",
+      "description": "合成台：合成加工進階材料與零件。 建造時間為暫定測試值。"
+    },
+    {
+      "buildingId": "Furnace",
+      "category": "Production",
+      "subCategory": "NormalProduction",
+      "buildableTerrains": [
+        "Wild",
+        "Grass"
+      ],
+      "becomeTerrain": "",
+      "buildTimeSec": 10.0,
+      "canDemolish": true,
+      "hasLocalStorage": true,
+      "isPlotProduction": false,
+      "effectType": "None",
+      "description": "熔爐：熔煉礦物與金屬錠／板材。 建造時間為暫定測試值。"
+    },
+    {
+      "buildingId": "CuttingMachine",
+      "category": "Production",
+      "subCategory": "NormalProduction",
+      "buildableTerrains": [
+        "Wild",
+        "Grass"
+      ],
+      "becomeTerrain": "",
+      "buildTimeSec": 10.0,
+      "canDemolish": true,
+      "hasLocalStorage": true,
+      "isPlotProduction": false,
+      "effectType": "None",
+      "description": "切割機：切割石材與金屬條材。 建造時間為暫定測試值。"
+    },
+    {
+      "buildingId": "Kitchen",
+      "category": "Production",
+      "subCategory": "NormalProduction",
+      "buildableTerrains": [
+        "Wild",
+        "Grass"
+      ],
+      "becomeTerrain": "",
+      "buildTimeSec": 10.0,
+      "canDemolish": true,
+      "hasLocalStorage": true,
+      "isPlotProduction": false,
+      "effectType": "None",
+      "description": "餐廳：製作料理供主倉庫自動供餐，補充工人生理體力與個人士氣。 建造時間為暫定測試值。"
+    },
+    {
+      "buildingId": "TreePlantFarm",
+      "category": "Consume",
+      "subCategory": "TerrainChange",
+      "buildableTerrains": [
+        "Grass",
+        "Wild",
+        "RockyGround"
+      ],
+      "becomeTerrain": "Forest",
+      "buildTimeSec": 5.0,
+      "canDemolish": true,
+      "hasLocalStorage": false,
+      "isPlotProduction": false,
+      "effectType": "None",
+      "description": "植樹場(變樹林)：地形改造建築：完工後將該地塊轉為森林（Forest）。 建造時間為暫定測試值。"
+    },
+    {
+      "buildingId": "ShovelTreeFarm",
+      "category": "Consume",
+      "subCategory": "TerrainChange",
+      "buildableTerrains": [
+        "Forest"
+      ],
+      "becomeTerrain": "Grass",
+      "buildTimeSec": 5.0,
+      "canDemolish": true,
+      "hasLocalStorage": false,
+      "isPlotProduction": false,
+      "effectType": "None",
+      "description": "鏟樹場(變草地)：地形改造建築：完工後將該地塊轉為草地（Grass）。 建造時間為暫定測試值。"
+    },
+    {
+      "buildingId": "GrassPlantFarm",
+      "category": "Consume",
+      "subCategory": "TerrainChange",
+      "buildableTerrains": [
+        "Wild"
+      ],
+      "becomeTerrain": "Grass",
+      "buildTimeSec": 5.0,
+      "canDemolish": true,
+      "hasLocalStorage": false,
+      "isPlotProduction": false,
+      "effectType": "None",
+      "description": "植草場(變草地)：地形改造建築：完工後將該地塊轉為草地（Grass）。 建造時間為暫定測試值。"
+    },
+    {
+      "buildingId": "DanceHall",
+      "category": "Effect",
+      "subCategory": "PassiveEffect",
+      "buildableTerrains": [
+        "Wild"
+      ],
+      "becomeTerrain": "",
+      "buildTimeSec": 8.0,
+      "canDemolish": true,
+      "hasLocalStorage": false,
+      "isPlotProduction": false,
+      "effectType": "AddMorale",
+      "description": "效果建築（歌舞廳）：持續增加星球士氣。 建造時間為暫定測試值。"
+    },
+    {
+      "buildingId": "GameRoom",
+      "category": "Effect",
+      "subCategory": "PassiveEffect",
+      "buildableTerrains": [
+        "Wild"
+      ],
+      "becomeTerrain": "",
+      "buildTimeSec": 8.0,
+      "canDemolish": true,
+      "hasLocalStorage": false,
+      "isPlotProduction": false,
+      "effectType": "ReduceMoraleDecay",
+      "description": "效果建築（遊戲廳）：減少士氣消耗速度（原舊版速度加成，已改對應新效果方向，數值待調）。 建造時間為暫定測試值。"
+    },
+    {
+      "buildingId": "AmusementPark",
+      "category": "Effect",
+      "subCategory": "PassiveEffect",
+      "buildableTerrains": [
+        "Grass"
+      ],
+      "becomeTerrain": "",
+      "buildTimeSec": 8.0,
+      "canDemolish": true,
+      "hasLocalStorage": false,
+      "isPlotProduction": false,
+      "effectType": "ReduceStaminaDrain",
+      "description": "效果建築（遊樂園）：減少工人體力消耗速度（原舊版產能加成，已改對應新效果方向，數值待調）。 建造時間為暫定測試值。"
+    },
+    {
+      "buildingId": "Nightclub",
+      "category": "Effect",
+      "subCategory": "PassiveEffect",
+      "buildableTerrains": [
+        "All"
+      ],
+      "becomeTerrain": "",
+      "buildTimeSec": 8.0,
+      "canDemolish": true,
+      "hasLocalStorage": false,
+      "isPlotProduction": false,
+      "effectType": "AddMorale",
+      "description": "效果建築（夜店）：持續增加星球士氣（原舊版產能加成，可再調整為其他效果類型）。 建造時間為暫定測試值。"
+    },
+    {
+      "buildingId": "Orchard",
+      "category": "Production",
+      "subCategory": "PlotProduction",
+      "buildableTerrains": [
+        "Grass"
+      ],
+      "becomeTerrain": "",
+      "buildTimeSec": 12.0,
+      "canDemolish": true,
+      "hasLocalStorage": true,
+      "isPlotProduction": true,
+      "effectType": "None",
+      "description": "欄位型果園建築，依關卡開放種子種植水果。 建造時間為暫定測試值。"
+    },
+    {
+      "buildingId": "StarTrackBus",
+      "category": "Consume",
+      "subCategory": "MissionConsume",
+      "buildableTerrains": [
+        "All"
+      ],
+      "becomeTerrain": "",
+      "buildTimeSec": 15.0,
+      "canDemolish": true,
+      "hasLocalStorage": false,
+      "isPlotProduction": false,
+      "effectType": "None",
+      "description": "星軌巴士：星軌運輸／撤離建築，依關卡設定使用。 建造時間為暫定測試值。"
+    },
+    {
+      "buildingId": "StarTrackSpaceShip",
+      "category": "Consume",
+      "subCategory": "MissionConsume",
+      "buildableTerrains": [
+        "All"
+      ],
+      "becomeTerrain": "",
+      "buildTimeSec": 15.0,
+      "canDemolish": true,
+      "hasLocalStorage": false,
+      "isPlotProduction": false,
+      "effectType": "None",
+      "description": "星軌飛船：星際撤離或拓展新星球之飛船建築。 建造時間為暫定測試值。"
+    },
+    {
+      "buildingId": "DetectionMachine",
+      "category": "Consume",
+      "subCategory": "MissionConsume",
+      "buildableTerrains": [
+        "All"
+      ],
+      "becomeTerrain": "",
+      "buildTimeSec": 15.0,
+      "canDemolish": true,
+      "hasLocalStorage": false,
+      "isPlotProduction": false,
+      "effectType": "None",
+      "description": "探測機：用於探測新星球或目標之消耗型建築。 建造時間為暫定測試值。"
+    },
+    {
+      "buildingId": "DrillingMachine",
+      "category": "Consume",
+      "subCategory": "ConsumableProduction",
+      "buildableTerrains": [
+        "Wild",
+        "RockyGround"
+      ],
+      "becomeTerrain": "",
+      "buildTimeSec": 5.0,
+      "canDemolish": true,
+      "hasLocalStorage": false,
+      "isPlotProduction": false,
+      "effectType": "None",
+      "description": "鑽孔機（消耗型生產建築）：免工人、無建築本地倉庫，蓋完顯示生產速度與產物並開始倒數生命週期，產出直接入共用主倉庫直到時間結束消失；透過關卡研究室解鎖更高等級藍圖升級。"
+    },
+    {
+      "buildingId": "CultureRoom",
+      "category": "Production",
+      "subCategory": "PlotProduction",
+      "buildableTerrains": [
+        "Desert"
+      ],
+      "becomeTerrain": "",
+      "buildTimeSec": 12.0,
+      "canDemolish": true,
+      "hasLocalStorage": true,
+      "isPlotProduction": true,
+      "effectType": "None",
+      "description": "培養室：欄位型生產建築，僅可建造於沙漠地形，培養／種植特定植物與水果。 建造時間為暫定測試值。"
+    },
+    {
+      "buildingId": "FishHouse",
+      "category": "Production",
+      "subCategory": "PlotProduction",
+      "buildableTerrains": [
+        "Snow"
+      ],
+      "becomeTerrain": "",
+      "buildTimeSec": 12.0,
+      "canDemolish": true,
+      "hasLocalStorage": true,
+      "isPlotProduction": true,
+      "effectType": "None",
+      "description": "魚屋：欄位型水產建築，僅可建造於冰原／雪地地形（共用 Snow，無獨立冰原地形），養殖並產出水產魚類。 建造時間為暫定測試值。"
+    }
+  ]
+}

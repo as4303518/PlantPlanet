@@ -8,9 +8,9 @@ using PlantPlanet.Expansion;
 using System.Linq;
 using System.Threading;
 using static PlantPlanet.Game.ImproveArch;
+using PlantPlanet.StaticData;
 using PlantPlanet.User;
 using Unity.VisualScripting;
-using static PlantPlanet.Game.ExtraAddition;
 
 namespace PlantPlanet.Game
 {
@@ -216,16 +216,15 @@ namespace PlantPlanet.Game
         /// </summary>
         private async UniTask JudgeState() 
         {
-            switch (aData.archKind) 
+            if (string.IsNullOrEmpty(aData.archKind))
             {
-                case ArchitectureKind.None:
-                    State = LandState.None;
-                    break;
-                default:
-                    Debug.Log("有建築=>"+aData.archKind);
-                    await CreateArchitecture(aData.archKind, aData.archData.Level,false);
-                    State = LandState.HaveArchitecture;
-                    break;
+                State = LandState.None;
+            }
+            else
+            {
+                Debug.Log("有建築=>" + aData.archKind);
+                await CreateArchitecture(aData.archKind, aData.archData.Level, false);
+                State = LandState.HaveArchitecture;
             }
         
         }
@@ -257,18 +256,18 @@ namespace PlantPlanet.Game
         /// <summary>
         ///  生成建造建築中
         /// </summary>
-        public async UniTask CreateBuildingConstruction(bool isLevelUp,ArchitectureKind kind,byte _level)
+        public async UniTask CreateBuildingConstruction(bool isLevelUp, string kind, byte _level)
         {
 
             await CreateBuildingConstruction(isLevelUp,kind, _level,()=>CreateArchitecture(kind, _level).Forget());
         }
         /// <summary>
-        ///  ///生成建造建築中
+        /// 生成建造建築中
         /// </summary>
-        public async UniTask CreateBuildingConstruction(bool isLevelUp,ArchitectureKind kind, byte _level,Action _buildComplete)
+        public async UniTask CreateBuildingConstruction(bool isLevelUp, string kind, byte _level, Action _buildComplete)
         {
-            var maxValue = kind.GetArchitectureBuildTime(_level);
-            var levelUpConsume = kind.GetArchitectureConsumeInfo(_level).levelUpConsume;
+            var maxValue = StaticDataStageQuery.GetBuildTimeSec(kind, _level);
+            var levelUpConsume = StaticDataStageQuery.GetLevelCosts(kind, _level);
 
             //####open
            /* if (!MUser.mUserData.ProductPacCondition(levelUpConsume))
@@ -314,7 +313,7 @@ namespace PlantPlanet.Game
         /// <param name="level"></param>
         /// <param name="tweenIn">是否讓建築加載動畫(如果是預設 則不用</param>
         /// <returns></returns>
-        private async UniTask CreateArchitecture(ArchitectureKind kind,byte level,bool tweenIn=true) 
+        private async UniTask CreateArchitecture(string kind, byte level, bool tweenIn = true) 
         {
             //根據類型生成建築prefab
             //調整星球大小調整建築大小
@@ -329,7 +328,7 @@ namespace PlantPlanet.Game
                 case ArchitectureType.Production:
                 case ArchitectureType.Fabrication:
 
-                    if (ArchitectureFixedData.SpecialProductionArchitecture.Contains(kind))
+                    if (StaticDataStageQuery.IsPlotProduction(kind))
                     {
                         var farmArch = mFunc.levelPool.RentFarmProductionArch(architecturePoint, active: false);
                         curArchitectureObj = farmArch;
@@ -635,9 +634,17 @@ namespace PlantPlanet.Game
         /// </summary>
         RockyGround,
         /// <summary>
-        /// 雪地(適合做倉庫，可以存放特別多東西，特殊建築也有加乘)
+        /// 雪地／冰原（供魚屋等水產建築使用）
         /// </summary>
         Snow,
+        /// <summary>
+        /// 沙漠（供培養室專用）
+        /// </summary>
+        Desert,
+        /// <summary>
+        /// 障礙物（巨石路障等不可直接建造之地塊）
+        /// </summary>
+        Obstacle,
     }
     /// <summary>
     /// 土地狀態

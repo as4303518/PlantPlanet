@@ -1,79 +1,57 @@
 using Common.Support;
 using Cysharp.Threading.Tasks;
-using System;
-using System.Collections;
-using System.Collections.Generic;
+using PlantPlanet.StaticData;
 using UnityEngine;
 
 namespace PlantPlanet.Game
 {
     /// <summary>
-    /// 消耗型建築
+    /// 消耗型建築（地形改造、星軌運輸等：依新版靜態資料表 becomeTerrain 自動執行地形轉換）
     /// </summary>
-    public class ConsumeArch : Architecture<ConsumeArchData,ConsumeArch.ConsumeArchFunc>
+    public class ConsumeArch : Architecture<ConsumeArchData, ConsumeArch.ConsumeArchFunc>
     {
-
-        //進入專屬的建築動畫
-        //開啟能力
-        //返回空的土地
-
-        public override async UniTask Init(ConsumeArchData data,ConsumeArchFunc _func)
+        public override async UniTask Init(ConsumeArchData data, ConsumeArchFunc _func)
         {
             SetButtonSetting();
-            await base.Init(data,_func);
+            await base.Init(data, _func);
             await EnableArchitectureFunction();
         }
+
         private void SetButtonSetting()
         {
             archBtn.gameObject.SetActive(false);
         }
-         
-        #region  
 
         /// <summary>
-        /// 啟用建築功能
+        /// 啟用消耗型建築功能（地形改造自動讀取 StageBuilding.becomeTerrain）
         /// </summary>
-        private async UniTask EnableArchitectureFunction() 
+        private async UniTask EnableArchitectureFunction()
         {
-            switch (Kind)
+            if (StaticDataStageQuery.TryGetBecomeTerrain(Kind, out var targetTerrain))
             {
-                case ArchitectureKind.DetectionMachine:
-                    break;
-                case ArchitectureKind.StarTrackSpaceShip:
-                    break;
-                case ArchitectureKind.StarTrackBus:
-                    break;
-                case ArchitectureKind.GrassPlantFarm:
-                    break;
-                case ArchitectureKind.ShovelTreeFarm:
-                    break;
-                case ArchitectureKind.TreePlantFarm:
-                    await mFunc.Land.SetPieceTerrain(TerrainKind.Forest, MaskObj.MaskObjStyle.Dissolve);
-                    break;
+                await mFunc.Land.SetPieceTerrain(targetTerrain, MaskObj.MaskObjStyle.Dissolve);
+            }
+            else
+            {
+                switch (Kind)
+                {
+                    case StaticDataStageBuildingIds.DetectionMachine:
+                    case StaticDataStageBuildingIds.StarTrackSpaceShip:
+                    case StaticDataStageBuildingIds.StarTrackBus:
+                        break;
+                }
             }
 
-            Debug.Log("啟用建築功能");
+            Debug.Log("啟用建築功能=>" + Kind);
             DestoryArchitecture();
         }
 
-        #endregion
-
-
-        /// <summary>
-        /// 有個別的動畫
-        /// </summary>
-        /// <returns></returns>
         public override async UniTask OnBuildArchitectureTween()
         {
             await TweenAnimation();
         }
 
-        /// <summary>
-        /// 消耗建築的動畫
-        /// 衛星飛射，巴士開走，地形改變等
-        /// </summary>
-        /// <returns></returns>
-        protected virtual async UniTask TweenAnimation() 
+        protected virtual async UniTask TweenAnimation()
         {
             gameObject.SetActive(true);
             Debug.Log("建築特有動畫");
@@ -87,35 +65,17 @@ namespace PlantPlanet.Game
 
         public struct ConsumeArchFunc : IArchitectureFunc
         {
-
-            /// <summary>
-            /// 對應的土地
-            /// </summary>
             private PieceLand pieceLand;
-            /// <summary>
-            /// 顯示土地
-            /// </summary>
-            public PieceLand Land { get { return pieceLand; } }
+            public PieceLand Land => pieceLand;
 
-            /// <summary>
-            /// 對應的土地
-            /// </summary>
             private bool tweenIn;
-            /// <summary>
-            /// 顯示土地
-            /// </summary>
-            public bool TweenIn { get { return tweenIn; } }
+            public bool TweenIn => tweenIn;
 
-
-            public ConsumeArchFunc(PieceLand _land,bool _tweenIn=true)
+            public ConsumeArchFunc(PieceLand _land, bool _tweenIn = true)
             {
                 pieceLand = _land;
                 tweenIn = _tweenIn;
             }
-
         }
-
-
     }
-
-}//------------namespace
+}

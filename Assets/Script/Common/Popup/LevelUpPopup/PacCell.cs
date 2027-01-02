@@ -11,7 +11,6 @@ using System.Threading;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using static PlantPlanet.Game.ExtraAddition;
 
 
 namespace PlantPlanet.Game
@@ -249,7 +248,7 @@ namespace PlantPlanet.Game
             cell.Init(
                 new IngredientCell.IngredientCellFunc() 
             { 
-             IngredKind= IngredientKind.None,
+             IngredKind= string.Empty,
              specifyDisplayImg=spr
             }).Forget();
 
@@ -303,9 +302,9 @@ namespace PlantPlanet.Game
             public ProductionAndConsumption newPac;
 
             /// <summary>
-            /// 物品種類
+            /// 物品字串 ID
             /// </summary>
-            public IngredientKind kind;
+            public string kind;
 
             /// <summary>
             /// 建築類型名稱
@@ -316,7 +315,7 @@ namespace PlantPlanet.Game
             /// <summary>
             /// 加成類型
             /// </summary>
-            public additionStyle addStyle;
+            public EffectAdditionStyle addStyle;
 
             /// <summary>
             /// 原本數量(人口，農田，效率)

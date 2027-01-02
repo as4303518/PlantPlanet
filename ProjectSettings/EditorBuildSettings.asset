@@ -5,8 +5,11 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Game/LevelPlanet.unity
     guid: 343e56eeb3659134ea6537c862525555
+  - enabled: 1
+    path: Assets/Scenes/Game/Game.unity
+    guid: 6a8a2c14874c6f04a84a905d110286fc
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: df039d759fc2a054cb741a0cac60ec5e, type: 2}

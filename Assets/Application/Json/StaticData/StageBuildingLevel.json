@@ -1,0 +1,3178 @@
+{
+  "table": "StageBuildingLevel",
+  "version": "2027-01-03T00:01:08+08:00",
+  "rows": [
+    {
+      "buildingId": "House",
+      "level": 1,
+      "costItemIds": [],
+      "costCounts": [],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "House",
+      "level": 2,
+      "costItemIds": [
+        "LaminateBoard",
+        "Slate"
+      ],
+      "costCounts": [
+        5,
+        5
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "House",
+      "level": 3,
+      "costItemIds": [
+        "LaminateBoard",
+        "Slate"
+      ],
+      "costCounts": [
+        20,
+        20
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "House",
+      "level": 4,
+      "costItemIds": [
+        "LaminateBoard",
+        "Slate"
+      ],
+      "costCounts": [
+        20,
+        20
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "House",
+      "level": 5,
+      "costItemIds": [
+        "LaminateBoard",
+        "Slate",
+        "CopperStrip"
+      ],
+      "costCounts": [
+        20,
+        20,
+        10
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "House",
+      "level": 6,
+      "costItemIds": [
+        "LaminateBoard",
+        "StoneStrip",
+        "CopperStrip"
+      ],
+      "costCounts": [
+        25,
+        20,
+        15
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "House",
+      "level": 7,
+      "costItemIds": [
+        "LaminateBoard",
+        "StoneStrip",
+        "IronStrip"
+      ],
+      "costCounts": [
+        30,
+        25,
+        15
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "House",
+      "level": 8,
+      "costItemIds": [
+        "IronPlate",
+        "StoneStrip",
+        "Copperwire"
+      ],
+      "costCounts": [
+        15,
+        30,
+        20
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "House",
+      "level": 9,
+      "costItemIds": [
+        "IronPlate",
+        "Opticallenses",
+        "Copperwire"
+      ],
+      "costCounts": [
+        20,
+        10,
+        25
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "House",
+      "level": 10,
+      "costItemIds": [
+        "IronPlate",
+        "Opticallenses",
+        "Diamond"
+      ],
+      "costCounts": [
+        30,
+        15,
+        10
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Sawmill",
+      "level": 1,
+      "costItemIds": [
+        "Stone",
+        "Wood"
+      ],
+      "costCounts": [
+        20,
+        20
+      ],
+      "maxWorkers": 1,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "Sawmill_Wood_Lv1"
+      ]
+    },
+    {
+      "buildingId": "Sawmill",
+      "level": 2,
+      "costItemIds": [
+        "LaminateBoard",
+        "Slate"
+      ],
+      "costCounts": [
+        5,
+        5
+      ],
+      "maxWorkers": 2,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "Sawmill_Board_Lv2"
+      ]
+    },
+    {
+      "buildingId": "Sawmill",
+      "level": 3,
+      "costItemIds": [
+        "LaminateBoard",
+        "Slate"
+      ],
+      "costCounts": [
+        20,
+        20
+      ],
+      "maxWorkers": 3,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "Sawmill_LaminateBoard_Lv3",
+        "Sawmill_Wood_Lv3"
+      ]
+    },
+    {
+      "buildingId": "Sawmill",
+      "level": 4,
+      "costItemIds": [
+        "LaminateBoard",
+        "Slate"
+      ],
+      "costCounts": [
+        20,
+        20
+      ],
+      "maxWorkers": 4,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "Sawmill_LaminateBoard_Lv4",
+        "Sawmill_Wood_Lv4"
+      ]
+    },
+    {
+      "buildingId": "Sawmill",
+      "level": 5,
+      "costItemIds": [
+        "LaminateBoard",
+        "StoneStrip",
+        "CopperStrip"
+      ],
+      "costCounts": [
+        15,
+        12,
+        10
+      ],
+      "maxWorkers": 5,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Sawmill",
+      "level": 6,
+      "costItemIds": [
+        "LaminateBoard",
+        "StoneStrip",
+        "IronStrip"
+      ],
+      "costCounts": [
+        18,
+        15,
+        10
+      ],
+      "maxWorkers": 6,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Sawmill",
+      "level": 7,
+      "costItemIds": [
+        "IronPlate",
+        "StoneStrip",
+        "Copperwire"
+      ],
+      "costCounts": [
+        10,
+        18,
+        12
+      ],
+      "maxWorkers": 7,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Sawmill",
+      "level": 8,
+      "costItemIds": [
+        "IronPlate",
+        "Copperwire",
+        "Opticallenses"
+      ],
+      "costCounts": [
+        14,
+        16,
+        6
+      ],
+      "maxWorkers": 8,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Sawmill",
+      "level": 9,
+      "costItemIds": [
+        "IronPlate",
+        "Opticallenses",
+        "Diamond"
+      ],
+      "costCounts": [
+        18,
+        10,
+        5
+      ],
+      "maxWorkers": 9,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Sawmill",
+      "level": 10,
+      "costItemIds": [
+        "IronPlate",
+        "Opticallenses",
+        "Diamond"
+      ],
+      "costCounts": [
+        24,
+        14,
+        8
+      ],
+      "maxWorkers": 10,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Quarry",
+      "level": 1,
+      "costItemIds": [
+        "Wood"
+      ],
+      "costCounts": [
+        15
+      ],
+      "maxWorkers": 1,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "Quarry_Stone_Lv1"
+      ]
+    },
+    {
+      "buildingId": "Quarry",
+      "level": 2,
+      "costItemIds": [
+        "Stone",
+        "Wood"
+      ],
+      "costCounts": [
+        20,
+        20
+      ],
+      "maxWorkers": 2,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "Quarry_Slate_Lv2"
+      ]
+    },
+    {
+      "buildingId": "Quarry",
+      "level": 3,
+      "costItemIds": [
+        "Slate",
+        "LaminateBoard"
+      ],
+      "costCounts": [
+        10,
+        10
+      ],
+      "maxWorkers": 3,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "Quarry_StoneStrip_Lv3",
+        "Quarry_Stone_Lv3"
+      ]
+    },
+    {
+      "buildingId": "Quarry",
+      "level": 4,
+      "costItemIds": [
+        "LaminateBoard",
+        "Slate",
+        "CopperStrip"
+      ],
+      "costCounts": [
+        12,
+        12,
+        8
+      ],
+      "maxWorkers": 4,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Quarry",
+      "level": 5,
+      "costItemIds": [
+        "LaminateBoard",
+        "StoneStrip",
+        "CopperStrip"
+      ],
+      "costCounts": [
+        15,
+        12,
+        10
+      ],
+      "maxWorkers": 5,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Quarry",
+      "level": 6,
+      "costItemIds": [
+        "LaminateBoard",
+        "StoneStrip",
+        "IronStrip"
+      ],
+      "costCounts": [
+        18,
+        15,
+        10
+      ],
+      "maxWorkers": 6,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Quarry",
+      "level": 7,
+      "costItemIds": [
+        "IronPlate",
+        "StoneStrip",
+        "Copperwire"
+      ],
+      "costCounts": [
+        10,
+        18,
+        12
+      ],
+      "maxWorkers": 7,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Quarry",
+      "level": 8,
+      "costItemIds": [
+        "IronPlate",
+        "Copperwire",
+        "Opticallenses"
+      ],
+      "costCounts": [
+        14,
+        16,
+        6
+      ],
+      "maxWorkers": 8,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Quarry",
+      "level": 9,
+      "costItemIds": [
+        "IronPlate",
+        "Opticallenses",
+        "Diamond"
+      ],
+      "costCounts": [
+        18,
+        10,
+        5
+      ],
+      "maxWorkers": 9,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Quarry",
+      "level": 10,
+      "costItemIds": [
+        "IronPlate",
+        "Opticallenses",
+        "Diamond"
+      ],
+      "costCounts": [
+        24,
+        14,
+        8
+      ],
+      "maxWorkers": 10,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Field",
+      "level": 1,
+      "costItemIds": [
+        "Board",
+        "Stone"
+      ],
+      "costCounts": [
+        5,
+        5
+      ],
+      "maxWorkers": 1,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "Field_Wheat_Lv1"
+      ]
+    },
+    {
+      "buildingId": "Field",
+      "level": 2,
+      "costItemIds": [
+        "Board",
+        "Stone"
+      ],
+      "costCounts": [
+        8,
+        7
+      ],
+      "maxWorkers": 2,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "Field_Tomato_Lv2"
+      ]
+    },
+    {
+      "buildingId": "Field",
+      "level": 3,
+      "costItemIds": [
+        "Board",
+        "Stone"
+      ],
+      "costCounts": [
+        8,
+        7
+      ],
+      "maxWorkers": 3,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "Field_Rice_Lv3"
+      ]
+    },
+    {
+      "buildingId": "Field",
+      "level": 4,
+      "costItemIds": [
+        "LaminateBoard",
+        "Slate"
+      ],
+      "costCounts": [
+        10,
+        12
+      ],
+      "maxWorkers": 4,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Field",
+      "level": 5,
+      "costItemIds": [
+        "LaminateBoard",
+        "StoneStrip"
+      ],
+      "costCounts": [
+        12,
+        10
+      ],
+      "maxWorkers": 5,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Field",
+      "level": 6,
+      "costItemIds": [
+        "LaminateBoard",
+        "StoneStrip",
+        "CopperStrip"
+      ],
+      "costCounts": [
+        15,
+        12,
+        8
+      ],
+      "maxWorkers": 6,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Field",
+      "level": 7,
+      "costItemIds": [
+        "LaminateBoard",
+        "CopperStrip",
+        "IronStrip"
+      ],
+      "costCounts": [
+        18,
+        12,
+        10
+      ],
+      "maxWorkers": 7,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Field",
+      "level": 8,
+      "costItemIds": [
+        "IronPlate",
+        "StoneStrip",
+        "Copperwire"
+      ],
+      "costCounts": [
+        10,
+        15,
+        12
+      ],
+      "maxWorkers": 8,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Field",
+      "level": 9,
+      "costItemIds": [
+        "IronPlate",
+        "Copperwire",
+        "Opticallenses"
+      ],
+      "costCounts": [
+        14,
+        16,
+        6
+      ],
+      "maxWorkers": 9,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Field",
+      "level": 10,
+      "costItemIds": [
+        "IronPlate",
+        "Opticallenses",
+        "Diamond"
+      ],
+      "costCounts": [
+        18,
+        10,
+        5
+      ],
+      "maxWorkers": 10,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Farm",
+      "level": 1,
+      "costItemIds": [
+        "Board",
+        "Stone"
+      ],
+      "costCounts": [
+        5,
+        5
+      ],
+      "maxWorkers": 1,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "Farm_Pig_Lv1",
+        "Farm_Chicken_Lv1"
+      ]
+    },
+    {
+      "buildingId": "Farm",
+      "level": 2,
+      "costItemIds": [
+        "Board",
+        "Slate"
+      ],
+      "costCounts": [
+        10,
+        8
+      ],
+      "maxWorkers": 2,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "Farm_Cow_Lv2",
+        "Farm_Duck_Lv2"
+      ]
+    },
+    {
+      "buildingId": "Farm",
+      "level": 3,
+      "costItemIds": [
+        "LaminateBoard",
+        "Slate"
+      ],
+      "costCounts": [
+        8,
+        10
+      ],
+      "maxWorkers": 3,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "Farm_Sheep_Lv3"
+      ]
+    },
+    {
+      "buildingId": "Farm",
+      "level": 4,
+      "costItemIds": [
+        "LaminateBoard",
+        "Slate"
+      ],
+      "costCounts": [
+        10,
+        12
+      ],
+      "maxWorkers": 4,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Farm",
+      "level": 5,
+      "costItemIds": [
+        "LaminateBoard",
+        "StoneStrip"
+      ],
+      "costCounts": [
+        12,
+        10
+      ],
+      "maxWorkers": 5,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Farm",
+      "level": 6,
+      "costItemIds": [
+        "LaminateBoard",
+        "StoneStrip",
+        "CopperStrip"
+      ],
+      "costCounts": [
+        15,
+        12,
+        8
+      ],
+      "maxWorkers": 6,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Farm",
+      "level": 7,
+      "costItemIds": [
+        "LaminateBoard",
+        "CopperStrip",
+        "IronStrip"
+      ],
+      "costCounts": [
+        18,
+        12,
+        10
+      ],
+      "maxWorkers": 7,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Farm",
+      "level": 8,
+      "costItemIds": [
+        "IronPlate",
+        "StoneStrip",
+        "Copperwire"
+      ],
+      "costCounts": [
+        10,
+        15,
+        12
+      ],
+      "maxWorkers": 8,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Farm",
+      "level": 9,
+      "costItemIds": [
+        "IronPlate",
+        "Copperwire",
+        "Opticallenses"
+      ],
+      "costCounts": [
+        14,
+        16,
+        6
+      ],
+      "maxWorkers": 9,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Farm",
+      "level": 10,
+      "costItemIds": [
+        "IronPlate",
+        "Opticallenses",
+        "Diamond"
+      ],
+      "costCounts": [
+        18,
+        10,
+        5
+      ],
+      "maxWorkers": 10,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "MiningField",
+      "level": 1,
+      "costItemIds": [
+        "LaminateBoard"
+      ],
+      "costCounts": [
+        10
+      ],
+      "maxWorkers": 1,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "MiningField_Copper_Lv1"
+      ]
+    },
+    {
+      "buildingId": "MiningField",
+      "level": 2,
+      "costItemIds": [
+        "LaminateBoard",
+        "Slate"
+      ],
+      "costCounts": [
+        12,
+        10
+      ],
+      "maxWorkers": 2,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "MiningField_Iron_Lv2",
+        "MiningField_Copper_Lv2"
+      ]
+    },
+    {
+      "buildingId": "MiningField",
+      "level": 3,
+      "costItemIds": [
+        "LaminateBoard",
+        "CopperStrip"
+      ],
+      "costCounts": [
+        15,
+        10
+      ],
+      "maxWorkers": 3,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "MiningField_Diamond_Lv3",
+        "MiningField_Iron_Lv3"
+      ]
+    },
+    {
+      "buildingId": "MiningField",
+      "level": 4,
+      "costItemIds": [
+        "LaminateBoard",
+        "Slate",
+        "CopperStrip"
+      ],
+      "costCounts": [
+        12,
+        12,
+        8
+      ],
+      "maxWorkers": 4,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "MiningField",
+      "level": 5,
+      "costItemIds": [
+        "LaminateBoard",
+        "StoneStrip",
+        "CopperStrip"
+      ],
+      "costCounts": [
+        15,
+        12,
+        10
+      ],
+      "maxWorkers": 5,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "MiningField",
+      "level": 6,
+      "costItemIds": [
+        "LaminateBoard",
+        "StoneStrip",
+        "IronStrip"
+      ],
+      "costCounts": [
+        18,
+        15,
+        10
+      ],
+      "maxWorkers": 6,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "MiningField",
+      "level": 7,
+      "costItemIds": [
+        "IronPlate",
+        "StoneStrip",
+        "Copperwire"
+      ],
+      "costCounts": [
+        10,
+        18,
+        12
+      ],
+      "maxWorkers": 7,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "MiningField",
+      "level": 8,
+      "costItemIds": [
+        "IronPlate",
+        "Copperwire",
+        "Opticallenses"
+      ],
+      "costCounts": [
+        14,
+        16,
+        6
+      ],
+      "maxWorkers": 8,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "MiningField",
+      "level": 9,
+      "costItemIds": [
+        "IronPlate",
+        "Opticallenses",
+        "Diamond"
+      ],
+      "costCounts": [
+        18,
+        10,
+        5
+      ],
+      "maxWorkers": 9,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "MiningField",
+      "level": 10,
+      "costItemIds": [
+        "IronPlate",
+        "Opticallenses",
+        "Diamond"
+      ],
+      "costCounts": [
+        24,
+        14,
+        8
+      ],
+      "maxWorkers": 10,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "SynthesisTable",
+      "level": 1,
+      "costItemIds": [
+        "LaminateBoard"
+      ],
+      "costCounts": [
+        10
+      ],
+      "maxWorkers": 1,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "SynthesisTable_Cotton_Lv1",
+        "SynthesisTable_Cheese_Lv1"
+      ]
+    },
+    {
+      "buildingId": "SynthesisTable",
+      "level": 2,
+      "costItemIds": [
+        "LaminateBoard",
+        "Slate"
+      ],
+      "costCounts": [
+        12,
+        10
+      ],
+      "maxWorkers": 2,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "SynthesisTable_LaminateBoard_Lv2"
+      ]
+    },
+    {
+      "buildingId": "SynthesisTable",
+      "level": 3,
+      "costItemIds": [
+        "IronPlate",
+        "CopperStrip"
+      ],
+      "costCounts": [
+        8,
+        10
+      ],
+      "maxWorkers": 3,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "SynthesisTable_Opticallenses_Lv3"
+      ]
+    },
+    {
+      "buildingId": "SynthesisTable",
+      "level": 4,
+      "costItemIds": [
+        "LaminateBoard",
+        "Slate",
+        "CopperStrip"
+      ],
+      "costCounts": [
+        12,
+        12,
+        8
+      ],
+      "maxWorkers": 4,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "SynthesisTable",
+      "level": 5,
+      "costItemIds": [
+        "LaminateBoard",
+        "StoneStrip",
+        "CopperStrip"
+      ],
+      "costCounts": [
+        15,
+        12,
+        10
+      ],
+      "maxWorkers": 5,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "SynthesisTable",
+      "level": 6,
+      "costItemIds": [
+        "LaminateBoard",
+        "StoneStrip",
+        "IronStrip"
+      ],
+      "costCounts": [
+        18,
+        15,
+        10
+      ],
+      "maxWorkers": 6,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "SynthesisTable",
+      "level": 7,
+      "costItemIds": [
+        "IronPlate",
+        "StoneStrip",
+        "Copperwire"
+      ],
+      "costCounts": [
+        10,
+        18,
+        12
+      ],
+      "maxWorkers": 7,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "SynthesisTable",
+      "level": 8,
+      "costItemIds": [
+        "IronPlate",
+        "Copperwire",
+        "Opticallenses"
+      ],
+      "costCounts": [
+        14,
+        16,
+        6
+      ],
+      "maxWorkers": 8,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "SynthesisTable",
+      "level": 9,
+      "costItemIds": [
+        "IronPlate",
+        "Opticallenses",
+        "Diamond"
+      ],
+      "costCounts": [
+        18,
+        10,
+        5
+      ],
+      "maxWorkers": 9,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "SynthesisTable",
+      "level": 10,
+      "costItemIds": [
+        "IronPlate",
+        "Opticallenses",
+        "Diamond"
+      ],
+      "costCounts": [
+        24,
+        14,
+        8
+      ],
+      "maxWorkers": 10,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Furnace",
+      "level": 1,
+      "costItemIds": [
+        "LaminateBoard"
+      ],
+      "costCounts": [
+        10
+      ],
+      "maxWorkers": 1,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "Furnace_CopperStrip_Lv1"
+      ]
+    },
+    {
+      "buildingId": "Furnace",
+      "level": 2,
+      "costItemIds": [
+        "LaminateBoard",
+        "Stone"
+      ],
+      "costCounts": [
+        12,
+        15
+      ],
+      "maxWorkers": 2,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "Furnace_IronStrip_Lv2"
+      ]
+    },
+    {
+      "buildingId": "Furnace",
+      "level": 3,
+      "costItemIds": [
+        "LaminateBoard",
+        "CopperStrip"
+      ],
+      "costCounts": [
+        15,
+        10
+      ],
+      "maxWorkers": 3,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "Furnace_IronPlate_Lv3"
+      ]
+    },
+    {
+      "buildingId": "Furnace",
+      "level": 4,
+      "costItemIds": [
+        "LaminateBoard",
+        "Slate",
+        "CopperStrip"
+      ],
+      "costCounts": [
+        12,
+        12,
+        8
+      ],
+      "maxWorkers": 4,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Furnace",
+      "level": 5,
+      "costItemIds": [
+        "LaminateBoard",
+        "StoneStrip",
+        "CopperStrip"
+      ],
+      "costCounts": [
+        15,
+        12,
+        10
+      ],
+      "maxWorkers": 5,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Furnace",
+      "level": 6,
+      "costItemIds": [
+        "LaminateBoard",
+        "StoneStrip",
+        "IronStrip"
+      ],
+      "costCounts": [
+        18,
+        15,
+        10
+      ],
+      "maxWorkers": 6,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Furnace",
+      "level": 7,
+      "costItemIds": [
+        "IronPlate",
+        "StoneStrip",
+        "Copperwire"
+      ],
+      "costCounts": [
+        10,
+        18,
+        12
+      ],
+      "maxWorkers": 7,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Furnace",
+      "level": 8,
+      "costItemIds": [
+        "IronPlate",
+        "Copperwire",
+        "Opticallenses"
+      ],
+      "costCounts": [
+        14,
+        16,
+        6
+      ],
+      "maxWorkers": 8,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Furnace",
+      "level": 9,
+      "costItemIds": [
+        "IronPlate",
+        "Opticallenses",
+        "Diamond"
+      ],
+      "costCounts": [
+        18,
+        10,
+        5
+      ],
+      "maxWorkers": 9,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Furnace",
+      "level": 10,
+      "costItemIds": [
+        "IronPlate",
+        "Opticallenses",
+        "Diamond"
+      ],
+      "costCounts": [
+        24,
+        14,
+        8
+      ],
+      "maxWorkers": 10,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "CuttingMachine",
+      "level": 1,
+      "costItemIds": [
+        "LaminateBoard"
+      ],
+      "costCounts": [
+        10
+      ],
+      "maxWorkers": 1,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "CuttingMachine_StoneStrip_Lv1"
+      ]
+    },
+    {
+      "buildingId": "CuttingMachine",
+      "level": 2,
+      "costItemIds": [
+        "LaminateBoard",
+        "Slate"
+      ],
+      "costCounts": [
+        12,
+        10
+      ],
+      "maxWorkers": 2,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "CuttingMachine_Copperwire_Lv2"
+      ]
+    },
+    {
+      "buildingId": "CuttingMachine",
+      "level": 3,
+      "costItemIds": [
+        "IronPlate",
+        "CopperStrip"
+      ],
+      "costCounts": [
+        8,
+        8
+      ],
+      "maxWorkers": 3,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "CuttingMachine_Opticallenses_Lv3"
+      ]
+    },
+    {
+      "buildingId": "CuttingMachine",
+      "level": 4,
+      "costItemIds": [
+        "LaminateBoard",
+        "Slate",
+        "CopperStrip"
+      ],
+      "costCounts": [
+        12,
+        12,
+        8
+      ],
+      "maxWorkers": 4,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "CuttingMachine",
+      "level": 5,
+      "costItemIds": [
+        "LaminateBoard",
+        "StoneStrip",
+        "CopperStrip"
+      ],
+      "costCounts": [
+        15,
+        12,
+        10
+      ],
+      "maxWorkers": 5,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "CuttingMachine",
+      "level": 6,
+      "costItemIds": [
+        "LaminateBoard",
+        "StoneStrip",
+        "IronStrip"
+      ],
+      "costCounts": [
+        18,
+        15,
+        10
+      ],
+      "maxWorkers": 6,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "CuttingMachine",
+      "level": 7,
+      "costItemIds": [
+        "IronPlate",
+        "StoneStrip",
+        "Copperwire"
+      ],
+      "costCounts": [
+        10,
+        18,
+        12
+      ],
+      "maxWorkers": 7,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "CuttingMachine",
+      "level": 8,
+      "costItemIds": [
+        "IronPlate",
+        "Copperwire",
+        "Opticallenses"
+      ],
+      "costCounts": [
+        14,
+        16,
+        6
+      ],
+      "maxWorkers": 8,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "CuttingMachine",
+      "level": 9,
+      "costItemIds": [
+        "IronPlate",
+        "Opticallenses",
+        "Diamond"
+      ],
+      "costCounts": [
+        18,
+        10,
+        5
+      ],
+      "maxWorkers": 9,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "CuttingMachine",
+      "level": 10,
+      "costItemIds": [
+        "IronPlate",
+        "Opticallenses",
+        "Diamond"
+      ],
+      "costCounts": [
+        24,
+        14,
+        8
+      ],
+      "maxWorkers": 10,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Kitchen",
+      "level": 1,
+      "costItemIds": [
+        "Board",
+        "Slate"
+      ],
+      "costCounts": [
+        5,
+        5
+      ],
+      "maxWorkers": 1,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "Kitchen_ApplePie_Lv1",
+        "Kitchen_MangoIce_Lv1",
+        "Kitchen_FriedEgg_Lv1"
+      ]
+    },
+    {
+      "buildingId": "Kitchen",
+      "level": 2,
+      "costItemIds": [
+        "LaminateBoard",
+        "CopperStrip"
+      ],
+      "costCounts": [
+        5,
+        5
+      ],
+      "maxWorkers": 2,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "Kitchen_ChickenDrumstickRice_Lv2",
+        "Kitchen_DuckBreastwithOrangeSauce_Lv2"
+      ]
+    },
+    {
+      "buildingId": "Kitchen",
+      "level": 3,
+      "costItemIds": [
+        "IronPlate",
+        "CopperStrip"
+      ],
+      "costCounts": [
+        5,
+        5
+      ],
+      "maxWorkers": 3,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "Kitchen_PorkRibsRice_Lv3",
+        "Kitchen_RoastBeefRice_Lv3",
+        "Kitchen_RoastPorkRice_Lv3"
+      ]
+    },
+    {
+      "buildingId": "Kitchen",
+      "level": 4,
+      "costItemIds": [
+        "LaminateBoard",
+        "Slate",
+        "CopperStrip"
+      ],
+      "costCounts": [
+        12,
+        12,
+        8
+      ],
+      "maxWorkers": 4,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Kitchen",
+      "level": 5,
+      "costItemIds": [
+        "LaminateBoard",
+        "StoneStrip",
+        "CopperStrip"
+      ],
+      "costCounts": [
+        15,
+        12,
+        10
+      ],
+      "maxWorkers": 5,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Kitchen",
+      "level": 6,
+      "costItemIds": [
+        "LaminateBoard",
+        "StoneStrip",
+        "IronStrip"
+      ],
+      "costCounts": [
+        18,
+        15,
+        10
+      ],
+      "maxWorkers": 6,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Kitchen",
+      "level": 7,
+      "costItemIds": [
+        "IronPlate",
+        "StoneStrip",
+        "Copperwire"
+      ],
+      "costCounts": [
+        10,
+        18,
+        12
+      ],
+      "maxWorkers": 7,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Kitchen",
+      "level": 8,
+      "costItemIds": [
+        "IronPlate",
+        "Copperwire",
+        "Opticallenses"
+      ],
+      "costCounts": [
+        14,
+        16,
+        6
+      ],
+      "maxWorkers": 8,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Kitchen",
+      "level": 9,
+      "costItemIds": [
+        "IronPlate",
+        "Opticallenses",
+        "Diamond"
+      ],
+      "costCounts": [
+        18,
+        10,
+        5
+      ],
+      "maxWorkers": 9,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Kitchen",
+      "level": 10,
+      "costItemIds": [
+        "IronPlate",
+        "Opticallenses",
+        "Diamond"
+      ],
+      "costCounts": [
+        24,
+        14,
+        8
+      ],
+      "maxWorkers": 10,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "TreePlantFarm",
+      "level": 1,
+      "costItemIds": [
+        "Board",
+        "Slate"
+      ],
+      "costCounts": [
+        5,
+        5
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "ShovelTreeFarm",
+      "level": 1,
+      "costItemIds": [
+        "Board",
+        "Slate"
+      ],
+      "costCounts": [
+        5,
+        5
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "GrassPlantFarm",
+      "level": 1,
+      "costItemIds": [
+        "Board",
+        "Slate"
+      ],
+      "costCounts": [
+        5,
+        5
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "DanceHall",
+      "level": 1,
+      "costItemIds": [
+        "Board",
+        "Slate"
+      ],
+      "costCounts": [
+        5,
+        5
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.3,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "DanceHall",
+      "level": 2,
+      "costItemIds": [
+        "Board",
+        "Slate"
+      ],
+      "costCounts": [
+        5,
+        5
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.5,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "DanceHall",
+      "level": 3,
+      "costItemIds": [
+        "Board",
+        "Slate"
+      ],
+      "costCounts": [
+        5,
+        5
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.7,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "DanceHall",
+      "level": 4,
+      "costItemIds": [
+        "LaminateBoard",
+        "Slate"
+      ],
+      "costCounts": [
+        8,
+        8
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.9,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "DanceHall",
+      "level": 5,
+      "costItemIds": [
+        "LaminateBoard",
+        "CopperStrip"
+      ],
+      "costCounts": [
+        10,
+        8
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 1.1,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "DanceHall",
+      "level": 6,
+      "costItemIds": [
+        "LaminateBoard",
+        "StoneStrip",
+        "CopperStrip"
+      ],
+      "costCounts": [
+        12,
+        10,
+        10
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 1.3,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "DanceHall",
+      "level": 7,
+      "costItemIds": [
+        "IronStrip",
+        "StoneStrip",
+        "Copperwire"
+      ],
+      "costCounts": [
+        10,
+        12,
+        10
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 1.5,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "DanceHall",
+      "level": 8,
+      "costItemIds": [
+        "IronPlate",
+        "Copperwire"
+      ],
+      "costCounts": [
+        10,
+        14
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 1.7,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "DanceHall",
+      "level": 9,
+      "costItemIds": [
+        "IronPlate",
+        "Opticallenses",
+        "Copperwire"
+      ],
+      "costCounts": [
+        12,
+        6,
+        16
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 1.9,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "DanceHall",
+      "level": 10,
+      "costItemIds": [
+        "IronPlate",
+        "Opticallenses",
+        "Diamond"
+      ],
+      "costCounts": [
+        15,
+        10,
+        6
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 2.1,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "GameRoom",
+      "level": 1,
+      "costItemIds": [
+        "Board",
+        "Slate"
+      ],
+      "costCounts": [
+        5,
+        5
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.15,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "GameRoom",
+      "level": 2,
+      "costItemIds": [
+        "Board",
+        "Slate"
+      ],
+      "costCounts": [
+        5,
+        5
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.25,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "GameRoom",
+      "level": 3,
+      "costItemIds": [
+        "Board",
+        "Slate"
+      ],
+      "costCounts": [
+        5,
+        5
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.35,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "GameRoom",
+      "level": 4,
+      "costItemIds": [
+        "LaminateBoard",
+        "Slate"
+      ],
+      "costCounts": [
+        8,
+        8
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.4,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "GameRoom",
+      "level": 5,
+      "costItemIds": [
+        "LaminateBoard",
+        "CopperStrip"
+      ],
+      "costCounts": [
+        10,
+        8
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.45,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "GameRoom",
+      "level": 6,
+      "costItemIds": [
+        "LaminateBoard",
+        "StoneStrip",
+        "CopperStrip"
+      ],
+      "costCounts": [
+        12,
+        10,
+        10
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.5,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "GameRoom",
+      "level": 7,
+      "costItemIds": [
+        "IronStrip",
+        "StoneStrip",
+        "Copperwire"
+      ],
+      "costCounts": [
+        10,
+        12,
+        10
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.55,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "GameRoom",
+      "level": 8,
+      "costItemIds": [
+        "IronPlate",
+        "Copperwire"
+      ],
+      "costCounts": [
+        10,
+        14
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.6,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "GameRoom",
+      "level": 9,
+      "costItemIds": [
+        "IronPlate",
+        "Opticallenses",
+        "Copperwire"
+      ],
+      "costCounts": [
+        12,
+        6,
+        16
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.65,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "GameRoom",
+      "level": 10,
+      "costItemIds": [
+        "IronPlate",
+        "Opticallenses",
+        "Diamond"
+      ],
+      "costCounts": [
+        15,
+        10,
+        6
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.7,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "AmusementPark",
+      "level": 1,
+      "costItemIds": [
+        "Board",
+        "Slate"
+      ],
+      "costCounts": [
+        5,
+        5
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.15,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "AmusementPark",
+      "level": 2,
+      "costItemIds": [
+        "Board",
+        "Slate"
+      ],
+      "costCounts": [
+        5,
+        5
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.25,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "AmusementPark",
+      "level": 3,
+      "costItemIds": [
+        "Board",
+        "Slate"
+      ],
+      "costCounts": [
+        5,
+        5
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.35,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "AmusementPark",
+      "level": 4,
+      "costItemIds": [
+        "LaminateBoard",
+        "Slate"
+      ],
+      "costCounts": [
+        8,
+        8
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.4,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "AmusementPark",
+      "level": 5,
+      "costItemIds": [
+        "LaminateBoard",
+        "CopperStrip"
+      ],
+      "costCounts": [
+        10,
+        8
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.45,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "AmusementPark",
+      "level": 6,
+      "costItemIds": [
+        "LaminateBoard",
+        "StoneStrip",
+        "CopperStrip"
+      ],
+      "costCounts": [
+        12,
+        10,
+        10
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.5,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "AmusementPark",
+      "level": 7,
+      "costItemIds": [
+        "IronStrip",
+        "StoneStrip",
+        "Copperwire"
+      ],
+      "costCounts": [
+        10,
+        12,
+        10
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.55,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "AmusementPark",
+      "level": 8,
+      "costItemIds": [
+        "IronPlate",
+        "Copperwire"
+      ],
+      "costCounts": [
+        10,
+        14
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.6,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "AmusementPark",
+      "level": 9,
+      "costItemIds": [
+        "IronPlate",
+        "Opticallenses",
+        "Copperwire"
+      ],
+      "costCounts": [
+        12,
+        6,
+        16
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.65,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "AmusementPark",
+      "level": 10,
+      "costItemIds": [
+        "IronPlate",
+        "Opticallenses",
+        "Diamond"
+      ],
+      "costCounts": [
+        15,
+        10,
+        6
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.7,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Nightclub",
+      "level": 1,
+      "costItemIds": [
+        "Board",
+        "Slate"
+      ],
+      "costCounts": [
+        5,
+        5
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.3,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Nightclub",
+      "level": 2,
+      "costItemIds": [
+        "Board",
+        "Slate"
+      ],
+      "costCounts": [
+        5,
+        5
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.5,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Nightclub",
+      "level": 3,
+      "costItemIds": [
+        "Board",
+        "Slate"
+      ],
+      "costCounts": [
+        5,
+        5
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.7,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Nightclub",
+      "level": 4,
+      "costItemIds": [
+        "LaminateBoard",
+        "Slate"
+      ],
+      "costCounts": [
+        8,
+        8
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.9,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Nightclub",
+      "level": 5,
+      "costItemIds": [
+        "LaminateBoard",
+        "CopperStrip"
+      ],
+      "costCounts": [
+        10,
+        8
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 1.1,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Nightclub",
+      "level": 6,
+      "costItemIds": [
+        "LaminateBoard",
+        "StoneStrip",
+        "CopperStrip"
+      ],
+      "costCounts": [
+        12,
+        10,
+        10
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 1.3,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Nightclub",
+      "level": 7,
+      "costItemIds": [
+        "IronStrip",
+        "StoneStrip",
+        "Copperwire"
+      ],
+      "costCounts": [
+        10,
+        12,
+        10
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 1.5,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Nightclub",
+      "level": 8,
+      "costItemIds": [
+        "IronPlate",
+        "Copperwire"
+      ],
+      "costCounts": [
+        10,
+        14
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 1.7,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Nightclub",
+      "level": 9,
+      "costItemIds": [
+        "IronPlate",
+        "Opticallenses",
+        "Copperwire"
+      ],
+      "costCounts": [
+        12,
+        6,
+        16
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 1.9,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Nightclub",
+      "level": 10,
+      "costItemIds": [
+        "IronPlate",
+        "Opticallenses",
+        "Diamond"
+      ],
+      "costCounts": [
+        15,
+        10,
+        6
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 2.1,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Orchard",
+      "level": 1,
+      "costItemIds": [
+        "Board",
+        "Stone"
+      ],
+      "costCounts": [
+        5,
+        5
+      ],
+      "maxWorkers": 1,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "Orchard_Apple_Lv1",
+        "Orchard_Orange_Lv1"
+      ]
+    },
+    {
+      "buildingId": "Orchard",
+      "level": 2,
+      "costItemIds": [
+        "Board",
+        "Slate"
+      ],
+      "costCounts": [
+        8,
+        8
+      ],
+      "maxWorkers": 2,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "Orchard_Mango_Lv2",
+        "Orchard_Pear_Lv2"
+      ]
+    },
+    {
+      "buildingId": "Orchard",
+      "level": 3,
+      "costItemIds": [
+        "LaminateBoard",
+        "Slate"
+      ],
+      "costCounts": [
+        8,
+        10
+      ],
+      "maxWorkers": 3,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "Orchard_Strawberry_Lv3"
+      ]
+    },
+    {
+      "buildingId": "Orchard",
+      "level": 4,
+      "costItemIds": [
+        "LaminateBoard",
+        "Slate"
+      ],
+      "costCounts": [
+        10,
+        12
+      ],
+      "maxWorkers": 4,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Orchard",
+      "level": 5,
+      "costItemIds": [
+        "LaminateBoard",
+        "StoneStrip"
+      ],
+      "costCounts": [
+        12,
+        10
+      ],
+      "maxWorkers": 5,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Orchard",
+      "level": 6,
+      "costItemIds": [
+        "LaminateBoard",
+        "StoneStrip",
+        "CopperStrip"
+      ],
+      "costCounts": [
+        15,
+        12,
+        8
+      ],
+      "maxWorkers": 6,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Orchard",
+      "level": 7,
+      "costItemIds": [
+        "LaminateBoard",
+        "CopperStrip",
+        "IronStrip"
+      ],
+      "costCounts": [
+        18,
+        12,
+        10
+      ],
+      "maxWorkers": 7,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Orchard",
+      "level": 8,
+      "costItemIds": [
+        "IronPlate",
+        "StoneStrip",
+        "Copperwire"
+      ],
+      "costCounts": [
+        10,
+        15,
+        12
+      ],
+      "maxWorkers": 8,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Orchard",
+      "level": 9,
+      "costItemIds": [
+        "IronPlate",
+        "Copperwire",
+        "Opticallenses"
+      ],
+      "costCounts": [
+        14,
+        16,
+        6
+      ],
+      "maxWorkers": 9,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "Orchard",
+      "level": 10,
+      "costItemIds": [
+        "IronPlate",
+        "Opticallenses",
+        "Diamond"
+      ],
+      "costCounts": [
+        18,
+        10,
+        5
+      ],
+      "maxWorkers": 10,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "StarTrackBus",
+      "level": 1,
+      "costItemIds": [
+        "LaminateBoard",
+        "Copperwire"
+      ],
+      "costCounts": [
+        10,
+        10
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "StarTrackSpaceShip",
+      "level": 1,
+      "costItemIds": [
+        "IronPlate",
+        "Opticallenses",
+        "Copperwire"
+      ],
+      "costCounts": [
+        10,
+        5,
+        15
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "DetectionMachine",
+      "level": 1,
+      "costItemIds": [
+        "IronPlate",
+        "Copperwire"
+      ],
+      "costCounts": [
+        5,
+        10
+      ],
+      "maxWorkers": 0,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "DrillingMachine",
+      "level": 1,
+      "costItemIds": [
+        "Wood"
+      ],
+      "costCounts": [
+        15
+      ],
+      "maxWorkers": 0,
+      "durationSec": 90.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "DrillingMachine_Stone_Lv1"
+      ]
+    },
+    {
+      "buildingId": "DrillingMachine",
+      "level": 2,
+      "costItemIds": [
+        "Wood",
+        "Stone"
+      ],
+      "costCounts": [
+        15,
+        10
+      ],
+      "maxWorkers": 0,
+      "durationSec": 110.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "DrillingMachine_Stone_Lv2"
+      ]
+    },
+    {
+      "buildingId": "DrillingMachine",
+      "level": 3,
+      "costItemIds": [
+        "Board",
+        "Stone"
+      ],
+      "costCounts": [
+        10,
+        15
+      ],
+      "maxWorkers": 0,
+      "durationSec": 130.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "DrillingMachine_Stone_Lv3"
+      ]
+    },
+    {
+      "buildingId": "DrillingMachine",
+      "level": 4,
+      "costItemIds": [
+        "Board",
+        "Slate"
+      ],
+      "costCounts": [
+        12,
+        10
+      ],
+      "maxWorkers": 0,
+      "durationSec": 150.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "DrillingMachine_Stone_Lv4"
+      ]
+    },
+    {
+      "buildingId": "DrillingMachine",
+      "level": 5,
+      "costItemIds": [
+        "LaminateBoard",
+        "Slate"
+      ],
+      "costCounts": [
+        10,
+        12
+      ],
+      "maxWorkers": 0,
+      "durationSec": 180.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "DrillingMachine_Stone_Lv5"
+      ]
+    },
+    {
+      "buildingId": "CultureRoom",
+      "level": 1,
+      "costItemIds": [
+        "Board",
+        "Slate"
+      ],
+      "costCounts": [
+        8,
+        8
+      ],
+      "maxWorkers": 1,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "CultureRoom_CottonTree_Lv1",
+        "CultureRoom_Tomato_Lv1"
+      ]
+    },
+    {
+      "buildingId": "CultureRoom",
+      "level": 2,
+      "costItemIds": [
+        "LaminateBoard",
+        "Slate"
+      ],
+      "costCounts": [
+        8,
+        10
+      ],
+      "maxWorkers": 2,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "CultureRoom_Apple_Lv2",
+        "CultureRoom_Orange_Lv2"
+      ]
+    },
+    {
+      "buildingId": "CultureRoom",
+      "level": 3,
+      "costItemIds": [
+        "LaminateBoard",
+        "CopperStrip"
+      ],
+      "costCounts": [
+        10,
+        8
+      ],
+      "maxWorkers": 3,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "CultureRoom_Mango_Lv3",
+        "CultureRoom_Strawberry_Lv3"
+      ]
+    },
+    {
+      "buildingId": "CultureRoom",
+      "level": 4,
+      "costItemIds": [
+        "LaminateBoard",
+        "Slate"
+      ],
+      "costCounts": [
+        10,
+        12
+      ],
+      "maxWorkers": 4,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "CultureRoom",
+      "level": 5,
+      "costItemIds": [
+        "LaminateBoard",
+        "StoneStrip"
+      ],
+      "costCounts": [
+        12,
+        10
+      ],
+      "maxWorkers": 5,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "CultureRoom",
+      "level": 6,
+      "costItemIds": [
+        "LaminateBoard",
+        "StoneStrip",
+        "CopperStrip"
+      ],
+      "costCounts": [
+        15,
+        12,
+        8
+      ],
+      "maxWorkers": 6,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "CultureRoom",
+      "level": 7,
+      "costItemIds": [
+        "LaminateBoard",
+        "CopperStrip",
+        "IronStrip"
+      ],
+      "costCounts": [
+        18,
+        12,
+        10
+      ],
+      "maxWorkers": 7,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "CultureRoom",
+      "level": 8,
+      "costItemIds": [
+        "IronPlate",
+        "StoneStrip",
+        "Copperwire"
+      ],
+      "costCounts": [
+        10,
+        15,
+        12
+      ],
+      "maxWorkers": 8,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "CultureRoom",
+      "level": 9,
+      "costItemIds": [
+        "IronPlate",
+        "Copperwire",
+        "Opticallenses"
+      ],
+      "costCounts": [
+        14,
+        16,
+        6
+      ],
+      "maxWorkers": 9,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "CultureRoom",
+      "level": 10,
+      "costItemIds": [
+        "IronPlate",
+        "Opticallenses",
+        "Diamond"
+      ],
+      "costCounts": [
+        18,
+        10,
+        5
+      ],
+      "maxWorkers": 10,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "FishHouse",
+      "level": 1,
+      "costItemIds": [
+        "Board",
+        "Stone"
+      ],
+      "costCounts": [
+        8,
+        6
+      ],
+      "maxWorkers": 1,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "FishHouse_Fish_Lv1"
+      ]
+    },
+    {
+      "buildingId": "FishHouse",
+      "level": 2,
+      "costItemIds": [
+        "Board",
+        "Slate"
+      ],
+      "costCounts": [
+        10,
+        8
+      ],
+      "maxWorkers": 2,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "FishHouse_Fish_Lv2"
+      ]
+    },
+    {
+      "buildingId": "FishHouse",
+      "level": 3,
+      "costItemIds": [
+        "LaminateBoard",
+        "Slate"
+      ],
+      "costCounts": [
+        10,
+        10
+      ],
+      "maxWorkers": 3,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": [
+        "FishHouse_Fish_Lv3"
+      ]
+    },
+    {
+      "buildingId": "FishHouse",
+      "level": 4,
+      "costItemIds": [
+        "LaminateBoard",
+        "Slate"
+      ],
+      "costCounts": [
+        10,
+        12
+      ],
+      "maxWorkers": 4,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "FishHouse",
+      "level": 5,
+      "costItemIds": [
+        "LaminateBoard",
+        "StoneStrip"
+      ],
+      "costCounts": [
+        12,
+        10
+      ],
+      "maxWorkers": 5,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "FishHouse",
+      "level": 6,
+      "costItemIds": [
+        "LaminateBoard",
+        "StoneStrip",
+        "CopperStrip"
+      ],
+      "costCounts": [
+        15,
+        12,
+        8
+      ],
+      "maxWorkers": 6,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "FishHouse",
+      "level": 7,
+      "costItemIds": [
+        "LaminateBoard",
+        "CopperStrip",
+        "IronStrip"
+      ],
+      "costCounts": [
+        18,
+        12,
+        10
+      ],
+      "maxWorkers": 7,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "FishHouse",
+      "level": 8,
+      "costItemIds": [
+        "IronPlate",
+        "StoneStrip",
+        "Copperwire"
+      ],
+      "costCounts": [
+        10,
+        15,
+        12
+      ],
+      "maxWorkers": 8,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "FishHouse",
+      "level": 9,
+      "costItemIds": [
+        "IronPlate",
+        "Copperwire",
+        "Opticallenses"
+      ],
+      "costCounts": [
+        14,
+        16,
+        6
+      ],
+      "maxWorkers": 9,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    },
+    {
+      "buildingId": "FishHouse",
+      "level": 10,
+      "costItemIds": [
+        "IronPlate",
+        "Opticallenses",
+        "Diamond"
+      ],
+      "costCounts": [
+        18,
+        10,
+        5
+      ],
+      "maxWorkers": 10,
+      "durationSec": 0.0,
+      "effectValue": 0.0,
+      "recipeIds": []
+    }
+  ]
+}

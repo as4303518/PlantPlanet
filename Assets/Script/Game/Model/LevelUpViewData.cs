@@ -40,7 +40,7 @@ namespace PlantPlanet.Game
     /// </summary>
     public sealed class LevelUpViewData
     {
-        public ArchitectureKind Kind { get; }
+        public string Kind { get; }
         public byte CurLevel { get; }
         public byte NextLevel { get; }
         public bool CanUpgradeByLevel { get; }
@@ -48,14 +48,14 @@ namespace PlantPlanet.Game
         public IReadOnlyList<LevelUpInfoGroupViewData> InfoGroups { get; }
 
         public LevelUpViewData(
-            ArchitectureKind kind,
+            string buildingId,
             byte curLevel,
             byte nextLevel,
             bool canUpgradeByLevel,
             IReadOnlyList<LevelUpConsumeItemViewData> consumeItems,
             IReadOnlyList<LevelUpInfoGroupViewData> infoGroups)
         {
-            Kind = kind;
+            Kind = buildingId ?? string.Empty;
             CurLevel = curLevel;
             NextLevel = nextLevel;
             CanUpgradeByLevel = canUpgradeByLevel;

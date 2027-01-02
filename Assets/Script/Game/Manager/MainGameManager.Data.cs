@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using PlantPlanet.StaticData;
 using UnityEngine;
 namespace PlantPlanet.Game
 {
@@ -13,7 +14,7 @@ namespace PlantPlanet.Game
 
         #region data
 
-        public int MaxPopulation => 32;
+        public int MaxPopulation => StaticDataStageQuery.GetMaxStagePopulation();
         /// <summary>
         /// 遊戲執行所需參數
         /// </summary>
@@ -70,13 +71,13 @@ namespace PlantPlanet.Game
         /// <summary>
         /// 獲得該土地建築的實際加成值（轉發至 EffectCalculator）
         /// </summary>
-        public List<float> GetEffectTotalValue(PieceLandData land, ArchitectureKind kind, byte level)
+        public List<float> GetEffectTotalValue(PieceLandData land, string buildingId, byte level)
         {
-            return EffectCalculator.GetEffectTotalValue(land, kind, level, curPlanet?.aData, planetDataList);
+            return EffectCalculator.GetEffectTotalValue(land, buildingId, level, curPlanet?.aData, planetDataList);
         }
 
         /// <summary>
-        /// 假傳入參數
+        /// 假傳入參數（已移除舊版 StoreHouse，改採新版靜態資料建築 ID）
         /// </summary>
         private void FakeParamData()
         {
@@ -94,21 +95,23 @@ namespace PlantPlanet.Game
 
             param = new MainGameExecuteParam()
             {
-           canBuildingArchitecture = new List<ArchitectureKind>() 
-           {
-           ArchitectureKind.Sawmill,
-           ArchitectureKind.Quarry,
-           ArchitectureKind.StoreHouse,
-           ArchitectureKind.Field,
-            ArchitectureKind.TreePlantFarm,
-           ArchitectureKind.SynthesisTable,
-           ArchitectureKind.DanceHall,
-           ArchitectureKind.Kitchen,
-           ArchitectureKind.AmusementPark,
-           ArchitectureKind.Nightclub
-           },
-            canAddpopulation = true,
-             initPopulation=3
+                canBuildingArchitecture = new List<string>()
+                {
+                    StaticDataStageBuildingIds.Sawmill,
+                    StaticDataStageBuildingIds.Quarry,
+                    StaticDataStageBuildingIds.Field,
+                    StaticDataStageBuildingIds.TreePlantFarm,
+                    StaticDataStageBuildingIds.SynthesisTable,
+                    StaticDataStageBuildingIds.DanceHall,
+                    StaticDataStageBuildingIds.Kitchen,
+                    StaticDataStageBuildingIds.AmusementPark,
+                    StaticDataStageBuildingIds.Nightclub,
+                    StaticDataStageBuildingIds.DrillingMachine,
+                    StaticDataStageBuildingIds.CultureRoom,
+                    StaticDataStageBuildingIds.FishHouse,
+                },
+                canAddpopulation = true,
+                initPopulation = 3
             };
              
         }
@@ -186,9 +189,9 @@ namespace PlantPlanet.Game
     public struct MainGameExecuteParam
     {
         /// <summary>
-        /// 可建造的建築
+        /// 可建造的建築字串 ID 清單
         /// </summary>
-        public List<ArchitectureKind> canBuildingArchitecture;
+        public List<string> canBuildingArchitecture;
 
         /// <summary>
         /// 不同關卡給的初始人數不同

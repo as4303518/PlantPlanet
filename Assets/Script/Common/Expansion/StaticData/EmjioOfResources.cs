@@ -12,21 +12,8 @@ namespace PlantPlanet.Expansion
         #region 文字貼圖類 
 
         /// <summary>
-        /// 透過 kind 獲得對應的 文字表情貼圖
+        /// 透過地形種類獲得對應的文字表情貼圖
         /// </summary>
-        /// <param name="kind"></param>
-        /// <param name="cb"></param>
-        /// <returns></returns>
-        public static string GetIngredientEmjio(this IngredientKind kind)
-        {
-            return "<sprite name=" + kind.ToString() + ">";
-        }
-        /// <summary>
-        /// 透過 kind 獲得對應的 文字表情貼圖
-        /// </summary>
-        /// <param name="kind"></param>
-        /// <param name="cb"></param>
-        /// <returns></returns>
         public static string GetIngredientEmjio(this TerrainKind kind)
         {
             return "<sprite name=" + kind.ToString() + ">";

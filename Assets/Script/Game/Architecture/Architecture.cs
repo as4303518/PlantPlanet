@@ -10,6 +10,7 @@ using PlantPlanet.Common;
 using System;
 using DG.Tweening;
 using System.Linq;
+using PlantPlanet.StaticData;
 using PlantPlanet.User;
 
 namespace PlantPlanet.Game
@@ -62,9 +63,10 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         public ConsumeCondition GetLevelUpCondition()
         {
-            byte level = aData.Level < (byte)10 ?  (byte)(aData.Level+1): (byte)10 ;
+            byte maxLevel = StaticDataStageQuery.GetMaxLevel(aData.Kind);
+            byte level = aData.Level < maxLevel ? (byte)(aData.Level + 1) : maxLevel;
 
-            return aData.Kind.GetArchitectureConsumeInfo(level);
+            return StaticDataStageQuery.GetConsumeCondition(aData.Kind, level);
         }
         /// <summary>
         /// 刪除建築
@@ -101,7 +103,7 @@ namespace PlantPlanet.Game
     public abstract class Architecture<T> : Architecture  where T : ArchitectureData
     {
 
-        public override ArchitectureKind Kind =>aData.Kind;
+        public override string Kind => aData.Kind;
 
         public override byte Level => aData.Level;
 
@@ -132,7 +134,7 @@ namespace PlantPlanet.Game
         /// </summary>
         protected CancellationTokenSource tweenToken;
         #endregion
-        public abstract ArchitectureKind Kind {  get; }
+        public abstract string Kind { get; }
 
         public abstract byte Level { get; }
 

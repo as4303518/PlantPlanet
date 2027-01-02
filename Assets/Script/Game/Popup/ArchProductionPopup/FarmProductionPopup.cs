@@ -125,7 +125,7 @@ namespace PlantPlanet.Game
             list.Add(UICodeName.TransportedProducts.eTranslate(str => transportedProductsText.text = str));
             list.Add(levelUpBtn.JudgeCondition(new ConditionCustomButton.ConditionCustomButtonFunc
             (
-            () => aData.Level< aData.Kind.MaxLevel(),
+            () => aData.Level < PlantPlanet.StaticData.StaticDataStageQuery.GetMaxLevel(aData.Kind),
             "BlueSquare",
             UICodeName.LevelUp,
             "DarkGarySquare",
@@ -329,7 +329,7 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         private async UniTask OnClickChooseProductWindow()
         {
-            var pacList = aData.Kind.GetArchitectureProduceList(aData.Level);
+            var pacList = PlantPlanet.StaticData.StaticDataStageQuery.GetCumulativeProductionList(aData.Kind, aData.Level);
             chooseProductKindWindow.SetActive(true);
             await chooseProductKindWindow.GetComponent<ChooseProductKindWindow>().Init(
                 new ChooseProductKindWindow.ChooseProductKindWindowFunc()
@@ -404,7 +404,7 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         protected byte WorkerMaxCount()
         {
-            return (byte)(1 + Mathf.FloorToInt((aData.Level - 1) / 2));
+            return PlantPlanet.StaticData.StaticDataStageQuery.GetMaxWorkers(aData.Kind, aData.Level);
         }
 
         /// <summary>
@@ -413,7 +413,7 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         protected byte FieldMaxCount()
         {
-            return (byte)(aData.workerDataList.Count * 2);
+            return (byte)(aData.workerDataList.Count * PlantPlanet.StaticData.StaticDataStageQuery.GetPlotSlotsPerWorker());
         }
         #endregion
 

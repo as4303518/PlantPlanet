@@ -1,0 +1,1032 @@
+{
+  "table": "StageRecipe",
+  "version": "2027-01-03T00:01:08+08:00",
+  "rows": [
+    {
+      "recipeId": "Sawmill_Wood_Lv1",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Wood"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 7.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "Sawmill_Board_Lv2",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [
+        "Wood"
+      ],
+      "inputCounts": [
+        5
+      ],
+      "outputItemIds": [
+        "Board"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 12.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "Sawmill_LaminateBoard_Lv3",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [
+        "Slate",
+        "Board"
+      ],
+      "inputCounts": [
+        3,
+        5
+      ],
+      "outputItemIds": [
+        "LaminateBoard"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 15.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "Sawmill_Wood_Lv3",
+      "frequency": "Single",
+      "sortOrder": 2,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Wood"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 5.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "Sawmill_LaminateBoard_Lv4",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [
+        "Slate",
+        "Board"
+      ],
+      "inputCounts": [
+        2,
+        5
+      ],
+      "outputItemIds": [
+        "LaminateBoard"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 12.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "Sawmill_Wood_Lv4",
+      "frequency": "Single",
+      "sortOrder": 2,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Wood"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 3.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "Quarry_Stone_Lv1",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Stone"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 7.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "Quarry_Slate_Lv2",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [
+        "Stone"
+      ],
+      "inputCounts": [
+        5
+      ],
+      "outputItemIds": [
+        "Slate"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 12.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "Quarry_StoneStrip_Lv3",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [
+        "Slate"
+      ],
+      "inputCounts": [
+        2
+      ],
+      "outputItemIds": [
+        "StoneStrip"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 14.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "Quarry_Stone_Lv3",
+      "frequency": "Single",
+      "sortOrder": 2,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Stone"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 5.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "Field_Wheat_Lv1",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Wheat"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 30.0,
+      "isSeedControlled": true
+    },
+    {
+      "recipeId": "Field_Tomato_Lv2",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Tomato"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 45.0,
+      "isSeedControlled": true
+    },
+    {
+      "recipeId": "Field_Rice_Lv3",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Rice"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 60.0,
+      "isSeedControlled": true
+    },
+    {
+      "recipeId": "Orchard_Apple_Lv1",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Apple"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 20.0,
+      "isSeedControlled": true
+    },
+    {
+      "recipeId": "Orchard_Orange_Lv1",
+      "frequency": "Single",
+      "sortOrder": 2,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Orange"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 25.0,
+      "isSeedControlled": true
+    },
+    {
+      "recipeId": "Orchard_Mango_Lv2",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Mango"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 30.0,
+      "isSeedControlled": true
+    },
+    {
+      "recipeId": "Orchard_Pear_Lv2",
+      "frequency": "Single",
+      "sortOrder": 2,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Pear"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 35.0,
+      "isSeedControlled": true
+    },
+    {
+      "recipeId": "Orchard_Strawberry_Lv3",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Strawberry"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 40.0,
+      "isSeedControlled": true
+    },
+    {
+      "recipeId": "CultureRoom_CottonTree_Lv1",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "CottonTree"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 25.0,
+      "isSeedControlled": true
+    },
+    {
+      "recipeId": "CultureRoom_Tomato_Lv1",
+      "frequency": "Single",
+      "sortOrder": 2,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Tomato"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 35.0,
+      "isSeedControlled": true
+    },
+    {
+      "recipeId": "CultureRoom_Apple_Lv2",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Apple"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 25.0,
+      "isSeedControlled": true
+    },
+    {
+      "recipeId": "CultureRoom_Orange_Lv2",
+      "frequency": "Single",
+      "sortOrder": 2,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Orange"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 30.0,
+      "isSeedControlled": true
+    },
+    {
+      "recipeId": "CultureRoom_Mango_Lv3",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Mango"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 35.0,
+      "isSeedControlled": true
+    },
+    {
+      "recipeId": "CultureRoom_Strawberry_Lv3",
+      "frequency": "Single",
+      "sortOrder": 2,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Strawberry"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 40.0,
+      "isSeedControlled": true
+    },
+    {
+      "recipeId": "Farm_Pig_Lv1",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Pig"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 30.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "Farm_Chicken_Lv1",
+      "frequency": "Single",
+      "sortOrder": 2,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Chicken"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 25.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "Farm_Cow_Lv2",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Cow"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 50.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "Farm_Duck_Lv2",
+      "frequency": "Single",
+      "sortOrder": 2,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Duck"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 40.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "Farm_Sheep_Lv3",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Sheep"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 60.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "FishHouse_Fish_Lv1",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Fish"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 25.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "FishHouse_Fish_Lv2",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Fish"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 20.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "FishHouse_Fish_Lv3",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Fish"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 15.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "MiningField_Copper_Lv1",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Copper"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 10.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "MiningField_Iron_Lv2",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Iron"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 14.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "MiningField_Copper_Lv2",
+      "frequency": "Single",
+      "sortOrder": 2,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Copper"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 8.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "MiningField_Diamond_Lv3",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Diamond"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 25.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "MiningField_Iron_Lv3",
+      "frequency": "Single",
+      "sortOrder": 2,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Iron"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 10.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "SynthesisTable_Cotton_Lv1",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [
+        "CottonTree"
+      ],
+      "inputCounts": [
+        3
+      ],
+      "outputItemIds": [
+        "Cotton"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 10.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "SynthesisTable_Cheese_Lv1",
+      "frequency": "Single",
+      "sortOrder": 2,
+      "inputItemIds": [
+        "Milk"
+      ],
+      "inputCounts": [
+        2
+      ],
+      "outputItemIds": [
+        "Cheese"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 12.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "SynthesisTable_LaminateBoard_Lv2",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [
+        "Board",
+        "Slate"
+      ],
+      "inputCounts": [
+        4,
+        2
+      ],
+      "outputItemIds": [
+        "LaminateBoard"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 14.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "SynthesisTable_Opticallenses_Lv3",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [
+        "Diamond",
+        "Copperwire"
+      ],
+      "inputCounts": [
+        1,
+        2
+      ],
+      "outputItemIds": [
+        "Opticallenses"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 16.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "Furnace_CopperStrip_Lv1",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [
+        "Copper"
+      ],
+      "inputCounts": [
+        3
+      ],
+      "outputItemIds": [
+        "CopperStrip"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 12.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "Furnace_IronStrip_Lv2",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [
+        "Iron"
+      ],
+      "inputCounts": [
+        3
+      ],
+      "outputItemIds": [
+        "IronStrip"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 14.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "Furnace_IronPlate_Lv3",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [
+        "IronStrip"
+      ],
+      "inputCounts": [
+        2
+      ],
+      "outputItemIds": [
+        "IronPlate"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 16.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "CuttingMachine_StoneStrip_Lv1",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [
+        "Stone"
+      ],
+      "inputCounts": [
+        3
+      ],
+      "outputItemIds": [
+        "StoneStrip"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 10.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "CuttingMachine_Copperwire_Lv2",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [
+        "CopperStrip"
+      ],
+      "inputCounts": [
+        1
+      ],
+      "outputItemIds": [
+        "Copperwire"
+      ],
+      "outputCounts": [
+        3
+      ],
+      "produceTimeSec": 12.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "CuttingMachine_Opticallenses_Lv3",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [
+        "Diamond",
+        "StoneStrip"
+      ],
+      "inputCounts": [
+        1,
+        2
+      ],
+      "outputItemIds": [
+        "Opticallenses"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 18.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "Kitchen_ApplePie_Lv1",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [
+        "Apple",
+        "Wheat"
+      ],
+      "inputCounts": [
+        5,
+        10
+      ],
+      "outputItemIds": [
+        "ApplePie"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 10.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "Kitchen_MangoIce_Lv1",
+      "frequency": "Single",
+      "sortOrder": 2,
+      "inputItemIds": [
+        "Milk",
+        "Mango"
+      ],
+      "inputCounts": [
+        1,
+        3
+      ],
+      "outputItemIds": [
+        "MangoIce"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 10.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "Kitchen_FriedEgg_Lv1",
+      "frequency": "Single",
+      "sortOrder": 3,
+      "inputItemIds": [
+        "Egg"
+      ],
+      "inputCounts": [
+        2
+      ],
+      "outputItemIds": [
+        "FriedEgg"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 10.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "Kitchen_ChickenDrumstickRice_Lv2",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [
+        "Rice",
+        "ChickenMeat",
+        "Egg"
+      ],
+      "inputCounts": [
+        5,
+        1,
+        1
+      ],
+      "outputItemIds": [
+        "ChickenDrumstickRice"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 12.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "Kitchen_DuckBreastwithOrangeSauce_Lv2",
+      "frequency": "Single",
+      "sortOrder": 2,
+      "inputItemIds": [
+        "Rice",
+        "Orange",
+        "DuckMeat"
+      ],
+      "inputCounts": [
+        5,
+        1,
+        1
+      ],
+      "outputItemIds": [
+        "DuckBreastwithOrangeSauce"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 12.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "Kitchen_PorkRibsRice_Lv3",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [
+        "Rice",
+        "Pork",
+        "Egg"
+      ],
+      "inputCounts": [
+        5,
+        1,
+        1
+      ],
+      "outputItemIds": [
+        "PorkRibsRice"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 12.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "Kitchen_RoastBeefRice_Lv3",
+      "frequency": "Single",
+      "sortOrder": 2,
+      "inputItemIds": [
+        "Rice",
+        "Beef",
+        "Egg"
+      ],
+      "inputCounts": [
+        5,
+        1,
+        1
+      ],
+      "outputItemIds": [
+        "RoastBeefRice"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 12.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "Kitchen_RoastPorkRice_Lv3",
+      "frequency": "Single",
+      "sortOrder": 3,
+      "inputItemIds": [
+        "Rice",
+        "Pork",
+        "Tomato"
+      ],
+      "inputCounts": [
+        5,
+        1,
+        1
+      ],
+      "outputItemIds": [
+        "RoastPorkRice"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 12.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "DrillingMachine_Stone_Lv1",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Stone"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 8.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "DrillingMachine_Stone_Lv2",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Stone"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 6.5,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "DrillingMachine_Stone_Lv3",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Stone"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 5.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "DrillingMachine_Stone_Lv4",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Stone"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 4.0,
+      "isSeedControlled": false
+    },
+    {
+      "recipeId": "DrillingMachine_Stone_Lv5",
+      "frequency": "Single",
+      "sortOrder": 1,
+      "inputItemIds": [],
+      "inputCounts": [],
+      "outputItemIds": [
+        "Stone"
+      ],
+      "outputCounts": [
+        1
+      ],
+      "produceTimeSec": 3.0,
+      "isSeedControlled": false
+    }
+  ]
+}

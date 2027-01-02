@@ -92,12 +92,12 @@ namespace PlantPlanet.Game
         /// <param name="data"></param>
         private void FakeData(PieceLandData data) 
         {
-            data.archKind = ArchitectureKind.House;
+            data.archKind = PlantPlanet.StaticData.StaticDataStageBuildingIds.House;
 
             data.archData = new StoreArchData() 
             {
              LandData= data,
-             Kind = ArchitectureKind.House,
+             Kind = PlantPlanet.StaticData.StaticDataStageBuildingIds.House,
              Level = 1
             };
         }

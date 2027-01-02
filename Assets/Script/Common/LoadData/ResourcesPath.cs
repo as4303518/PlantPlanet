@@ -61,6 +61,10 @@ public static class ResourcesPath
     /// </summary>
     public static readonly string JsonFixedDataPath = "Assets/Application/Json/{0}.json";
     /// <summary>
+    /// 新版靜態資料表 JSON 路徑（Addressables）
+    /// </summary>
+    public static readonly string StaticDataJsonPath = "Assets/Application/Json/StaticData/{0}.json";
+    /// <summary>
     /// 翻譯文本路徑
     /// </summary>
     public static readonly string AssetTextPath = "Assets/Application/Csv/{0}.csv";

@@ -1,49 +1,43 @@
 using Cysharp.Threading.Tasks;
 using PlantPlanet.Game;
+using PlantPlanet.StaticData;
 using PlantPlanet.Support;
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 namespace PlantPlanet.Expansion
 {
-
     /// <summary>
-    /// 植米星球Enum擴充
+    /// 植米星球字串 ID、建築類型與地形相關的資源載入與資料整理擴充方法
     /// </summary>
     public static class PlantPlanetExpansion
     {
         /// <summary>
-        /// 獲得一個建築所會生產的所有材料(建築陣列彈窗或辭典會用到)
+        /// 整理材料清單中的所有不重複物品 ID
         /// </summary>
-        /// <param name="_list"></param>
-        /// <returns></returns>
-        public static IEnumerable< IngredientKind> TidyUseIngredientAtAll(this List<VolumeAndCount> _list)
+        public static IEnumerable<string> TidyUseIngredientAtAll(this List<VolumeAndCount> _list)
         {
-            //Debug.Log("測試=>"+JsonConvert.SerializeObject(_list));
-            HashSet<IngredientKind> ingreds = new HashSet<IngredientKind>();
+            HashSet<string> ingreds = new HashSet<string>(StringComparer.Ordinal);
+            if (_list == null) return ingreds;
 
-            foreach (var list in _list)
+            foreach (var item in _list)
             {
-                if (!ingreds.Contains(list.kind)) ingreds.Add(list.kind);
+                if (!string.IsNullOrEmpty(item.kind))
+                    ingreds.Add(item.kind);
             }
             return ingreds;
         }
-        
+
         /// <summary>
-        /// 透過 kind 獲得對應的 functionIcon
+        /// 透過建築 ID 獲得對應的功能圖示
         /// </summary>
-        /// <param name="kind"></param>
-        /// <param name="cb"></param>
-        /// <returns></returns>
-        public async static UniTask GetArchTypeSpr(this ArchitectureKind kind, Action<Sprite> cb)
+        public async static UniTask GetArchTypeSpr(this string buildingId, Action<Sprite> cb)
         {
             try
             {
-                var Info = ArchitectureFixedData.staticArchitectureDictionary[kind];
-                await GetArchTypeSpr(Info.type, cb);
+                var archType = StaticDataStageQuery.GetArchitectureType(buildingId);
+                await GetArchTypeSpr(archType, cb);
             }
             catch (Exception e)
             {
@@ -52,21 +46,16 @@ namespace PlantPlanet.Expansion
         }
 
         /// <summary>
-        /// 根據建築的類型尋找對應的資訊
+        /// 根據建築 ID 查詢對應的執行期 ArchitectureType
         /// </summary>
-        /// <param name="kind"></param>
-        /// <returns></returns>
-        public static ArchitectureType GetArchitectureType(this ArchitectureKind kind)
+        public static ArchitectureType GetArchitectureType(this string buildingId)
         {
-            return ArchitectureFixedData.staticArchitectureDictionary[kind].type;
+            return StaticDataStageQuery.GetArchitectureType(buildingId);
         }
 
         /// <summary>
-        /// 透過 kind 獲得對應的 functionIcon
+        /// 透過 ArchitectureType 載入對應的功能圖示
         /// </summary>
-        /// <param name="kind"></param>
-        /// <param name="cb"></param>
-        /// <returns></returns>
         public async static UniTask GetArchTypeSpr(this ArchitectureType type, Action<Sprite> cb, bool consumeIsReduce = true)
         {
             Sprite functionSpr = null;
@@ -99,66 +88,55 @@ namespace PlantPlanet.Expansion
         }
 
         /// <summary>
-        /// 透過 kind 獲得對應的 functionIcon
+        /// 透過建築字串 ID 載入建築主視覺圖片
         /// </summary>
-        /// <param name="kind"></param>
-        /// <param name="cb"></param>
-        /// <returns></returns>
-        public async static UniTask GetArchitectureSpr(this ArchitectureKind kind, Action<Sprite> cb)
+        public async static UniTask GetArchitectureSpr(this string buildingId, Action<Sprite> cb)
         {
+            if (string.IsNullOrEmpty(buildingId))
+            {
+                cb?.Invoke(null);
+                return;
+            }
             Sprite architectureSpr = null;
-            await LoadAssetManager.LoadAsset<Sprite>(string.Format(ResourcesPath.ArchitectureKindPath, kind.ToString()), res => { architectureSpr = res; });
+            await LoadAssetManager.LoadAsset<Sprite>(string.Format(ResourcesPath.ArchitectureKindPath, buildingId), res => { architectureSpr = res; });
             cb(architectureSpr);
-
         }
 
         /// <summary>
-        /// 透過 kind 獲得對應的 functionIcon
+        /// 透過物品字串 ID 載入物品圖示
         /// </summary>
-        /// <param name="kind"></param>
-        /// <param name="cb"></param>
-        /// <returns></returns>
-        public async static UniTask GetIngredientSpr(this IngredientKind kind, Action<Sprite> cb)
+        public async static UniTask GetIngredientSpr(this string itemId, Action<Sprite> cb)
         {
+            if (string.IsNullOrEmpty(itemId))
+            {
+                cb?.Invoke(null);
+                return;
+            }
             Sprite ingredientSpr = null;
-            //await LoadAssetManager.LoadAsset<Sprite>(string.Format(ResourcesPath.IngredientPath, ((int)kind -1)), res => { ingredientSpr = res; });
-            await LoadAssetManager.LoadAsset<Sprite>(string.Format(ResourcesPath.IngredientPath, kind.ToString()), res => { ingredientSpr = res; });
+            await LoadAssetManager.LoadAsset<Sprite>(string.Format(ResourcesPath.IngredientPath, itemId), res => { ingredientSpr = res; });
             cb(ingredientSpr);
-
         }
+
         /// <summary>
-        /// 透過 kind 獲得對應的 functionIcon
+        /// 透過地形種類載入對應的地形圖示
         /// </summary>
-        /// <param name="kind"></param>
-        /// <param name="cb"></param>
-        /// <returns></returns>
         public async static UniTask GetTerrainSpr(this TerrainKind kind, Action<Sprite> cb)
         {
             Sprite terrainSpr = null;
             await LoadAssetManager.LoadAsset<Sprite>(string.Format(ResourcesPath.TerrainIconPath, kind.ToString()), res => { terrainSpr = res; });
             cb(terrainSpr);
-
         }
+
         /// <summary>
-        /// 透過 kind 獲得對應的 functionIcon
+        /// 透過地形種類與角度載入土地切片圖片
         /// </summary>
-        /// <param name="kind"></param>
-        /// <param name="cb"></param>
-        /// <returns></returns>
-        public async static UniTask GetTerrainLandPiece(this TerrainKind kind,int angle, Action<Sprite> cb)
+        public async static UniTask GetTerrainLandPiece(this TerrainKind kind, int angle, Action<Sprite> cb)
         {
             Sprite terrainSpr = null;
             await LoadAssetManager.LoadAsset<Sprite>(
-                ResourcesPath.LandPiecePath+kind.ToString()+angle+".png"
-                , res => {
-                    terrainSpr = res;
-                });
+                ResourcesPath.LandPiecePath + kind.ToString() + angle + ".png",
+                res => { terrainSpr = res; });
             cb(terrainSpr);
-
         }
-
-
-
-
-    }//----class
-}//---------namespace
+    }
+}

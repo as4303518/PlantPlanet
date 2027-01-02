@@ -1,0 +1,118 @@
+{
+  "table": "GlobalConfig",
+  "version": "2027-01-03T00:01:08+08:00",
+  "entries": {
+    "StageLocalStorageMaxPerItem": {
+      "valueType": "int",
+      "value": "9999999"
+    },
+    "StageMainWarehouseMaxPerItem": {
+      "valueType": "int",
+      "value": "9999999"
+    },
+    "HaulerCarryAmount": {
+      "valueType": "int",
+      "value": "1"
+    },
+    "PersonalMoraleMax": {
+      "valueType": "float",
+      "value": "100"
+    },
+    "PersonalMoraleDecayIntervalSec": {
+      "valueType": "float",
+      "value": "6"
+    },
+    "PlotSlotsPerWorker": {
+      "valueType": "int",
+      "value": "2"
+    },
+    "MarketDefaultRefreshCooldownSec": {
+      "valueType": "float",
+      "value": "60"
+    },
+    "MaxStagePopulation": {
+      "valueType": "int",
+      "value": "37"
+    },
+    "EntryStaminaMax": {
+      "valueType": "int",
+      "value": "0"
+    },
+    "EntryStaminaRecoverSec": {
+      "valueType": "int",
+      "value": "0"
+    },
+    "EntryStaminaClearCost": {
+      "valueType": "int",
+      "value": "0"
+    },
+    "IapInfiniteEntryNoAdsProductId": {
+      "valueType": "string",
+      "value": ""
+    },
+    "IapCoinPackSmallProductId": {
+      "valueType": "string",
+      "value": ""
+    },
+    "IapCoinPackSmallAmount": {
+      "valueType": "int",
+      "value": "0"
+    },
+    "IapCoinPackMediumProductId": {
+      "valueType": "string",
+      "value": ""
+    },
+    "IapCoinPackMediumAmount": {
+      "valueType": "int",
+      "value": "0"
+    },
+    "IapCoinPackLargeProductId": {
+      "valueType": "string",
+      "value": ""
+    },
+    "IapCoinPackLargeAmount": {
+      "valueType": "int",
+      "value": "0"
+    },
+    "AdStaminaRecoverAmount": {
+      "valueType": "int",
+      "value": "0"
+    },
+    "CoinStaminaRecoverCost": {
+      "valueType": "int",
+      "value": "0"
+    },
+    "CoinStaminaRecoverAmount": {
+      "valueType": "int",
+      "value": "0"
+    },
+    "HouseBasePopulationOffset": {
+      "valueType": "int",
+      "value": "2"
+    },
+    "HouseMaxLevel_Planet8": {
+      "valueType": "int",
+      "value": "20"
+    },
+    "HouseMaxLevel_Planet10": {
+      "valueType": "int",
+      "value": "25"
+    },
+    "HouseMaxLevel_Planet12": {
+      "valueType": "int",
+      "value": "30"
+    },
+    "HouseMaxLevel_Planet15": {
+      "valueType": "int",
+      "value": "35"
+    },
+    "NonHouseBuildingMaxLevel": {
+      "valueType": "int",
+      "value": "10"
+    },
+    "WorkerStaminaDrainIntervalSec": {
+      "valueType": "float",
+      "value": "6"
+    }
+  }
+}

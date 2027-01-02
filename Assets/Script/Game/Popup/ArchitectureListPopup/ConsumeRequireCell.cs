@@ -43,7 +43,7 @@ namespace PlantPlanet.Game
             /// <summary>
             /// 素材圖
             /// </summary>
-            public IngredientKind kind;
+            public string kind;
             /// <summary>
             /// 數量文字
             /// </summary>
