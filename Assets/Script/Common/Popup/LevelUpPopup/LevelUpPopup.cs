@@ -153,9 +153,41 @@ namespace PlantPlanet.Game
         [SerializeField]
         private GameObject infoPacCellPrefab;
 
+        private ComponentPool<LevelUpConsumeCell> consumeCellPool;
+        private ComponentPool<LevelUpInfoPacCell> infoPacCellPool;
         private readonly List<LevelUpConsumeCell> activeConsumeCells = new List<LevelUpConsumeCell>();
         private CancellationTokenSource lifecycleCts;
         private bool isDisposed;
+
+        private ComponentPool<LevelUpConsumeCell> GetConsumeCellPool()
+        {
+            if (consumeCellPool == null || consumeCellPool.IsDisposed)
+            {
+                consumeCellPool = ComponentPool<LevelUpConsumeCell>.CreateLocal(
+                    levelUpConsumeCellPrefab,
+                    transform,
+                    "LevelUpConsumeCell",
+                    defaultCapacity: 6,
+                    maxSize: 24,
+                    onReturn: cell => cell.OnDispose());
+            }
+            return consumeCellPool;
+        }
+
+        private ComponentPool<LevelUpInfoPacCell> GetInfoPacCellPool()
+        {
+            if (infoPacCellPool == null || infoPacCellPool.IsDisposed)
+            {
+                infoPacCellPool = ComponentPool<LevelUpInfoPacCell>.CreateLocal(
+                    infoPacCellPrefab,
+                    transform,
+                    "LevelUpInfoPacCell",
+                    defaultCapacity: 4,
+                    maxSize: 16,
+                    onReturn: cell => cell.OnDispose());
+            }
+            return infoPacCellPool;
+        }
         #endregion
 
         /// <summary>
@@ -241,22 +273,20 @@ namespace PlantPlanet.Game
         private async UniTask BuildConsumePageAsync(LevelUpViewData viewData, CancellationToken ct)
         {
             activeConsumeCells.Clear();
-            var tasks = new List<UniTask>();
-            var activeObjects = new List<GameObject>();
+            var pool = GetConsumeCellPool();
+            pool?.ReturnAllActive();
 
-            if (viewData.ConsumeItems != null)
+            var tasks = new List<UniTask>();
+
+            if (viewData.ConsumeItems != null && pool != null)
             {
                 for (int i = 0; i < viewData.ConsumeItems.Count; i++)
                 {
                     var item = viewData.ConsumeItems[i];
-                    GameObject cellObj = i < levelUpConsumeCellParent.childCount
-                        ? levelUpConsumeCellParent.GetChild(i).gameObject
-                        : Instantiate(levelUpConsumeCellPrefab);
+                    var cell = pool.Rent(levelUpConsumeCellParent, active: false, resetLocalTransform: true);
+                    if (cell == null) continue;
 
-                    cellObj.transform.SetParentAndInit(levelUpConsumeCellParent);
-                    var cell = cellObj.GetComponent<LevelUpConsumeCell>();
                     activeConsumeCells.Add(cell);
-                    activeObjects.Add(cellObj);
                     tasks.Add(cell.Init(item.Requirement, item.PossessCount, ct));
                 }
             }
@@ -266,13 +296,19 @@ namespace PlantPlanet.Game
 
             if (ct.IsCancellationRequested || this == null) return;
 
-            for (int i = 0; i < activeObjects.Count; i++)
-                activeObjects[i].SetActive(true);
+            for (int i = 0; i < activeConsumeCells.Count; i++)
+            {
+                if (activeConsumeCells[i] != null)
+                    activeConsumeCells[i].gameObject.SetActive(true);
+            }
         }
 
         private async UniTask BuildInfoPageAsync(LevelUpViewData viewData, CancellationToken ct)
         {
-            if (viewData.InfoGroups == null || viewData.InfoGroups.Count == 0)
+            var pool = GetInfoPacCellPool();
+            pool?.ReturnAllActive();
+
+            if (viewData.InfoGroups == null || viewData.InfoGroups.Count == 0 || pool == null)
             {
                 infoPage.gameObject.SetActive(false);
                 return;
@@ -285,12 +321,8 @@ namespace PlantPlanet.Game
             for (int i = 0; i < viewData.InfoGroups.Count; i++)
             {
                 var group = viewData.InfoGroups[i];
-                GameObject sp = i < levelUpPacCellParent.childCount
-                    ? levelUpPacCellParent.GetChild(i).gameObject
-                    : Instantiate(infoPacCellPrefab);
-
-                sp.transform.SetParentAndInit(levelUpPacCellParent);
-                sp.SetActive(true);
+                var cell = pool.Rent(levelUpPacCellParent, active: true, resetLocalTransform: true);
+                if (cell == null) continue;
 
                 Action infoPopupCb = null;
                 if (group.TargetPac.HasValue)
@@ -299,7 +331,7 @@ namespace PlantPlanet.Game
                     infoPopupCb = () => OnInfoPacClicked?.Invoke(targetPac);
                 }
 
-                tasks.Add(sp.GetComponent<LevelUpInfoPacCell>().Init(new LevelUpInfoPacCell.LevelUpInfoPacCellFunc()
+                tasks.Add(cell.Init(new LevelUpInfoPacCell.LevelUpInfoPacCellFunc()
                 {
                     mStyleList = group.StyleList,
                     InfoPopupCb = infoPopupCb,
@@ -397,8 +429,8 @@ namespace PlantPlanet.Game
             ButtonDispose();
 
             activeConsumeCells.Clear();
-            levelUpConsumeCellParent.EveryChild<LevelUpConsumeCell>(c => c.OnDispose());
-            levelUpPacCellParent.EveryChild<LevelUpInfoPacCell>(c => c.OnDispose());
+            consumeCellPool?.ReturnAllActive();
+            infoPacCellPool?.ReturnAllActive();
 
             OnClosed?.Invoke();
         }
@@ -430,6 +462,10 @@ namespace PlantPlanet.Game
         {
             CancelLifecycleCts();
             CancelAllTweens();
+            consumeCellPool?.Dispose();
+            consumeCellPool = null;
+            infoPacCellPool?.Dispose();
+            infoPacCellPool = null;
         }
 
         #endregion

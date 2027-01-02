@@ -203,29 +203,30 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         private async UniTask CreateIngredientCell() 
         {
-            if (mFunc.newPac == null) return;
-            List<UniTask> list=new List<UniTask>();
-            for (int i=0;i<mFunc.newPac.productIngredient.Count;i++)
+            if (mFunc.newPac == null || CommonUIPool.Instance == null) return;
+            ingredientsContent.AllChildsReturnToPool();
+            List<UniTask> list = new List<UniTask>();
+            for (int i = 0; i < mFunc.newPac.productIngredient.Count; i++)
             {
                 var proData = mFunc.newPac.productIngredient[i];
-                var sp = this.Spawn(PoolObjectType.IngredientCellBackground60);
-                sp.transform.SetParentAndInit(ingredientsContent);
-                list.Add(sp.GetComponent<IngredientCellBackground>().Init(new IngredientCell.IngredientCellFunc()
+                var cell = CommonUIPool.Instance.RentIngredientBg60(ingredientsContent, active: false);
+                if (cell == null) continue;
+                list.Add(cell.Init(new IngredientCell.IngredientCellFunc()
                 {
                     IngredKind = proData.kind,
-                     count = proData.count,
-                     archType= ArchitectureType.Production,
+                    count = proData.count,
+                    archType = ArchitectureType.Production,
                 }));
 
             }
 
-            if(mFunc.newPac.consumeExchange!=null)
+            if (mFunc.newPac.consumeExchange != null)
             for (int i = 0; i < mFunc.newPac.consumeExchange.Count; i++)
             {
                 var conData = mFunc.newPac.consumeExchange[i];
-                var sp = this.Spawn(PoolObjectType.IngredientCellBackground60);
-                sp.transform.SetParentAndInit(ingredientsContent);
-                list.Add(sp.GetComponent<IngredientCellBackground>().Init(new IngredientCell.IngredientCellFunc()
+                var cell = CommonUIPool.Instance.RentIngredientBg60(ingredientsContent, active: false);
+                if (cell == null) continue;
+                list.Add(cell.Init(new IngredientCell.IngredientCellFunc()
                 {
                     IngredKind = conData.kind,
                     count = conData.count,
@@ -240,11 +241,12 @@ namespace PlantPlanet.Game
 
         private void DisplayIngredient(Sprite spr)
         {
+            if (CommonUIPool.Instance == null) return;
+            ingredientIconParent.AllChildsReturnToPool();
             ingredientIconParent.gameObject.SetActive(true);
-            var sp = this.Spawn(PoolObjectType.IngredientCellBackground120);
-            sp.gameObject.SetActive(true);
-            sp.transform.SetParentAndInit(ingredientIconParent);
-            sp.GetComponent<IngredientCellBackground>().Init(
+            var cell = CommonUIPool.Instance.RentIngredientBg120(ingredientIconParent, active: true);
+            if (cell == null) return;
+            cell.Init(
                 new IngredientCell.IngredientCellFunc() 
             { 
              IngredKind= IngredientKind.None,
@@ -272,11 +274,21 @@ namespace PlantPlanet.Game
         /// </summary>
         public void OnDispose() 
         {
-            arrowAniToken?.Cancel();
+            if (arrowAniToken != null)
+            {
+                arrowAniToken.Cancel();
+                arrowAniToken.Dispose();
+                arrowAniToken = null;
+            }
+            if (arrowHaloTween != null)
+                arrowHaloTween.DOKill();
             ingredientsContent.AllChildsReturnToPool();
             ingredientIconParent.AllChildsReturnToPool();
-        
-        
+        }
+
+        private void OnDestroy()
+        {
+            OnDispose();
         }
 
         public struct PacCellFunc

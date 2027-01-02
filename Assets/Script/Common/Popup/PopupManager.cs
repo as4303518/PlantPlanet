@@ -33,8 +33,22 @@ namespace PlantPlanet.Common
         /// <summary>
         /// 彈窗參數
         /// </summary>
+        private FixedSizeQueue<BasePopupParam> PopupParams = new FixedSizeQueue<BasePopupParam>(5);
 
-        private FixedSizeQueue<BasePopupParam> PopupParams=new FixedSizeQueue<BasePopupParam>(5);
+        /// <summary>
+        /// 彈窗單例快取（取代 Transform.Find 字串查詢）
+        /// </summary>
+        private readonly Dictionary<Type, BasePopup> cachedPopups = new Dictionary<Type, BasePopup>();
+
+        /// <summary>
+        /// 提示彈窗單例快取
+        /// </summary>
+        private readonly Dictionary<Type, BasePopup> cachedTipPopups = new Dictionary<Type, BasePopup>();
+
+        /// <summary>
+        /// 共用常駐彈窗類型集合（ReleaseScenePopups 時保留，不隨關卡銷毀）
+        /// </summary>
+        private readonly HashSet<Type> commonPopupTypes = new HashSet<Type>();
         /// <summary>
         /// 彈窗在關閉全部時的引用
         /// 目的是要執行沒彈窗時的方法
@@ -137,58 +151,127 @@ namespace PlantPlanet.Common
         }
 
         /// <summary>
-        /// 尋找彈窗是否開啟過
-        /// 優化方案，不需重新生成彈窗
+        /// 尋找彈窗是否開啟過（優先使用快取，不重複生成）
         /// </summary>
-        /// <param name="type"></param>
-        /// <returns></returns>
-        public GameObject FindPopupFromPopupParent(Type type,GameObject sparePrefab) 
+        public GameObject FindPopupFromPopupParent(Type type, GameObject sparePrefab, bool isCommon = false)
         {
-            var tarPopup = popupParent.Find(type.Name);
-             if (tarPopup == null) return Instantiate(sparePrefab);
-            return tarPopup.gameObject;
+            if (isCommon) commonPopupTypes.Add(type);
+
+            if (cachedPopups.TryGetValue(type, out var cached) && cached != null)
+                return cached.gameObject;
+
+            var tarPopup = popupParent != null ? popupParent.Find(type.Name) : null;
+            if (tarPopup != null)
+            {
+                if (tarPopup.TryGetComponent<BasePopup>(out var existing))
+                    cachedPopups[type] = existing;
+                return tarPopup.gameObject;
+            }
+
+            var created = Instantiate(sparePrefab);
+            if (created.TryGetComponent<BasePopup>(out var basePopup))
+                cachedPopups[type] = basePopup;
+            return created;
         }
+
         /// <summary>
-        /// 尋找彈窗是否開啟過
-        /// 優化方案，不需重新生成彈窗
+        /// 尋找彈窗是否開啟過（優先使用快取，不重複生成）
         /// </summary>
-        /// <param name="type"></param>
-        /// <returns></returns>
-        public T FindPopupFromPopupParent<T>(GameObject sparePrefab) where T:BasePopup
+        public T FindPopupFromPopupParent<T>(GameObject sparePrefab, bool isCommon = false) where T : BasePopup
         {
-            var tarPopup = popupParent.Find(typeof(T).Name);
-            if (tarPopup == null) return Instantiate(sparePrefab).GetComponent<T>();
-            return tarPopup.GetComponent<T>();
+            var type = typeof(T);
+            if (isCommon) commonPopupTypes.Add(type);
+
+            if (cachedPopups.TryGetValue(type, out var cached) && cached != null)
+                return (T)cached;
+
+            var tarPopup = popupParent != null ? popupParent.Find(type.Name) : null;
+            if (tarPopup != null && tarPopup.TryGetComponent<T>(out var existing))
+            {
+                cachedPopups[type] = existing;
+                return existing;
+            }
+
+            var created = Instantiate(sparePrefab).GetComponent<T>();
+            if (created != null)
+                cachedPopups[type] = created;
+            return created;
         }
+
         /// <summary>
-        /// 尋找彈窗是否開啟過
-        /// 優化方案，不需重新生成彈窗
+        /// 尋找提示彈窗是否開啟過（預設視為共用提示彈窗）
         /// </summary>
-        /// <param name="type"></param>
-        /// <returns></returns>
-        public T FindPopupFromTipParent<T>(GameObject sparePrefab) where T : BasePopup
+        public T FindPopupFromTipParent<T>(GameObject sparePrefab, bool isCommon = true) where T : BasePopup
         {
-            var tarPopup = tipParent.Find(typeof(T).Name);
-            if (tarPopup == null) return Instantiate(sparePrefab).GetComponent<T>();
-            return tarPopup.GetComponent<T>();
+            var type = typeof(T);
+            if (isCommon) commonPopupTypes.Add(type);
+
+            if (cachedTipPopups.TryGetValue(type, out var cached) && cached != null)
+                return (T)cached;
+
+            var tarPopup = tipParent != null ? tipParent.Find(type.Name) : null;
+            if (tarPopup != null && tarPopup.TryGetComponent<T>(out var existing))
+            {
+                cachedTipPopups[type] = existing;
+                return existing;
+            }
+
+            var created = Instantiate(sparePrefab).GetComponent<T>();
+            if (created != null)
+                cachedTipPopups[type] = created;
+            return created;
         }
+
         /// <summary>
-        /// 確認是否有彈窗並且是否在休息階段
+        /// 確認是否有彈窗並且是否在顯示中
         /// </summary>
-        /// <typeparam name="T"></typeparam>
-        /// <returns></returns>
         public bool CanFindPopupFromTipParent<T>() where T : BasePopup
         {
-            
-            var tarPopup = tipParent.Find(typeof(T).Name);
-            if (tarPopup ?? false) 
+            var type = typeof(T);
+            if (cachedTipPopups.TryGetValue(type, out var cached) && cached != null)
+                return cached.gameObject.activeInHierarchy;
+
+            var tarPopup = tipParent != null ? tipParent.Find(type.Name) : null;
+            return tarPopup != null && tarPopup.gameObject.activeInHierarchy;
+        }
+
+        /// <summary>
+        /// 釋放所有關卡／場景專屬彈窗（保留 ConfirmPopup、ProductConditionInfoPopup、TipPopup 等共用彈窗）。
+        /// 離開關卡或卸載場景時呼叫，會同步觸發各彈窗 OnDestroy 釋放其 LocalPool 並歸還共用 UI Cell。
+        /// </summary>
+        public void ReleaseScenePopups()
+        {
+            var toRemove = new List<Type>();
+
+            foreach (var kv in cachedPopups)
             {
-                return tarPopup.gameObject.activeInHierarchy;
+                if (commonPopupTypes.Contains(kv.Key)) continue;
+
+                toRemove.Add(kv.Key);
+                if (kv.Value != null)
+                    Destroy(kv.Value.gameObject);
             }
-            else
+
+            for (int i = 0; i < toRemove.Count; i++)
+                cachedPopups.Remove(toRemove[i]);
+
+            // 額外防呆：清除 popupParent 下任何未登錄快取但非共用的場景彈窗
+            if (popupParent != null)
             {
-                return false;
+                for (int i = popupParent.childCount - 1; i >= 0; i--)
+                {
+                    var child = popupParent.GetChild(i);
+                    if (child.TryGetComponent<BasePopup>(out var popup) && !commonPopupTypes.Contains(popup.GetType()))
+                    {
+                        Destroy(child.gameObject);
+                    }
+                }
             }
+
+            if (PopupParams.Count > 0)
+                PopupParams.Clear();
+
+            EventExecute();
         }
         /// <summary>
         /// 清除事件
@@ -203,6 +286,9 @@ namespace PlantPlanet.Common
         protected override void OnDestroy()
         {
             base.OnDestroy();
+            cachedPopups.Clear();
+            cachedTipPopups.Clear();
+            commonPopupTypes.Clear();
             DisposeEvent();
         }
 

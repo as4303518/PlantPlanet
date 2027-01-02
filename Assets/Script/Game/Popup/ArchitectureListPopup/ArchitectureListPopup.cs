@@ -117,17 +117,60 @@ namespace PlantPlanet.Game
         /// </summary>
         [SerializeField]
         private GameObject architectureBuildConsumePrefab;
-        /// <summary>
-        /// 介紹生產或者消耗Prefab
-        /// </summary>
-        [SerializeField]
-        private GameObject introduceFunctionPrefab;
 
         /// <summary>
         /// 建築類型Prefab
         /// </summary>
         [SerializeField]
         private GameObject architectureImagePrefab;
+
+        private ComponentPool<Button> terrainCellPool;
+        private ComponentPool<ConsumeRequireCell> consumeRequirePool;
+        private ComponentPool<ArchitectureVisualCell> archVisualPool;
+
+        private ComponentPool<Button> GetTerrainCellPool()
+        {
+            if (terrainCellPool == null || terrainCellPool.IsDisposed)
+            {
+                terrainCellPool = ComponentPool<Button>.CreateLocal(
+                    terrainPrefab,
+                    transform,
+                    "TerrainLogoBtn",
+                    defaultCapacity: 6,
+                    maxSize: 16,
+                    onReturn: btn => btn.onClick.RemoveAllListeners());
+            }
+            return terrainCellPool;
+        }
+
+        private ComponentPool<ConsumeRequireCell> GetConsumeRequirePool()
+        {
+            if (consumeRequirePool == null || consumeRequirePool.IsDisposed)
+            {
+                consumeRequirePool = ComponentPool<ConsumeRequireCell>.CreateLocal(
+                    architectureBuildConsumePrefab,
+                    transform,
+                    "ConsumeRequireCell",
+                    defaultCapacity: 6,
+                    maxSize: 24);
+            }
+            return consumeRequirePool;
+        }
+
+        private ComponentPool<ArchitectureVisualCell> GetArchVisualPool()
+        {
+            if (archVisualPool == null || archVisualPool.IsDisposed)
+            {
+                archVisualPool = ComponentPool<ArchitectureVisualCell>.CreateLocal(
+                    architectureImagePrefab,
+                    transform,
+                    "ArchitectureVisualCell",
+                    defaultCapacity: 12,
+                    maxSize: 48,
+                    onReturn: cell => cell.Dispose());
+            }
+            return archVisualPool;
+        }
         #endregion
         #region data類型
         private bool firstInit = true;
@@ -240,22 +283,21 @@ namespace PlantPlanet.Game
             await UniTask.WhenAll(tasks);
             tasks.Clear();
 
-            //顯示建築材料
+            //顯示建築材料（共用 UI 池 IngredientCell_100）
             var ingreds = archInfo.GetArchitectureIngredientFunction();
 
             foreach (var ingred in ingreds) 
             {
-                string mDisplayStr = "";
-                kind.Translate(str => mDisplayStr = str);
-                var sp = Instantiate(introduceFunctionPrefab, functionListParent);
-                    tasks.Add(sp.GetComponent<IngredientArchCell>().Init(new IngredientCell.IngredientCellFunc()
-                    {
-                        archType = ingred.Item1,
-                        IngredKind = ingred.Item2,
-                        againClickTime=1,
-                       cbKind=  IngredientCell.IngredientCellFunc.IngredientCellCbKind.TipPopup
-                    }));
-                //####introduceInfoCb會顯示材料名稱的小視窗
+                if (CommonUIPool.Instance == null) break;
+                var cell = CommonUIPool.Instance.RentIngredientCell100(functionListParent, active: true);
+                if (cell == null) continue;
+                tasks.Add(cell.Init(new IngredientCell.IngredientCellFunc()
+                {
+                    archType = ingred.Item1,
+                    IngredKind = ingred.Item2,
+                    againClickTime = 1,
+                    cbKind = IngredientCell.IngredientCellFunc.IngredientCellCbKind.TipPopup
+                }));
             }
 
             await UniTask.WhenAll(tasks);
@@ -295,15 +337,19 @@ namespace PlantPlanet.Game
             List<UniTask> tasks = new List<UniTask>();
             Material grayMat = null;
             await LoadAssetManager.LoadAsset<Material>(ResourcesPath.MaterialPath + "Color/AdjustColorForShader.mat", res => { grayMat = res; });
+            var pool = GetArchVisualPool();
+            if (pool == null) return;
+
             foreach (var _kind in mFunc.appearArchitectureList)
             {
-                var sp = Instantiate(architectureImagePrefab, architectureParent);
-                Material mat = null;
+                var cell = pool.Rent(architectureParent, active: true, resetLocalTransform: true);
+                if (cell == null) continue;
 
+                Material mat = null;
                 if (!mFunc.unlockArchitectureList.Contains(_kind))
                     mat = Instantiate(grayMat);
 
-                tasks.Add(sp.GetComponent<ArchitectureVisualCell>().Init(new ArchitectureVisualCell.ArchitectureVisualCellFunc()
+                tasks.Add(cell.Init(new ArchitectureVisualCell.ArchitectureVisualCellFunc()
                 {
                     grayMat = mat,
                     kind = _kind,
@@ -333,14 +379,21 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         private async UniTask LoadTerrain(TerrainKind terrain)
         {
-                Sprite terrainSpr = null;
-                var sp = Instantiate(terrainPrefab, canBuildTerrainParent);
-                await terrain.GetTerrainSpr(res => { terrainSpr = res; });
-                sp.GetComponent<Image>().sprite = terrainSpr;
-                var btn = sp.GetComponent<Button>();
-                btn.onClick.AddListener(() => { 
-                    OnClickTerrainTextFunction(sp, terrain);
-                });
+            var pool = GetTerrainCellPool();
+            if (pool == null) return;
+
+            var btn = pool.Rent(canBuildTerrainParent, active: true, resetLocalTransform: true);
+            if (btn == null) return;
+
+            Sprite terrainSpr = null;
+            await terrain.GetTerrainSpr(res => { terrainSpr = res; });
+            if (btn == null || !btn.gameObject.activeInHierarchy) return;
+
+            btn.GetComponent<Image>().sprite = terrainSpr;
+            btn.onClick.RemoveAllListeners();
+            btn.onClick.AddListener(() => { 
+                OnClickTerrainTextFunction(btn.gameObject, terrain);
+            });
         }
 
 
@@ -351,29 +404,32 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         private async UniTask LoadArchitectureConsumeRes(VolumeAndCount consume)
         {
-                var sp = Instantiate(architectureBuildConsumePrefab, architectureBuildConsumeParent);
-                string curCountText = MUser.mUserData.GetIngredientCount(consume.kind).ToString();
-                string countText = consume.count.ToString() + "/" + curCountText;
-                 await  sp.GetComponent<ConsumeRequireCell>().Init(new ConsumeRequireCell.ConsumeRequireCellFunc()
-                {
-                    kind = consume.kind,
-                    countCalc = countText,
-                    textColor = Color.white
-                });
+            var pool = GetConsumeRequirePool();
+            if (pool == null) return;
+
+            var cell = pool.Rent(architectureBuildConsumeParent, active: true, resetLocalTransform: true);
+            if (cell == null) return;
+
+            string curCountText = MUser.mUserData.GetIngredientCount(consume.kind).ToString();
+            string countText = consume.count.ToString() + "/" + curCountText;
+            await cell.Init(new ConsumeRequireCell.ConsumeRequireCellFunc()
+            {
+                kind = consume.kind,
+                countCalc = countText,
+                textColor = Color.white
+            });
         }
 
         /// <summary>
-        /// 清空子物件(隨點選的建築變化)
+        /// 回收子物件(隨點選的建築變化)
         /// </summary>
         private void ClearParent()
         {
-            canBuildTerrainParent.ClearChildObj();
-            architectureBuildConsumeParent.ClearChildObj();
-            functionListParent.ClearChildObj();
-          //  architectureBuildConsumeScrollRect.normalizedPosition = Vector3.zero;
+            terrainCellPool?.ReturnAllActive();
+            consumeRequirePool?.ReturnAllActive();
+            functionListParent.AllChildsReturnToPool();
             architectureBuildConsumeScrollRect.verticalNormalizedPosition = 0;
             functionListScrollRect.normalizedPosition = Vector3.zero;
-
         }
 
         /// <summary>
@@ -520,6 +576,27 @@ namespace PlantPlanet.Game
                 var btn = architectureTypeListBtn[i];
                 btn.onClick.RemoveAllListeners();
             }
+        }
+
+        protected override void Dispose()
+        {
+            switchMoveToken?.Kill();
+            switchMoveToken = null;
+            ButtonDispose();
+            curArchKind = ArchitectureKind.None;
+            ClearParent();
+        }
+
+        private void OnDestroy()
+        {
+            switchMoveToken?.Kill();
+            terrainCellPool?.Dispose();
+            terrainCellPool = null;
+            consumeRequirePool?.Dispose();
+            consumeRequirePool = null;
+            archVisualPool?.Dispose();
+            archVisualPool = null;
+            functionListParent.AllChildsReturnToPool();
         }
 
         private enum TabName

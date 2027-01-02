@@ -1,4 +1,6 @@
+using Common.Support;
 using Cysharp.Threading.Tasks;
+using PlantPlanet.Common;
 using PlantPlanet.Support;
 using System;
 using System.Collections;
@@ -128,6 +130,10 @@ namespace YKO.Common.UI
         /// <param name="callback">回調</param>
         private async UniTask LoadSceneAsync(string sceneName, object param, bool isMainScene, UnityAction callback)
         {
+            CommonFXPool.Instance?.ReturnAllActive();
+            PopupManager.Instance?.ReleaseScenePopups();
+            CommonUIPool.Instance?.ClearAllIdle();
+
             sceneParam = null;
             sceneInfoList.Clear();
             SetSceneInfo(sceneName, isMainScene);
@@ -263,6 +269,9 @@ namespace YKO.Common.UI
         /// <param name="callback">回調</param>
         private async UniTask UnloadSceneAsync(string sceneName, UnityAction callback)
         {
+            CommonFXPool.Instance?.ReturnAllActive();
+            PopupManager.Instance?.ReleaseScenePopups();
+
             AsyncOperation asyncOperation = SceneManager.UnloadSceneAsync(sceneName);
             while (!asyncOperation.isDone)
             {

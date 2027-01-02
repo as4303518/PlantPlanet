@@ -1,40 +1,16 @@
-using Common.Support;
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using static Common.Support.ObjectPoolManager;
 
 namespace Common.Support
 {
     /// <summary>
-    /// 額外方便執行的擴充方法
+    /// 池化物件便捷擴充方法（物件皆由所屬 ComponentPool 管理，不再依賴舊全域 ObjectPoolManager）
     /// </summary>
     public static class PoolObjectStaticExpansion
     {
         /// <summary>
-        /// 返回物件池
+        /// 將直接子物件中的所有 PoolObject 安全歸還回各自所屬的物件池
+        /// （包含隱藏中的子物件，不誤抓自身與多層孫物件）
         /// </summary>
-        /// <param name="obj"></param>
-        public static void ReturnToPool(this PoolObject obj)
-        {
-            if (obj == null) return;
-
-            if (obj.PoolType == PoolObjectType.None)
-            {
-                Debug.LogError("PoolObject 未設定 PoolType（可能非由物件池生成）=>" + obj.name);
-                return;
-            }
-
-            if (ObjectPoolManager.Instance == null) return;
-
-            ObjectPoolManager.Instance.ReturnToPool(obj.PoolType, obj);
-        }
-
-        /// <summary>
-        /// 將直接子物件中的 PoolObject 返回物件池（包含隱藏中的子物件，不誤抓自身與多層孫物件）
-        /// </summary>
-        /// <param name="parent"></param>
         public static void AllChildsReturnToPool(this Transform parent)
         {
             if (parent == null || parent.childCount <= 0) return;
@@ -47,29 +23,5 @@ namespace Common.Support
                 }
             }
         }
-
-        /// <summary>
-        /// 生成
-        /// </summary>
-        /// <param name="obj"></param>
-        /// <param name="tarObjEnum"></param>
-        /// <param name="active"></param>
-        public static PoolObject Spawn(this MonoBehaviour obj, PoolObjectType tarObjEnum, bool active = false)
-        {
-            try
-            {
-                return ObjectPoolManager.Instance.Spawn(tarObjEnum, active);
-            }
-            catch (Exception e)
-            {
-                //可能找不到   ObjectPoolManager.Instance 沒看到實例
-                Debug.LogError(e);
-                return null;
-            }
-        }
-
-
-
-
-    }//----------class PoolObjectStaticExpansion
-}//----namespace
+    }
+}

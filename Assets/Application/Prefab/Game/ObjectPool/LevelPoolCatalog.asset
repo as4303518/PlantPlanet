@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3733838cfa56cb0408d86e9ede915e70, type: 3}
+  m_Name: LevelPoolCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::PlantPlanet.Game.LevelPoolCatalog
+  planet:
+    prefab: {fileID: 4261316495755475673, guid: 4383cedaa11fdab4ca8dd89c59fbbecb, type: 3}
+    defaultCapacity: 1
+    maxSize: 4
+    prewarmCount: 0
+    collectionCheck: 1
+  pieceLand:
+    prefab: {fileID: 1447297511988971228, guid: d519bde7e5c05094eb70498713e47d8d, type: 3}
+    defaultCapacity: 15
+    maxSize: 32
+    prewarmCount: 0
+    collectionCheck: 1
+  worker:
+    prefab: {fileID: 7841099874679265325, guid: fc4b31e992a26584e83b5e15bdfa560d, type: 3}
+    defaultCapacity: 6
+    maxSize: 32
+    prewarmCount: 0
+    collectionCheck: 1
+  npc:
+    prefab: {fileID: 0}
+    defaultCapacity: 2
+    maxSize: 16
+    prewarmCount: 0
+    collectionCheck: 1
+  buildingConstruction:
+    prefab: {fileID: 4773578605437856732, guid: 7e3fe4464e6534847bd9a7945a67a1ba, type: 3}
+    defaultCapacity: 4
+    maxSize: 16
+    prewarmCount: 0
+    collectionCheck: 1
+  productionArch:
+    prefab: {fileID: 4918131097541394727, guid: 60ca735efdc39d441b30dd456cc9580e, type: 3}
+    defaultCapacity: 6
+    maxSize: 24
+    prewarmCount: 0
+    collectionCheck: 1
+  farmProductionArch:
+    prefab: {fileID: 2970872916219627679, guid: f7d887b11d74a5147883d8e1457e1548, type: 3}
+    defaultCapacity: 6
+    maxSize: 24
+    prewarmCount: 0
+    collectionCheck: 1
+  consumeArch:
+    prefab: {fileID: 1901035057129314155, guid: 42d222c0f4a5ac3418196399569e329c, type: 3}
+    defaultCapacity: 4
+    maxSize: 16
+    prewarmCount: 0
+    collectionCheck: 1
+  improveArch:
+    prefab: {fileID: 5669526534468486549, guid: fa4ebf9615226674580b6cdc845851ad, type: 3}
+    defaultCapacity: 4
+    maxSize: 16
+    prewarmCount: 0
+    collectionCheck: 1
+  storeArch:
+    prefab: {fileID: 9082908357152971763, guid: 02664b01819d8084499519d26bf5e7fc, type: 3}
+    defaultCapacity: 4
+    maxSize: 16
+    prewarmCount: 0
+    collectionCheck: 1

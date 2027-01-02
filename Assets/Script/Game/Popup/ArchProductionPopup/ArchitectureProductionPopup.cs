@@ -88,26 +88,41 @@ namespace PlantPlanet.Game
             await UniTask.WhenAll(list);
 
         }
+        private ComponentPool<ArchProductionCell> workerCellPool;
+
+        private ComponentPool<ArchProductionCell> GetWorkerCellPool()
+        {
+            if (workerCellPool == null || workerCellPool.IsDisposed)
+            {
+                workerCellPool = ComponentPool<ArchProductionCell>.CreateLocal(
+                    workerDispatchcellPrefab,
+                    transform,
+                    "ArchProductionCell",
+                    defaultCapacity: 4,
+                    maxSize: 16,
+                    onReturn: cell => cell.CellDispose());
+            }
+            return workerCellPool;
+        }
+
         /// <summary>
         /// 更新cell顯示
         /// </summary>
         /// <returns></returns>
         private async UniTask UpdateCell()
         {
+            var pool = GetWorkerCellPool();
+            if (pool == null) return;
+            pool.ReturnAllActive();
+
             var fixedData = aData.Kind.GetArchitectureProduceList(aData.Level);
             for (byte i = 0; i < fixedData.Count; i++)
             {
-                var data=fixedData[i];
-                GameObject sp = null;
-                if (workerCellParent.childCount > i)
-                    sp = workerCellParent.GetChild(i).gameObject;
-                else
-                    sp = Instantiate(workerDispatchcellPrefab);
+                var data = fixedData[i];
+                var cell = pool.Rent(workerCellParent, active: true, resetLocalTransform: true);
+                if (cell == null) continue;
 
-                sp.transform.SetParentAndInit(workerCellParent);
-                sp.SetActive(true);
-
-                await sp.GetComponent<ArchProductionCell>().Init(new ArchProductionCell.ArchPorductionCellFunc()
+                await cell.Init(new ArchProductionCell.ArchPorductionCellFunc()
                 {
                     curNum = i,
                     taskPosArr = aData.workerDataList,
@@ -212,11 +227,13 @@ namespace PlantPlanet.Game
 
         protected override void Dispose()
         {
-            workerCellParent.EveryChild(c =>
-            {
-                c.GetComponent<ArchProductionCell>().CellDispose();
-                c.gameObject.SetActive(false);
-            });
+            workerCellPool?.ReturnAllActive();
+        }
+
+        private void OnDestroy()
+        {
+            workerCellPool?.Dispose();
+            workerCellPool = null;
         }
 
         protected override void ButtonDispose()

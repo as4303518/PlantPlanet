@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27a528253506ac743a61aadc91b71480, type: 3}
+  m_Name: CommonUIPoolCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::Common.Support.CommonUIPoolCatalog
+  tipText:
+    prefab: {fileID: 5253121291615115310, guid: 67fe77cf7c56e0e408141c321f3cff1a, type: 3}
+    defaultCapacity: 4
+    maxSize: 24
+    prewarmCount: 0
+    collectionCheck: 1
+  maskUI:
+    prefab: {fileID: 932450446959744092, guid: 6751d7ff368b27240be218259792e166, type: 3}
+    defaultCapacity: 4
+    maxSize: 16
+    prewarmCount: 0
+    collectionCheck: 1
+  ingredientCell50:
+    prefab: {fileID: 6553156194900140548, guid: f8fef2b5cdf7ddb4fbf1041c26ac0ad1, type: 3}
+    defaultCapacity: 16
+    maxSize: 64
+    prewarmCount: 0
+    collectionCheck: 1
+  ingredientCell100:
+    prefab: {fileID: 8630442254034033549, guid: d1af7345a2033cc4e9f10b7e61461b31, type: 3}
+    defaultCapacity: 8
+    maxSize: 32
+    prewarmCount: 0
+    collectionCheck: 1
+  ingredientBg60:
+    prefab: {fileID: 345706125896661947, guid: d1a91bbd048e14f4cb5ff9163cb13763, type: 3}
+    defaultCapacity: 8
+    maxSize: 32
+    prewarmCount: 0
+    collectionCheck: 1
+  ingredientBg120:
+    prefab: {fileID: 3139606318688438583, guid: 9b02920f09a80f842aca57d10e535449, type: 3}
+    defaultCapacity: 12
+    maxSize: 48
+    prewarmCount: 0
+    collectionCheck: 1
+  ingredientBg240:
+    prefab: {fileID: 7243210412989183671, guid: 99bce7ce54077e646a5fd9da9f007480, type: 3}
+    defaultCapacity: 8
+    maxSize: 24
+    prewarmCount: 0
+    collectionCheck: 1

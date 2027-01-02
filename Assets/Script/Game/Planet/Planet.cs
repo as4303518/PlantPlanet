@@ -73,15 +73,15 @@ namespace PlantPlanet.Game
 
             for (int i = 0; i < Size; i++)
             {
-                PoolObject sp = this.Spawn(PoolObjectType.Piece_);
-                sp.transform.SetParentAndInit(transform);
-                PieceLand pl = sp.GetComponent<PieceLand>();
+                PieceLand pl = mFunc.levelPool.RentPieceLand(transform, active: false);
+                if (pl == null) continue;
 
                 list.Add(pl.Init
                 (
                     aData.landDataList[i],
                     new PieceLand.PieceLandFunc
                     (
+                        mFunc.levelPool,
                         mFunc.OpenCreateArchitectureListPopup,
                         mFunc.OpenCorrespondArchitecturePopup,
                         mFunc.OpenArchInfoPopup
@@ -95,6 +95,10 @@ namespace PlantPlanet.Game
 
         public struct PlanetFunc 
         {
+            /// <summary>
+            /// 關卡物件池引用
+            /// </summary>
+            public LevelObjectPool levelPool;
             /// <summary>
             /// 點選土地(沒建築時)
             /// </summary>

@@ -85,10 +85,27 @@ namespace PlantPlanet.Common
         [SerializeField]
         private GameObject productConditionCellPrefab;
 
+        private ComponentPool<ProductConditionCell> cellPool;
+
         /// <summary>
         /// 資料
         /// </summary>
         ProductionAndConsumption data = default;
+
+        private ComponentPool<ProductConditionCell> GetCellPool()
+        {
+            if (cellPool == null || cellPool.IsDisposed)
+            {
+                cellPool = ComponentPool<ProductConditionCell>.CreateLocal(
+                    productConditionCellPrefab,
+                    transform,
+                    "ProductConditionCell",
+                    defaultCapacity: 6,
+                    maxSize: 24,
+                    onReturn: cell => cell.Dispose());
+            }
+            return cellPool;
+        }
         #endregion
 
 
@@ -112,7 +129,9 @@ namespace PlantPlanet.Common
         /// <returns></returns>
         private async UniTask UpdateUI()
         {
-            List<UniTask> list=new List<UniTask>();
+            GetCellPool()?.ReturnAllActive();
+
+            List<UniTask> list = new List<UniTask>();
             list.Add(UICodeName.ProductConditionPopup.eTranslate(str => titleText.text = str));
             list.Add(UICodeName.Production.eTranslate(str => productionText.text = str));
             list.Add(UICodeName.Consume.eTranslate(str => consumeText.text = str));
@@ -120,14 +139,8 @@ namespace PlantPlanet.Common
             list.Add(CreateProduction());
             list.Add(CreateConsumeProduction());
             list.Add(CreateByProduction());
-          //  Debug.Log("測試=>"+);
-
 
             await UniTask.WhenAll(list);
-            byProductionParent.SetActiveChildObj(true);
-            consumeParent.SetActiveChildObj(true);
-            productionParent.SetActiveChildObj(true);
-
         }
 
         /// <summary>
@@ -143,8 +156,9 @@ namespace PlantPlanet.Common
                 clockObj.SetActive(true);
                 clockText.text = data.consumeTime.ToString();
             }
-            List<UniTask> list = new List<UniTask>() { };
-            if (data.productIngredient != null && data.productIngredient.Count > 0)
+            List<UniTask> list = new List<UniTask>();
+            var pool = GetCellPool();
+            if (pool != null && data.productIngredient != null && data.productIngredient.Count > 0)
                 for (int i = 0; i < data.productIngredient.Count; i++)
                 {
                     var vac = data.productIngredient[i];
@@ -152,17 +166,9 @@ namespace PlantPlanet.Common
                     if (vac.kind.CheckIngredientIsHaveByProduction()) 
                         vac.kind = vac.kind.GetIngredientByProductionInfo().mainIngredient;
 
-                    GameObject sp = null;
-
-                    if (productionParent.childCount > i)
-                        sp = productionParent.GetChild(i).gameObject;
-                    else
-                        sp = Instantiate(productConditionCellPrefab);
-
-                    sp.transform.SetParentAndInit(productionParent);
-                    sp.SetActive(true);
-                    list.Add(sp.GetComponent<ProductConditionCell>().Init(vac));
-
+                    var cell = pool.Rent(productionParent, active: true, resetLocalTransform: true);
+                    if (cell != null)
+                        list.Add(cell.Init(vac));
                 }
 
             await UniTask.WhenAll(list);
@@ -173,25 +179,18 @@ namespace PlantPlanet.Common
         /// <returns></returns>
         private async UniTask CreateConsumeProduction()
         {
-            List<UniTask> list = new List<UniTask>() { };
-            if (data.consumeExchange != null && data.consumeExchange.Count > 0)
+            List<UniTask> list = new List<UniTask>();
+            var pool = GetCellPool();
+            if (pool != null && data.consumeExchange != null && data.consumeExchange.Count > 0)
             {
                 consumeParent.gameObject.SetActive(true);
                 consumeText.gameObject.SetActive(true);
                 for (int i = 0; i < data.consumeExchange.Count; i++)
                 {
                     var vac = data.consumeExchange[i];
-
-                    GameObject sp = null;
-             
-                    if (consumeParent.childCount>i)
-                        sp= consumeParent.GetChild(i).gameObject;
-                    else
-                        sp = Instantiate(productConditionCellPrefab);
-
-                    sp.transform.SetParentAndInit(consumeParent);
-                    sp.SetActive(true);
-                    list.Add(sp.GetComponent<ProductConditionCell>().Init(vac));
+                    var cell = pool.Rent(consumeParent, active: true, resetLocalTransform: true);
+                    if (cell != null)
+                        list.Add(cell.Init(vac));
                 }
             }
             else
@@ -209,8 +208,9 @@ namespace PlantPlanet.Common
         private async UniTask CreateByProduction()
         {
             var mainIngredient = data.GetMainProductionProduct();
-            List<UniTask> list = new List<UniTask>() { };
-            if (mainIngredient.CheckIngredientIsHaveByProduction())
+            List<UniTask> list = new List<UniTask>();
+            var pool = GetCellPool();
+            if (pool != null && mainIngredient.CheckIngredientIsHaveByProduction())
             {
                 byProductionGroup.SetActive(true);
                 byProductionParent.gameObject.SetActive(true);
@@ -221,23 +221,15 @@ namespace PlantPlanet.Common
                 for (int i = 0; i < byPinfoList.kinds.Length; i++)
                 {
                     var byData = byPinfoList.kinds[i];
-
-                    GameObject sp = null;
-
-                    if (byProductionParent.childCount > i)
-                        sp = byProductionParent.GetChild(i).gameObject;
-                    else
-                        sp = Instantiate(productConditionCellPrefab);
-
-
-                    sp.SetActive(true);
-                    sp.transform.SetParentAndInit(byProductionParent);
-
-                    list.Add(sp.GetComponent<ProductConditionCell>().Init(new VolumeAndCount() 
+                    var cell = pool.Rent(byProductionParent, active: true, resetLocalTransform: true);
+                    if (cell != null)
                     {
-                         kind= byData.kind,
-                         count=1
-                    }));
+                        list.Add(cell.Init(new VolumeAndCount() 
+                        {
+                             kind= byData.kind,
+                             count=1
+                        }));
+                    }
                 }
             }
             else
@@ -264,11 +256,13 @@ namespace PlantPlanet.Common
 
         protected override void Dispose()
         {
+            cellPool?.ReturnAllActive();
+        }
 
-            productionParent.EveryChild<ProductConditionCell>(c => c.Dispose());
-            consumeParent.EveryChild<ProductConditionCell>(c => c.Dispose());
-            byProductionParent.EveryChild<ProductConditionCell>(c => c.Dispose());
-
+        private void OnDestroy()
+        {
+            cellPool?.Dispose();
+            cellPool = null;
         }
 
 

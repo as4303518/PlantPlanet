@@ -35,6 +35,14 @@ namespace PlantPlanet.Game
 
 
         /// <summary>
+        /// 關卡專屬物件池（直接引用，隨關卡建立與釋放）
+        /// </summary>
+        [SerializeField]
+        private LevelObjectPool levelPool = null;
+
+        public LevelObjectPool LevelPool => levelPool;
+
+        /// <summary>
         /// 整個遊戲執行的母物件
         /// </summary>
         [SerializeField] private Transform gameParent;
@@ -72,10 +80,44 @@ namespace PlantPlanet.Game
             workerManager.Init(
                 new WorkerManager.WorkerManagerFunc()
             {
-                workerCount=3
+                workerCount = 3,
+                levelPool = levelPool
              }
                 );
            await CreatePlant();
+        }
+
+        /// <summary>
+        /// 回收關卡場上所有池化物件與特效（適合重開關卡或切換星球）
+        /// </summary>
+        public void ResetLevelObjects()
+        {
+            CommonFXPool.Instance?.ReturnAllActive();
+            workerManager?.ReturnAllWorkers();
+            if (curPlanet != null)
+            {
+                curPlanet.ReturnToPool();
+                curPlanet = null;
+            }
+            levelPool?.ReturnAllActive();
+        }
+
+        /// <summary>
+        /// 離開關卡時完整釋放關卡物件池與場景彈窗
+        /// </summary>
+        public void ReleaseLevel()
+        {
+            CommonFXPool.Instance?.ReturnAllActive();
+            PlantPlanet.Common.PopupManager.Instance?.ReleaseScenePopups();
+            workerManager?.ReturnAllWorkers();
+            curPlanet = null;
+            levelPool?.DisposeAll();
+        }
+
+        protected override void OnDestroy()
+        {
+            CommonFXPool.Instance?.ReturnAllActive();
+            base.OnDestroy();
         }
 
         /// <summary>
@@ -85,13 +127,14 @@ namespace PlantPlanet.Game
         {
             var data = CreatePlanetData(Planet.PlanetSize.PieceOf8, TerrainKind.Snow,TerrainKind.Grass);
 
-            curPlanet =this.Spawn(PoolObjectType.Planet).GetComponent<Planet>();
-            curPlanet.transform.SetParentAndInit(gameParent);
+            curPlanet = levelPool.RentPlanet(gameParent, active: false);
+            if (curPlanet == null) return;
             
            await curPlanet.Init(
                data,
                new Planet.PlanetFunc() 
             {
+                levelPool = levelPool,
                 OpenCreateArchitectureListPopup=UIManager.OpenArchitectureListPopup ,
                 OpenCorrespondArchitecturePopup=UIManager.OpenCorrespondArchitecturePopup,
                  OpenArchInfoPopup=UIManager.OpenArchInfoPopup,

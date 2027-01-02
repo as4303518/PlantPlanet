@@ -195,16 +195,18 @@ namespace PlantPlanet.Game
             tweenToken?.Cancel();
             tweenToken?.Dispose();
             tweenToken = new CancellationTokenSource();
-            var sp = this.Spawn(PoolObjectType.MaskObj);
-
-            await sp.GetComponent<MaskObj>().Init(new MaskObj.MaskObjFunc()
+            var mask = CommonFXPool.Instance != null ? CommonFXPool.Instance.RentMaskObj() : null;
+            if (mask != null)
             {
-                style = MaskObj.MaskObjStyle.Dissolve,
-                render = mainSprRender,
-                dur = 0.3f,
-                fadeOut = true,
-                token = tweenToken
-            });
+                await mask.Init(new MaskObj.MaskObjFunc()
+                {
+                    style = MaskObj.MaskObjStyle.Dissolve,
+                    render = mainSprRender,
+                    dur = 0.3f,
+                    fadeOut = true,
+                    token = tweenToken
+                });
+            }
 
             transform.tScale(Vector3.zero).Forget();
         }

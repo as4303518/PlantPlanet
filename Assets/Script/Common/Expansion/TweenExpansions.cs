@@ -35,17 +35,20 @@ namespace Common.Support
         public static async UniTask tMaskHighLight(this SpriteRenderer render,float dur = 1, bool fadeOut = true,Action cb = null, CancellationTokenSource token = null)
         {
             var style = MaskObj.MaskObjStyle.WhiteHighlight;
-            var sp = ObjectPoolManager.Instance.Spawn(PoolObjectType.MaskObj);
-            await sp.GetComponent<MaskObj>().Init(
-                new MaskObj.MaskObjFunc() 
+            var mask = CommonFXPool.Instance != null ? CommonFXPool.Instance.RentMaskObj() : null;
+            if (mask != null)
             {
-                render = render,
-                style = style,
-                dur = dur,
-                fadeOut = fadeOut,
-                token = token
+                await mask.Init(
+                    new MaskObj.MaskObjFunc() 
+                {
+                    render = render,
+                    style = style,
+                    dur = dur,
+                    fadeOut = fadeOut,
+                    token = token
 
-            } );
+                } );
+            }
            // await UniTask.WaitForSeconds(dur,cancellationToken:token.Token);
             cb?.Invoke();
         }
@@ -59,18 +62,21 @@ namespace Common.Support
             Action cb = null, CancellationTokenSource token = null)
         {
             var style = MaskObj.MaskObjStyle.Dissolve;
-            var sp = ObjectPoolManager.Instance.Spawn(PoolObjectType.MaskObj);
-            await sp.GetComponent<MaskObj>().Init(
-                new MaskObj.MaskObjFunc()
-                {
-                    render = render,
-                    specifySprite = specSpr,
-                    style = style,
-                    dur = dur,
-                    fadeOut = fadeOut,
-                    token=token
+            var mask = CommonFXPool.Instance != null ? CommonFXPool.Instance.RentMaskObj() : null;
+            if (mask != null)
+            {
+                await mask.Init(
+                    new MaskObj.MaskObjFunc()
+                    {
+                        render = render,
+                        specifySprite = specSpr,
+                        style = style,
+                        dur = dur,
+                        fadeOut = fadeOut,
+                        token=token
 
-                });
+                    });
+            }
             // await UniTask.WaitForSeconds(dur,cancellationToken:token.Token);
             cb?.Invoke();
         }
@@ -82,8 +88,9 @@ namespace Common.Support
         /// <returns></returns>
         public static async UniTask tSpriteMaterialEffect(this Image img, float dur = 1, bool fadeOut = true, bool switchRaycast = true, Action cb = null)
         {
-            var sp = ObjectPoolManager.Instance.Spawn(PoolObjectType.MaskUI);
-            sp.GetComponent<MaskUI>().Init(new MaskUI.MaskUIFunc(img, dur, fadeOut, switchRaycast));
+            var mask = CommonUIPool.Instance != null ? CommonUIPool.Instance.RentMaskUI() : null;
+            if (mask != null)
+                mask.Init(new MaskUI.MaskUIFunc(img, dur, fadeOut, switchRaycast));
             await UniTask.WaitForSeconds(dur);
             cb?.Invoke();
             /*   var whiteMask = new GameObject(obj.name + "_whiteMask", typeof(RectTransform), typeof(Image), typeof(Mask), typeof(CanvasRenderer));

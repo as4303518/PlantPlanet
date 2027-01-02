@@ -143,16 +143,6 @@ namespace PlantPlanet.Common
             displayText.transform.localPosition = Vector3.zero;
         }
 
-        /// <summary>
-        /// 釋放
-        /// </summary>
-        /// <returns></returns>
-        public override async UniTask Release()
-        {
-            Destroy(gameObject);
-            await UniTask.Yield();
-        }
-
         public void OnDestroy()
         {
             Format();

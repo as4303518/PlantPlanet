@@ -71,6 +71,28 @@ namespace PlantPlanet.Game
         /// </summary>
         private InventoryArchitectureData archData;
 
+        private ComponentPool<StoreCell> storeCellPool;
+
+        private ComponentPool<StoreCell> GetStoreCellPool()
+        {
+            if (storeCellPool == null || storeCellPool.IsDisposed)
+            {
+                storeCellPool = ComponentPool<StoreCell>.CreateLocal(
+                    cellPrefab,
+                    transform,
+                    "StoreCell",
+                    defaultCapacity: 8,
+                    maxSize: 32,
+                    onReturn: cell =>
+                    {
+                        cell.Dispose();
+                        if (archData != null && archData.Inventory != null)
+                            archData.Inventory.OnInventoryUpdate -= cell.UpdateCountState;
+                    });
+            }
+            return storeCellPool;
+        }
+
         #endregion
 
 
@@ -97,19 +119,21 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         private async UniTask CreateCell() 
         {
+            var pool = GetStoreCellPool();
+            if (pool == null) return;
+            pool.ReturnAllActive();
+
             List<UniTask> list = new List<UniTask>();
+            var activeCells = new List<StoreCell>(archData.ingredientStateList.Count);
             var kindList = archData.ingredientStateList.Keys.ToArray();
             for (int i = 0; i < archData.ingredientStateList.Count; i++) 
             {
-                var data=archData.ingredientStateList[kindList[i]];
-                GameObject sp=null;
-                if (i<ingredientCellContent.childCount)
-                    sp=ingredientCellContent.GetChild(i).gameObject;
-                else
-                    sp = Instantiate(cellPrefab);
-                sp.transform.SetParentAndInit(ingredientCellContent);
+                var data = archData.ingredientStateList[kindList[i]];
+                var cell = pool.Rent(ingredientCellContent, active: false, resetLocalTransform: true);
+                if (cell == null) continue;
 
-                list.Add(sp.GetComponent<StoreCell>().Init(
+                activeCells.Add(cell);
+                list.Add(cell.Init(
                       data,
                       new StoreCell.StoreCellFunc()
                       {
@@ -117,11 +141,14 @@ namespace PlantPlanet.Game
                           setTransportCb = archData.SetIngredientTransportState,
                       }
                       ));
-                archData.Inventory.OnInventoryUpdate += sp.GetComponent<StoreCell>().UpdateCountState;
+                archData.Inventory.OnInventoryUpdate += cell.UpdateCountState;
             }
             await UniTask.WhenAll(list);
-            ingredientCellContent.SetActiveChildObj(true);
-
+            for (int i = 0; i < activeCells.Count; i++)
+            {
+                if (activeCells[i] != null)
+                    activeCells[i].gameObject.SetActive(true);
+            }
         }
         /// <summary>
         /// 設置所有道具的鎖定狀態
@@ -146,14 +173,13 @@ namespace PlantPlanet.Game
         /// </summary>
         private void Dispose() 
         {
-            ingredientCellContent.EveryChild<StoreCell>(
-                e => 
-            { 
-                e.Dispose();
-                archData.Inventory.OnInventoryUpdate -=e.UpdateCountState;
-            });
+            storeCellPool?.ReturnAllActive();
+        }
 
-
+        private void OnDestroy()
+        {
+            storeCellPool?.Dispose();
+            storeCellPool = null;
         }
 
 

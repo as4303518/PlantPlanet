@@ -141,7 +141,24 @@ namespace PlantPlanet.Game
         [SerializeField]
         private GameObject archInfoCellPrefab;
 
+        private ComponentPool<ArchitectureInfoCell> infoCellPool;
+
         private ArchitectureInfoPopupFunc mFunc;
+
+        private ComponentPool<ArchitectureInfoCell> GetInfoCellPool()
+        {
+            if (infoCellPool == null || infoCellPool.IsDisposed)
+            {
+                infoCellPool = ComponentPool<ArchitectureInfoCell>.CreateLocal(
+                    archInfoCellPrefab,
+                    transform,
+                    "ArchitectureInfoCell",
+                    defaultCapacity: 4,
+                    maxSize: 16,
+                    onReturn: cell => cell.Dispose());
+            }
+            return infoCellPool;
+        }
 
         public async UniTask Init(ArchitectureInfoPopupFunc _func) 
         {
@@ -388,22 +405,19 @@ namespace PlantPlanet.Game
         /// 生成info cell
         /// </summary>
         /// <param name="dataArr"></param>
-        private void CreateArchinfoCell(params ArchitectureInfoCell.ArchitectureInfoCellFunc[] dataArr ) 
+        private void CreateArchinfoCell(params ArchitectureInfoCell.ArchitectureInfoCellFunc[] dataArr)
         {
-            for (int i=0;i<dataArr.Length;i++) 
-            {
-                var data=dataArr[i];
-                GameObject sp = null;
-                if (i +1< archInfoContent.childCount)
-                    sp = archInfoContent.GetChild(i+1).gameObject;
-                else
-                    sp = Instantiate(archInfoCellPrefab);
+            var pool = GetInfoCellPool();
+            if (pool == null) return;
+            pool.ReturnAllActive();
 
-                sp.transform.SetParentAndInit(archInfoContent);
-                sp.SetActive(true);
-                sp.GetComponent<ArchitectureInfoCell>().Init(data, MUser.mUserData.isAbbreviation);
+            for (int i = 0; i < dataArr.Length; i++)
+            {
+                var data = dataArr[i];
+                var cell = pool.Rent(archInfoContent, active: true, resetLocalTransform: true);
+                if (cell != null)
+                    cell.Init(data, MUser.mUserData.isAbbreviation);
             }
-        
         }
 
         /// <summary>
@@ -503,13 +517,30 @@ namespace PlantPlanet.Game
 
         protected override void Dispose()
         {
-            archInfoContent.SetActiveChildObj(false);
-            scaleToken?.Cancel();
+            infoCellPool?.ReturnAllActive();
+            if (scaleToken != null)
+            {
+                scaleToken.Cancel();
+                scaleToken.Dispose();
+                scaleToken = null;
+            }
             if (mFunc.calc != null)
             {
                 mFunc.calc.OnDisplayProgress -= DisplayTime;
                 mFunc.calc.OnComplete -= CompleteBuild;
             }
+        }
+
+        private void OnDestroy()
+        {
+            if (scaleToken != null)
+            {
+                scaleToken.Cancel();
+                scaleToken.Dispose();
+                scaleToken = null;
+            }
+            infoCellPool?.Dispose();
+            infoCellPool = null;
         }
 
         public struct ArchitectureInfoPopupFunc 

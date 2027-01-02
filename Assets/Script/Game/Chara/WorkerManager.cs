@@ -115,10 +115,23 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         private async UniTask CreateWorker(WorkerStateData data)
         {
-            Worker work = (Worker)this.Spawn(PoolObjectType.Worker);
-            work.transform.SetParent(charaCreateParent);
+            var pool = mFunc.levelPool != null ? mFunc.levelPool : MainGameManager.Instance.LevelPool;
+            Worker work = pool.RentWorker(charaCreateParent, active: false);
+            if (work == null) return;
             await work.Init(data);
             workerList.Add(work);
+        }
+
+        /// <summary>
+        /// 將場上全部工作者歸還關卡物件池
+        /// </summary>
+        public void ReturnAllWorkers()
+        {
+            for (int i = workerList.Count - 1; i >= 0; i--)
+            {
+                workerList[i]?.ReturnToPool();
+            }
+            workerList.Clear();
         }
         /// <summary>
         /// 找最近的閒置工人
@@ -160,6 +173,11 @@ namespace PlantPlanet.Game
             /// 初始工作人數
             /// </summary>
             public byte workerCount;
+
+            /// <summary>
+            /// 關卡物件池引用
+            /// </summary>
+            public LevelObjectPool levelPool;
         }
 
 

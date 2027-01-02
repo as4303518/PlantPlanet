@@ -28,14 +28,7 @@ namespace PlantPlanet.Game
         /// </summary>
         [SerializeField]
         private CustomButton architectureBtn;
-        /// <summary>
-        /// 材料卡
-        /// </summary>
-        [SerializeField]
-        private GameObject ingredientCellPrefab = null;
 
-      /*  [SerializeField]
-        private Sprite functionSpr = null;*/
         /// <summary>
         /// 資料與方法
         /// </summary>
@@ -78,31 +71,37 @@ namespace PlantPlanet.Game
                 architectureImg.material=mFunc.grayMat;
                 architectureBtn.interactable=true;
             }
+            ingredientParent.AllChildsReturnToPool();
+            if (CommonUIPool.Instance == null) return;
+
             if (mFunc.ingredientArr.Length <= 0)
             {
-                var sp = Instantiate(ingredientCellPrefab, ingredientParent);
-                await sp.GetComponent<IngredientArchCell>().Init(
-                    new IngredientCell.IngredientCellFunc()
-                    {
-                        IngredKind = IngredientKind.None,
-                        archType = archType,
-                        againClickTime=1,
-                        cbKind= IngredientCell.IngredientCellFunc.IngredientCellCbKind.TipPopup
-                    });
+                var cell = CommonUIPool.Instance.RentIngredientCell50(ingredientParent, active: true);
+                if (cell != null)
+                {
+                    await cell.Init(
+                        new IngredientCell.IngredientCellFunc()
+                        {
+                            IngredKind = IngredientKind.None,
+                            archType = archType,
+                            againClickTime = 1,
+                            cbKind = IngredientCell.IngredientCellFunc.IngredientCellCbKind.TipPopup
+                        });
+                }
             }
             else
             {
                 foreach (var ingred in mFunc.ingredientArr)
                 {
-                    //  Debug.Log("尋找路徑=>"+ string.Format(ResourcesPath.IngredientPath, ingred));
-                    var sp = Instantiate(ingredientCellPrefab, ingredientParent);
-                    await sp.GetComponent<IngredientArchCell>().Init(
+                    var cell = CommonUIPool.Instance.RentIngredientCell50(ingredientParent, active: true);
+                    if (cell == null) continue;
+                    await cell.Init(
                         new IngredientCell.IngredientCellFunc()
                         {
                             IngredKind = ingred,
                             archType = archType,
-                             againClickTime = 1,
-                             cbKind= IngredientCell.IngredientCellFunc.IngredientCellCbKind.TipPopup
+                            againClickTime = 1,
+                            cbKind = IngredientCell.IngredientCellFunc.IngredientCellCbKind.TipPopup
                         });
                 }
             }
@@ -113,8 +112,20 @@ namespace PlantPlanet.Game
 
         private void SetUISetting()
         {
+            architectureBtn.onClick.RemoveAllListeners();
             architectureBtn.onClick.AddListener(OnClickArchitectureBtn);
+        }
 
+        public void Dispose()
+        {
+            if (architectureBtn != null)
+                architectureBtn.onClick.RemoveAllListeners();
+            ingredientParent.AllChildsReturnToPool();
+        }
+
+        private void OnDestroy()
+        {
+            Dispose();
         }
 
         private void OnClickArchitectureBtn()

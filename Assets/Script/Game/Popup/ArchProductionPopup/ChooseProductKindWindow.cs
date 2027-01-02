@@ -59,14 +59,17 @@ namespace PlantPlanet.Game
 
         private async UniTask CreateCells() 
         {
+            cellContent.AllChildsReturnToPool();
+            if (CommonUIPool.Instance == null) return;
+
             List<UniTask> list = new List<UniTask>();
             for (int i = 0; i < mFunc.pacList.Count; i++)
             {
-                var data=mFunc.pacList[i];
-                var sp = this.Spawn(PoolObjectType.IngredientCellBackground240);
-                sp.transform.SetParentAndInit(cellContent);
-                sp.gameObject.SetActive(true);
-               list.Add( sp.GetComponent<IngredientCellBackground>().Init(
+                var data = mFunc.pacList[i];
+                var cell = CommonUIPool.Instance.RentIngredientBg240(cellContent, active: true);
+                if (cell == null) continue;
+
+                list.Add(cell.Init(
                    new IngredientCell.IngredientCellFunc() 
                    { 
                      IngredKind=data.GetMainProductionProduct(),
@@ -91,6 +94,11 @@ namespace PlantPlanet.Game
 
         private void Dispose() 
         { 
+            cellContent.AllChildsReturnToPool();
+        }
+
+        private void OnDestroy()
+        {
             cellContent.AllChildsReturnToPool();
         }
 

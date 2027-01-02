@@ -14,9 +14,9 @@ using UnityEngine;
 public class LevelUpConsumeCell : MonoBehaviour
 {
     /// <summary>
-    /// 材料icon（由物件池借出）
+    /// 材料icon（由共用 UI 物件池借出）
     /// </summary>
-    private PoolObject ingredientCell;
+    private IngredientCellBackground ingredientCell;
 
     /// <summary>
     /// 道具cell母物件
@@ -62,12 +62,12 @@ public class LevelUpConsumeCell : MonoBehaviour
     {
         ReturnIngredientCell();
 
-        var spawned = this.Spawn(PoolObjectType.IngredientCellBackground120);
+        var spawned = CommonUIPool.Instance != null
+            ? CommonUIPool.Instance.RentIngredientBg120(ingredientCellParent, active: false)
+            : null;
         if (spawned == null) return;
 
-        spawned.transform.SetParentAndInit(ingredientCellParent);
-
-        await spawned.GetComponent<IngredientCellBackground>().Init(
+        await spawned.Init(
             new IngredientCell.IngredientCellFunc
             {
                 IngredKind = data.kind,

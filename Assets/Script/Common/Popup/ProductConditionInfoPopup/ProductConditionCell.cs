@@ -20,6 +20,7 @@ namespace PlantPlanet.Game
         private TextMeshProUGUI ingredientCountText;
 
         private VolumeAndCount data;
+        private IngredientCellBackground ingredientCell;
 
         public async UniTask Init(VolumeAndCount vac) 
         {
@@ -42,20 +43,38 @@ namespace PlantPlanet.Game
 
         private async UniTask LoadingIngredientCell() 
         {
-            var sp=this.Spawn(PoolObjectType.IngredientCellBackground120);
-             sp.transform.SetParentAndInit(ingredientCellPoint);
-            sp.gameObject.SetActive(true);
-           await sp.GetComponent<IngredientCellBackground>().Init(
+            ReturnIngredientCell();
+            if (CommonUIPool.Instance == null) return;
+
+            ingredientCell = CommonUIPool.Instance.RentIngredientBg120(ingredientCellPoint, active: true);
+            if (ingredientCell == null) return;
+
+            await ingredientCell.Init(
                 new IngredientCell.IngredientCellFunc() 
             { 
              IngredKind=data.kind,
             });
         }
 
+        private void ReturnIngredientCell()
+        {
+            if (ingredientCell != null)
+            {
+                ingredientCell.ReturnToPool();
+                ingredientCell = null;
+            }
+        }
+
         public void Dispose() 
         { 
+            ReturnIngredientCell();
             ingredientCellPoint.AllChildsReturnToPool();
             gameObject.SetActive(false);
+        }
+
+        private void OnDestroy()
+        {
+            ReturnIngredientCell();
         }
 
 

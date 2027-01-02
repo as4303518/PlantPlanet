@@ -118,8 +118,9 @@ namespace PlantPlanet.Game
         }
         public void Dispose() 
         {
+            DisposeButton();
             mFunc = default;
-             gameObject.SetActive(false);
+            gameObject.SetActive(false);
         } 
 
 

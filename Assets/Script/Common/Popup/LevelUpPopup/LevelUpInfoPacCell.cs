@@ -54,7 +54,24 @@ namespace PlantPlanet.Game
         [SerializeField]
         private GameObject pacCell;
 
+        private ComponentPool<PacCell> pacCellPool;
+
         private LevelUpInfoPacCellFunc mFunc;
+
+        private ComponentPool<PacCell> GetPacCellPool()
+        {
+            if (pacCellPool == null || pacCellPool.IsDisposed)
+            {
+                pacCellPool = ComponentPool<PacCell>.CreateLocal(
+                    pacCell,
+                    transform,
+                    "PacCell",
+                    defaultCapacity: 4,
+                    maxSize: 16,
+                    onReturn: cell => cell.OnDispose());
+            }
+            return pacCellPool;
+        }
 
         #endregion
 
@@ -172,25 +189,27 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         private async UniTask CreatePacCell()
         {
-           // await UniTask.Yield(PlayerLoopTiming.LastEarlyUpdate);
+            var pool = GetPacCellPool();
+            pool?.ReturnAllActive();
+
             List<UniTask> list = new List<UniTask>();
+            var activeCells = new List<PacCell>(mFunc.mStyleList.Count);
             for (int i = 0; i < mFunc.mStyleList.Count; i++)
             {
-                GameObject sp = null;
-                if (PacCellListBackgroundParent.childCount > i)
-                    sp = PacCellListBackgroundParent.GetChild(i).gameObject;
-                else
-                    sp = Instantiate(pacCell);
+                var cell = pool.Rent(PacCellListBackgroundParent, active: false, resetLocalTransform: true);
+                if (cell == null) continue;
 
                 var data = mFunc.mStyleList[i];
-                sp.transform.SetParentAndInit(PacCellListBackgroundParent);
-                list.Add(sp.GetComponent<PacCell>().Init(data));
+                activeCells.Add(cell);
+                list.Add(cell.Init(data));
             }
-            //LevelUpInfoPacCell
             await UniTask.WhenAll(list);
 
-
-            PacCellListBackgroundParent.SetActiveChildObj(true);
+            for (int i = 0; i < activeCells.Count; i++)
+            {
+                if (activeCells[i] != null)
+                    activeCells[i].gameObject.SetActive(true);
+            }
 
             await UniTask.Yield();
             LayoutRebuilder.ForceRebuildLayoutImmediate(PacCellListBackgroundParent);
@@ -206,9 +225,15 @@ namespace PlantPlanet.Game
         /// </summary>
         public void OnDispose()
         {
-            PacCellListBackgroundParent.EveryChild<PacCell>(c => c.OnDispose());
-            PacCellListBackgroundParent.ClearChildObj();
+            ButtonDispose();
+            pacCellPool?.ReturnAllActive();
             gameObject.SetActive(false);
+        }
+
+        private void OnDestroy()
+        {
+            pacCellPool?.Dispose();
+            pacCellPool = null;
         }
 
         /// <summary>

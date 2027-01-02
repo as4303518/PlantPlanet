@@ -277,11 +277,11 @@ namespace PlantPlanet.Game
                 return;
             }*/
 
-            var sp = this.Spawn(PoolObjectType.BuildingConstruction);
-            sp.transform.SetParentAndInit(architecturePoint);
-            curBuildingUnderConstructionObj = sp.GetComponent<BuildingUnderConstruction>();
+            var buildObj = mFunc.levelPool.RentBuildingConstruction(architecturePoint, active: false);
+            if (buildObj == null) return;
+            curBuildingUnderConstructionObj = buildObj;
 
-            await sp.GetComponent<BuildingUnderConstruction>() .Init(
+            await buildObj.Init(
                 new BuildingUnderConstructionData() 
                 {
                   Kind= kind,
@@ -300,7 +300,7 @@ namespace PlantPlanet.Game
                     openPieceLandFunctionBtnPopup = () => MainGameManager.Instance.GetFocus(this)
 
                 });
-            sp.gameObject.SetActive(true);
+            buildObj.gameObject.SetActive(true);
 
             if(curArchitectureObj!=null)
             State = LandState.ArchitectureLevelUp;
@@ -331,10 +331,9 @@ namespace PlantPlanet.Game
 
                     if (ArchitectureFixedData.SpecialProductionArchitecture.Contains(kind))
                     {
-                        curArchitectureObj = (Architecture)this.Spawn(PoolObjectType.FarmProductionArch);
-                        curArchitectureObj.transform.SetParentAndInit(architecturePoint);
-                        await curArchitectureObj.GetComponent<FarmProductionArch>()
-                            .Init(data as FarmProductionArchData,
+                        var farmArch = mFunc.levelPool.RentFarmProductionArch(architecturePoint, active: false);
+                        curArchitectureObj = farmArch;
+                        await farmArch.Init(data as FarmProductionArchData,
                             new ProductionArch.ProductionArchFunc(
                                 this,
                                 () => MainGameManager.Instance.GetFocus(this),
@@ -344,10 +343,9 @@ namespace PlantPlanet.Game
                     }
                     else
                     {
-                        curArchitectureObj = (Architecture)this.Spawn(PoolObjectType.ProductionArch);
-                        curArchitectureObj.transform.SetParentAndInit(architecturePoint);
-                        await curArchitectureObj.GetComponent<ProductionArch>()
-                            .Init(data as ProductionArchData,
+                        var prodArch = mFunc.levelPool.RentProductionArch(architecturePoint, active: false);
+                        curArchitectureObj = prodArch;
+                        await prodArch.Init(data as ProductionArchData,
                             new ProductionArch.ProductionArchFunc(
                                 this,
                                 () => MainGameManager.Instance.GetFocus(this),
@@ -358,9 +356,9 @@ namespace PlantPlanet.Game
 
                     break;
                 case ArchitectureType.Consume:
-                    curArchitectureObj = (Architecture)this.Spawn(PoolObjectType.ConsumeArch);
-                    curArchitectureObj.transform.SetParentAndInit(architecturePoint);
-                    curArchitectureObj.GetComponent<ConsumeArch>().Init(
+                    var consumeArch = mFunc.levelPool.RentConsumeArch(architecturePoint, active: false);
+                    curArchitectureObj = consumeArch;
+                    consumeArch.Init(
                         data as ConsumeArchData,
                         new ConsumeArch.ConsumeArchFunc(this, tweenIn)
                         ).Forget();
@@ -369,9 +367,9 @@ namespace PlantPlanet.Game
                 case ArchitectureType.ImproveSpeed:
                 case ArchitectureType.ImproveMorale:
 
-                    curArchitectureObj = (Architecture)this.Spawn(PoolObjectType.ImproveArch);
-                    curArchitectureObj.transform.SetParentAndInit(architecturePoint);
-                    curArchitectureObj.GetComponent<ImproveArch>().Init(
+                    var improveArch = mFunc.levelPool.RentImproveArch(architecturePoint, active: false);
+                    curArchitectureObj = improveArch;
+                    improveArch.Init(
                         data as ImproveArchData,
                         new ImproveArchFunc(
                         this,
@@ -382,10 +380,10 @@ namespace PlantPlanet.Game
 
                     break;
                 case ArchitectureType.Store:
-                    curArchitectureObj = (Architecture)this.Spawn(PoolObjectType.StoreArch);
-                    curArchitectureObj.transform.SetParentAndInit(architecturePoint);
+                    var storeArch = mFunc.levelPool.RentStoreArch(architecturePoint, active: false);
+                    curArchitectureObj = storeArch;
 
-                    curArchitectureObj.GetComponent<StoreArch>().Init(
+                    storeArch.Init(
                     data as StoreArchData,
                     new StoreArch.StoreArchFunc(this,tweenIn)).Forget();
 
@@ -575,6 +573,10 @@ namespace PlantPlanet.Game
         public struct PieceLandFunc
         {
             /// <summary>
+            /// 關卡物件池引用
+            /// </summary>
+            public LevelObjectPool levelPool;
+            /// <summary>
             /// 點選土地
             /// </summary>
             public Func<PieceLand, UniTask> OpenCreateArchitectureListPopup;
@@ -591,11 +593,13 @@ namespace PlantPlanet.Game
 
 
             public PieceLandFunc(
+                LevelObjectPool _levelPool,
                 Func<PieceLand, UniTask> _OpenCreateArchitectureListPopup,
                 Func<Architecture, UniTask> _OpenCorrespondArchitecturePopup,
                 Func<PieceLand, Architecture, UniTask> _OpenArchInfoPopup
                 )
             {
+                levelPool = _levelPool;
                 OpenCreateArchitectureListPopup = _OpenCreateArchitectureListPopup;
                 OpenCorrespondArchitecturePopup=_OpenCorrespondArchitecturePopup;
                 OpenArchInfoPopup = _OpenArchInfoPopup;

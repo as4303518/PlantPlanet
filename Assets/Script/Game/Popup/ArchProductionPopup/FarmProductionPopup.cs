@@ -194,31 +194,42 @@ namespace PlantPlanet.Game
         }
 
 
+        private ComponentPool<FarmProductionCell> farmCellPool;
+
+        private ComponentPool<FarmProductionCell> GetFarmCellPool()
+        {
+            if (farmCellPool == null || farmCellPool.IsDisposed)
+            {
+                farmCellPool = ComponentPool<FarmProductionCell>.CreateLocal(
+                    farmPorductionCellPrefab,
+                    transform,
+                    "FarmProductionCell",
+                    defaultCapacity: 6,
+                    maxSize: 24,
+                    onReturn: cell => cell.Dispose());
+            }
+            return farmCellPool;
+        }
+
         /// <summary>
         /// 生成現有的cell
         /// </summary>
         /// <returns></returns>
         private async UniTask UpdateCell()
         {
+            var pool = GetFarmCellPool();
+            if (pool == null) return;
+            pool.ReturnAllActive();
+
             List<UniTask> list = new List<UniTask>();
-            var childs = farmProductionCellParent.GetComponentsInChildren<FarmProductionCell>(true);
             for (int i = 0; i < aData.farmProductionArchDatas.Count; i++)
             {
                 var data = aData.farmProductionArchDatas[i];
-                
-                GameObject sp = null;
-
-                if (childs.Length > i)
-                    sp = childs[i].gameObject;
-                else
-                    sp = Instantiate(farmPorductionCellPrefab);
-
-                list.Add(CreateCell(data, sp));
-
-
+                var cell = pool.Rent(farmProductionCellParent, active: true, resetLocalTransform: true);
+                if (cell == null) continue;
+                list.Add(SetupCell(data, cell));
             }
             await UniTask.WhenAll(list);
-
         }
 
         /// <summary>
@@ -228,28 +239,25 @@ namespace PlantPlanet.Game
         /// <returns></returns>
         private async UniTask AddCell(ProductionAndConsumption _pac)
         {
+            var pool = GetFarmCellPool();
+            if (pool == null) return;
+
             var data = new FarmProductionArchCellData(_pac);
-            GameObject sp = null;
             aData.farmProductionArchDatas.Add(data);
-            sp = farmProductionCellParent.GetComponentsInChildren<FarmProductionCell>(true)?.FirstOrDefault(v=>!v.gameObject.activeInHierarchy)?.gameObject??null;
-            
-            sp = sp != null ? sp : Instantiate(farmPorductionCellPrefab);
-            sp.name = "FarmProductionCell";
-            await CreateCell(data, sp);
-            UpdateRemainFieldText().Forget() ;
+            var cell = pool.Rent(farmProductionCellParent, active: true, resetLocalTransform: true);
+            if (cell == null) return;
+
+            cell.name = "FarmProductionCell";
+            await SetupCell(data, cell);
+            UpdateRemainFieldText().Forget();
         }
         /// <summary>
-        /// 生成cell
+        /// 初始化cell
         /// </summary>
-        /// <param name="data"></param>
-        /// <param name="cell"></param>
-        /// <returns></returns>
-        private async UniTask CreateCell(FarmProductionArchCellData data, GameObject cell)
+        private async UniTask SetupCell(FarmProductionArchCellData data, FarmProductionCell cell)
         {
-            cell.SetActive(true);
-            cell.transform.SetParentAndInit(farmProductionCellParent);
             cell.transform.SetAsLastSibling();
-            await cell.GetComponent<FarmProductionCell>().Init(
+            await cell.Init(
                      new FarmProductionCell.FarmPorductionCellfunc()
                      {
                          data = data,
@@ -261,6 +269,7 @@ namespace PlantPlanet.Game
                          removeCb = () =>
                          {
                              aData.RemoveFarmProductionData(data);
+                             farmCellPool?.Return(cell);
                              UpdateRemainFieldText().Forget();
                          }
                      });
@@ -426,7 +435,19 @@ namespace PlantPlanet.Game
 
         protected override void Dispose()
         {
-            farmProductionCellParent.EveryChild<FarmProductionCell>(c =>c.Dispose());
+            farmCellPool?.ReturnAllActive();
+        }
+
+        private void OnDestroy()
+        {
+            if (remainFieldWaveTextToken != null)
+            {
+                remainFieldWaveTextToken.Cancel();
+                remainFieldWaveTextToken.Dispose();
+                remainFieldWaveTextToken = null;
+            }
+            farmCellPool?.Dispose();
+            farmCellPool = null;
         }
 
 

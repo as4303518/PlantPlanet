@@ -23,17 +23,17 @@ namespace PlantPlanet.Common
         /// </summary>
         /// <param name="func"></param>
         /// <returns></returns>
-        public async UniTask OpenConfirmPopup(ConfirmPopup.ConfirmPopupFunc func,bool sameCloseBtn=false ) 
+        public async UniTask OpenConfirmPopup(ConfirmPopup.ConfirmPopupFunc func, bool sameCloseBtn = false)
         {
-            var sp = FindPopupFromPopupParent<ConfirmPopup>(confirmPopupPrefab);
+            var sp = FindPopupFromPopupParent<ConfirmPopup>(confirmPopupPrefab, isCommon: true);
 
-            if (sameCloseBtn) func.cancelCb =()=> sp.OnClickCloseBtn().Forget();
+            if (sameCloseBtn) func.cancelCb = () => sp.OnClickCloseBtn().Forget();
 
-            await OpenPopup(sp, 
+            await OpenPopup(sp,
                 async () => {
                 await sp.Init(func);
             });
-        
+
         }
         /// <summary>
         /// 開啟細項消耗與生產資訊
@@ -43,7 +43,7 @@ namespace PlantPlanet.Common
         public async UniTask OpenConsumeInfoPopup(ProductionAndConsumption pac)
         {
 
-            var spPopup = FindPopupFromPopupParent<ProductConditionInfoPopup>(productConditionInfoPopupPrefab);
+            var spPopup = FindPopupFromPopupParent<ProductConditionInfoPopup>(productConditionInfoPopupPrefab, isCommon: true);
 
             await OpenPopup(spPopup,
                 async () =>
@@ -62,9 +62,10 @@ namespace PlantPlanet.Common
         /// <returns></returns>
         public void CreateTipPopup(Transform parent, TipText.TipTextFunc func)
         {
-            var sp = this.Spawn(PoolObjectType.TipText);
-            sp.transform.SetParentAndInit(parent);
-            sp.GetComponent<TipText>().Init(func);
+            if (CommonUIPool.Instance == null) return;
+            var tip = CommonUIPool.Instance.RentTipText(parent, active: false);
+            if (tip != null)
+                tip.Init(func);
         }
 
         /// <summary>

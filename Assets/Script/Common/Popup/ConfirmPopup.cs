@@ -62,7 +62,7 @@ namespace PlantPlanet.Common
             {
                 confirmBtn.gameObject.SetActive(false);
             }
-            if (mFunc.confirmCb != null)
+            if (mFunc.cancelCb != null)
             {
                 cancelBtn.gameObject.SetActive(true);
                 cancelBtn.onClick.AddListener(() => mFunc.cancelCb());

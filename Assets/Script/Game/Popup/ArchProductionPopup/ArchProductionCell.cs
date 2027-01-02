@@ -89,26 +89,27 @@ public class ArchProductionCell : MonoBehaviour
     /// <returns></returns>
     private async UniTask CreateCells() 
     {
-        List<UniTask> list=new List<UniTask>();
-        if(mFunc.pac.productIngredient!=null)
+        cellParent.AllChildsReturnToPool();
+        if (CommonUIPool.Instance == null) return;
+
+        List<UniTask> list = new List<UniTask>();
+        if (mFunc.pac.productIngredient != null)
         for (int i = 0; i < mFunc.pac.productIngredient.Count; i++) 
         {
-                var curData = mFunc.pac.productIngredient[i];
-            var sp = this.Spawn(PoolObjectType.IngredientCellBackground120);
-            sp.transform.SetParentAndInit(cellParent);
-            sp.gameObject.SetActive(true);
-           list.Add( sp.GetComponent<IngredientCellBackground>().Init(
-               new IngredientCell.IngredientCellFunc(curData.kind, ArchitectureType.Production,curData.count)));
+            var curData = mFunc.pac.productIngredient[i];
+            var cell = CommonUIPool.Instance.RentIngredientBg120(cellParent, active: true);
+            if (cell == null) continue;
+            list.Add(cell.Init(
+                new IngredientCell.IngredientCellFunc(curData.kind, ArchitectureType.Production, curData.count)));
         }
         if (mFunc.pac.consumeExchange != null)
-            for (int i = 0; i < mFunc.pac.consumeExchange.Count; i++)
+        for (int i = 0; i < mFunc.pac.consumeExchange.Count; i++)
         {
             var curData = mFunc.pac.consumeExchange[i];
-            var sp = this.Spawn(PoolObjectType.IngredientCellBackground120);
-            sp.transform.SetParentAndInit(cellParent);
-                sp.gameObject.SetActive(true);
-                list.Add(sp.GetComponent<IngredientCellBackground>().Init(
-                    new IngredientCell.IngredientCellFunc(curData.kind, ArchitectureType.Consume,curData.count)));
+            var cell = CommonUIPool.Instance.RentIngredientBg120(cellParent, active: true);
+            if (cell == null) continue;
+            list.Add(cell.Init(
+                new IngredientCell.IngredientCellFunc(curData.kind, ArchitectureType.Consume, curData.count)));
         }
         await UniTask.WhenAll(list); 
     }
@@ -159,7 +160,12 @@ public class ArchProductionCell : MonoBehaviour
     /// </summary>
     public void CellDispose()
     {
-        Debug.Log("物件=>"+gameObject.name+"子物件數量=>"+ cellParent.childCount);
+        DisposeBtn();
+        cellParent.AllChildsReturnToPool();
+    }
+
+    private void OnDestroy()
+    {
         cellParent.AllChildsReturnToPool();
     }
 
